@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>리버스팟 ReversePod — 남는 공기계로 만드는 24시간 AI 비서</title>
+<meta name="description" content="서랍 속 안드로이드 공기계 한 대를 24시간 AI 비서로. 효도 가드, 셀러 매니저, 자동 가계부, 부모님 안부 체크까지." />
+<style>
+  :root {
+    --bg: #04120d;
+    --bg-2: #082018;
+    --card: rgba(13, 38, 29, 0.72);
+    --card-border: rgba(52, 211, 153, 0.16);
+    --text: #ecf7f2;
+    --muted: #94b8aa;
+    --accent: #22e58a;
+    --accent-2: #10b981;
+    --accent-soft: rgba(34, 229, 138, 0.12);
+    --radius: 20px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background:
+      radial-gradient(1100px 600px at 80% -10%, rgba(16, 185, 129, 0.22), transparent 60%),
+      radial-gradient(900px 500px at 10% 25%, rgba(5, 150, 105, 0.14), transparent 60%),
+      linear-gradient(180deg, #04120d 0%, #071b14 50%, #030e0a 100%);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+  /* Nav */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(16px);
+    background: rgba(4, 18, 13, 0.78);
+    border-bottom: 1px solid rgba(52, 211, 153, 0.12);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px; gap: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
+  .brand-mark {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(135deg, #22e58a, #059669);
+    color: #03150e; display: grid; place-items: center;
+    font-weight: 900; font-size: 18px;
+    box-shadow: 0 6px 20px rgba(34, 229, 138, 0.28);
+  }
+  .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--muted); }
+  .nav-links a:hover { color: var(--text); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    cursor: pointer; border: none;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #22e58a, #10b981);
+    color: #03160f;
+    box-shadow: 0 8px 26px rgba(34, 229, 138, 0.28);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(34, 229, 138, 0.38); }
+  .btn-ghost {
+    background: rgba(255,255,255,0.05);
+    color: var(--text);
+    border: 1px solid var(--card-border);
+  }
+  .btn-ghost:hover { background: rgba(34, 229, 138, 0.1); border-color: rgba(34, 229, 138, 0.35); }
+
+  /* Hero */
+  .hero { padding: 64px 0 72px; }
+  .hero-grid {
+    display: grid; grid-template-columns: 1.02fr 1fr; gap: 44px; align-items: center;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 999px;
+    background: var(--accent-soft); border: 1px solid rgba(34, 229, 138, 0.3);
+    color: var(--accent); font-size: 12.5px; font-weight: 700; letter-spacing: 0.02em;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(32px, 4.4vw, 52px);
+    line-height: 1.16; font-weight: 800; letter-spacing: -0.03em;
+    margin-bottom: 18px;
+  }
+  .hero h1 span {
+    background: linear-gradient(90deg, #5efca8, #10b981);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    font-size: 16.5px; color: var(--muted); max-width: 480px; margin-bottom: 30px;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; color: var(--muted); }
+  .hero-meta span b { color: var(--text); font-weight: 600; }
+  .hero-visual {
+    position: relative; border-radius: 26px; overflow: hidden;
+    border: 1px solid rgba(34, 229, 138, 0.28);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), 0 0 60px rgba(16, 185, 129, 0.16);
+    background: #061a13;
+  }
+  .hero-visual img { width: 100%; display: block; object-fit: cover; aspect-ratio: 16/10; }
+  .hero-badge {
+    position: absolute; left: 18px; bottom: 18px;
+    padding: 10px 16px; border-radius: 14px;
+    background: rgba(4, 18, 13, 0.82); backdrop-filter: blur(12px);
+    border: 1px solid rgba(34, 229, 138, 0.25);
+    font-size: 13px;
+  }
+  .hero-badge strong { color: var(--accent); display: block; font-size: 13.5px; }
+
+  /* Section */
+  section { padding: 64px 0; }
+  .sec-head { max-width: 640px; margin-bottom: 38px; }
+  .sec-kicker {
+    color: var(--accent); font-size: 12.5px; font-weight: 800;
+    letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px;
+  }
+  .sec-head h2 { font-size: clamp(24px, 3.2vw, 36px); letter-spacing: -0.025em; line-height: 1.25; margin-bottom: 10px; }
+  .sec-head p { color: var(--muted); font-size: 15.5px; }
+
+  /* Showcase photo cards */
+  .showcase-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .show-card {
+    background: var(--card); border: 1px solid var(--card-border);
+    border-radius: var(--radius); overflow: hidden;
+    transition: transform .2s ease, border-color .2s ease;
+    display: flex; flex-direction: column;
+  }
+  .show-card:hover { transform: translateY(-4px); border-color: rgba(34, 229, 138, 0.42); }
+  .show-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+  .show-body { padding: 22px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+  .show-tag {
+    display: inline-block; width: fit-content; font-size: 11.5px; font-weight: 700;
+    color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px;
+  }
+  .show-body h3 { font-size: 18px; font-weight: 700; letter-spacing: -0.015em; }
+  .show-body p { font-size: 14px; color: var(--muted); }
+
+  /* Compact v0.2.0 feature pills */
+  .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .feat-item {
+    background: rgba(9, 29, 22, 0.65); border: 1px solid var(--card-border);
+    border-radius: 16px; padding: 20px;
+  }
+  .feat-item .ico { font-size: 22px; margin-bottom: 10px; display: block; }
+  .feat-item h4 { font-size: 15.5px; font-weight: 700; margin-bottom: 6px; }
+  .feat-item p { font-size: 13.5px; color: var(--muted); }
+
+  /* Steps + Download box */
+  .split-box {
+    display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 26px; align-items: stretch;
+  }
+  .panel {
+    background: var(--card); border: 1px solid var(--card-border);
+    border-radius: var(--radius); padding: 30px;
+  }
+  .step-list { list-style: none; display: grid; gap: 16px; margin-top: 18px; }
+  .step-list li { display: flex; gap: 14px; align-items: flex-start; }
+  .step-num {
+    flex: 0 0 30px; height: 30px; border-radius: 9px;
+    background: var(--accent-soft); color: var(--accent);
+    display: grid; place-items: center; font-weight: 800; font-size: 13.5px;
+    border: 1px solid rgba(34, 229, 138, 0.25);
+  }
+  .step-list strong { display: block; font-size: 15px; margin-bottom: 2px; }
+  .step-list span { font-size: 13.5px; color: var(--muted); }
+
+  .dl-stack { display: grid; gap: 12px; margin-top: 20px; }
+  .dl-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 14px 16px; border-radius: 14px;
+    background: rgba(4, 18, 13, 0.6); border: 1px solid var(--card-border);
+  }
+  .dl-row strong { display: block; font-size: 14.5px; }
+  .dl-row small { color: var(--muted); font-size: 12.5px; }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid rgba(52, 211, 153, 0.12);
+    padding: 36px 0 48px; color: var(--muted); font-size: 13px;
+  }
+  .foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; }
+
+  @media (max-width: 900px) {
+    .hero-grid, .showcase-grid, .feat-grid, .split-box { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hero { padding: 38px 0 44px; }
+    section { padding: 44px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">ㄹ</span>
+      <span>리버스팟 <small style="font-weight:500;color:var(--muted);font-size:12px;">v0.2.0</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#services">제공 서비스</a>
+      <a href="#features">v0.2.0 신기능</a>
+      <a href="#start">시작하기</a>
+      <a href="guide.html">사용 가이드</a>
+    </nav>
+    <a class="btn btn-primary" href="https://github.com/jskjsk1018-wq/reversepod-home/releases/download/v0.2.0/ReversePod-v0.2.0-debug.apk">APK 받기</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="pill">● v0.2.0 정식 릴리스 · 100% 오리지널 AI 공기계 비서</div>
+        <h1>서랍 속 공기계 한 대로<br /><span>24시간 일하는 AI 비서</span></h1>
+        <p>피싱 차단 효도 가드부터 셀러 주문·댓글 관리, 자동 가계부, 부모님 안부 체크까지. 남는 안드로이드 폰에 앱 하나만 설치하면 바로 시작됩니다.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/jskjsk1018-wq/reversepod-home/releases/download/v0.2.0/ReversePod-v0.2.0-debug.apk">⬇️ 리버스팟 v0.2.0 APK</a>
+          <a class="btn btn-ghost" href="ReversePod_Tunnel.bat">⚡ 원클릭 PC 터널 (.bat)</a>
+          <a class="btn btn-ghost" href="guide.html">📖 사용 가이드</a>
+        </div>
+        <div class="hero-meta">
+          <span><b>Android 8.0+</b> 지원</span>
+          <span><b>금융·인증 29개 앱</b> 자동 차단</span>
+          <span><b>로컬 &amp; 원격</b> 동시 제어</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img src="assets/hero.png" alt="AI 리버스 공기계 비서 리버스팟" />
+        <div class="hero-badge">
+          <strong>AI Reverse · ReversePod v0.2.0</strong>
+          알림 읽기 · 화면 제어 · 실시간 보안 가드
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">SERVICES</div>
+        <h2>어떤 일을 대신해 주나요?</h2>
+        <p>복잡한 설정 없이 필요한 모드만 켜 두면 공기계가 24시간 대신 지켜봅니다.</p>
+      </div>
+
+      <div class="showcase-grid">
+        <article class="show-card">
+          <img src="assets/feat_guard.png" alt="효도 가드 피싱 차단" />
+          <div class="show-body">
+            <span class="show-tag">보안 · 부모님 케어</span>
+            <h3>효도 가드 &amp; 원격 긴급 경고</h3>
+            <p>문자·카톡의 피싱 링크와 원격제어 유도 키워드를 즉시 감지해 잠금화면 위에 전체 경고음 팝업을 띄우고 가족에게 알립니다.</p>
+          </div>
+        </article>
+
+        <article class="show-card">
+          <img src="assets/feat_seller.png" alt="1인 셀러 및 크리에이터 매니저" />
+          <div class="show-body">
+            <span class="show-tag">셀러 · 크리에이터</span>
+            <h3>주문·댓글·매출 자동 정리</h3>
+            <p>스마트스토어·유튜브·인스타·틱톡 알림을 주문·문의·댓글·매출로 자동 분류해 하루 리포트로 딱 정리해 줍니다.</p>
+          </div>
+        </article>
+
+        <article class="show-card">
+          <img src="assets/feat_home.png" alt="24시간 안부 체크 및 생활 관리" />
+          <div class="show-body">
+            <span class="show-tag">24시간 생활 비서</span>
+            <h3>안부 체크 · 택배 · 자동 가계부</h3>
+            <p>결제 내역 자동 가계부, 택배 송장·도착 분류, 12시간 이상 휴대폰 미사용 시 안부 알림까지 한 번에 챙깁니다.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">WHAT'S NEW · V0.2.0</div>
+        <h2>v0.2.0에 새로 들어간 기능 6가지</h2>
+      </div>
+
+      <div class="feat-grid">
+        <div class="feat-item">
+          <span class="ico">🧩</span>
+          <h4>레시피 1클릭 공유 (RP1-)</h4>
+          <p>내 모드·임계값·감시어를 코드 한 줄로 복사해 다른 기기에도 바로 적용합니다.</p>
+        </div>
+        <div class="feat-item">
+          <span class="ico">🌡️</span>
+          <h4>24시간 생존 가드</h4>
+          <p>배터리 42℃ 과열·만충 유지·Wi-Fi 끊김을 감시해 장기 운영 시 기기를 보호합니다.</p>
+        </div>
+        <div class="feat-item">
+          <span class="ico">🎙️</span>
+          <h4>어르신 큰 글씨 음성 답장</h4>
+          <p>버튼 하나로 말한 내용을 확인하고 카톡·문자 알림에 바로 답장을 보냅니다.</p>
+        </div>
+        <div class="feat-item">
+          <span class="ico">🎁</span>
+          <h4>짠테크 · 혜택 모음</h4>
+          <p>포인트·출석·쿠폰·캐시백 알림만 따로 모아 놓치지 않게 챙겨 줍니다.</p>
+        </div>
+        <div class="feat-item">
+          <span class="ico">📦</span>
+          <h4>소리 · 택배 선택 감지</h4>
+          <p>75dB 이상 이상음 감지와 택배 집하·배송중·도착 알림을 필요할 때만 켭니다.</p>
+        </div>
+        <div class="feat-item">
+          <span class="ico">🛡️</span>
+          <h4>금융·인증 29개 자동 보호</h4>
+          <p>은행·카드·PASS·정부24 등 민감 앱 29개는 에이전트가 절대 건드리지 못합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="start">
+    <div class="wrap split-box">
+      <div class="panel">
+        <div class="sec-kicker">QUICK START</div>
+        <h3 style="font-size:22px;margin-bottom:6px;">5분 설치 &amp; 연결 순서</h3>
+        <p style="font-size:14px;color:var(--muted);">공기계에 설치하고 QR 코드 또는 원클릭 터널로 바로 연결하세요.</p>
+        <ol class="step-list">
+          <li>
+            <span class="step-num">1</span>
+            <div><strong>APK 설치 &amp; 권한 켜기</strong><span>알림 접근 · 접근성(제한된 설정 허용) · 배터리 최적화 제외를 켭니다.</span></div>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <div><strong>서버 시작 &amp; QR 연결</strong><span>같은 Wi-Fi의 PC 에이전트가 QR 스캔 또는 6자리 코드로 10초 만에 페어링됩니다.</span></div>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <div><strong>밖에서도 접속 (.bat 원클릭)</strong><span>PC에서 <code>ReversePod_Tunnel.bat</code> 실행 후 뜬 주소를 앱에 붙여넣으면 모바일에서도 바로 연결!</span></div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="panel">
+        <div class="sec-kicker">DOWNLOADS</div>
+        <h3 style="font-size:22px;margin-bottom:6px;">최신 배포 파일 (v0.2.0)</h3>
+        <p style="font-size:14px;color:var(--muted);">모든 파일은 공식 릴리스에서 직접 제공됩니다.</p>
+        <div class="dl-stack">
+          <div class="dl-row">
+            <div><strong>ReversePod v0.2.0 APK</strong><small>Android 8.0+ · 1.2MB · 오리지널 빌드</small></div>
+            <a class="btn btn-primary" href="https://github.com/jskjsk1018-wq/reversepod-home/releases/download/v0.2.0/ReversePod-v0.2.0-debug.apk">다운로드</a>
+          </div>
+          <div class="dl-row">
+            <div><strong>ReversePod_Tunnel.bat</strong><small>윈도우 원클릭 pinggy 터널 실행기</small></div>
+            <a class="btn btn-ghost" href="ReversePod_Tunnel.bat">받기</a>
+          </div>
+          <div class="dl-row">
+            <div><strong>공식 사용 가이드 v2.0</strong><small>기능별 상세 설명 &amp; API 27종 안내</small></div>
+            <a class="btn btn-ghost" href="guide.html">열기</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>© 2026 AI Reverse / ReversePod. All Rights Reserved. 무단 복제·수정·재배포·상업적 판매 금지.</div>
+    <div>공식 배포 저장소 · <a href="https://github.com/jskjsk1018-wq/reversepod-home/releases" style="color:var(--accent);">릴리스 보기</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
