@@ -214,6 +214,8 @@
     <nav class="nav-links">
       <a href="#services">제공 서비스</a>
       <a href="#features">v0.4.0 신기능</a>
+      <a href="#who">누구에게 맞나</a>
+      <a href="#fixed">고정 주소</a>
       <a href="#start">시작하기</a>
       <a href="guide.html">사용 가이드</a>
     </nav>
@@ -227,7 +229,7 @@
       <div>
         <div class="pill">● v0.4.0 정식 릴리스 · 100% 오리지널 AI 공기계 비서</div>
         <h1>서랍 속 공기계 한 대로<br /><span>24시간 일하는 AI 비서</span></h1>
-        <p>피싱 차단 효도 가드부터 셀러 주문·댓글 관리, 자동 가계부, 부모님 안부 체크까지. 남는 안드로이드 폰에 앱 하나만 설치하면 바로 시작됩니다.</p>
+        <p>피싱 차단 효도 가드부터 셀러 주문·댓글 관리, 자동 가계부, 부모님 안부 체크까지. 남는 안드로이드 공기계에 앱 하나만 설치하면 바로 시작됩니다.<br><span style="color:var(--muted);font-size:13.5px;">공기계를 가진 분·개발자, 그리고 <b>자녀가 대신 세팅해 드리는 부모님 효도폰</b>에 맞춘 앱입니다.</span></p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="https://jskjsk1018-wq.github.io/reversepod-home/ReversePod-v0.4.0-debug.apk">⬇️ 리버스팟 v0.4.0 APK</a>
           <a class="btn btn-ghost" href="ReversePod_Tunnel.bat">⚡ 원클릭 PC 터널 (.bat)</a>
@@ -305,7 +307,7 @@
         <div class="feat-item">
           <span class="ico">⚡</span>
           <h4>원클릭 터널 + 자동 복구</h4>
-          <p>PC 없이 앱이 직접 외부 주소를 열고 QR·프롬프트에 자동으로 꽂습니다. 30초마다 확인해 끊기면 새 주소로 다시 연결합니다.</p>
+          <p>PC 없이 앱이 직접 외부 주소를 열고 QR·프롬프트에 자동으로 꽂습니다. 30초마다 확인해 끊기면 새 주소로 다시 연결하고, <b>새 주소는 설정한 웹훅으로 자동 통보</b>합니다.</p>
         </div>
         <div class="feat-item">
           <span class="ico">🎬</span>
@@ -331,12 +333,105 @@
     </div>
   </section>
 
+
+  <section id="who">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">WHO IT'S FOR</div>
+        <h2>누구에게 맞는 앱인가</h2>
+        <p>누구나 설치해서 바로 쓰는 앱이 아닙니다. 아래 세 경우에 가장 잘 맞고, 그 밖의 경우에는 <b>되는 일과 안 되는 일</b>을 먼저 확인해 주세요.</p>
+      </div>
+      <div class="feat-grid">
+        <div class="feat-item">
+          <span class="ico">📦</span>
+          <h4>① 서랍 속 공기계가 있는 분</h4>
+          <p>안 쓰는 안드로이드 폰을 충전기에 꽂아 두고 24시간 비서로 씁니다. 주 폰에 설치할 이유는 거의 없습니다.</p>
+        </div>
+        <div class="feat-item">
+          <span class="ico">🛠️</span>
+          <h4>② 개발자 · 자동화하는 분</h4>
+          <p>REST·MCP로 에이전트를 붙이고, 팀장 AI 슬롯·매크로·워치독을 직접 설계합니다. 문서의 API 목록이 곧 사양서입니다.</p>
+        </div>
+        <div class="feat-item">
+          <span class="ico">👨‍👩‍👧</span>
+          <h4>③ 부모님 효도폰을 대신 세팅하는 자녀</h4>
+          <p>부모님 댁 공기계(또는 여분 폰)에 설치해 피싱 경고·안부 체크·큰 글씨 음성 답장을 켜 드립니다. <b>처음 세팅은 자녀가 도와드리는 것을 전제</b>로 만들었습니다.</p>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:18px;border-color:rgba(255,194,75,0.35);">
+        <div class="sec-kicker" style="color:#ffc24b;">솔직하게 말씀드립니다</div>
+        <h3 style="font-size:18px;margin-bottom:8px;">설치는 “앱 설치”에서 끝나지 않습니다</h3>
+        <p style="font-size:14px;color:var(--muted);">리버스팟은 알림 읽기·화면 조작 권한을 쓰기 때문에, 설치 후 <b>① 알림 접근 ② 접근성(제한된 설정 허용) ③ 배터리 최적화 제외</b>를 직접 켜야 동작합니다. 이 세 가지를 켜지 않으면 앱은 열리지만 아무 일도 하지 않습니다. 부모님께 “앱 하나 깔아 드렸다”로 끝내면 대부분 동작하지 않습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="requirements">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">BEFORE YOU INSTALL</div>
+        <h2>설치 전 꼭 필요한 설정 3가지</h2>
+        <p>이 셋은 <b>선택이 아니라 필수</b>입니다. 통과하지 못하면 해당 기능이 조용히 동작하지 않습니다.</p>
+      </div>
+      <div class="split-box">
+        <div class="panel">
+          <ol class="step-list">
+            <li><span class="step-num">1</span><div><strong>배터리 사용 “제한 없음”</strong><span>설정 → 배터리 → 백그라운드 사용 제한 → 리버스팟 = 제한 없음. 안 하면 몇 시간 뒤 앱이 재워져 알림·가드가 멈춥니다.</span></div></li>
+            <li><span class="step-num">2</span><div><strong>화면 잠금은 “해제 유지”</strong><span>공기계를 충전기에 꽂고 잠금을 풀어 둡니다(자동 잠금 해제·화면 켜짐 유지). 잠금이 걸리면 접근성 기반 화면 조작과 매크로 재생이 제한됩니다.</span></div></li>
+            <li><span class="step-num">3</span><div><strong>“제한된 설정 허용” 켜기</strong><span>Android 13+ 는 설정 → 앱 → 리버스팟 → 점 3개 → 제한된 설정 허용을 먼저 켜야 접근성 스위치가 켜집니다.</span></div></li>
+          </ol>
+        </div>
+        <div class="panel">
+          <div class="sec-kicker">안 하면 생기는 일</div>
+          <h3 style="font-size:18px;margin-bottom:10px;">증상별 원인</h3>
+          <div style="display:grid;gap:10px;font-size:13.5px;color:var(--muted);">
+            <div><b style="color:var(--text);">밤에만 알림이 끊긴다</b><br>배터리 최적화 또는 제조사 야간 절전. 리버스팟을 예외로 두세요.</div>
+            <div><b style="color:var(--text);">접근성 스위치가 회색이다</b><br>“제한된 설정 허용”을 켜지 않은 경우입니다.</div>
+            <div><b style="color:var(--text);">화면 조작·매크로가 안 된다</b><br>접근성 서비스가 꺼졌거나 기기가 잠겨 있는 경우입니다.</div>
+            <div><b style="color:var(--text);">터널 주소가 계속 바뀐다</b><br>무료 핑기 터널은 1시간마다 만료됩니다. 아래 <b>고정 주소</b> 안내를 보세요.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="fixed">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">FIXED ADDRESS · 0원</div>
+        <h2>터널 주소가 바뀌지 않게 — Cloudflare Tunnel</h2>
+        <p>무료 핑기 터널은 <b>1시간마다 주소가 바뀝니다</b>. v0.4.0은 새 주소를 웹훅으로 자동 통보하지만, 아예 <b>고정 주소</b>를 쓰면 아무것도 바꿀 필요가 없습니다. Cloudflare Tunnel은 <b>무료</b>입니다.</p>
+      </div>
+      <div class="split-box">
+        <div class="panel">
+          <div class="sec-kicker">방법 A · 계정 없이 1분 (주소는 임시)</div>
+          <h3 style="font-size:17px;margin-bottom:8px;">cloudflared quick tunnel</h3>
+          <p style="font-size:13.5px;color:var(--muted);">공기계와 같은 와이파이의 PC에서 실행합니다. <code>https://xxxx.trycloudflare.com</code> 주소가 나오고, 앱의 <b>터널 주소</b> 칸에 넣으면 됩니다. 창을 닫으면 주소가 사라집니다(고정 아님).</p>
+          <pre style="background:rgba(0,0,0,0.35);border:1px solid var(--card-border);border-radius:12px;padding:12px;font-size:12px;overflow:auto;color:#b9f5d6;">cloudflared tunnel --url http://공기계IP:8777</pre>
+        </div>
+        <div class="panel">
+          <div class="sec-kicker">방법 B · 0원 고정 도메인</div>
+          <h3 style="font-size:17px;margin-bottom:8px;">Cloudflare 계정 + 내 도메인</h3>
+          <p style="font-size:13.5px;color:var(--muted);">이미 가진 도메인을 Cloudflare에 연결했다면 <b>추가 비용 0원</b>으로 고정 주소를 만들 수 있습니다. 도메인이 없다면 도메인 값만 따로 듭니다(연 1~2만원대).</p>
+          <pre style="background:rgba(0,0,0,0.35);border:1px solid var(--card-border);border-radius:12px;padding:12px;font-size:12px;overflow:auto;color:#b9f5d6;">cloudflared tunnel login
+cloudflared tunnel create reversepod
+cloudflared tunnel route dns reversepod pod.example.com
+cloudflared tunnel run --url http://공기계IP:8777 reversepod</pre>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:18px;">
+        <div class="sec-kicker">앱 쪽 설정</div>
+        <p style="font-size:14px;color:var(--muted);">고정 주소를 만들었다면 앱의 <b>터널 주소</b> 칸에 그 주소를 넣고 [저장]하세요. QR·셋업 프롬프트가 자동으로 갱신됩니다. <b>새 주소가 바뀔 때 알림을 받고 싶다면</b> [새 주소 자동 알림 웹훅]에 슬랙·디스코드·내 서버 URL을 넣어 두면, 주소가 바뀔 때마다 <code>{"event":"tunnel_updated","url":"…","prevUrl":"…"}</code> 를 보냅니다. 에이전트는 그 이벤트만 받아 접속 주소를 바꾸면 되고, <b>토큰(페어링 코드)은 그대로</b>입니다.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="start">
     <div class="wrap split-box">
       <div class="panel">
         <div class="sec-kicker">QUICK START</div>
         <h3 style="font-size:22px;margin-bottom:6px;">5분 설치 &amp; 연결 순서</h3>
-        <p style="font-size:14px;color:var(--muted);">공기계에 설치하고 QR 코드 또는 원클릭 터널로 바로 연결하세요.</p>
+        <p style="font-size:14px;color:var(--muted);">공기계에 설치하고 QR 코드 또는 원클릭 터널로 연결하세요. <b>배터리 제한 없음 · 잠금 해제 유지 · 제한된 설정 허용</b>은 필수입니다.</p>
         <ol class="step-list">
           <li>
             <span class="step-num">1</span>
@@ -348,7 +443,7 @@
           </li>
           <li>
             <span class="step-num">3</span>
-            <div><strong>밖에서도 접속 (앱 안 원클릭 터널)</strong><span>앱의 <b>[⚡ 원클릭 터널 열기]</b> 한 번이면 외부 주소가 만들어져 QR·프롬프트에 자동으로 들어갑니다. PC에서는 <code>ReversePod_Tunnel.bat</code>도 그대로 쓸 수 있습니다.</span></div>
+            <div><strong>밖에서도 접속 (앱 안 원클릭 터널)</strong><span>앱의 <b>[⚡ 원클릭 터널 열기]</b> 한 번이면 외부 주소가 만들어져 QR·프롬프트에 자동으로 들어갑니다. 주소가 자주 바뀌면 <a href="#fixed" style="color:var(--accent);">Cloudflare Tunnel 고정 주소</a>를 쓰세요.</span></div>
           </li>
         </ol>
       </div>
