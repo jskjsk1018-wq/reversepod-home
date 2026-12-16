@@ -527,5 +527,44 @@ cloudflared tunnel run --url http://공기계IP:8777 reversepod</pre>
   </div>
 </footer>
 
+<!-- 방문자·다운로드 카운터 (화면에 숫자를 표시하지 않음 · 백그라운드 비동기 기록)
+     무료 카운터: abacus.jasoncameron.dev · namespace: reversepod-home
+     조회: curl -s https://abacus.jasoncameron.dev/get/reversepod-home/visits -->
+<script>
+(function () {
+  var API = "https://abacus.jasoncameron.dev/hit/reversepod-home/";
+  function hit(key) {
+    var url = API + key + "?t=" + Date.now() + Math.random().toString(36).slice(2, 6);
+    try {
+      // keepalive: 버튼 클릭으로 페이지를 떠나거나 파일이 내려받는 중에도 요청이 끊기지 않게
+      fetch(url, { method: "GET", mode: "cors", cache: "no-store", credentials: "omit", keepalive: true })
+        .catch(function () { try { new Image().src = url; } catch (e) {} });
+    } catch (e) { try { new Image().src = url; } catch (e2) {} }
+  }
+  window.rpCount = hit;
+
+  // 1) 페이지뷰 — 페이지를 열 때마다 +1
+  hit("visits");
+
+  // 2) 순방문자 — 이 브라우저에서는 처음 한 번만
+  try {
+    if (!localStorage.getItem("rp_uv")) {
+      localStorage.setItem("rp_uv", String(Date.now()));
+      hit("visitors");
+    }
+  } catch (e) { hit("visitors"); }
+
+  // 3) 다운로드 버튼 클릭 — APK / 원클릭 터널 .bat
+  document.addEventListener("click", function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+    if (!a) return;
+    var h = String(a.getAttribute("href") || "").toLowerCase().split("?")[0].split("#")[0];
+    if (/\.apk$/.test(h)) hit("apk-downloads");
+    else if (/cloudflare[^\/]*\.bat$/.test(h)) hit("bat-cloudflare");
+    else if (/\.bat$/.test(h)) hit("bat-tunnel");
+  }, true);
+})();
+</script>
+
 </body>
 </html>
