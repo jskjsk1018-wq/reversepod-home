@@ -1,12 +1,20 @@
 {
   "app": "ReversePod",
   "name": "리버스팟",
-  "version": "0.4.1",
-  "tag": "v0.4.1",
-  "apk": "https://jskjsk1018-wq.github.io/reversepod-home/ReversePod-v0.4.1-debug.apk",
-  "apk_stable": "https://jskjsk1018-wq.github.io/reversepod-home/ReversePod-v0.4.1-debug.apk",
-  "release_page": "https://github.com/jskjsk1018-wq/reversepod/releases/latest",
-  "sha256": "679b02e1caba1bc3d0559edfe0c483d53604021d22e691cc351cbad4bed623f3",
-  "size": 1563732,
-  "builtAt": "2026-12-16T06:14:40Z"
+  "version": "0.4.2",
+  "tag": "v0.4.2",
+  "apk": "https://jskjsk1018-wq.github.io/reversepod-home/ReversePod-v0.4.2-debug.apk",
+  "apk_stable": "https://jskjsk1018-wq.github.io/reversepod-home/ReversePod-v0.4.2-debug.apk",
+  "release_page": "https://jskjsk1018-wq.github.io/reversepod-home/",
+  "sha256": "07e81b6d052d75c65cd3bc1841769670b3f13458ebe0e9dd0b51c26caaf36abf",
+  "size": 1572964,
+  "versionCode": 6,
+  "builtAt": "2026-12-16T07:02:16Z",
+  "highlights": [
+    "좀비 터널 감지 — 30초마다 외부 주소로 실제 HTTPS GET /health (5초 타임아웃, 본문까지 확인)",
+    "2회 연속 실패 또는 업타임 25~50분 구간의 한 번의 실패 → 터널 강제 종료 · 2초 대기 · 새 주소 + tunnel_updated 웹훅",
+    "50분이 지나면 무료 터널 만료 전에 미리 교체",
+    "백그라운드 스케줄러 + 부분 WakeLock — 화면이 꺼져도 감시가 멈추지 않음",
+    "집 PC용 ReversePod_Cloudflare.bat 추가 (cloudflared 자동 다운로드)"
+  ]
 }
