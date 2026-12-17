@@ -23,8 +23,8 @@
   "pc": {
     "version": "1.0.3",
     "zip": "https://jskjsk1018-wq.github.io/reversepod-home/pc/ReversePod-PC-v1.0.3.zip",
-    "sha256": "f0a541df91c68d7d0bed01fb28e227f05b48b129dadcdce1a61ebecf20e200aa",
-    "size": 86594,
+    "sha256": "542b356f91faac9e193c4bdf28ccf2cdd8e370fed01042febdcef1c5031f48e0",
+    "size": 88584,
     "highlights": [
       "이전 리버스팟 PC 가 8777 포트를 잡고 있으면 자기 자신 제외 자동 종료 후 8777 로 시작",
       "웹훅 중복 전송 금지 · 하루 200건/5분 48회 한도 · 429 면 다음 채널로",
