@@ -1,22 +1,22 @@
 {
   "app": "ReversePod",
   "name": "리버스팟",
-  "version": "0.4.3",
-  "tag": "v0.4.3",
-  "apk": "https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.3-debug.apk",
-  "apk_stable": "https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.3-debug.apk",
+  "version": "0.4.4",
+  "tag": "v0.4.4",
+  "apk": "https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.4-debug.apk",
+  "apk_stable": "https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.4-debug.apk",
   "release_page": "https://jskjsk1018-wq.github.io/reversepod-home/",
-  "sha256": "c64364de39f4c2e97708a877e4df4735c1083c6efe2640566f2ad3150efac71e",
-  "size": 21372708,
-  "versionCode": 7,
-  "builtAt": "2026-12-17T10:25:00Z",
+  "sha256": "e88c6af127734be84a5dec7ddd541b6e44004ffd636edb20a63c3d00e0876d03",
+  "size": 21115225,
+  "versionCode": 8,
+  "builtAt": "2026-12-17T10:36:00Z",
   "highlights": [
-    "무제한 무료 웹훅 기본 내장(https://ntfy.sh/reversepod-jsk-2026) — webhook.site 50건 한도 문제 해결, 기존 웹훅과 동시 전송",
-    "전송 실패 시 2초 → 5초 → 10초 백오프로 최대 3회 재전송",
-    "터널이 살아 있는 동안 5분마다 현재 주소 생존 heartbeat (실패하면 1분 뒤 재시도)",
-    "Cloudflare Quick Tunnel 1순위 — cloudflared arm64 내장, 계정 불필요, 만료 없음 (실행 불가 시 핑기 자동 전환)",
-    "핑기 무료 터널 45분 선제 교체 · 좀비 2회 연속 실패 시 2초 뒤 즉시 재연결",
-    "Wi-Fi↔5G 네트워크 변경 감시(NetworkCallback) + Doze 대비 부분 WakeLock — 다시 붙으면 즉시 확인 후 복구",
-    "단위테스트 26개 PASS · 고정 서명 유지(versionCode 7) · 덮어쓰기 업데이트"
+    "긴급 수정: cloudflared 로그의 https://api.trycloudflare.com 을 실제 터널 주소로 오파싱하던 문제 — api./www./루트 호스트는 주소로 인정하지 않고 실제 할당 서브도메인만 사용",
+    "저장 직전 isUsableCloudflareUrl 검증 + 앱 시작 시 잘못 저장된 주소 자동 청소",
+    "Cloudflare 가 15초 안에 실제 주소를 못 주거나 실행 오류면 즉시 핑기 SSH 로 자동 폴백",
+    "무제한 ntfy 웹훅(reversepod-jsk-2026) + 2·5·10초 재전송(최대 3회) + 5분 생존 heartbeat",
+    "Cloudflare Quick Tunnel 만료 없음 · 핑기 사용 시 45분 선제 교체 · 좀비 2회 시 2초 재연결",
+    "Wi-Fi↔5G 네트워크 변경 감시 + Doze 대비 WakeLock",
+    "단위테스트 30개 PASS · 고정 서명(versionCode 8) 덮어쓰기 업데이트"
   ]
 }
