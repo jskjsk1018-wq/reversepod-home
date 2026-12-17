@@ -1,22 +1,34 @@
 {
   "app": "ReversePod",
   "name": "리버스팟",
-  "version": "0.4.4",
-  "tag": "v0.4.4",
-  "apk": "https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.4-debug.apk",
-  "apk_stable": "https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.4-debug.apk",
+  "version": "0.4.5",
+  "tag": "v0.4.5",
+  "apk": "https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.5-debug.apk",
+  "apk_stable": "https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.5-debug.apk",
   "release_page": "https://jskjsk1018-wq.github.io/reversepod-home/",
-  "sha256": "e88c6af127734be84a5dec7ddd541b6e44004ffd636edb20a63c3d00e0876d03",
-  "size": 21115225,
-  "versionCode": 8,
-  "builtAt": "2026-12-17T10:36:00Z",
+  "sha256": "2d9385060428aad2d9d44e1a9ec882d045a5dfc927b9e9927003fbf8921e5a25",
+  "size": 21128297,
+  "versionCode": 9,
+  "builtAt": "2026-12-18T08:04:00Z",
   "highlights": [
-    "긴급 수정: cloudflared 로그의 https://api.trycloudflare.com 을 실제 터널 주소로 오파싱하던 문제 — api./www./루트 호스트는 주소로 인정하지 않고 실제 할당 서브도메인만 사용",
-    "저장 직전 isUsableCloudflareUrl 검증 + 앱 시작 시 잘못 저장된 주소 자동 청소",
-    "Cloudflare 가 15초 안에 실제 주소를 못 주거나 실행 오류면 즉시 핑기 SSH 로 자동 폴백",
-    "무제한 ntfy 웹훅(reversepod-jsk-2026) + 2·5·10초 재전송(최대 3회) + 5분 생존 heartbeat",
-    "Cloudflare Quick Tunnel 만료 없음 · 핑기 사용 시 45분 선제 교체 · 좀비 2회 시 2초 재연결",
-    "Wi-Fi↔5G 네트워크 변경 감시 + Doze 대비 WakeLock",
-    "단위테스트 30개 PASS · 고정 서명(versionCode 8) 덮어쓰기 업데이트"
-  ]
+    "HTTP 429 근본 해결: 같은 주소는 6시간 억제(주소가 실제로 바뀔 때만 1회 전송)",
+    "한도 장부 — 하루 200건·5분 48회 안에서만 전송, 넘기 전에 스스로 중단(heartbeat 는 140건에서 먼저 생략)",
+    "heartbeat 5분 → 15분 (하루 96건, ntfy 무료 한도 250건의 40% 아래)",
+    "429 수신 시 재시도 없이 Retry-After 동안 쉬고 즉시 다음 채널로 (정상 / 백업 채널 사용 중 / 전송 실패 표시)",
+    "채널 체인: 내 웹훅 → 기본 ntfy → 사용자 백업 웹훅 → 백업 ntfy 토픽(reversepod-jsk-2026b)",
+    "HTTP 530 · DNS NXDOMAIN 좀비 터널을 2초 재확인 후 즉시 교체(15초 내), Cloudflare 530 이면 핑기로 자동 전환",
+    "단위테스트 47개 PASS · 고정 서명(versionCode 9) 덮어쓰기 업데이트"
+  ],
+  "pc": {
+    "version": "1.0.3",
+    "zip": "https://jskjsk1018-wq.github.io/reversepod-home/pc/ReversePod-PC-v1.0.3.zip",
+    "sha256": "f0a541df91c68d7d0bed01fb28e227f05b48b129dadcdce1a61ebecf20e200aa",
+    "size": 86594,
+    "highlights": [
+      "이전 리버스팟 PC 가 8777 포트를 잡고 있으면 자기 자신 제외 자동 종료 후 8777 로 시작",
+      "웹훅 중복 전송 금지 · 하루 200건/5분 48회 한도 · 429 면 다음 채널로",
+      "백업 채널(tunnel.webhook_backups) + 상태창에 '웹훅 정상 / 백업 채널 사용 중' 표시",
+      "530 · DNS 실패는 한 번에 좀비 확정 → 즉시 새 터널(Cloudflare 530 이면 pinggy 로 전환)"
+    ]
+  }
 }

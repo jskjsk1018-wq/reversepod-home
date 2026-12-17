@@ -8,7 +8,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <title>리버스팟 PC — 노트북을 AI의 손발로 (Windows 10/11)</title>
-<meta name="description" content="압축 풀고 실행 파일 하나만 더블클릭하면 끝. Windows 노트북을 AI가 보고 누르고 입력하고, 명령을 조용히 실행하고, 정해진 폴더에 파일을 쓰는 리버스팟 PC v1.0.2." />
+<meta name="description" content="압축 풀고 실행 파일 하나만 더블클릭하면 끝. Windows 노트북을 AI가 보고 누르고 입력하고, 명령을 조용히 실행하고, 정해진 폴더에 파일을 쓰는 리버스팟 PC v1.0.3." />
 <style>
   :root {
     --bg: #04120d; --card: rgba(13, 38, 29, 0.72); --card-border: rgba(52, 211, 153, 0.16);
@@ -74,35 +74,38 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="badge">WINDOWS 10 / 11 · v1.0.2</div>
+    <div class="badge">WINDOWS 10 / 11 · v1.0.3</div>
     <h1>노트북 한 대가<br /><span>AI의 눈과 손</span>이 됩니다</h1>
     <p class="sub">
       압축을 풀고 <strong>리버스팟_실행.bat</strong> 하나만 더블클릭하면,
       서버·터널·상태창이 한 번에 뜹니다. 파이썬이 없어도 자동으로 준비합니다.
     </p>
     <div class="cta">
-      <a class="btn btn-primary" href="ReversePod-PC-v1.0.2.zip" download>⬇ 리버스팟 PC 내려받기</a>
+      <a class="btn btn-primary" href="ReversePod-PC-v1.0.3.zip" download>⬇ 리버스팟 PC 내려받기</a>
       <a class="btn btn-ghost" href="../index.html">← 안드로이드 리버스팟</a>
     </div>
-    <div class="meta">Windows 10/11 64비트 · 관리자 권한 불필요 · 약 73KB · v1.0.2 (2026-12-17)</div>
+    <div class="meta">Windows 10/11 64비트 · 관리자 권한 불필요 · 약 85KB · v1.0.3 (2026-12-18)</div>
   </header>
 
   <section>
-    <h2>v1.0.2 에서 새로 생긴 것 (4건)</h2>
+    <h2>v1.0.3 에서 새로 생긴 것 (4건)</h2>
     <div class="card">
       <table>
-        <tr><th>원격 명령 실행</th><td><code>POST /exec</code> — AI가 명령을 시키면
-          <strong>콘솔 창 없이</strong> 실행합니다(성국님 화면을 가리지 않음). 포맷·루트 삭제·종료 같은
-          위험한 명령은 실행 전에 거부합니다.</td></tr>
-        <tr><th>지정 폴더 파일</th><td><code>/fs</code> — <code>C:\ReversePod-Auto</code>,
-          <code>C:\ReversePod-Trend</code>, 설정 폴더 안에서만 읽기/쓰기/목록.
-          폴더 자동 생성, 덮어쓰기 전 <code>.bak</code> 보관, <code>..</code>·시스템 폴더 차단.</td></tr>
-        <tr><th>다운로드 폴백</th><td>파이썬 인증서 오류(<code>CERTIFICATE_VERIFY_FAILED</code>)로
-          cloudflared 를 못 받으면 윈도우 기본 <code>curl.exe -L -o</code> 로 자동 재시도.</td></tr>
-        <tr><th>화면 글자 읽기</th><td>백그라운드 크롬 탭의 본문 텍스트(<code>innerText</code>)를
-          최대 200KB 그대로 — 스토어·핫딜 페이지를 스크린샷 대신 글자로 읽습니다.</td></tr>
+        <tr><th>8777 포트 자동 정리</th><td>새 판을 켜면 <strong>이전 리버스팟 PC(자기 자신·부모 제외)</strong>를 찾아
+          종료하고 8777 로 깔끔하게 시작합니다. 다른 프로그램이 쓰고 있으면 <strong>건드리지 않고</strong> 다음 포트로 비켜 갑니다.
+          (예전엔 새 판이 8778 로 밀려나는데 터널은 8777 로 열려 <em>옛 코드가 계속 응답</em>했습니다.)</td></tr>
+        <tr><th>429 근본 해결</th><td>주소가 실제로 바뀔 때만 1회 전송(같은 주소 6시간 억제) ·
+          하루 200건·5분 48회 한도 안에서만 전송 · 429 를 받으면 <code>Retry-After</code> 동안 그 채널을 쉬게 하고
+          <strong>즉시 다음 채널로</strong>. 같은 주소를 재시도로 두드려 한도를 더 태우던 동작을 없앴습니다.</td></tr>
+        <tr><th>백업 채널 + 상태 표시</th><td>순서: <strong>내 웹훅 → 백업 웹훅(<code>config.json</code> 의
+          <code>tunnel.webhook_backups</code> · 디스코드·슬랙·내 서버) → 백업 ntfy 토픽</strong>.
+          상태창에 <strong>웹훅 정상 / 백업 채널 사용 중 / 전송 실패</strong> 와 오늘 전송 건수가 한눈에 보입니다.</td></tr>
+        <tr><th>530 · DNS 좀비 즉시 교체</th><td>30초마다 <code>/health</code> 확인은 그대로, 실패를
+          <code>530</code>·<code>dns</code>·<code>timeout</code> 으로 나눠 <strong>530·DNS 는 한 번에 좀비 확정</strong>
+          → 기다리지 않고 새 터널로. Cloudflare 530 이면 이번 실행은 pinggy 로 자동 전환합니다.</td></tr>
       </table>
-      <p class="warn" style="margin-top:14px">이미 받은 분은 이 v1.0.2 로 덮어쓰시면 됩니다. 이전 파일도 남겨 두었습니다 —
+      <p class="warn" style="margin-top:14px">이미 받은 분은 이 v1.0.3 으로 덮어쓰시면 됩니다(설정·토큰 그대로). 이전 파일도 남겨 두었습니다 —
+        <a href="ReversePod-PC-v1.0.2.zip" download style="color:var(--accent)">v1.0.2</a> ·
         <a href="ReversePod-PC-v1.0.1.zip" download style="color:var(--accent)">v1.0.1</a> ·
         <a href="ReversePod-PC-v1.0.0.zip" download style="color:var(--accent)">v1.0.0</a></p>
     </div>
