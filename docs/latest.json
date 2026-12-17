@@ -6,10 +6,10 @@
   "apk": "https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.5-debug.apk",
   "apk_stable": "https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.5-debug.apk",
   "release_page": "https://jskjsk1018-wq.github.io/reversepod-home/",
-  "sha256": "8d5e5464870b104e6d5fb277122502a4f684f18ae3bad1b2b03b999b9388db85",
-  "size": 21401866,
+  "sha256": "1912f0a3d2c85fe9366f5fb426fdbbd1aac484a9d68517a37a7d6edd366fdc77",
+  "size": 21128529,
   "versionCode": 9,
-  "builtAt": "2026-12-18T08:29:00Z",
+  "builtAt": "2026-12-18T08:31:00Z",
   "highlights": [
     "HTTP 429 근본 해결: 같은 주소는 6시간 억제(주소가 실제로 바뀔 때만 1회 전송)",
     "한도 장부 — 하루 200건·5분 48회 안에서만 전송, 넘기 전에 스스로 중단(heartbeat 는 140건에서 먼저 생략)",
@@ -31,5 +31,6 @@
       "백업 채널(tunnel.webhook_backups) + 상태창에 '웹훅 정상 / 백업 채널 사용 중' 표시",
       "530 · DNS 실패는 한 번에 좀비 확정 → 즉시 새 터널(Cloudflare 530 이면 pinggy 로 전환)"
     ]
-  }
+  },
+  "releaseAssets": true
 }
