@@ -6,10 +6,10 @@
   "apk": "https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.5-debug.apk",
   "apk_stable": "https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.5-debug.apk",
   "release_page": "https://jskjsk1018-wq.github.io/reversepod-home/",
-  "sha256": "2d9385060428aad2d9d44e1a9ec882d045a5dfc927b9e9927003fbf8921e5a25",
-  "size": 21128297,
+  "sha256": "c67bc0d22da4945a910071adcecc204a1c4382b7d3fedecc73ae232350de62ef",
+  "size": 21401780,
   "versionCode": 9,
-  "builtAt": "2026-12-18T08:04:00Z",
+  "builtAt": "2026-12-18T08:13:00Z",
   "highlights": [
     "HTTP 429 근본 해결: 같은 주소는 6시간 억제(주소가 실제로 바뀔 때만 1회 전송)",
     "한도 장부 — 하루 200건·5분 48회 안에서만 전송, 넘기 전에 스스로 중단(heartbeat 는 140건에서 먼저 생략)",
@@ -17,7 +17,8 @@
     "429 수신 시 재시도 없이 Retry-After 동안 쉬고 즉시 다음 채널로 (정상 / 백업 채널 사용 중 / 전송 실패 표시)",
     "채널 체인: 내 웹훅 → 기본 ntfy → 사용자 백업 웹훅 → 백업 ntfy 토픽(reversepod-jsk-2026b)",
     "HTTP 530 · DNS NXDOMAIN 좀비 터널을 2초 재확인 후 즉시 교체(15초 내), Cloudflare 530 이면 핑기로 자동 전환",
-    "단위테스트 47개 PASS · 고정 서명(versionCode 9) 덮어쓰기 업데이트"
+    "단위테스트 47개 PASS · 고정 서명(versionCode 9) 덮어쓰기 업데이트",
+    "POST /tunnel {resend:true|force:true} — 같은 주소라도 수동으로 한 번 더 알리기(중복 억제 예외)"
   ],
   "pc": {
     "version": "1.0.3",
