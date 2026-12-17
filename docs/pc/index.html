@@ -1,0 +1,163 @@
+<!doctype html>
+<!--
+  Copyright (c) 2026 장성국 (Seongguk Jang). All Rights Reserved.
+  리버스팟 PC — Windows 노트북용 1클릭 설치 안내
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>리버스팟 PC — 노트북을 AI의 손발로 (Windows 10/11)</title>
+<meta name="description" content="압축 풀고 실행 파일 하나만 더블클릭하면 끝. Windows 노트북을 AI가 보고 누르고 입력하는 리버스팟 PC v1.0.0." />
+<style>
+  :root {
+    --bg: #04120d; --card: rgba(13, 38, 29, 0.72); --card-border: rgba(52, 211, 153, 0.16);
+    --text: #ecf7f2; --muted: #94b8aa; --accent: #22e58a; --accent-2: #10b981;
+    --accent-soft: rgba(34, 229, 138, 0.12); --radius: 20px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background:
+      radial-gradient(1100px 600px at 80% -10%, rgba(16, 185, 129, 0.22), transparent 60%),
+      radial-gradient(900px 500px at 10% 25%, rgba(5, 150, 105, 0.14), transparent 60%),
+      linear-gradient(180deg, #04120d 0%, #071b14 50%, #030e0a 100%);
+    color: var(--text); line-height: 1.65; -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 22px 80px; }
+  header { padding: 64px 0 28px; }
+  .badge {
+    display: inline-block; font-size: 12px; letter-spacing: .12em; font-weight: 700;
+    color: var(--accent); background: var(--accent-soft); border: 1px solid var(--card-border);
+    padding: 6px 12px; border-radius: 999px; margin-bottom: 18px;
+  }
+  h1 { font-size: clamp(30px, 6vw, 46px); line-height: 1.18; letter-spacing: -.02em; }
+  h1 span { color: var(--accent); }
+  .sub { color: var(--muted); font-size: 17px; margin-top: 14px; max-width: 640px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 9px; padding: 15px 24px; border-radius: 14px;
+    font-weight: 800; font-size: 16px; border: 1px solid transparent;
+  }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #04120d; }
+  .btn-ghost { border-color: var(--card-border); background: var(--card); color: var(--text); }
+  .meta { color: var(--muted); font-size: 13px; margin-top: 14px; }
+  section { margin-top: 46px; }
+  h2 { font-size: 21px; letter-spacing: -.01em; margin-bottom: 16px; }
+  .card {
+    background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius);
+    padding: 22px 22px; backdrop-filter: blur(8px);
+  }
+  .steps { display: grid; gap: 14px; }
+  .step { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; }
+  .num {
+    width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+    background: var(--accent-soft); border: 1px solid var(--card-border); color: var(--accent);
+    font-weight: 900; font-size: 17px;
+  }
+  .step h3 { font-size: 16px; margin-bottom: 4px; }
+  .step p { color: var(--muted); font-size: 14.5px; }
+  code {
+    font-family: ui-monospace, "Consolas", monospace; font-size: 13px; color: var(--accent);
+    background: rgba(0,0,0,.32); padding: 2px 7px; border-radius: 6px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid rgba(148,184,170,.14); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; }
+  ul.plain { list-style: none; display: grid; gap: 9px; font-size: 15px; }
+  ul.plain li::before { content: "✓"; color: var(--accent); font-weight: 900; margin-right: 9px; }
+  .warn { border-left: 3px solid #f0ad4e; padding-left: 14px; color: #ffd79a; font-size: 14px; }
+  footer { margin-top: 56px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">WINDOWS 10 / 11 · v1.0.0</div>
+    <h1>노트북 한 대가<br /><span>AI의 눈과 손</span>이 됩니다</h1>
+    <p class="sub">
+      압축을 풀고 <strong>리버스팟_실행.bat</strong> 하나만 더블클릭하면,
+      서버·터널·상태창이 한 번에 뜹니다. 파이썬이 없어도 자동으로 준비합니다.
+    </p>
+    <div class="cta">
+      <a class="btn btn-primary" href="ReversePod-PC-v1.0.0.zip" download>⬇ 리버스팟 PC 내려받기</a>
+      <a class="btn btn-ghost" href="../index.html">← 안드로이드 리버스팟</a>
+    </div>
+    <div class="meta">Windows 10/11 64비트 · 관리자 권한 불필요 · 57KB</div>
+  </header>
+
+  <section>
+    <h2>3단계면 끝</h2>
+    <div class="card steps">
+      <div class="step">
+        <div class="num">1</div>
+        <div>
+          <h3>압축 풀기</h3>
+          <p>받은 zip 을 바탕화면에 풉니다. 폴더는 그대로 두세요.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <div>
+          <h3><code>리버스팟_실행.bat</code> 더블클릭</h3>
+          <p>처음 한 번만 1~3분. 파이썬·부품을 알아서 준비하고, 작은 상태창이 함께 뜹니다.
+             “Windows의 PC 보호” 창이 뜨면 <strong>추가 정보 → 실행</strong>.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <div>
+          <h3>주소와 토큰만 복사</h3>
+          <p>상태창의 <strong>[바깥 주소]</strong> 와 <strong>[보안 토큰]</strong> 옆 <em>복사</em> 버튼으로 두 개만 AI에게 보내면 끝.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>상태창에 다 보입니다</h2>
+    <div class="card">
+      <ul class="plain">
+        <li>현재 연결 상태 (초록 = 바깥에서 접속 가능)</li>
+        <li>바깥 주소 · 로컬 주소 · 복사 버튼</li>
+        <li>6자리 보안 토큰 — 기본은 ●●●●●●, 보기/복사</li>
+        <li>터널 종류와 재연결 횟수, 최근 기록</li>
+        <li>일시정지 (AI 조작 즉시 정지) · 토큰 새로 만들기</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>무엇을 할 수 있나</h2>
+    <div class="card">
+      <table>
+        <tr><th>화면</th><td>전체 화면·특정 창 캡처 (JPEG/PNG, 축소·비율 좌표)</td></tr>
+        <tr><th>마우스</th><td>클릭 · 더블클릭 · 우클릭 · 이동 · 드래그 · 스크롤</td></tr>
+        <tr><th>키보드</th><td>한글 입력(클립보드+Ctrl+V) · 키 · 단축키(ctrl+c, alt+tab)</td></tr>
+        <tr><th>창</th><td>열린 창 목록 · 창 앞으로 · URL 열기</td></tr>
+        <tr><th>백그라운드</th><td>별도 프로필 크롬을 마우스 간섭 없이 조작</td></tr>
+        <tr><th>연결</th><td>cloudflared 자동 · 끊기면 자동 재연결 · 새 주소 웹훅 통보</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>안전</h2>
+    <div class="card">
+      <ul class="plain">
+        <li>6자리 토큰 없이는 아무것도 안 됩니다 (틀리면 1분 차단)</li>
+        <li>토큰은 화면·로그·웹훅 어디에도 원문으로 남지 않습니다</li>
+        <li>기본은 이 PC 안에서만 열리고, 바깥은 터널로만 통합니다</li>
+        <li>일시정지 버튼 하나로 원격 조작을 즉시 멈춥니다</li>
+      </ul>
+      <p class="warn" style="margin-top:14px">검은 콘솔 창은 그대로 두세요. 창을 닫으면 서버도 꺼집니다.</p>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 AI Reverse / ReversePod · <a href="../guide.html">사용 가이드</a>
+  </footer>
+</div>
+</body>
+</html>
