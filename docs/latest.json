@@ -6,10 +6,10 @@
   "apk": "https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.5-debug.apk",
   "apk_stable": "https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.5-debug.apk",
   "release_page": "https://jskjsk1018-wq.github.io/reversepod-home/",
-  "sha256": "7ef464a4c5c4259bd9e1be975a35c858c519dfc5ecb638b00e2f3e4420d7d8c9",
-  "size": 21401865,
+  "sha256": "8d5e5464870b104e6d5fb277122502a4f684f18ae3bad1b2b03b999b9388db85",
+  "size": 21401866,
   "versionCode": 9,
-  "builtAt": "2026-12-18T08:22:00Z",
+  "builtAt": "2026-12-18T08:29:00Z",
   "highlights": [
     "HTTP 429 근본 해결: 같은 주소는 6시간 억제(주소가 실제로 바뀔 때만 1회 전송)",
     "한도 장부 — 하루 200건·5분 48회 안에서만 전송, 넘기 전에 스스로 중단(heartbeat 는 140건에서 먼저 생략)",
