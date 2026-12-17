@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>리버스팟 PC 자동화 팩</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; padding:28px 18px 60px; background:#0b0f0d; color:#e8f5ee;
+         font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","맑은 고딕",sans-serif; line-height:1.65; }
+  .wrap { max-width:760px; margin:0 auto; }
+  h1 { font-size:24px; margin:0 0 6px; letter-spacing:-.4px; }
+  .sub { color:#8fb8a3; font-size:14px; margin-bottom:26px; }
+  .card { background:#121a16; border:1px solid #24382d; border-radius:14px; padding:18px 20px; margin-bottom:16px; }
+  .card h2 { font-size:17px; margin:0 0 4px; }
+  .card p { margin:6px 0 14px; color:#a8c8b6; font-size:14px; }
+  a.btn { display:inline-block; background:#1fd67a; color:#06120b; font-weight:700;
+          text-decoration:none; padding:11px 18px; border-radius:10px; font-size:15px; }
+  a.btn.alt { background:#24382d; color:#c9e8d7; }
+  ol { padding-left:20px; margin:8px 0 0; } li { margin:5px 0; font-size:14px; }
+  code { background:#1b2620; padding:2px 6px; border-radius:6px; font-size:13px; }
+  .note { font-size:13px; color:#7fa48f; margin-top:18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>리버스팟 PC 자동화 팩</h1>
+  <div class="sub">스토어 점검 · 트렌드/핫딜 수집 · 사양 진단을 한 번 설치하고 계속 재사용합니다. (설치 파일 아님, 압축만 풀면 끝)</div>
+
+  <div class="card">
+    <h2>PC1 · 제작/핫딜</h2>
+    <p>사양 진단, 핫딜 수집 + 무료 Gemini 요약. 작업 폴더 <code>C:\ReversePod-Auto\</code></p>
+    <a class="btn" href="ReversePod-PC1-Auto.zip" download>PC1 자동화 팩 내려받기</a>
+  </div>
+
+  <div class="card">
+    <h2>PC2 · 스토어/트렌드</h2>
+    <p>구글 트렌드·유튜브 인기 급상승 수집 + 요약, 사양 진단. 작업 폴더 <code>C:\ReversePod-Trend\</code></p>
+    <a class="btn" href="ReversePod-PC2-Trend.zip" download>PC2 트렌드 팩 내려받기</a>
+  </div>
+
+  <div class="card">
+    <h2>쓰는 순서</h2>
+    <ol>
+      <li>내려받은 zip의 압축을 풉니다.</li>
+      <li><code>setup_pc1.bat</code> (PC2는 <code>setup_pc2.bat</code>) 더블클릭 → 폴더와 스크립트가 정리되고, Gemini 키를 한 번 붙여넣습니다(엔터만 누르면 건너뜀).</li>
+      <li><code>run_diagnose.bat</code> → 이 PC 사양·파이썬·FFmpeg·Ollama 결과가 자동으로 전달됩니다.</li>
+      <li><code>run_hotdeal.bat</code> / <code>run_trend.bat</code> → 결과가 <code>out</code> 폴더에 md 파일로 쌓입니다.</li>
+    </ol>
+    <div class="note">관리자 권한 필요 없음 · 결제·로그인 없음 · 기존 파일을 지우지 않음</div>
+  </div>
+
+  <p class="note"><a class="btn alt" href="README.md">자세한 설명 보기</a></p>
+</div>
+</body>
+</html>
