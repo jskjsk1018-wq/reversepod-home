@@ -28,13 +28,14 @@ GEMINI_API_KEY="$GEMINI_API_KEY" python3 autocollect.py --mode trend --out /tmp/
 | 입력/클립보드 | win32-sendinput / powershell 한글 왕복 PASS | pyautogui / win32·pyperclip·powershell |
 | 백그라운드 브라우저 | **Edge**(크롬 미설치) · CDP 9229 · 탭 열기 정상 | **Chrome** · CDP 9229 · 탭 열기 정상 |
 | 전원 조회 | FAIL(`GetSystemPowerStatus` user32 버그, v1.0.1에서 수정됨) | 정상(AC, 배터리 96%) |
-| 명령 실행(`/exec`)·파일 쓰기(`/fs`) | **없음** | **없음** |
+| 명령 실행(`/exec`)·파일 쓰기(`/fs`) | **v1.0.2 에서 생김** (앱 교체 필요) | **v1.0.2 에서 생김** (앱 교체 필요) |
 
 ## 2. 지금 막혀 있는 것과 뚫는 방법
 
 1. **사양·파이썬·FFmpeg·Ollama 확인, `C:\ReversePod-Auto\` 생성, 스크립트 즉시 테스트** → 리버스팟 PC API에 실행/파일 엔드포인트가 없어 불가.
    - 우회 1(가장 빠름): `pc1/run_diagnose.bat` 더블클릭 1회 → 결과가 ntfy(`reversepod-pc-jsk`)로 올라옴 → 내가 읽음.
-   - 근본: v1.0.2에 `/exec` + `/fs` 추가(스펙: `docs/reversepod_v102_spec.md`).
+   - 근본: v1.0.2 완료 — `/exec` + `/fs` + `/chrome_bg text` (스펙·결과: `docs/reversepod_v102_spec.md`).
+     내려받기: <https://jskjsk1018-wq.github.io/reversepod-home/pc/ReversePod-PC-v1.0.2.zip>
 2. **PC2 셀러센터** → 백그라운드 크롬이 **별도 프로필**이라 네이버 세션이 없음(로그아웃 랜딩 확인). 성국님이 그 창에서 네이버 로그인 1회 하면 이후 유지됨.
 3. **커머스 API** → 인증 정보가 만료되어 토큰 발급이 안 됩니다. 키를 다시 연결하면 됩니다.
 4. **PC1 창 단위 캡처** → Pillow 설치되면 해결(설치 경로는 `/exec` 또는 성국님이 `pip install pillow` 한 줄).
