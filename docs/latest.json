@@ -1,20 +1,22 @@
 {
   "app": "ReversePod",
   "name": "리버스팟",
-  "version": "0.4.2",
-  "tag": "v0.4.2",
-  "apk": "https://jskjsk1018-wq.github.io/reversepod-home/ReversePod-v0.4.2-debug.apk",
-  "apk_stable": "https://jskjsk1018-wq.github.io/reversepod-home/ReversePod-v0.4.2-debug.apk",
+  "version": "0.4.3",
+  "tag": "v0.4.3",
+  "apk": "https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.3-debug.apk",
+  "apk_stable": "https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.3-debug.apk",
   "release_page": "https://jskjsk1018-wq.github.io/reversepod-home/",
-  "sha256": "0ea49ee5a22224d819c1265f28eec471f151ac9111e1adf3966f8fbeba0a5005",
-  "size": 1573016,
-  "versionCode": 6,
-  "builtAt": "2026-12-16T07:02:16Z",
+  "sha256": "69ee55dd3779f898789e2ee09a73516a130c775d7ae549b311e5b501bc7f9936",
+  "size": 21372310,
+  "versionCode": 7,
+  "builtAt": "2026-12-17T10:25:00Z",
   "highlights": [
-    "좀비 터널 감지 — 30초마다 외부 주소로 실제 HTTPS GET /health (5초 타임아웃, 본문까지 확인)",
-    "2회 연속 실패 또는 업타임 25~50분 구간의 한 번의 실패 → 터널 강제 종료 · 2초 대기 · 새 주소 + tunnel_updated 웹훅",
-    "50분이 지나면 무료 터널 만료 전에 미리 교체",
-    "백그라운드 스케줄러 + 부분 WakeLock — 화면이 꺼져도 감시가 멈추지 않음",
-    "집 PC용 ReversePod_Cloudflare.bat 추가 (cloudflared 자동 다운로드)"
+    "무제한 무료 웹훅 기본 내장(https://ntfy.sh/reversepod-jsk-2026) — webhook.site 50건 한도 문제 해결, 기존 웹훅과 동시 전송",
+    "전송 실패 시 2초 → 5초 → 10초 백오프로 최대 3회 재전송",
+    "터널이 살아 있는 동안 5분마다 현재 주소 생존 heartbeat (실패하면 1분 뒤 재시도)",
+    "Cloudflare Quick Tunnel 1순위 — cloudflared arm64 내장, 계정 불필요, 만료 없음 (실행 불가 시 핑기 자동 전환)",
+    "핑기 무료 터널 45분 선제 교체 · 좀비 2회 연속 실패 시 2초 뒤 즉시 재연결",
+    "Wi-Fi↔5G 네트워크 변경 감시(NetworkCallback) + Doze 대비 부분 WakeLock — 다시 붙으면 즉시 확인 후 복구",
+    "단위테스트 26개 PASS · 고정 서명 유지(versionCode 7) · 덮어쓰기 업데이트"
   ]
 }

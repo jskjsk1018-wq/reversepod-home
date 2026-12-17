@@ -213,17 +213,17 @@
   <div class="wrap nav-inner">
     <a class="brand" href="#top">
       <span class="brand-mark">ㄹ</span>
-      <span>리버스팟 <small style="font-weight:500;color:var(--muted);font-size:12px;">v0.4.2</small></span>
+      <span>리버스팟 <small style="font-weight:500;color:var(--muted);font-size:12px;">v0.4.3</small></span>
     </a>
     <nav class="nav-links">
       <a href="#services">제공 서비스</a>
-      <a href="#features">v0.4.2 신기능</a>
+      <a href="#features">v0.4.3 신기능</a>
       <a href="#who">누구에게 맞나</a>
       <a href="#fixed">고정 주소</a>
       <a href="#start">시작하기</a>
       <a href="guide.html">사용 가이드</a>
     </nav>
-    <a class="btn btn-primary" href="https://jskjsk1018-wq.github.io/reversepod-home/ReversePod-v0.4.2-debug.apk">APK 받기</a>
+    <a class="btn btn-primary" href="https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.3-debug.apk">APK 받기</a>
   </div>
 </header>
 
@@ -231,11 +231,11 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <div class="pill">● v0.4.2 정식 릴리스 · 100% 오리지널 AI 공기계 비서</div>
+        <div class="pill">● v0.4.3 정식 릴리스 · 100% 오리지널 AI 공기계 비서</div>
         <h1>서랍 속 공기계 한 대로<br /><span>24시간 일하는 AI 비서</span></h1>
         <p>피싱 차단 효도 가드부터 셀러 주문·댓글 관리, 자동 가계부, 부모님 안부 체크까지. 남는 안드로이드 공기계에 앱 하나만 설치하면 바로 시작됩니다.<br><span style="color:var(--muted);font-size:13.5px;">공기계를 가진 분·개발자, 그리고 <b>자녀가 대신 세팅해 드리는 부모님 효도폰</b>에 맞춘 앱입니다.</span></p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://jskjsk1018-wq.github.io/reversepod-home/ReversePod-v0.4.2-debug.apk">⬇️ 리버스팟 v0.4.2 APK</a>
+          <a class="btn btn-primary" href="https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.3-debug.apk">⬇️ 리버스팟 v0.4.3 APK</a>
           <a class="btn btn-ghost" href="ReversePod_Tunnel.bat">⚡ 원클릭 PC 터널 (.bat)</a>
           <a class="btn btn-ghost" href="guide.html">📖 사용 가이드</a>
         </div>
@@ -249,7 +249,7 @@
       <div class="hero-visual">
         <img src="assets/hero.png" alt="AI 리버스 공기계 비서 리버스팟" />
         <div class="hero-badge">
-          <strong>AI Reverse · ReversePod v0.4.2</strong>
+          <strong>AI Reverse · ReversePod v0.4.3</strong>
           알림 읽기 · 화면 제어 · 실시간 보안 가드
         </div>
       </div>
@@ -298,30 +298,30 @@
   <section id="features">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-kicker">WHAT'S NEW · V0.4.2</div>
-        <h2>v0.4.2 — 화면엔 “연결됨”, 바깥은 끊김. 좀비 터널을 앱이 잡습니다</h2>
+        <div class="sec-kicker">WHAT'S NEW · V0.4.3</div>
+        <h2>v0.4.3 — 주소가 끊기지 않게, 알림이 새지 않게. 근본부터 고쳤습니다</h2>
       </div>
 
       <div class="feat-grid">
         <div class="feat-item">
-          <span class="ico">🧟</span>
-          <h4>좀비 터널 감지 · 끝에서 끝까지</h4>
-          <p>30초마다 <b>지금 주소로 앱이 직접 실제 HTTPS 요청</b>을 보내 <code>200</code>과 본문까지 확인합니다(5초 타임아웃). 화면엔 연결됨인데 바깥은 <code>EOF</code>·<code>502</code>인 상태를 잡아냅니다.</p>
+          <span class="ico">🔔</span>
+          <h4>무제한 웹훅 내장</h4>
+          <p>기본 채널 <code>https://ntfy.sh/reversepod-jsk-2026</code>이 앱에 들어 있습니다. 건수 제한이 없어 <b>새 주소 알림이 끊기지 않습니다.</b> 기존 webhook.site·슬랙·디스코드가 있으면 <b>둘 다로 동시에</b> 보냅니다.</p>
         </div>
         <div class="feat-item">
-          <span class="ico">⏱</span>
-          <h4>2회 실패 · 25~50분 좀비 구간</h4>
-          <p>두 번 연속 실패하면 <b>터널 강제 종료 → 2초 대기 → 새 주소</b>로 갈아타고 웹훅으로 즉시 알립니다. 업타임 25~50분 사이는 <b>한 번의 실패만으로도</b> 즉시 교체합니다.</p>
+          <span class="ico">♻️</span>
+          <h4>재전송 + 5분 생존 확인</h4>
+          <p>응답이 2xx가 아니면 <b>2초 → 5초 → 10초</b> 백오프로 최대 3회 다시 보냅니다. 터널이 살아 있는 동안 <b>5분마다 현재 주소</b>를 다시 알려, 한 번 놓쳐도 5분 안에 자동으로 맞춰집니다.</p>
         </div>
         <div class="feat-item">
-          <span class="ico">🔋</span>
-          <h4>화면 꺼져도 계속 도는 감시</h4>
-          <p>확인 타이머를 백그라운드 스케줄러로 옮기고 자동 복구가 켜진 동안만 부분 WakeLock을 잡습니다. 60초마다 “감시가 멈췄는지” 스스로 점검해 다시 살립니다.</p>
+          <span class="ico">☁️</span>
+          <h4>Cloudflare 터널 = 만료 없음</h4>
+          <p><code>cloudflared</code>(arm64)를 앱에 내장했습니다. 계정 없이 <code>…trycloudflare.com</code> 주소를 열고 <b>1시간 만료가 없습니다.</b> 실행이 막히면 핑기로 자동 전환되고, 핑기는 45분에 미리 교체합니다.</p>
         </div>
         <div class="feat-item">
-          <span class="ico">💻</span>
-          <h4>집 PC 고정 주소 · .bat 1클릭</h4>
-          <p><code>ReversePod_Cloudflare.bat</code>을 더블클릭하면 주소가 바뀌지 않는 터널이 열립니다. <code>cloudflared</code>가 없으면 자동으로 받아 줍니다.</p>
+          <span class="ico">📶</span>
+          <h4>Wi-Fi↔5G 전환 감시</h4>
+          <p>네트워크가 바뀌거나 다시 붙으면 <b>즉시 바깥 주소로 확인</b>하고, 끊겼으면 2초 뒤 새로 연결합니다. 절전(Doze) 중에도 터널 타이머가 멈추지 않게 유지합니다.</p>
         </div>
         <div class="feat-item">
           <span class="ico">📋</span>
@@ -346,7 +346,7 @@
         <div class="feat-item">
           <span class="ico">⚡</span>
           <h4>원클릭 터널 + 자동 복구</h4>
-          <p>PC 없이 앱이 직접 외부 주소를 열고 QR·프롬프트에 자동으로 꽂습니다. 끊기면 새 주소로 다시 연결하고, <b>새 주소는 설정한 웹훅으로 자동 통보</b>합니다. 무료 터널은 <b>50분에 만료 전 미리 교체</b>합니다.</p>
+          <p>PC 없이 앱이 직접 외부 주소를 열고 QR·프롬프트에 자동으로 꽂습니다. 끊기면 새 주소로 다시 연결하고, <b>새 주소는 설정한 웹훅으로 자동 통보</b>합니다. 무료 핑기 터널은 <b>45분에 만료 전 미리 교체</b>하고, 만료가 없는 <b>Cloudflare 터널을 1순위</b>로 씁니다.</p>
         </div>
         <div class="feat-item">
           <span class="ico">🎬</span>
@@ -427,7 +427,7 @@
             <div><b style="color:var(--text);">밤에만 알림이 끊긴다</b><br>배터리 최적화 또는 제조사 야간 절전. 리버스팟을 예외로 두세요.</div>
             <div><b style="color:var(--text);">접근성 스위치가 회색이다</b><br>“제한된 설정 허용”을 켜지 않은 경우입니다.</div>
             <div><b style="color:var(--text);">화면 조작·매크로가 안 된다</b><br>접근성 서비스가 꺼졌거나 기기가 잠겨 있는 경우입니다.</div>
-            <div><b style="color:var(--text);">화면엔 연결됐는데 AI는 끊긴다고 한다</b><br>핑기 좀비 터널입니다. v0.4.2의 <b>터널 자동 복구</b>를 켜면 앱이 30초마다 바깥에서 확인해 스스로 새 주소로 갈아탑니다.</div>
+            <div><b style="color:var(--text);">화면엔 연결됐는데 AI는 끊긴다고 한다</b><br>핑기 좀비 터널입니다. v0.4.3은 <b>만료가 없는 Cloudflare 터널을 1순위</b>로 열고, 핑기를 쓸 때는 <b>45분에 미리 교체</b>합니다. <b>터널 자동 복구</b>를 켜면 30초마다 바깥에서 확인해 스스로 새 주소로 갈아탑니다.</div>
             <div><b style="color:var(--text);">터널 주소가 계속 바뀐다</b><br>무료 핑기 터널은 1시간마다 만료됩니다. 아래 <b>고정 주소</b> 안내를 보세요.</div>
           </div>
         </div>
@@ -491,12 +491,12 @@ cloudflared tunnel run --url http://공기계IP:8777 reversepod</pre>
 
       <div class="panel">
         <div class="sec-kicker">DOWNLOADS</div>
-        <h3 style="font-size:22px;margin-bottom:6px;">최신 배포 파일 (v0.4.2)</h3>
+        <h3 style="font-size:22px;margin-bottom:6px;">최신 배포 파일 (v0.4.3)</h3>
         <p style="font-size:14px;color:var(--muted);">모든 파일은 공식 릴리스에서 직접 제공됩니다.</p>
         <div class="dl-stack">
           <div class="dl-row">
-            <div><strong>ReversePod v0.4.2 APK</strong><small>Android 8.0+ · 오리지널 빌드 · 고정 서명(덮어쓰기 업데이트)</small></div>
-            <a class="btn btn-primary" href="https://jskjsk1018-wq.github.io/reversepod-home/ReversePod-v0.4.2-debug.apk">다운로드</a>
+            <div><strong>ReversePod v0.4.3 APK</strong><small>Android 8.0+ · 오리지널 빌드 · 고정 서명(덮어쓰기 업데이트)</small></div>
+            <a class="btn btn-primary" href="https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.3-debug.apk">다운로드</a>
           </div>
           <div class="dl-row">
             <div><strong>ReversePod_Tunnel.bat</strong><small>윈도우 원클릭 pinggy 터널 실행기</small></div>
@@ -507,11 +507,11 @@ cloudflared tunnel run --url http://공기계IP:8777 reversepod</pre>
             <a class="btn btn-ghost" href="ReversePod_Cloudflare.bat">받기</a>
           </div>
           <div class="dl-row">
-            <div><strong>v0.4.0·v0.4.1 → v0.4.2 설치 안내</strong><small>같은 고정 서명이라 지우지 않고 그대로 업데이트됩니다(v0.2.0 만 한 번 지우고 설치).</small></div>
+            <div><strong>v0.4.0~v0.4.2 → v0.4.3 설치 안내</strong><small>같은 고정 서명이라 지우지 않고 그대로 업데이트됩니다(v0.2.0 만 한 번 지우고 설치).</small></div>
             <a class="btn btn-ghost" href="guide.html">가이드</a>
           </div>
           <div class="dl-row">
-            <div><strong>공식 사용 가이드 v3.0</strong><small>v0.4.0 기준 · 62쪽 · 팀장 AI 4슬롯 · 원클릭 터널 · 매크로 · 워치독 &amp; API 29종 + v0.4.2 좀비 터널 감지, 붙여넣기·길게 누르기·스와이프</small></div>
+            <div><strong>공식 사용 가이드 v3.0</strong><small>v0.4.0 기준 · 62쪽 · 팀장 AI 4슬롯 · 원클릭 터널 · 매크로 · 워치독 &amp; API 29종 + v0.4.2 좀비 터널 감지, v0.4.3 무제한 웹훅·Cloudflare 터널</small></div>
             <a class="btn btn-ghost" href="guide.html">열기</a>
           </div>
           <div class="dl-row">
