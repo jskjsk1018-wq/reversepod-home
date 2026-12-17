@@ -8,7 +8,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <title>리버스팟 PC — 노트북을 AI의 손발로 (Windows 10/11)</title>
-<meta name="description" content="압축 풀고 실행 파일 하나만 더블클릭하면 끝. Windows 노트북을 AI가 보고 누르고 입력하는 리버스팟 PC v1.0.1." />
+<meta name="description" content="압축 풀고 실행 파일 하나만 더블클릭하면 끝. Windows 노트북을 AI가 보고 누르고 입력하고, 명령을 조용히 실행하고, 정해진 폴더에 파일을 쓰는 리버스팟 PC v1.0.2." />
 <style>
   :root {
     --bg: #04120d; --card: rgba(13, 38, 29, 0.72); --card-border: rgba(52, 211, 153, 0.16);
@@ -74,32 +74,37 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="badge">WINDOWS 10 / 11 · v1.0.1</div>
+    <div class="badge">WINDOWS 10 / 11 · v1.0.2</div>
     <h1>노트북 한 대가<br /><span>AI의 눈과 손</span>이 됩니다</h1>
     <p class="sub">
       압축을 풀고 <strong>리버스팟_실행.bat</strong> 하나만 더블클릭하면,
       서버·터널·상태창이 한 번에 뜹니다. 파이썬이 없어도 자동으로 준비합니다.
     </p>
     <div class="cta">
-      <a class="btn btn-primary" href="ReversePod-PC-v1.0.1.zip" download>⬇ 리버스팟 PC 내려받기</a>
+      <a class="btn btn-primary" href="ReversePod-PC-v1.0.2.zip" download>⬇ 리버스팟 PC 내려받기</a>
       <a class="btn btn-ghost" href="../index.html">← 안드로이드 리버스팟</a>
     </div>
-    <div class="meta">Windows 10/11 64비트 · 관리자 권한 불필요 · 약 58KB · v1.0.1 (2026-12-17)</div>
+    <div class="meta">Windows 10/11 64비트 · 관리자 권한 불필요 · 약 73KB · v1.0.2 (2026-12-17)</div>
   </header>
 
   <section>
-    <h2>v1.0.1 에서 고친 것 (2건)</h2>
+    <h2>v1.0.2 에서 새로 생긴 것 (4건)</h2>
     <div class="card">
       <table>
-        <tr><th>터널 주소</th><td>localhost.run 안내문의 <code>https://admin.localhost.run</code> 을 실제 터널 주소로 잘못 잡던 버그 수정.
-          안내/API 도메인(<code>admin.</code>·<code>www.</code>·<code>localhost.run</code> 루트·<code>api.trycloudflare.com</code>)은 제외하고,
-          실제 할당 주소(<code>https://<em>랜덤</em>.lhr.life</code>, <code>https://<em>랜덤</em>.trycloudflare.com</code>,
-          <code>https://<em>랜덤</em>.free.pinggy.link</code>)만 인정합니다.</td></tr>
-        <tr><th>/selftest</th><td><code>GetSystemPowerStatus</code> 를 <code>user32</code> 대신 <code>kernel32</code> 에서 부르도록 수정 —
-          이제 점검표의 전원·배터리 항목이 정상으로 나옵니다.</td></tr>
+        <tr><th>원격 명령 실행</th><td><code>POST /exec</code> — AI가 명령을 시키면
+          <strong>콘솔 창 없이</strong> 실행합니다(성국님 화면을 가리지 않음). 포맷·루트 삭제·종료 같은
+          위험한 명령은 실행 전에 거부합니다.</td></tr>
+        <tr><th>지정 폴더 파일</th><td><code>/fs</code> — <code>C:\ReversePod-Auto</code>,
+          <code>C:\ReversePod-Trend</code>, 설정 폴더 안에서만 읽기/쓰기/목록.
+          폴더 자동 생성, 덮어쓰기 전 <code>.bak</code> 보관, <code>..</code>·시스템 폴더 차단.</td></tr>
+        <tr><th>다운로드 폴백</th><td>파이썬 인증서 오류(<code>CERTIFICATE_VERIFY_FAILED</code>)로
+          cloudflared 를 못 받으면 윈도우 기본 <code>curl.exe -L -o</code> 로 자동 재시도.</td></tr>
+        <tr><th>화면 글자 읽기</th><td>백그라운드 크롬 탭의 본문 텍스트(<code>innerText</code>)를
+          최대 200KB 그대로 — 스토어·핫딜 페이지를 스크린샷 대신 글자로 읽습니다.</td></tr>
       </table>
-      <p class="warn" style="margin-top:14px">이미 받은 분은 이 v1.0.1 로 덮어쓰시면 됩니다. 이전 파일도 남겨 두었습니다 —
-        <a href="ReversePod-PC-v1.0.0.zip" download style="color:var(--accent)">v1.0.0 내려받기</a></p>
+      <p class="warn" style="margin-top:14px">이미 받은 분은 이 v1.0.2 로 덮어쓰시면 됩니다. 이전 파일도 남겨 두었습니다 —
+        <a href="ReversePod-PC-v1.0.1.zip" download style="color:var(--accent)">v1.0.1</a> ·
+        <a href="ReversePod-PC-v1.0.0.zip" download style="color:var(--accent)">v1.0.0</a></p>
     </div>
   </section>
 
@@ -152,7 +157,9 @@
         <tr><th>마우스</th><td>클릭 · 더블클릭 · 우클릭 · 이동 · 드래그 · 스크롤</td></tr>
         <tr><th>키보드</th><td>한글 입력(클립보드+Ctrl+V) · 키 · 단축키(ctrl+c, alt+tab)</td></tr>
         <tr><th>창</th><td>열린 창 목록 · 창 앞으로 · URL 열기</td></tr>
-        <tr><th>백그라운드</th><td>별도 프로필 크롬을 마우스 간섭 없이 조작</td></tr>
+        <tr><th>백그라운드</th><td>별도 프로필 크롬을 마우스 간섭 없이 조작 + 탭 본문 글자 읽기</td></tr>
+        <tr><th>명령 실행</th><td>허용 폴더에서 창 없이 실행 (최대 120초, 위험 명령 차단)</td></tr>
+        <tr><th>파일</th><td>정해진 폴더에 읽기/쓰기/목록 — <code>.bak</code> 자동 보관</td></tr>
         <tr><th>연결</th><td>cloudflared 자동 · 끊기면 자동 재연결 · 새 주소 웹훅 통보</td></tr>
       </table>
     </div>
@@ -164,6 +171,7 @@
       <ul class="plain">
         <li>6자리 토큰 없이는 아무것도 안 됩니다 (틀리면 1분 차단)</li>
         <li>토큰은 화면·로그·웹훅 어디에도 원문으로 남지 않습니다</li>
+        <li>명령·파일도 약속된 폴더 안에서만, 위험 명령은 실행 전에 거부합니다</li>
         <li>기본은 이 PC 안에서만 열리고, 바깥은 터널로만 통합니다</li>
         <li>일시정지 버튼 하나로 원격 조작을 즉시 멈춥니다</li>
       </ul>
