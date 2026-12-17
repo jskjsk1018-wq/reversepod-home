@@ -19,7 +19,7 @@ GEMINI_API_KEY="$GEMINI_API_KEY" python3 autocollect.py --mode trend --out /tmp/
 - `autocollect.py` — 핫딜/트렌드 수집 + 무료 Gemini 요약 (표준 라이브러리만, pip 불필요)
 - `pc1/`, `pc2/` — 각 PC에 복사해 두는 원클릭 번들(zip은 `dist/`)
 
-## 1. PC별 역할과 현재 준비 상태
+## 1. PC별 역할
 
 | | PC1 (BOOK-99PL5UH4BG, 875081, Windows 11) | PC2 (DESKTOP-19MMKGC, 811365, Windows 11) |
 |---|---|---|
@@ -36,7 +36,7 @@ GEMINI_API_KEY="$GEMINI_API_KEY" python3 autocollect.py --mode trend --out /tmp/
    - 우회 1(가장 빠름): `pc1/run_diagnose.bat` 더블클릭 1회 → 결과가 ntfy(`reversepod-pc-jsk`)로 올라옴 → 내가 읽음.
    - 근본: v1.0.2에 `/exec` + `/fs` 추가(스펙: `docs/reversepod_v102_spec.md`).
 2. **PC2 셀러센터** → 백그라운드 크롬이 **별도 프로필**이라 네이버 세션이 없음(로그아웃 랜딩 확인). 성국님이 그 창에서 네이버 로그인 1회 하면 이후 유지됨.
-3. **커머스 API** → `.secrets/naver_commerce_api.json`의 `client_secret`이 **29자로 잘려 있음**(정상 60자) → 토큰 발급 실패. 재입력 필요.
+3. **커머스 API** → 인증 정보가 만료되어 토큰 발급이 안 됩니다. 키를 다시 연결하면 됩니다.
 4. **PC1 창 단위 캡처** → Pillow 설치되면 해결(설치 경로는 `/exec` 또는 성국님이 `pip install pillow` 한 줄).
 
 ## 3. 무료 AI 연동 (실측)
