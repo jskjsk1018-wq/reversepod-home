@@ -213,17 +213,17 @@
   <div class="wrap nav-inner">
     <a class="brand" href="#top">
       <span class="brand-mark">ㄹ</span>
-      <span>리버스팟 <small style="font-weight:500;color:var(--muted);font-size:12px;">v0.4.5</small></span>
+      <span>리버스팟 <small style="font-weight:500;color:var(--muted);font-size:12px;">v0.4.6</small></span>
     </a>
     <nav class="nav-links">
       <a href="#services">제공 서비스</a>
-      <a href="#features">v0.4.5 신기능</a>
+      <a href="#features">v0.4.6 신기능</a>
       <a href="#who">누구에게 맞나</a>
       <a href="#fixed">고정 주소</a>
       <a href="#start">시작하기</a>
       <a href="guide.html">사용 가이드</a>
     </nav>
-    <a class="btn btn-primary" href="https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.5-debug.apk">APK 받기</a>
+    <a class="btn btn-primary" href="https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.6-debug.apk">APK 받기</a>
   </div>
 </header>
 
@@ -231,11 +231,11 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <div class="pill">● v0.4.5 · 알림 429 근본 해결 · 530/DNS 좀비 즉시 교체</div>
+        <div class="pill">● v0.4.6 · Cloudflare IPv4 고정 · 핑기 폴백 10분마다 자동 복귀</div>
         <h1>서랍 속 공기계 한 대로<br /><span>24시간 일하는 AI 비서</span></h1>
         <p>피싱 차단 효도 가드부터 셀러 주문·댓글 관리, 자동 가계부, 부모님 안부 체크까지. 남는 안드로이드 공기계에 앱 하나만 설치하면 바로 시작됩니다.<br><span style="color:var(--muted);font-size:13.5px;">공기계를 가진 분·개발자, 그리고 <b>자녀가 대신 세팅해 드리는 부모님 효도폰</b>에 맞춘 앱입니다.</span></p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.5-debug.apk">⬇️ 리버스팟 v0.4.5 APK</a>
+          <a class="btn btn-primary" href="https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.6-debug.apk">⬇️ 리버스팟 v0.4.6 APK</a>
           <a class="btn btn-ghost" href="ReversePod_Tunnel.bat">⚡ 원클릭 PC 터널 (.bat)</a>
           <a class="btn btn-ghost" href="guide.html">📖 사용 가이드</a>
         </div>
@@ -249,7 +249,7 @@
       <div class="hero-visual">
         <img src="assets/hero.png" alt="AI 리버스 공기계 비서 리버스팟" />
         <div class="hero-badge">
-          <strong>AI Reverse · ReversePod v0.4.5</strong>
+          <strong>AI Reverse · ReversePod v0.4.6</strong>
           알림 읽기 · 화면 제어 · 실시간 보안 가드
         </div>
       </div>
@@ -298,35 +298,40 @@
   <section id="features">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-kicker">WHAT'S NEW · V0.4.5</div>
-        <h2>v0.4.5 — 새 주소 알림이 끊기던 원인(429)을 앱 안에서 없앴습니다</h2>
+        <div class="sec-kicker">WHAT'S NEW · V0.4.6</div>
+        <h2>v0.4.6 — 6~9분마다 끊기던 터널을 IPv4 고정과 자동 복귀로 잡았습니다</h2>
       </div>
 
       <div class="feat-grid">
         <div class="feat-item">
+          <span class="ico">☁️</span>
+          <h4>Cloudflare IPv4 엣지 강제</h4>
+          <p>실행 인자에 <code>--edge-ip-version 4</code>(+ <code>--protocol http2</code>)를 넣어, 한국 통신사 IPv6 회선에서 <code>cloudflared</code> 가 지연·<b>530</b> 을 내고 곧바로 핑기로 폴백하던 현상을 막았습니다.</p>
+        </div>
+        <div class="feat-item">
           <span class="ico">🔁</span>
-          <h4>같은 주소는 다시 보내지 않습니다</h4>
-          <p>새 주소가 <b>실제로 바뀔 때만 1회</b> 알립니다. 같은 이벤트·같은 주소는 <b>6시간</b> 억제 — 예전에는 재시작·자동 복구마다 같은 주소를 다시 쏘아 스스로 한도를 태웠습니다.</p>
+          <h4>핑기 폴백 → 10분마다 Cloudflare 자동 복귀</h4>
+          <p>Cloudflare 우선 설정에서 핑기로 넘어가도 <b>10분마다</b> <b>핑기 주소는 끊지 않고</b> 옆에서 Cloudflare 를 한 번 더 열어 봅니다. 주소가 잡히면 그때 갈아타고 새 주소를 웹훅으로 알립니다. 실패하면 핑기 주소는 그대로 유지합니다.</p>
         </div>
         <div class="feat-item">
-          <span class="ico">📉</span>
-          <h4>한도를 넘기 전에 스스로 멈춥니다</h4>
-          <p>ntfy 무료 한도는 <b>요청 60회/5분 · 메시지 250건/24시간</b>입니다. 앱이 <b>하루 200건·5분 48회</b> 안에서만 보내고, 생존 확인은 <b>15분</b>마다(하루 96건)로 줄였습니다. 화면에 <code>오늘 12건/200건</code>처럼 보입니다.</p>
+          <span class="ico">⚡</span>
+          <h4>530 · 연결 끊김 즉시 재연결</h4>
+          <p>HTTP 530(Cloudflare 원본 없음)·DNS 실패는 그대로 즉시 교체하고, Cloudflare 엔진의 <b>연결 끊김(EOF)</b>도 2초 재확인 후 바로 다시 연결합니다. Cloudflare 530 으로 핑기 전환한 경우에도 10분 뒤 자동 복귀를 예약합니다.</p>
         </div>
         <div class="feat-item">
-          <span class="ico">⏸️</span>
-          <h4>429 를 받으면 채널을 바꿉니다</h4>
-          <p>한도 응답(429)을 받으면 <b>재시도하지 않고</b> 그 채널을 <code>Retry-After</code>(없으면 5분) 동안 쉬게 한 뒤 <b>즉시 다음 채널</b>로 넘어갑니다. 상태는 <b>정상 / 백업 채널 사용 중 / 전송 실패</b>로 정직하게 표시합니다.</p>
+          <span class="ico">🎚️</span>
+          <h4>스위치 · 문구 · 실제 엔진 일치</h4>
+          <p>설정 스위치를 바꾸면 <b>지금 돌고 있는 엔진에도 즉시</b> 적용됩니다(핑기 고정 → 바로 핑기, Cloudflare 우선 → 바로 재시도). <code>GET /tunnel</code> 의 <code>preferredEngine</code> 이 실행 엔진을 잘못 표시하던 버그도 고쳤습니다.</p>
         </div>
         <div class="feat-item">
-          <span class="ico">🛟</span>
-          <h4>백업 채널 체인</h4>
-          <p><b>내 웹훅 → 기본 ntfy → 백업 웹훅(디스코드·슬랙·내 서버) → 백업 ntfy 토픽</b> 순서로 시도합니다. 앱의 <b>🛟 백업 웹훅</b> 칸에 URL 을 넣으면 주 채널이 막혀도 새 주소가 계속 도착합니다.</p>
+          <span class="ico">🔋</span>
+          <h4>첫 화면 배터리 최적화 제외 권장</h4>
+          <p>앱 첫 화면 터널 카드에 <b>배터리 최적화 제외 권장</b> 한 줄 안내를 추가했습니다. 누르면 시스템 설정으로 이동하고, 이미 제외돼 있으면 자동으로 숨겨집니다.</p>
         </div>
         <div class="feat-item">
           <span class="ico">🧟</span>
-          <h4>HTTP 530 · DNS 좀비 즉시 교체</h4>
-          <p>화면엔 <b>연결됨</b>인데 바깥은 <code>530</code>·<code>DNS 없음</code>인 좀비 터널을 <b>한 번에</b> 잡습니다. 2초 뒤 재확인 후 <b>15초 안에</b> 새 터널로 갈아타고, Cloudflare 530 이면 이번 실행만 <b>핑기로 자동 전환</b>합니다.</p>
+          <h4>HTTP 530 · DNS 좀비 즉시 교체 (v0.4.5~)</h4>
+          <p>화면엔 <b>연결됨</b>인데 바깥은 <code>530</code>·<code>DNS 없음</code>인 좀비 터널을 <b>한 번에</b> 잡습니다. 2초 뒤 재확인 후 <b>15초 안에</b> 새 터널로 갈아탑니다.</p>
         </div>
         <div class="feat-item">
           <span class="ico">☁️</span>
@@ -501,12 +506,12 @@ cloudflared tunnel run --url http://공기계IP:8777 reversepod</pre>
 
       <div class="panel">
         <div class="sec-kicker">DOWNLOADS</div>
-        <h3 style="font-size:22px;margin-bottom:6px;">최신 배포 파일 (v0.4.5)</h3>
+        <h3 style="font-size:22px;margin-bottom:6px;">최신 배포 파일 (v0.4.6)</h3>
         <p style="font-size:14px;color:var(--muted);">모든 파일은 공식 릴리스에서 직접 제공됩니다.</p>
         <div class="dl-stack">
           <div class="dl-row">
-            <div><strong>ReversePod v0.4.5 APK</strong><small>Android 8.0+ · 오리지널 빌드 · 고정 서명(덮어쓰기 업데이트)</small></div>
-            <a class="btn btn-primary" href="https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.5-debug.apk">다운로드</a>
+            <div><strong>ReversePod v0.4.6 APK</strong><small>Android 8.0+ · 오리지널 빌드 · 고정 서명(덮어쓰기 업데이트)</small></div>
+            <a class="btn btn-primary" href="https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.6-debug.apk">다운로드</a>
           </div>
           <div class="dl-row">
             <div><strong>ReversePod_Tunnel.bat</strong><small>윈도우 원클릭 pinggy 터널 실행기</small></div>
@@ -517,11 +522,11 @@ cloudflared tunnel run --url http://공기계IP:8777 reversepod</pre>
             <a class="btn btn-ghost" href="ReversePod_Cloudflare.bat">받기</a>
           </div>
           <div class="dl-row">
-            <div><strong>v0.4.0~v0.4.4 → v0.4.5 설치 안내</strong><small>같은 고정 서명이라 지우지 않고 그대로 업데이트됩니다(v0.2.0 만 한 번 지우고 설치).</small></div>
+            <div><strong>v0.4.0~v0.4.5 → v0.4.6 설치 안내</strong><small>같은 고정 서명이라 지우지 않고 그대로 업데이트됩니다(v0.2.0 만 한 번 지우고 설치).</small></div>
             <a class="btn btn-ghost" href="guide.html">가이드</a>
           </div>
           <div class="dl-row">
-            <div><strong>공식 사용 가이드 v3.0</strong><small>v0.4.0 기준 · 62쪽 · 팀장 AI 4슬롯 · 원클릭 터널 · 매크로 · 워치독 &amp; API 29종 + v0.4.2 좀비 터널 감지, v0.4.3 무제한 웹훅·Cloudflare 터널 · v0.4.4 Cloudflare 주소 오파싱 수정 · v0.4.5 알림 429 근본 해결·좀비 530 즉시 교체</small></div>
+            <div><strong>공식 사용 가이드 v3.0</strong><small>v0.4.0 기준 · 62쪽 · 팀장 AI 4슬롯 · 원클릭 터널 · 매크로 · 워치독 &amp; API 29종 + v0.4.2 좀비 터널 감지, v0.4.3 무제한 웹훅·Cloudflare 터널 · v0.4.4 Cloudflare 주소 오파싱 수정 · v0.4.5 알림 429 근본 해결·좀비 530 즉시 교체 · v0.4.6 Cloudflare IPv4 고정·핑기 폴백 10분 자동 복귀</small></div>
             <a class="btn btn-ghost" href="guide.html">열기</a>
           </div>
           <div class="dl-row">
