@@ -166,11 +166,11 @@
 
   /* ---------------------------------------------------------------- 방 식별자 */
   function newCode(){
-    var alphabet = "abcdefghjkmnpqrstuvwxyz23456789";           // 32자, 헷갈리는 l·o·0·1 제외
+    var alphabet = "abcdefghijkmnpqrstuvwxyz23456789";           // 32자, 헷갈리는 l·o·0·1 제외
     var buf = new Uint8Array(16);
     crypto.getRandomValues(buf);
     var out = "";
-    for (var i = 0; i < buf.length; i++) out += alphabet[buf[i] % 32];
+    for (var i = 0; i < buf.length; i++) out += alphabet.charAt(buf[i] % alphabet.length);
     return "t-" + out;                                          // 예: t-k7m2x9q4ab3zpw8n
   }
   function relayDocKey(code){ return RELAY_PREFIX + code; }               // aiteam-t-xxxxxxxxxxxxxxxx (25자)
