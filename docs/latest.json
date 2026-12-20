@@ -1,21 +1,19 @@
 {
   "app": "ReversePod",
   "name": "리버스팟",
-  "version": "0.4.7",
-  "tag": "v0.4.7",
-  "apk": "https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.7-debug.apk",
-  "apk_stable": "https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.7-debug.apk",
+  "version": "0.4.8",
+  "tag": "v0.4.8",
+  "apk": "https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.8-debug.apk",
+  "apk_stable": "https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.8-debug.apk",
   "release_page": "https://jskjsk1018-wq.github.io/reversepod-home/",
-  "sha256": "5a002fb178030e5839eac9efa453aca584c9f8a6a486e981a93bffed2e15e5d1",
-  "size": 21135117,
-  "versionCode": 11,
-  "builtAt": "2026-12-18T22:40:00Z",
+  "sha256": "e13503ab7cf9015cc319852082624d6ff27bb91332ff1dfb7a7643e02d7c2112",
+  "size": 21135213,
+  "versionCode": 12,
+  "builtAt": "2026-12-20T02:22:00Z",
   "highlights": [
-    "AI 연결 Gemini 모델 교체 — 종료된 gemini-2.0-flash → 현재 유효한 gemini-2.5-flash (AI 연결 카드·/ask-ai·/ai 모두)",
-    "모델 자동 폴백 — 404(모델 미인식)·종료 응답이면 gemini-flash-latest 별칭으로 한 번 더 시도, 성공한 모델 이름을 상태·응답에 표시",
-    "MCP 인증 헤더 호환 — /mcp 포함 모든 인증 검사가 X-Api-Key / x-api-key 헤더를 X-ReversePod-Token·Authorization: Bearer 와 같은 토큰으로 인정",
-    "Authorization Bearer 대소문자 무시(bearer) + 토큰 없는 'Bearer' 헤더 무시",
-    "단위테스트 69개 PASS(신규 12개: AuthTokenTest 8·AiLinkModelTest 4) · 고정 서명 73d288d4…89fcc6 (v0.4.6과 동일 덮어쓰기) · versionCode 11"
+    "AI 연결 Gemini 모델 재교체 — gemini-2.5-flash 신규 사용자 제공 종료(404) → 지금 즉답하는 gemini-3.5-flash-lite (AI 연결 카드·/ask-ai·/ai 모두)",
+    "폴백 확장 — gemini-flash-lite-latest · gemini-3.1-flash-lite, 404(모델 종료)뿐 아니라 503(일시 과부하)도 다음 모델로 넘어감",
+    "단위테스트 69개 PASS(AiLinkModelTest 4개 갱신) · 고정 서명 73d288d4…89fcc6 (v0.4.7과 동일 덮어쓰기) · versionCode 12"
   ],
   "pc": {
     "version": "1.0.3",

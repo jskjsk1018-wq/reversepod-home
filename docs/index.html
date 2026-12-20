@@ -213,17 +213,17 @@
   <div class="wrap nav-inner">
     <a class="brand" href="#top">
       <span class="brand-mark">ㄹ</span>
-      <span>리버스팟 <small style="font-weight:500;color:var(--muted);font-size:12px;">v0.4.7</small></span>
+      <span>리버스팟 <small style="font-weight:500;color:var(--muted);font-size:12px;">v0.4.8</small></span>
     </a>
     <nav class="nav-links">
       <a href="#services">제공 서비스</a>
-      <a href="#features">v0.4.7 신기능</a>
+      <a href="#features">v0.4.8 신기능</a>
       <a href="#who">누구에게 맞나</a>
       <a href="#fixed">고정 주소</a>
       <a href="#start">시작하기</a>
       <a href="guide.html">사용 가이드</a>
     </nav>
-    <a class="btn btn-primary" href="https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.7-debug.apk">APK 받기</a>
+    <a class="btn btn-primary" href="https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.8-debug.apk">APK 받기</a>
   </div>
 </header>
 
@@ -231,11 +231,11 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <div class="pill">● v0.4.7 · AI 연결 Gemini 2.5 모델 교체 · MCP X-Api-Key 인증 호환</div>
+        <div class="pill">● v0.4.8 · AI 연결 Gemini 3.5 Flash-Lite 모델 교체 · 503 폴백</div>
         <h1>서랍 속 공기계 한 대로<br /><span>24시간 일하는 AI 비서</span></h1>
         <p>피싱 차단 효도 가드부터 셀러 주문·댓글 관리, 자동 가계부, 부모님 안부 체크까지. 남는 안드로이드 공기계에 앱 하나만 설치하면 바로 시작됩니다.<br><span style="color:var(--muted);font-size:13.5px;">공기계를 가진 분·개발자, 그리고 <b>자녀가 대신 세팅해 드리는 부모님 효도폰</b>에 맞춘 앱입니다.</span></p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.7-debug.apk">⬇️ 리버스팟 v0.4.7 APK</a>
+          <a class="btn btn-primary" href="https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.8-debug.apk">⬇️ 리버스팟 v0.4.8 APK</a>
           <a class="btn btn-ghost" href="ReversePod_Tunnel.bat">⚡ 원클릭 PC 터널 (.bat)</a>
           <a class="btn btn-ghost" href="guide.html">📖 사용 가이드</a>
         </div>
@@ -249,7 +249,7 @@
       <div class="hero-visual">
         <img src="assets/hero.png" alt="AI 리버스 공기계 비서 리버스팟" />
         <div class="hero-badge">
-          <strong>AI Reverse · ReversePod v0.4.7</strong>
+          <strong>AI Reverse · ReversePod v0.4.8</strong>
           알림 읽기 · 화면 제어 · 실시간 보안 가드
         </div>
       </div>
@@ -298,20 +298,20 @@
   <section id="features">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-kicker">WHAT'S NEW · V0.4.7</div>
-        <h2>v0.4.7 — AI 연결 Gemini 모델 오류를 고치고 MCP 인증 헤더를 넓혔습니다</h2>
+        <div class="sec-kicker">WHAT'S NEW · V0.4.8</div>
+        <h2>v0.4.8 — AI 연결을 지금 동작하는 Gemini 3.5 Flash-Lite 모델로 다시 연결했습니다</h2>
       </div>
 
       <div class="feat-grid">
         <div class="feat-item">
           <span class="ico">🤖</span>
-          <h4>AI 연결 모델 교체 — gemini-2.5-flash</h4>
-          <p>종료된 <code>gemini-2.0-flash</code> 를 불러 “모델을 찾지 못했습니다” 오류가 나던 문제를 고쳤습니다. <b>AI 연결</b> 카드·<code>/ask-ai</code> 모두 현재 유효한 <b><code>gemini-2.5-flash</code></b> 로 호출합니다.</p>
+          <h4>AI 연결 모델 재교체 — gemini-3.5-flash-lite</h4>
+          <p><code>gemini-2.5-flash</code> 가 신규 사용자 제공 종료(404)가 되면서 실패하던 문제를 고쳤습니다. <b>AI 연결</b> 카드·<code>/ask-ai</code> 모두 지금 무료 티어에서 즉답하는 <b><code>gemini-3.5-flash-lite</code></b> 로 호출합니다.</p>
         </div>
         <div class="feat-item">
           <span class="ico">🔁</span>
-          <h4>모델 자동 폴백</h4>
-          <p>모델이 닫혔거나 이름을 못 찾는 응답(<b>404</b>)이 오면 <code>gemini-flash-latest</code> 별칭으로 한 번 더 시도합니다. 그때 성공한 모델 이름을 상태·응답에 표시합니다.</p>
+          <h4>모델 자동 폴백 — 404 · 503</h4>
+          <p>모델이 닫혔거나(<b>404</b>) 일시 과부하(<b>503</b>)면 <code>gemini-flash-lite-latest</code> → <code>gemini-3.1-flash-lite</code> 순으로 한 번 더 시도합니다. 그때 성공한 모델 이름을 상태·응답에 표시합니다.</p>
         </div>
         <div class="feat-item">
           <span class="ico">🔑</span>
@@ -521,12 +521,12 @@ cloudflared tunnel run --url http://공기계IP:8777 reversepod</pre>
 
       <div class="panel">
         <div class="sec-kicker">DOWNLOADS</div>
-        <h3 style="font-size:22px;margin-bottom:6px;">최신 배포 파일 (리버스팟 v0.4.7 · AI 팀 오피스 v1.0.3)</h3>
+        <h3 style="font-size:22px;margin-bottom:6px;">최신 배포 파일 (리버스팟 v0.4.8 · AI 팀 오피스 v1.0.3)</h3>
         <p style="font-size:14px;color:var(--muted);">모든 파일은 공식 릴리스에서 직접 제공됩니다.</p>
         <div class="dl-stack">
           <div class="dl-row">
-            <div><strong>ReversePod v0.4.7 APK</strong><small>Android 8.0+ · 오리지널 빌드 · 고정 서명(덮어쓰기 업데이트)</small></div>
-            <a class="btn btn-primary" href="https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.7-debug.apk">다운로드</a>
+            <div><strong>ReversePod v0.4.8 APK</strong><small>Android 8.0+ · 오리지널 빌드 · 고정 서명(덮어쓰기 업데이트)</small></div>
+            <a class="btn btn-primary" href="https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.8-debug.apk">다운로드</a>
           </div>
           <div class="dl-row">
             <div><strong>ReversePod_Tunnel.bat</strong><small>윈도우 원클릭 pinggy 터널 실행기</small></div>
@@ -537,7 +537,7 @@ cloudflared tunnel run --url http://공기계IP:8777 reversepod</pre>
             <a class="btn btn-ghost" href="ReversePod_Cloudflare.bat">받기</a>
           </div>
           <div class="dl-row">
-            <div><strong>v0.4.0~v0.4.6 → v0.4.7 설치 안내</strong><small>같은 고정 서명이라 지우지 않고 그대로 업데이트됩니다(v0.2.0 만 한 번 지우고 설치).</small></div>
+            <div><strong>v0.4.0~v0.4.7 → v0.4.8 설치 안내</strong><small>같은 고정 서명이라 지우지 않고 그대로 업데이트됩니다(v0.2.0 만 한 번 지우고 설치).</small></div>
             <a class="btn btn-ghost" href="guide.html">가이드</a>
           </div>
           <div class="dl-row">
