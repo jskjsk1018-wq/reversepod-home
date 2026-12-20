@@ -5,7 +5,7 @@ title ReversePod ● 집 PC 고정 주소 터널 (Cloudflare · 포트 8777)
 mode con: cols=98 lines=40
 
 echo ==============================================================================
-echo   리버스팟 원클릭 터널  ·  Cloudflare  (v0.4.2)
+echo   리버스팟 원클릭 터널  ·  Cloudflare  (v0.4.8)
 echo   AI Reverse / ReversePod
 echo ------------------------------------------------------------------------------
 echo   핑기(pinggy)는 1시간마다 주소가 바뀝니다.
