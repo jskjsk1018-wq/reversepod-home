@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>모두의 법비서 — 법률 서류 참고 초안과 무료 법률 정보 AI 정리 | 100% 무료 Android 앱</title>
+<meta name="description" content="소장·고소장·내용증명·차용증·합의서·회생·파산 진술서 표준 서식 참고 초안을 PDF·한글(.hwpx)로, 무료 법률 정보 AI 정리(참고용)·실제 판례 검색·시효 계산·증거 편철까지. 로그인 없음·광고 없음·서버 저장 0·100% 무료 Android 앱." />
+<meta name="theme-color" content="#0F1B2D" />
+<meta property="og:title" content="모두의 법비서 — 법률 서류, 3분이면 충분합니다" />
+<meta property="og:description" content="법률 서류 표준 서식 참고 초안과 무료 법률 정보 AI 정리(참고용)를 한 앱에서. 100% 무료 · 로그인 없음 · 광고 없음 · 기기 안에만 저장." />
+<meta property="og:image" content="assets/shot_01_home.jpg" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F1B2D'/%3E%3Cpath d='M31 44V18h2v26zM24 15h16v2H24zM17 20h6v7h-6zM41 20h6v7h-6zM13 27h14l-3 5h-8zM37 27h14l-3 5h-8zM24 44h16v2H24z' fill='%23C9A24D'/%3E%3C/svg%3E" />
+<style>
+  :root{
+    --navy:#0F1B2D; --navy-soft:#1B2C46; --navy-line:#2A3D5A;
+    --gold:#C9A24D; --gold-deep:#A8842F; --gold-pale:#F6EFE0; --gold-soft:#E7D6AE;
+    --cream:#FAF8F4; --cream-deep:#F1ECE1; --ink:#19222E; --sub:#5A6069; --muted:#8E8A80;
+    --line:#E6E0D2; --card:#FFFFFF;
+    --radius:28px; --shadow:0 26px 60px -34px rgba(15,27,45,.45);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.62;-webkit-font-smoothing:antialiased;word-break:keep-all}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:-.01em}
+  .pill-gold{background:var(--gold-pale);color:#7A5E1E}
+  .pill-soft{background:var(--cream-deep);color:var(--navy)}
+
+  /* header */
+  header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid rgba(230,224,210,.8)}
+  .nav{display:flex;align-items:center;gap:12px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.03em}
+  .brand .mark{width:32px;height:32px;border-radius:11px;background:linear-gradient(135deg,#1B2C46,var(--navy));display:grid;place-items:center;color:var(--gold);font-size:15px;font-weight:800}
+  .navlinks{display:flex;gap:2px;margin-left:20px}
+  .navlinks a{padding:8px 12px;border-radius:10px;font-size:13.5px;font-weight:600;color:var(--sub)}
+  .navlinks a:hover{background:var(--gold-pale);color:var(--navy)}
+  .nav .cta{margin-left:auto;background:var(--navy);color:var(--cream);padding:10px 16px;border-radius:12px;font-size:13.5px;font-weight:700}
+  .nav .cta:hover{background:#000}
+  @media (max-width:820px){.navlinks{display:none}}
+
+  /* hero (초심플: 시그니처 로고 · 두 줄 제목 · 한 줄 설명 · 다운로드 버튼) */
+  .hero{position:relative;overflow:hidden;padding:30px 0 24px;text-align:center}
+  .hero .glow{position:absolute;left:50%;top:-260px;transform:translateX(-50%);width:min(1150px,140vw);height:880px;border-radius:50%;background:radial-gradient(closest-side,rgba(246,239,224,.96),rgba(250,248,244,.6) 55%,rgba(255,255,255,0) 100%);pointer-events:none}
+  .hero .inner{position:relative}
+  .hero .sig{display:inline-flex;align-items:center;justify-content:center}
+  .hero .sig svg{width:78px;height:78px;display:block;filter:drop-shadow(0 16px 24px rgba(15,27,45,.28))}
+  .hero h1{margin:14px auto 0;font-size:clamp(30px,8.2vw,56px);line-height:1.15;letter-spacing:-.045em;font-weight:800;color:var(--ink)}
+  .hero h1 .hl{color:var(--gold-deep)}
+  .hero p.lead{margin:11px auto 0;max-width:660px;font-size:clamp(14.5px,3.9vw,17px);color:var(--sub);line-height:1.55;font-weight:600;letter-spacing:-.02em}
+  .hero .cta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 26px;border-radius:16px;font-weight:800;font-size:15.5px;letter-spacing:-.01em;transition:transform .12s ease,box-shadow .12s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn-gold{background:linear-gradient(135deg,#D9B65F,var(--gold));color:var(--navy);box-shadow:0 18px 38px -18px rgba(201,162,77,.75)}
+  .btn-line{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .btn-ink{background:var(--navy);color:var(--cream)}
+  .hero .cta .btn{padding:16px 30px;border-radius:18px;font-size:16px}
+  .hero .note{margin:14px auto 0;font-size:12.5px;color:var(--muted);font-weight:600}
+  @media (min-width:821px){
+    .hero{padding:46px 0 30px}
+    .hero .sig svg{width:92px;height:92px}
+    .hero h1{margin-top:16px;font-size:clamp(40px,4.2vw,56px)}
+    .hero p.lead{margin-top:13px;font-size:18px}
+    .hero .cta{margin-top:22px}
+  }
+
+  section{padding:84px 0}
+  .sec-head{text-align:center;max-width:720px;margin:0 auto}
+  .sec-head .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:999px;background:var(--gold-pale);color:#7A5E1E;font-weight:800;font-size:12.5px}
+  h2{margin:16px 0 12px;font-size:clamp(25px,3.6vw,38px);line-height:1.26;letter-spacing:-.04em;font-weight:800}
+  .desc{color:var(--sub);font-size:15.5px;line-height:1.72;margin:0 auto;max-width:660px}
+
+  /* ai section */
+  #ai{background:var(--cream)}
+  .ai-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+  @media (max-width:820px){.ai-steps{grid-template-columns:1fr}}
+  .ai-step{background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 18px 44px -36px rgba(15,27,45,.5)}
+  .ai-step .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--gold);font-size:12.5px;font-weight:800;margin-bottom:10px}
+  .ai-step h3{margin:0 0 6px;font-size:16.5px;letter-spacing:-.03em;font-weight:800}
+  .ai-step p{margin:0;color:var(--sub);font-size:13.5px;line-height:1.62}
+  .ai-flow{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px 24px}
+  .ai-flow b{display:block;font-size:13px;color:var(--gold-deep);letter-spacing:-.01em;margin-bottom:8px}
+  .flow-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13.5px;font-weight:700;color:var(--navy)}
+  .flow-chips span{display:inline-flex;align-items:center;padding:8px 13px;border-radius:999px;background:var(--gold-pale);border:1px solid var(--gold-soft)}
+  .flow-chips i{color:var(--gold);font-style:normal;font-weight:800}
+  .disclaimer{margin-top:22px;background:var(--gold-pale);border:1px solid var(--gold-soft);border-radius:20px;padding:18px 20px;font-size:13.5px;color:#5B5236;line-height:1.7}
+  .disclaimer b{color:#7A5E1E}
+
+  /* features */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:38px}
+  @media (max-width:880px){.cards{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.cards{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px}
+  .card .ico{width:46px;height:46px;border-radius:15px;background:var(--gold-pale);display:grid;place-items:center;font-size:21px;margin-bottom:14px}
+  .card h3{margin:0 0 6px;font-size:16.5px;letter-spacing:-.03em;font-weight:800}
+  .card p{margin:0;color:var(--sub);font-size:13.5px;line-height:1.62}
+
+  /* screenshots */
+  #shots{background:var(--cream)}
+  .shots{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:38px}
+  @media (max-width:980px){.shots{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:700px){.shots{grid-template-columns:repeat(2,1fr)}}
+  .shot-item{display:flex;flex-direction:column;gap:10px}
+  .shot-item .frame{border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);aspect-ratio:3/4;display:block}
+  .shot-item .frame img{width:100%;height:100%;object-fit:cover;object-position:top center}
+  .shot-item b{font-size:13.5px;letter-spacing:-.02em}
+  .shot-item span{font-size:12px;color:var(--muted);line-height:1.5}
+
+  /* download */
+  .dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
+  @media (max-width:760px){.dl-grid{grid-template-columns:1fr}}
+  .dl-card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px}
+  .dl-card h3{margin:0;font-size:18px;letter-spacing:-.03em}
+  .dl-card .meta{color:var(--muted);font-size:12.5px}
+  .dl-card .btn{margin-top:8px}
+  .hash{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;color:var(--muted);word-break:break-all;background:var(--cream);border:1px dashed var(--line);border-radius:12px;padding:9px 11px}
+
+  /* notice */
+  .notice-box{margin-top:30px;background:var(--navy);color:#D6DEEB;border-radius:28px;padding:32px clamp(20px,4vw,40px)}
+  .notice-box h3{margin:0 0 12px;color:var(--gold);font-size:16px;letter-spacing:-.02em}
+  .notice-box ul{margin:0;padding-left:18px;display:grid;gap:8px;font-size:13.5px;line-height:1.7}
+  .notice-box li::marker{color:var(--gold)}
+
+  footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--muted);font-size:12.5px;line-height:1.75}
+  footer .foot{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+  footer a{color:var(--navy);font-weight:700}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="mark">법</span>모두의 법비서</a>
+    <nav class="navlinks">
+      <a href="#ai">무료 법률 정보 AI</a>
+      <a href="#features">기능</a>
+      <a href="#shots">미리보기</a>
+      <a href="#download">다운로드</a>
+    </nav>
+    <a class="cta" href="#download">앱 다운로드</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO: 시그니처 로고 + 두 줄 제목 + 한 줄 설명 + 다운로드 버튼 -->
+  <section class="hero">
+    <div class="glow"></div>
+    <div class="wrap inner">
+      <div class="sig">
+        <svg viewBox="0 0 96 96" role="img" aria-label="모두의 법비서 시그니처 로고">
+          <defs>
+            <linearGradient id="sigBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#24395C"/>
+              <stop offset=".55" stop-color="#13233C"/>
+              <stop offset="1" stop-color="#0B1524"/>
+            </linearGradient>
+            <radialGradient id="sigSheen" cx=".28" cy=".08" r=".95">
+              <stop offset="0" stop-color="#fff" stop-opacity=".22"/>
+              <stop offset=".55" stop-color="#fff" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="sigGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#E7CE8A"/>
+              <stop offset=".5" stop-color="#C9A24D"/>
+              <stop offset="1" stop-color="#A8842F"/>
+            </linearGradient>
+          </defs>
+          <rect x="3" y="3" width="90" height="90" rx="27" fill="url(#sigBg)"/>
+          <rect x="3" y="3" width="90" height="90" rx="27" fill="url(#sigSheen)"/>
+          <rect x="47" y="22" width="2.4" height="46" rx="1.2" fill="url(#sigGold)"/>
+          <rect x="38" y="68" width="20" height="3" rx="1.5" fill="url(#sigGold)"/>
+          <rect x="24" y="30" width="48" height="2.8" rx="1.4" fill="url(#sigGold)"/>
+          <circle cx="48" cy="23" r="3.2" fill="url(#sigGold)"/>
+          <path d="M29 33v11M67 33v11" stroke="url(#sigGold)" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M19 44h20l-3.2 8.2c-2 3.2-11.6 3.2-13.6 0z" fill="url(#sigGold)"/>
+          <path d="M57 44h20l-3.2 8.2c-2 3.2-11.6 3.2-13.6 0z" fill="url(#sigGold)"/>
+          <path d="M27 59h42" stroke="#FAF8F4" stroke-opacity=".18" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h1>법률 서류,<br><span class="hl">3분이면 충분합니다.</span></h1>
+      <p class="lead">소장·고소장·내용증명 표준 서식 참고 초안부터 무료 법률 정보 AI 정리까지, 혼자서도 한곳에.</p>
+      <div class="cta">
+        <a class="btn btn-gold" href="#download">Android 앱 다운로드 →</a>
+        <a class="btn btn-line" href="#ai">무료 법률 정보 AI 보기</a>
+      </div>
+      <p class="note">100% 무료 · 로그인 없음 · 광고 없음 · 서버 저장 0 · v1.0.4</p>
+    </div>
+  </section>
+
+  <!-- 무료 법률 정보 AI 정리 -->
+  <section id="ai">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">무료 법률 정보 AI 정리 (참고용)</span>
+        <h2>궁금한 법적 상황을<br>한 줄로 물어보세요</h2>
+        <p class="desc">홈 첫 화면의 질문창에 상황을 적거나 추천 칩(보증금 미반환 · 중고거래 사기 · 임금체불)을 누르면, 핵심 결론 → 단계별 행동 체크리스트 → 필수 준비·첨부 서류 → 관련 양식 바로가기 → 공식 기관 안내 순서로 정리해 드립니다.</p>
+      </div>
+
+      <div class="ai-steps">
+        <div class="ai-step">
+          <div class="n">1</div>
+          <h3>한 줄 질문 · 추천 칩 3개</h3>
+          <p>키 없이도 기기에 내장된 법률 정보(FAQ)로 바로 답합니다. 오프라인 키워드 검색이라 즉시·무료입니다.</p>
+        </div>
+        <div class="ai-step">
+          <div class="n">2</div>
+          <h3>내 무료 Gemini·Groq 키로 더 자세히</h3>
+          <p>설정에서 본인이 무료로 발급받은 키를 넣으면 AI가 일반 정보를 더 자세히 정리합니다. 키는 기기에만 저장되고, 질문할 때만 선택한 서비스로 전송됩니다. 한도 초과·연결 실패 시 오프라인 정리로 답합니다.</p>
+        </div>
+        <div class="ai-step">
+          <div class="n">3</div>
+          <h3>초심플 답변 화면</h3>
+          <p>핵심 결론 · 단계별 행동 체크리스트 · 필수 첨부서류 체크리스트 · 관련 양식/앱 기능 바로가기 · 공식 양식·기관 링크(전자소송 ecfs.scourt.go.kr / 대한법률구조공단 klac.or.kr) · 공식 기관 안내.</p>
+        </div>
+      </div>
+
+      <div class="ai-flow">
+        <b>답변 화면에 담기는 순서</b>
+        <div class="flow-chips">
+          <span>핵심 결론</span><i>→</i>
+          <span>단계별 행동 체크리스트</span><i>→</i>
+          <span>필수 준비·첨부 서류 체크리스트</span><i>→</i>
+          <span>관련 양식 · 앱 기능 바로가기</span><i>→</i>
+          <span>공식 양식 · 기관 링크</span><i>→</i>
+          <span>공식 기관 안내</span><i>→</i>
+          <span>변호사법 제109조 면책 고지</span>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        <b>꼭 확인해 주세요 (변호사법 제109조)</b><br>
+        ※ AI 참고용 일반 정보 정리이며 법적 효력이 있는 법률 자문·소송 대리가 아닙니다. 실제 사건은 변호사·대한법률구조공단(☎132)에 문의하세요.<br>
+        앱은 법률 상담, 소송 대리, 법률사무 대행을 하지 않습니다. AI·앱이 만드는 문서는 본인이 직접 작성·제출하는 <b>표준 양식 참고 초안</b>이며, 제출 전 관할 기관의 공식 양식과 첨부서류를 확인하세요.
+      </div>
+    </div>
+  </section>
+
+  <!-- 기능 -->
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">한 앱에서</span>
+        <h2>표준 서식 참고 초안부터<br>판례·시효·증거 정리까지</h2>
+        <p class="desc">Kotlin과 Jetpack Compose로 만든 설치형 Android 앱입니다. HTML/WebView 없이 기기 안에서 동작하며, 입력한 내용과 만든 문서는 기기 안에만 저장됩니다.</p>
+      </div>
+      <div class="cards">
+        <div class="card"><div class="ico">📄</div><h3>서류 · 민사·형사·증명</h3><p>대여금·임대차보증금·손해배상·지급명령 소장, 사기·모욕·명예훼손·폭행·횡령 고소장, 내용증명·차용증·합의서·사실확인서를 PDF·한글(.hwpx) 초안으로. 지연이자·인지대·송달료 자동 계산.</p></div>
+        <div class="card"><div class="ico">🧭</div><h3>나홀로 소송 · 필수 서류</h3><p>임차권등기명령 신청서, 임금체불 진정서, 지급명령 이의신청서, 소장 답변서, 가압류 신청 개요 등 기존에 없던 서류를 본인 작성·제출용 가벼운 참고 초안으로. 필수 첨부서류 체크리스트와 공식 양식 링크 포함.</p></div>
+        <div class="card"><div class="ico">⚖️</div><h3>실제 판례 · 시효 D-day</h3><p>국가법령정보센터 공개 판례 실시간 검색과 오프라인 대표 판례 54건(원문 링크). AI가 만든 가짜 판례는 없습니다. 대여금 10년·임금 3년·고소 6개월 등 시효 만료일 계산과 알림.</p></div>
+        <div class="card"><div class="ico">🗂️</div><h3>증거 편철 · 녹취 정리</h3><p>사진·캡처에 갑 제N호증 번호를 시간순으로 붙이고 기기 안 한글 OCR로 이름·전화·계좌를 모자이크. 녹취 파일은 무음 구간 기준으로 나눠 속기록 초안으로.</p></div>
+        <div class="card"><div class="ico">🏠</div><h3>개인회생 · 개인파산</h3><p>진술서 초안과 필수 서류 체크리스트 17종, 월 가용소득·납부 예정액 자동 계산. 법원·대한법률구조공단(132) 상담 안내.</p></div>
+        <div class="card"><div class="ico">🔒</div><h3>개인정보 안심</h3><p>로그인·회원가입·서버·광고·분석 도구 없음. 설정의 [저장 데이터 모두 지우기]로 기기 내 문서·초안·키를 즉시 삭제. 평문 HTTP 차단·앱 백업 차단.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 미리보기 -->
+  <section id="shots">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">실제 화면 미리보기</span>
+        <h2>v1.0.4 실제 화면</h2>
+        <p class="desc">아래 화면은 v1.0.4 앱을 실제로 렌더링한 이미지입니다.</p>
+      </div>
+      <div class="shots">
+        <div class="shot-item"><a class="frame" href="assets/shot_01_home.jpg"><img src="assets/shot_01_home.jpg" alt="홈 첫 화면: 무료 법률 정보 AI 질문창과 추천 칩 3개" loading="lazy"></a><b>홈 — 무료 법률 정보 AI 질문창</b><span>한 줄 질문 + 추천 칩 3개</span></div>
+        <div class="shot-item"><a class="frame" href="assets/shot_02_ai.jpg"><img src="assets/shot_02_ai.jpg" alt="무료 법률 정보 AI 답변 화면: 핵심 결론과 단계별 행동 체크리스트" loading="lazy"></a><b>AI 답변 — 핵심 결론 · 체크리스트</b><span>답변 카드 하단 상시 면책</span></div>
+        <div class="shot-item"><a class="frame" href="assets/shot_03_solo.jpg"><img src="assets/shot_03_solo.jpg" alt="나홀로 소송 서류 참고 초안 화면" loading="lazy"></a><b>도구 — 나홀로 서류 참고 초안</b><span>임차권등기명령·임금체불 진정서 등</span></div>
+        <div class="shot-item"><a class="frame" href="assets/shot_04_onboarding.jpg"><img src="assets/shot_04_onboarding.jpg" alt="온보딩: 법률 자문 아님·공식 앱 아님 고지" loading="lazy"></a><b>온보딩 — 꼭 확인해 주세요</b><span>법률 자문 아님 · 공식 앱 아님</span></div>
+        <div class="shot-item"><a class="frame" href="assets/shot_05_civil.jpg"><img src="assets/shot_05_civil.jpg" alt="민사 소장 작성 화면" loading="lazy"></a><b>서류 — 민사 소장 작성</b><span>지연이자·인지대 자동 계산</span></div>
+        <div class="shot-item"><a class="frame" href="assets/shot_06_result.jpg"><img src="assets/shot_06_result.jpg" alt="문서 완성 결과 카드" loading="lazy"></a><b>문서 완성 — PDF·한글 초안</b><span>폰 Download 폴더에 저장</span></div>
+        <div class="shot-item"><a class="frame" href="assets/shot_07_precedent.jpg"><img src="assets/shot_07_precedent.jpg" alt="실제 공개 판례 검색" loading="lazy"></a><b>판례 — 실제 공개 판례 검색</b><span>가짜 판례 없음</span></div>
+        <div class="shot-item"><a class="frame" href="assets/shot_08_rehab.jpg"><img src="assets/shot_08_rehab.jpg" alt="개인회생·파산 진술서와 체크리스트" loading="lazy"></a><b>회생·파산 — 진술서 + 체크리스트 17종</b><span>월 가용소득 자동 계산</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 다운로드 -->
+  <section id="download">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Android · 100% 무료</span>
+        <h2>지금 내려받으세요</h2>
+        <p class="desc">로그인·결제 없이 모든 기능을 무료로 쓸 수 있습니다. Android 8.0(API 26) 이상에서 설치됩니다.</p>
+      </div>
+      <div class="dl-grid">
+        <div class="dl-card">
+          <span class="pill pill-gold">v1.0.4 · 릴리스 APK</span>
+          <h3>모두의 법비서 Android 앱</h3>
+          <div class="meta">45.4MB · com.jangseongguk.modulegal · R8 난독화·v2 서명 · versionCode 5</div>
+          <a class="btn btn-ink" href="apk/ModuLegalSecretary-v1.0.4-release.apk" download>APK 다운로드 (45.4MB)</a>
+          <div class="hash">SHA-256 · acd85a5cf6acada601e84a3fb6d392072bdd91fcef09b1a6cb21713aced51ce0</div>
+          <div class="meta">설치 시 브라우저가 "알 수 없는 앱 설치 허용"을 물으면 허용 후 설치하세요. 기존 v1.0.3이 설치되어 있으면 업데이트로 그대로 덮어 쓸 수 있습니다(같은 서명 인증서).</div>
+        </div>
+        <div class="dl-card">
+          <span class="pill pill-soft">스토어 출시 준비 중</span>
+          <h3>원스토어 · 갤럭시 스토어</h3>
+          <div class="meta">v1.0.4 바이너리와 등록 문구를 준비 중입니다. 검증 완료 후 스토어에서 「모두의 법비서」로 검색해 설치할 수 있습니다.</div>
+          <a class="btn btn-line" href="privacy.html">개인정보처리방침 보기</a>
+          <a class="btn btn-line" href="terms.html">이용약관 보기</a>
+          <div class="meta">문의: <a href="mailto:jskjsk1018@naver.com" style="color:#0F1B2D;font-weight:700">jskjsk1018@naver.com</a></div>
+        </div>
+      </div>
+
+      <div class="notice-box">
+        <h3>변호사법 제109조 · 꼭 확인해 주세요</h3>
+        <ul>
+          <li>「모두의 법비서」는 <b>법무법인·변호사·정부기관(법원·법무부 등)과 관련 없는 개인 개발자의 독립 앱</b>이며, 어떤 공식 기관의 앱도 아닙니다.</li>
+          <li>이 앱은 <b>법률 상담, 소송 대리, 법률사무 대행을 하지 않습니다.</b> 표준 서식에 입력한 내용을 채운 <b>참고용 초안</b>과 계산·정보 정리를 제공하는 도구입니다.</li>
+          <li><b>무료 법률 정보 AI 정리</b>는 AI 참고용 일반 정보 정리이며 법적 효력이 있는 법률 자문·소송 대리가 아닙니다. 실제 사건은 변호사·대한법률구조공단(☎132)에 문의하세요.</li>
+          <li>만든 문서는 본인이 직접 작성·제출하는 표준 양식 참고 초안입니다. 제출 전 관할 기관의 공식 양식과 첨부서류를 확인하세요.</li>
+          <li>판례는 국가법령정보센터(law.go.kr)가 공개한 원문만 안내하며, AI가 만든 판례는 사용하지 않습니다.</li>
+          <li>계정·서버·광고·결제가 없습니다. 판례 실시간 검색 시 검색어만 law.go.kr로, 설정에서 본인 무료 Gemini·Groq 키를 넣고 AI 정리를 요청할 때만 질문과 키가 선택한 서비스로 전송됩니다.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© 2026 장성국 (Seongguk Jang) · 모두의 법비서 v1.0.4 · 무단 복제·재배포 금지</div>
+    <div><a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a> · <a href="mailto:jskjsk1018@naver.com">문의</a></div>
+  </div>
+</footer>
+</body>
+</html>
