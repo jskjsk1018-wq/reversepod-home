@@ -875,7 +875,8 @@
      ================================================================ */
   var FB_PROJECT = "all-welfare-board";
   var FB_KEY = "AIzaSyB1yIB2Sh3TlKUnGBVejCqi1xloAuGcdrk";
-  var FB_BASE = "https://firestore.googleapis.com/v1/projects/" + FB_PROJECT + "/databases/(default)/documents/posts";
+  var FB_DOCS = "https://firestore.googleapis.com/v1/projects/" + FB_PROJECT + "/databases/(default)/documents";
+  var FB_BASE = FB_DOCS + "/posts";
   var POLL_MS = 12000;
   var COOLDOWN_MS = 30000;
   var CD_KEY = "allwelfare_board_last_post_v1";
@@ -1102,7 +1103,7 @@
   function fetchPosts(first){
     var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 9000) : null;
-    return fetch(FB_BASE + ":runQuery?key=" + FB_KEY, {
+    return fetch(FB_DOCS + ":runQuery?key=" + FB_KEY, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ structuredQuery: {
