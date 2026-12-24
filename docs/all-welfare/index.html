@@ -4,12 +4,13 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>세상의 모든 복지 — 정부·지자체·민간·사단법인 지원금 한곳에 | 대한민국 유일 원스톱 복지 플랫폼</title>
-<meta name="description" content="복지로·보조금24는 정부만, 드림스폰은 장학금만, 사단법인은 각자 흩어짐. 「세상의 모든 복지」는 정부+지자체+민간 장학금·사단법인 긴급지원 128건+내 복지 지갑(바우처·급식카드 9종)+숨은 환급금 체커+복아힘 FAQ(탈락 대응)+사용처 상호 검색+중복 체커+AI 사유서+원터치 메일·팩스 발송(서버 저장 0)까지 한곳에 모은 대한민국 유일 원스톱 복지 플랫폼입니다. Android 앱 무료 다운로드." />
+<meta name="description" content="복지로·보조금24는 정부만, 드림스폰은 장학금만, 사단법인은 각자 흩어짐. 「세상의 모든 복지」는 정부+지자체+민간 장학금·사단법인 긴급지원 183건+내 복지 지갑(바우처·급식카드 9종)+숨은 환급금 체커+복아힘 FAQ(탈락 대응)+사용처 상호 검색+중복 체커+복지 AI 질문(0원)+AI 사유서+원터치 메일·팩스 발송(서버 저장 0)까지 한곳에 모은 대한민국 유일 원스톱 복지 플랫폼입니다. Android 앱 무료 다운로드." />
 <meta name="theme-color" content="#FF8A2B" />
 <meta property="og:title" content="세상의 모든 복지 — 대한민국 유일 원스톱 복지 플랫폼" />
-<meta property="og:description" content="정부 + 지자체 + 민간 장학금·사단법인 긴급지원 128건 + 내 복지 지갑(바우처·급식카드 9종) + 숨은 환급금 체커 + 복아힘 FAQ + 사용처 상호 검색 + 중복 체커 + AI 사유서 + 2027 일정 알림 + 신청서 자동 PDF + 원터치 메일·팩스 발송(서버 저장 0). 지원금 128건 · 100% 무료." />
+<meta property="og:description" content="정부 + 지자체 + 민간 장학금·사단법인 긴급지원 183건 + 내 복지 지갑(바우처·급식카드 9종) + 숨은 환급금 체커 + 복아힘 FAQ + 사용처 상호 검색 + 중복 체커 + 복지 AI 질문(0원) + AI 사유서 + 2027 일정 알림 + 신청서 자동 PDF + 원터치 메일·팩스 발송(서버 저장 0). 지원금 183건 · 100% 무료." />
 <meta property="og:image" content="assets/hero_main.jpg" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FF8A2B'/%3E%3Cpath d='M32 50c-1.2-1-13-9.2-13-18 0-4.9 3.7-8.4 8.1-8.4 2.3 0 4.1 1.2 4.9 2.5.8-1.3 2.6-2.5 4.9-2.5 4.4 0 8.1 3.5 8.1 8.4 0 8.8-11.8 17-13 18z' fill='%23fff'/%3E%3C/svg%3E" />
+<link rel="icon" type="image/png" href="assets/app_icon_192.png" />
+<link rel="apple-touch-icon" href="assets/app_icon_192.png" />
 <style>
   :root{
     --honey:#FF8A2B; --tangerine:#FF9F1C; --honey-deep:#E2701A; --honey-dark:#B5560E;
@@ -34,7 +35,8 @@
   header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid rgba(243,234,219,.7)}
   .nav{display:flex;align-items:center;gap:12px;height:64px}
   .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.03em}
-  .brand .mark{width:32px;height:32px;border-radius:11px;background:linear-gradient(135deg,var(--tangerine),var(--honey));display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800}
+  .brand .mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--tangerine),var(--honey));display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800}
+  .brand img.mark{display:block;object-fit:cover;background:none}
   .navlinks{display:flex;gap:2px;margin-left:20px}
   .navlinks a{padding:8px 12px;border-radius:10px;font-size:13.5px;font-weight:600;color:var(--sub)}
   .navlinks a:hover{background:var(--honey-soft);color:var(--honey-dark)}
@@ -48,6 +50,7 @@
   .hero .inner{position:relative}
   .hero .sig{display:inline-flex;align-items:center;justify-content:center}
   .hero .sig svg{width:74px;height:74px;display:block;filter:drop-shadow(0 14px 22px rgba(226,112,26,.3))}
+  .hero .sig img{width:74px;height:74px;display:block;border-radius:20px;filter:drop-shadow(0 14px 22px rgba(226,112,26,.3))}
   .hero h1{margin:14px auto 0;font-size:clamp(30px,8.2vw,56px);line-height:1.15;letter-spacing:-.045em;font-weight:800;color:var(--ink)}
   .hero h1 .hl{color:var(--honey-deep)}
   .hero p.lead{margin:11px auto 0;max-width:640px;font-size:clamp(14.5px,3.9vw,17px);color:var(--sub);line-height:1.55;font-weight:600;letter-spacing:-.02em}
@@ -64,6 +67,7 @@
   @media (min-width:821px){
     .hero{padding:40px 0 28px}
     .hero .sig svg{width:88px;height:88px}
+    .hero .sig img{width:88px;height:88px;border-radius:24px}
     .hero h1{margin-top:16px;font-size:clamp(40px,4.2vw,56px)}
     .hero p.lead{margin-top:13px;font-size:18px}
     .hero .cta{margin-top:22px}
@@ -132,6 +136,19 @@
   .shot-item span{font-size:12px;color:var(--muted);line-height:1.5}
 
   /* download */
+  .store-cta{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:26px;text-align:center}
+  .btn-store{padding:16px 26px 16px 18px;border-radius:22px;gap:14px;box-shadow:0 22px 46px -20px rgba(255,138,43,.8)}
+  .btn-store .store-logo{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#fff;color:var(--honey-deep);font-size:13px;font-weight:900;letter-spacing:-.03em}
+  .btn-store .store-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.25;text-align:left}
+  .btn-store .store-txt small{font-size:11.5px;font-weight:700;opacity:.92}
+  .btn-store .store-txt strong{font-size:17px;font-weight:800;letter-spacing:-.02em}
+  .store-note{margin:0;font-size:12.5px;color:var(--muted);line-height:1.6}
+  .apk-alt{margin-top:26px;border:1px solid var(--line);border-radius:22px;background:var(--soft);padding:0 18px}
+  .apk-alt summary{cursor:pointer;padding:16px 4px;font-size:13.5px;font-weight:700;color:var(--sub);list-style:none}
+  .apk-alt summary::-webkit-details-marker{display:none}
+  .apk-alt summary::after{content:"▾";float:right;color:var(--muted)}
+  .apk-alt[open] summary::after{content:"▴"}
+  .apk-alt .dl-grid{margin-top:0;padding-bottom:18px}
   .dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
   @media (max-width:760px){.dl-grid{grid-template-columns:1fr}}
   .dl-card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px}
@@ -228,7 +245,7 @@
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top"><span class="mark">복</span>세상의 모든 복지</a>
+    <a class="brand" href="#top"><img class="mark" src="assets/app_icon_192.png" alt="" width="32" height="32" />세상의 모든 복지</a>
     <nav class="navlinks">
       <a href="#why">왜 유일한가</a>
       <a href="#features">기능</a>
@@ -244,32 +261,11 @@
   <section class="hero">
     <div class="glow"></div>
     <div class="wrap inner">
-      <div class="sig">
-        <svg viewBox="0 0 96 96" role="img" aria-label="세상의 모든 복지 시그니처 로고">
-          <defs>
-            <linearGradient id="sigBg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#FFB13B"/>
-              <stop offset=".55" stop-color="#FF8A2B"/>
-              <stop offset="1" stop-color="#EF6C10"/>
-            </linearGradient>
-            <radialGradient id="sigSheen" cx=".28" cy=".1" r=".95">
-              <stop offset="0" stop-color="#fff" stop-opacity=".4"/>
-              <stop offset=".55" stop-color="#fff" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <rect x="3" y="3" width="90" height="90" rx="27" fill="url(#sigBg)"/>
-          <rect x="3" y="3" width="90" height="90" rx="27" fill="url(#sigSheen)"/>
-          <path d="M48 26V17" stroke="#fff" stroke-width="2.8" stroke-linecap="round" fill="none"/>
-          <path d="M48 19.5c-1.6-4.4-5-6.6-8.6-6.4.3 4 3.4 6.8 8.6 6.4z" fill="#fff"/>
-          <path d="M48 19.5c1.6-4.4 5-6.6 8.6-6.4-.3 4-3.4 6.8-8.6 6.4z" fill="#fff"/>
-          <path d="M23 47L48 26l25 21" stroke="#fff" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-          <path d="M48 74c-1.9-1.5-16-10.9-16-21.5 0-5.6 4.2-9.8 9.1-9.8 2.8 0 5.3 1.4 6.9 3.6 1.6-2.2 4.1-3.6 6.9-3.6 4.9 0 9.1 4.2 9.1 9.8C64 63.1 49.9 72.5 48 74z" fill="#fff"/>
-        </svg>
-      </div>
+      <div class="sig"><img src="assets/app_icon_256.png" width="88" height="88" alt="세상의 모든 복지 앱 아이콘" /></div>
       <h1>몰라서 못 받는 돈,<br><span class="hl">3초 만에 한곳에.</span></h1>
-      <p class="lead">정부·지자체·민간 128건을 무료로 찾아요.</p>
+      <p class="lead">정부·지자체·민간 183건을 무료로 찾아요.</p>
       <div class="cta">
-        <a class="btn btn-honey" href="#download">Android 앱 다운로드 →</a>
+        <a class="btn btn-honey" href="https://m.onestore.co.kr/v2/ko-kr/app/0001015736" target="_blank" rel="noopener noreferrer">원스토어에서 다운로드 →</a>
       </div>
       <div class="shot"><img src="assets/hero_main.jpg" alt="따뜻한 아침 햇살 아래 골목을 걸어가는 가족의 뒷모습 일러스트" /></div>
     </div>
@@ -354,7 +350,7 @@
   <section style="padding-top:0">
     <div class="wrap">
       <div class="numbers">
-        <div class="num"><b>128건</b><span>정부 68 · 지자체 27<br>민간·사단법인 33</span></div>
+        <div class="num"><b>183건</b><span>정부 86 · 지자체 54<br>민간·사단법인 43</span></div>
         <div class="num"><b>13가지</b><span>지갑·숨은 환급금 체커·복아힘 FAQ<br>사용처 검색·체커·AI 사유서·PDF·일정 알림·메일·팩스 발송</span></div>
         <div class="num"><b>3초</b><span>나이·지역·가구·소득만<br>고르면 맞춤 매칭</span></div>
         <div class="num"><b>0원</b><span>이용료·구독료 없음<br>광고 없음</span></div>
@@ -369,7 +365,7 @@
       <div class="quote">
         <span class="eyebrow">「세상의 모든 복지」의 목표</span>
         <blockquote>“정부 복지부터 민간 장학금·사단법인 긴급지원까지,<br>몰라서 못 받는 돈이 없도록 한곳에서 찾아드립니다.”</blockquote>
-        <p>출처와 확인일(2026-12-19~20)을 함께 보여 드리고, 신청 전에 꼭 봐야 할 중복 수급 주의와 필요 서류, 탈락 후 이의신청·사유서 초안까지 무료로 돕습니다.</p>
+        <p>출처와 확인일(2026-12-23)을 함께 보여 드리고, 신청 전에 꼭 봐야 할 중복 수급 주의와 필요 서류, 탈락 후 이의신청·사유서 초안까지 무료로 돕습니다.</p>
       </div>
     </div>
   </section>
@@ -389,8 +385,8 @@
         </div>
         <div class="card">
           <div class="ico">🏠</div>
-          <h3>128건 한곳에</h3>
-          <p>정부 68 · 지자체 27 · 민간·사단법인 33(홍길동은행·드림스폰·장발장은행·사회연대은행·열매나눔재단·롯데장학재단·한국백혈병어린이재단 등). 양육비 선지급제·기저귀·조제분유·영양플러스·본인부담상한제 환급금·2027 고용보험 미적용자 육아수당까지. 모든 카드에 공식 출처와 확인일을 표기했습니다.</p>
+          <h3>183건 한곳에</h3>
+          <p>정부 86 · 지자체 54 · 민간·사단법인 43(홍길동은행·드림스폰·장발장은행·사회연대은행·열매나눔재단·롯데장학재단·한국백혈병어린이재단 등). 양육비 선지급제·기저귀·조제분유·영양플러스·본인부담상한제 환급금·2027 고용보험 미적용자 육아수당까지. 모든 카드에 공식 출처와 확인일을 표기했습니다.</p>
         </div>
         <div class="card">
           <div class="ico">👛</div>
@@ -426,6 +422,11 @@
           <div class="ico">✍️</div>
           <h3>AI 사유서 초안</h3>
           <p>장학금·긴급지원에 필요한 사유서·자기소개서를 10초면 초안으로. 키가 없어도 무료 템플릿.</p>
+        </div>
+        <div class="card">
+          <div class="ico">🤖</div>
+          <h3>복지 AI 질문 (0원)</h3>
+          <p>홈 첫 화면에서 “어떤 지원금이 궁금하세요?”에 바로 물어보세요. 앱 DB 183건+FAQ로 먼저 찾고, 무료 Gemini·Groq 키를 넣으면 AI가 근거와 함께 답해 줘요. 키가 없어도 앱 DB 답변은 무료.</p>
         </div>
         <div class="card">
           <div class="ico">🔎</div>
@@ -582,32 +583,42 @@
   <section id="download" class="anchor">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow">앱 다운로드</span>
-        <h2>Android APK 바로 받기</h2>
-        <p class="desc">「세상의 모든 복지」 v1.0.6 · Android 8.0(API 26) 이상 · 100% 무료 · 광고 없음</p>
+        <span class="eyebrow">원스토어 공식 출시</span>
+        <h2>원스토어에서 바로 설치하세요</h2>
+        <p class="desc">「세상의 모든 복지」 v1.0.7 · Android 8.0(API 26) 이상 · 100% 무료 · 광고 없음</p>
       </div>
-      <div class="dl-grid">
-        <div class="dl-card">
-          <span class="pill pill-soft" style="align-self:flex-start">추천 · 일반 사용자용</span>
-          <h3>AllWelfare-v1.0.6-release.apk</h3>
-          <div class="meta">1.67 MB · 버전 1.0.6 (versionCode 7) · 2026-12-23 빌드 · R8 난독화 적용</div>
-          <a class="btn btn-honey" href="apk/AllWelfare-v1.0.6-release.apk" download>⬇ release APK 다운로드</a>
-          <div class="hash">SHA-256 f71fcd80a9fdbddc8ff48cdf750c278a343591de16665f31a79aa753d8ca9c8f</div>
-        </div>
-        <div class="dl-card">
-          <span class="pill pill-honey" style="align-self:flex-start">개발 · 테스트용</span>
-          <h3>AllWelfare-v1.0.6-debug.apk</h3>
-          <div class="meta">8.82 MB · 버전 1.0.6 (versionCode 7) · 2026-12-23 빌드</div>
-          <a class="btn btn-line" href="apk/AllWelfare-v1.0.6-debug.apk" download>⬇ debug APK 다운로드</a>
-          <div class="hash">SHA-256 b83f0fe76822dc560d6d121ae0660b66cb17df89472cac93186cfc7009cd6a7f</div>
-        </div>
+      <div class="store-cta">
+        <a class="btn btn-honey btn-store" href="https://m.onestore.co.kr/v2/ko-kr/app/0001015736" target="_blank" rel="noopener noreferrer" aria-label="원스토어에서 세상의 모든 복지 다운로드 (새 창으로 열기)">
+          <span class="store-logo" aria-hidden="true">ONE</span>
+          <span class="store-txt"><small>원스토어 공식 출시</small><strong>세상의 모든 복지 다운로드</strong></span>
+        </a>
+        <p class="store-note">버튼을 누르면 원스토어 공식 앱 페이지로 이동합니다. 원스토어 앱에서 <b>세상의 모든 복지</b>로 검색해도 찾을 수 있어요.</p>
       </div>
       <div class="steps">
-        <div class="step"><b><span class="n">1</span>APK 내려받기</b><span>위 버튼을 눌러 APK 파일을 받습니다.</span></div>
-        <div class="step"><b><span class="n">2</span>설치 허용</b><span>파일을 열면 안내가 뜹니다. 출처의 설치 허용을 한 번 켜 주세요.</span></div>
-        <div class="step"><b><span class="n">3</span>바로 사용</b><span>로그인 없이 지원금 128건을 바로 볼 수 있어요.</span></div>
+        <div class="step"><b><span class="n">1</span>원스토어에서 다운로드</b><span>공식 원스토어 페이지에서 설치 버튼을 누릅니다.</span></div>
+        <div class="step"><b><span class="n">2</span>설치</b><span>원스토어 앱이 없으면 설치 안내에 따라 원스토어를 먼저 설치합니다.</span></div>
+        <div class="step"><b><span class="n">3</span>바로 사용</b><span>로그인 없이 지원금 183건을 바로 볼 수 있어요.</span></div>
       </div>
-      <p class="desc" style="margin-top:20px;font-size:12.5px;color:var(--muted)">※ 정부·공공기관 공식 앱이 아닌 민간·공익 정보 큐레이션 앱입니다. 스토어 출시 준비용 APK 파일입니다.</p>
+      <details class="apk-alt">
+        <summary>APK 직접 다운로드 (개발 · 테스트용)</summary>
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="pill pill-soft" style="align-self:flex-start">백업 · 직접 설치용</span>
+            <h3>AllWelfare-v1.0.7-release.apk</h3>
+            <div class="meta">2.03 MB · 버전 1.0.7 (versionCode 8) · 2026-12-24 빌드 · R8 난독화 적용</div>
+            <a class="btn btn-line" href="apk/AllWelfare-v1.0.7-release.apk" download>⬇ release APK 다운로드</a>
+            <div class="hash">SHA-256 88ad33da7b78beba5a450cba3a3d9271ca14c63732c8943cc470f35a2340986d</div>
+          </div>
+          <div class="dl-card">
+            <span class="pill pill-honey" style="align-self:flex-start">개발 · 테스트용</span>
+            <h3>AllWelfare-v1.0.7-debug.apk</h3>
+            <div class="meta">8.87 MB · 버전 1.0.7 (versionCode 8) · 2026-12-24 빌드</div>
+            <a class="btn btn-line" href="apk/AllWelfare-v1.0.7-debug.apk" download>⬇ debug APK 다운로드</a>
+            <div class="hash">SHA-256 18c88e8169fd0565885af4a64a6e60b7b7117b9d7dcbf653c8202d08a1e94342</div>
+          </div>
+        </div>
+      </details>
+      <p class="desc" style="margin-top:20px;font-size:12.5px;color:var(--muted)">※ 정부·공공기관 공식 앱이 아닌 민간·공익 정보 큐레이션 앱입니다. 정식 배포는 원스토어를 이용해 주세요.</p>
     </div>
   </section>
 
@@ -643,7 +654,7 @@
       <div class="notice" style="margin-top:22px;max-width:820px">
         <p>「세상의 모든 복지」는 정부·공공기관 공식 앱이 아닌 민간·공익 정보 큐레이션 앱입니다. 정부24·복지로·보조금24와 무관합니다.</p>
         <p>본 앱은 정부·공공기관 공식 앱이 아니며 지원금 신청을 대행하지 않습니다. 최종 자격·금액은 복지로·129·주민센터·담당 기관의 공식 심사로 결정됩니다. zpi.kr 등 동명의 다른 “세상의 모든 복지” 서비스와 무관합니다. 환급금 체커·바우처 사용처 판정·AI 사유서 초안은 참고용 안내이며 법적 효력이 없습니다.</p>
-        <p>지원금 정보는 각 기관 공식 안내를 바탕으로 2026-12-19~20에 확인했습니다(신규 5건 2026-12-20). 금액·자격·기간은 바뀔 수 있으며 최종 자격과 지급 여부는 담당 기관이 결정합니다.</p>
+        <p>지원금 정보는 각 기관 공식 안내를 바탕으로 2026-12-23에 확인했습니다(신규 55건 추가 · 누적 183건). 금액·자격·기간은 바뀔 수 있으며 최종 자격과 지급 여부는 담당 기관이 결정합니다.</p>
         <p>본 앱과 홈페이지는 정보 제공 목적이며, 지원금 신청을 대행하지 않습니다. 모든 신청은 공식 기관에서 직접 진행해 주세요.</p>
         <p>AI 사유서 초안은 참고용입니다. 공고문 문항에 맞게 직접 다듬어 제출해 주세요. 일부 장학금은 AI 작성 사실이 확인되면 탈락 사유가 됩니다.</p>
         <p>조건·초안은 서버로 보내지 않고 기기에만 저장됩니다. AI 초안 작성 시에만 입력한 상황 글이 설정한 AI 서비스(Gemini·Groq)로 전송됩니다.</p>
@@ -677,7 +688,7 @@
     <div class="top">
       <div>
         <b>세상의 모든 복지</b><br />
-        대한민국 유일 원스톱 복지 플랫폼 · v1.0.6 (2026-12-23)
+        대한민국 유일 원스톱 복지 플랫폼 · v1.0.7 (2026-12-24)
       </div>
       <div>
         <a href="#why">왜 유일한가</a> · <a href="#features">기능</a> · <a href="#shots">미리보기</a> · <a href="#download">앱 다운로드</a> · <a href="#free">무료 이용 안내</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a>
@@ -685,7 +696,7 @@
     </div>
     <div>© 2026 장성국 (세상의 모든 복지) · 무단 복제·재배포·리버스엔지니어링 금지<br />
     본 앱과 홈페이지의 소스 코드·디자인·문구·이미지는 저작권자의 사전 서면 허가 없이 복제, 수정, 배포, 역공학 또는 상업적으로 이용할 수 없습니다. 비공개 소스입니다.</div>
-    <div style="margin-top:8px">정부·공공기관 공식 앱 아닌 민간·공익 정보 큐레이션 앱 · 데이터 확인일 2026-12-19~20</div>
+    <div style="margin-top:8px">정부·공공기관 공식 앱 아닌 민간·공익 정보 큐레이션 앱 · 데이터 확인일 2026-12-23</div>
   </div>
 </footer>
 
