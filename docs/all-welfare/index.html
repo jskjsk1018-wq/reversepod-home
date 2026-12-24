@@ -881,6 +881,9 @@
   var COOLDOWN_MS = 30000;
   var CD_KEY = "allwelfare_board_last_post_v1";
   var BTN_TEXT = "📮 바로 공개 등록하기";
+  /* 피클 미니앱 안에서는 바깥 인터넷이 막혀 있어 같은 폴더 app.py(api/)를 거쳐 Firestore에 연결한다.
+     GitHub Pages 홈페이지에서는 api/ 가 없으므로(404) Firestore REST로 바로 연결한다. */
+  var API_MODE = null; /* "proxy" | "direct" */
 
   var TABS = {
     free:    { label: "자유게시판",       emoji: "💬", desc: "복지 정보 나눔 · 응원 · 일상 이야기", titlePh: "예: 이번 주 복지 소식 같이 나눠요", bodyPh: "나누고 싶은 이야기를 편하게 적어 주세요. (5~500자)", event: true,  empty: "아직 자유게시판에 공개된 글이 없어요. 첫 글을 남겨 보세요!" },
@@ -1100,7 +1103,31 @@
   function signature(arr){
     return arr.map(function(p){ return p.id; }).join("|");
   }
-  function fetchPosts(first){
+  function normalizePost(p){
+    var created = (p && (p.createdAt || p.createTime)) || "";
+    return {
+      id: String((p && p.id) || ""),
+      tab: String((p && p.tab) || ""),
+      nickname: String((p && p.nickname) || "익명").slice(0, 16) || "익명",
+      operator: !!(p && p.operator),
+      title: String((p && p.title) || "").slice(0, 40),
+      body: String((p && p.body) || "").slice(0, 500),
+      createdAt: created,
+      ts: Date.parse(created) || 0
+    };
+  }
+
+  function proxyLoad(){
+    return fetch("api/posts", { cache: "no-store" }).then(function(r){
+      if (!r.ok) { var e = new Error("HTTP " + r.status); e.noProxy = (r.status === 404 || r.status === 405); throw e; }
+      return r.json();
+    }).then(function(j){
+      if (!j || j.ok !== true || !Array.isArray(j.posts)) { var e2 = new Error("bad proxy answer"); e2.noProxy = true; throw e2; }
+      return j.posts.map(normalizePost).filter(function(p){ return TABS[p.tab] && p.title && p.body; });
+    });
+  }
+
+  function directLoad(){
     var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 9000) : null;
     return fetch(FB_DOCS + ":runQuery?key=" + FB_KEY, {
@@ -1117,9 +1144,20 @@
       return r.json();
     }).then(function(rows){
       if (timer) clearTimeout(timer);
-      var arr = (Array.isArray(rows) ? rows : []).filter(function(x){ return x && x.document; })
+      return (Array.isArray(rows) ? rows : []).filter(function(x){ return x && x.document; })
         .map(function(x){ return mapDoc(x.document); })
         .filter(function(p){ return TABS[p.tab] && p.title && p.body; });
+    });
+  }
+
+  function loadAll(){
+    if (API_MODE === "proxy") return proxyLoad();
+    if (API_MODE === "direct") return directLoad();
+    return proxyLoad().then(function(arr){ API_MODE = "proxy"; return arr; }, function(){ API_MODE = "direct"; return directLoad(); });
+  }
+
+  function fetchPosts(first){
+    return loadAll().then(function(arr){
       var ids = {};
       arr.forEach(function(p){ ids[p.id] = true; });
       /* 내가 방금 올린 글은 서버 목록에 나타날 때까지 유지 */
@@ -1137,7 +1175,6 @@
       setLive("ok");
       return arr;
     }).catch(function(err){
-      if (timer) clearTimeout(timer);
       setLive("err");
       if (!state.loaded) {
         state.loaded = true;
@@ -1233,7 +1270,7 @@
     return "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
   }
 
-  function submitPost(v){
+  function submitDirect(v){
     var id = makeId();
     var nowIso = new Date().toISOString();
     var payload = { fields: {
@@ -1267,6 +1304,49 @@
       state.posts.push(post);
       state.sig = signature(state.posts);
       return post;
+    });
+  }
+
+  function submitViaProxy(v){
+    return fetch("api/post", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ tab: v.tab, nickname: v.nick, title: v.title, body: v.body })
+    }).then(function(r){
+      if (r.status === 404 || r.status === 405) { var en = new Error("HTTP " + r.status); en.noProxy = true; throw en; }
+      return r.json().catch(function(){ return {}; }).then(function(j){
+        if (!r.ok || !j || j.ok !== true || !j.post) {
+          var e = new Error("proxy " + r.status);
+          e.status = (j && j.error === "blocked_by_rules") ? 403 : r.status;
+          throw e;
+        }
+        var post = normalizePost(j.post);
+        if (!post.id) post.id = makeId();
+        if (!post.createdAt) { post.createdAt = new Date().toISOString(); post.ts = Date.now(); }
+        post.ts = post.ts || Date.now();
+        post.tab = post.tab || v.tab;
+        post.nickname = post.nickname || v.nick;
+        post.title = post.title || v.title;
+        post.body = post.body || v.body;
+        state.pending[post.id] = post;
+        state.posts.push(post);
+        state.sig = signature(state.posts);
+        return post;
+      });
+    });
+  }
+
+  function submitPost(v){
+    if (API_MODE === "direct") return submitDirect(v);
+    return submitViaProxy(v).then(function(post){
+      API_MODE = "proxy";
+      return post;
+    }, function(err){
+      if (err && err.noProxy) {
+        API_MODE = "direct";
+        return submitDirect(v);
+      }
+      throw err;
     });
   }
 
