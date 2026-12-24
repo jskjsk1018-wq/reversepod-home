@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>자유게시판 · 이용 후기 · 건의 | 세상의 모든 복지</title>
-<meta name="description" content="「세상의 모든 복지」 공식 게시판 — 자유게시판 · 이용 후기 · 건의·지원금 제보. 글을 남기면 메가MGC커피 아메리카노 2,000원권 50명 랜덤 추첨에 자동 응모! (운영자 확인 후 공개 등록)" />
+<meta name="description" content="「세상의 모든 복지」 공식 게시판 — 자유게시판 · 이용 후기 · 건의·지원금 제보. 글을 남기면 메가MGC커피 아메리카노 2,000원권 50명 랜덤 추첨에 자동 응모! (등록 즉시 공개 · 실시간)" />
 <meta name="theme-color" content="#FF8A2B" />
 <meta property="og:title" content="자유게시판 · 이용 후기 · 건의 | 세상의 모든 복지" />
 <meta property="og:description" content="복지 정보 나눔·이용 후기·지원금 제보를 한곳에서. 글 남기면 메가MGC커피 2,000원권 50명 랜덤 추첨 자동 응모!" />
@@ -214,17 +214,17 @@
       <ol class="ev-steps">
         <li class="ev-step"><span class="n">01</span>자유·후기 게시판 글 작성</li>
         <li class="ev-arrow" aria-hidden="true">→</li>
-        <li class="ev-step"><span class="n">02</span>운영자 확인 후 공개 등록 = 자동 응모</li>
+        <li class="ev-step"><span class="n">02</span>올리면 즉시 공개 등록 = 자동 응모</li>
         <li class="ev-arrow" aria-hidden="true">→</li>
         <li class="ev-step"><span class="n">03</span>공정 랜덤 추첨 50명</li>
       </ol>
-      <p class="ev-note">※ 스토어 별점·리뷰와 무관한 자체 게시판 참여 이벤트 · 공정 랜덤 추첨 · 오픈/마감/발표일 추후 공지 · 당첨 안내는 글에 적어 주신 회신 이메일로 드려요.</p>
+      <p class="ev-note">※ 스토어 별점·리뷰와 무관한 자체 게시판 참여 이벤트 · 공정 랜덤 추첨 · 오픈/마감/발표일 추후 공지 · 당첨 안내는 게시판 공지글로 알려 드려요.</p>
     </div>
 
     <!-- SAFETY -->
     <div class="safety" role="note">
       <span class="ico" aria-hidden="true">🛡️</span>
-      <span><b>개인정보 안전 안내</b> — 전화번호·주민등록번호·계좌번호·상세 주소 등 민감한 개인정보는 절대 적지 마세요. 광고·비방·허위 글은 운영자 확인 후 내려갈 수 있어요. 회신 이메일은 공개되지 않고 답변·당첨 안내에만 사용해요.</span>
+      <span><b>개인정보 안전 안내</b> — 전화번호·주민등록번호·계좌번호·상세 주소 등 민감한 개인정보는 절대 적지 마세요. 글은 <b>등록하는 즉시 누구에게나 공개</b>되며, 광고·비방·링크 글은 자동 차단되거나 운영자가 내릴 수 있어요.</span>
     </div>
 
     <!-- TABS -->
@@ -246,13 +246,13 @@
       <section class="card" id="write" aria-labelledby="writeTitle">
         <div class="card-head">
           <h2 id="writeTitle">✍️ 글 남기기</h2>
-          <span class="hint" id="writeHint">운영자 확인 후 공개 등록</span>
+          <span class="hint" id="writeHint">🟢 실시간 · 등록 즉시 모두에게 공개</span>
         </div>
 
         <form id="postForm" novalidate>
           <div class="field">
             <label for="f-nick">닉네임 <span class="req">필수</span></label>
-            <input id="f-nick" name="nick" type="text" maxlength="12" autocomplete="off" placeholder="예: 복지요정 (2~12자)" />
+            <input id="f-nick" name="nick" type="text" maxlength="16" autocomplete="off" placeholder="예: 복지요정 (2~16자)" />
           </div>
           <div class="field">
             <label for="f-title">제목 <span class="req">필수</span></label>
@@ -264,10 +264,6 @@
             <textarea id="f-body" name="body" maxlength="500" placeholder="나누고 싶은 이야기를 편하게 적어 주세요. (5~500자)"></textarea>
             <div class="meta"><span>5~500자 · 민감한 개인정보는 적지 마세요</span><span id="bodyCount">0 / 500</span></div>
           </div>
-          <div class="field">
-            <label for="f-email">회신 이메일 <span class="opt">선택 · 공개 안 됨</span></label>
-            <input id="f-email" name="email" type="email" maxlength="80" autocomplete="email" placeholder="답변이나 이벤트 당첨 안내를 받을 이메일" />
-          </div>
 
           <label class="check"><input id="c-agree" type="checkbox" /><span><b>[필수]</b> 닉네임·제목·내용이 게시판에 공개되는 것에 동의해요.</span></label>
           <label class="check"><input id="c-safe" type="checkbox" /><span><b>[필수]</b> 전화번호·주민등록번호·계좌번호 등 민감한 개인정보를 적지 않았어요.</span></label>
@@ -277,28 +273,21 @@
           <div class="form-err" id="formErr" role="alert"></div>
 
           <div class="actions">
-            <button class="btn btn-honey" type="submit" id="sendBtn">✉️ 메일 앱으로 제출하기</button>
-            <button class="btn btn-line" type="button" id="copyBtn">📋 내용 복사하기</button>
-          </div>
+              <button class="btn btn-honey" type="submit" id="sendBtn">📮 바로 공개 등록하기</button>
+            </div>
         </form>
 
         <div class="result" id="result" aria-live="polite">
-          <b id="resultTitle">메일 앱이 열렸어요!</b>
-          <p id="resultMsg">메일 앱에서 <b>보내기</b>를 누르면 접수 완료예요. 메일 앱이 안 열리면 아래 [내용 복사] 후 <b>jskjsk1018@naver.com</b> 으로 보내 주세요.</p>
-          <pre id="resultPreview"></pre>
-          <div class="actions">
-            <button class="btn btn-line" type="button" id="copyAfter">📋 내용 복사</button>
-            <button class="btn btn-line" type="button" id="copyEmail">📮 주소 복사 (jskjsk1018@naver.com)</button>
-            <a class="btn btn-line" href="https://mail.naver.com/" target="_blank" rel="noopener noreferrer">네이버 메일 열기 ↗</a>
+            <b id="resultTitle">🎉 글이 공개됐어요!</b>
+            <p id="resultMsg">지금 바로 아래 [공개된 글] 맨 위에 올라갔어요. 다른 사람도 새로고침하면 같은 글을 볼 수 있어요.</p>
           </div>
-        </div>
 
-        <div class="how" aria-label="게시판 운영 방식">
-          <div><b>① 글 작성</b>메일 앱으로 제출 → 운영자 메일함(jskjsk1018@naver.com)으로 접수</div>
-          <div><b>② 운영자 확인</b>확인 후 1~2일 안에 공개 목록에 등록</div>
-          <div><b>③ 공개 · 응모</b>자유·후기 글은 등록되는 순간 이벤트 자동 응모</div>
-        </div>
-        <p class="list-note">※ 지금은 <b>운영자 확인 후 공개 등록</b> 방식이에요(실시간 자동 게시 아님). 보낸 글이 바로 목록에 안 보여도 접수된 것이니 조금만 기다려 주세요.</p>
+          <div class="how" aria-label="게시판 운영 방식">
+            <div><b>① 글 작성</b>닉네임·제목·내용을 적고 [바로 공개 등록]</div>
+            <div><b>② 즉시 공개</b>등록하는 순간 누구나 이 목록에서 바로 봐요</div>
+            <div><b>③ 공개 · 응모</b>자유·후기 글은 등록되는 순간 이벤트 자동 응모</div>
+          </div>
+          <p class="list-note">※ 글은 <b>등록 즉시 모두에게 공개</b>돼요(실시간 자동 게시). 운영자가 확인해 광고·비방·개인정보 글은 내릴 수 있어요.</p>
       </section>
 
       <!-- PUBLIC POSTS -->
@@ -323,7 +312,7 @@
         <a href="index.html">홈</a> · <a href="board.html">게시판</a> · <a href="index.html#download">앱 다운로드</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a>
       </div>
     </div>
-    <div>© 2026 장성국 (세상의 모든 복지) · 문의 jskjsk1018@naver.com · 개인정보처리방침에 따라 게시글은 운영자 확인 후 공개됩니다.</div>
+    <div>© 2026 장성국 (세상의 모든 복지) · 문의 jskjsk1018@naver.com · 개인정보처리방침에 따라 게시글은 등록 즉시 공개되며, 운영자가 광고·비방 글을 내릴 수 있습니다.</div>
   </div>
 </footer>
 
@@ -331,24 +320,38 @@
 (function(){
   "use strict";
 
-  var EMAIL = "jskjsk1018@naver.com";
+  /* ================================================================
+     세상의 모든 복지 게시판 — 0원 실시간 공개 게시판
+     Firebase Firestore (Spark 무료 플랜) REST API 직접 연결
+     · 글 등록 = 즉시 전 세계 누구나 조회 (12초마다 자동 새로고침)
+     · 수정/삭제 불가 규칙(서버 보안 규칙), 링크·운영자 사칭 서버 차단
+     ================================================================ */
+  var FB_PROJECT = "all-welfare-board";
+  var FB_KEY = "AIzaSyB1yIB2Sh3TlKUnGBVejCqi1xloAuGcdrk";
+  var FB_BASE = "https://firestore.googleapis.com/v1/projects/" + FB_PROJECT + "/databases/(default)/documents/posts";
+  var POLL_MS = 12000;
+  var COOLDOWN_MS = 30000;
+  var CD_KEY = "allwelfare_board_last_post_v1";
+  var BTN_TEXT = "📮 바로 공개 등록하기";
+
   var TABS = {
     free:    { label: "자유게시판",       emoji: "💬", desc: "복지 정보 나눔 · 응원 · 일상 이야기", titlePh: "예: 이번 주 복지 소식 같이 나눠요", bodyPh: "나누고 싶은 이야기를 편하게 적어 주세요. (5~500자)", event: true,  empty: "아직 자유게시판에 공개된 글이 없어요. 첫 글을 남겨 보세요!" },
     review:  { label: "이용 후기",         emoji: "⭐", desc: "앱을 써 보고 어땠는지 들려주세요", titlePh: "예: 앱으로 신청서 PDF 만들어 제출했어요", bodyPh: "어떤 기능이 도움이 됐는지, 아쉬웠던 점은 무엇인지 적어 주세요. (5~500자)", event: true,  empty: "아직 공개된 이용 후기가 없어요. 첫 후기를 남겨 주세요!" },
-    suggest: { label: "건의·지원금 제보", emoji: "💡", desc: "빠진 지원금 제보 · 정보 오류 · 개선 아이디어", titlePh: "예: 이런 지원금도 추가해 주세요", bodyPh: "기관명·지원금 이름·공식 출처를 함께 적어 주시면 확인이 빨라요. (5~500자)", event: false, empty: "아직 공개된 건의·제보가 없어요. 제보를 남겨 주세요!" }
+    suggest: { label: "건의·지원금 제보", emoji: "💡", desc: "빠진 지원금 제보 · 정보 오류 · 개선 아이디어", titlePh: "예: 이런 지원금도 추가해 주세요", bodyPh: "기관명·지원금 이름·공고일을 함께 적어 주시면 확인이 빨라요. (주소·링크는 넣지 마세요 · 5~500자)", event: false, empty: "아직 공개된 건의·제보가 없어요. 제보를 남겨 주세요!" }
   };
   var TAB_ORDER = ["free", "review", "suggest"];
-  var state = { tab: "free", posts: [], loaded: false, lastPayload: null, lastSubject: "" };
+  var BAD_WORDS = ["씨발", "시발", "ㅅㅂ", "개새끼", "좆", "지랄", "병신", "ㅂㅅ", "미친년", "미친놈", "닥쳐", "꺼져", "죽어라", "김치녀", "한남충", "틀딱", "맘충", "보지", "자지", "창녀", "걸레", "장애인새끼", "뒤져", "엿먹어", "개같은", "썅"];
+
+  var state = { tab: "free", posts: [], pending: {}, loaded: false, sending: false, lastFetch: 0, sig: "" };
 
   var el = {
-    tabs: Array.prototype.slice.call(document.querySelectorAll(".tab")),
+    tabs: Array.prototype.slice.call(document.querySelectorAll(".tabs .tab")),
     tabDesc: document.getElementById("tabDesc"),
     panel: document.getElementById("panel-board"),
     form: document.getElementById("postForm"),
     nick: document.getElementById("f-nick"),
     title: document.getElementById("f-title"),
     body: document.getElementById("f-body"),
-    email: document.getElementById("f-email"),
     agree: document.getElementById("c-agree"),
     safe: document.getElementById("c-safe"),
     titleCount: document.getElementById("titleCount"),
@@ -356,17 +359,14 @@
     eventFlag: document.getElementById("eventFlag"),
     formErr: document.getElementById("formErr"),
     sendBtn: document.getElementById("sendBtn"),
-    copyBtn: document.getElementById("copyBtn"),
     result: document.getElementById("result"),
     resultTitle: document.getElementById("resultTitle"),
     resultMsg: document.getElementById("resultMsg"),
-    resultPreview: document.getElementById("resultPreview"),
-    copyAfter: document.getElementById("copyAfter"),
-    copyEmail: document.getElementById("copyEmail"),
     postList: document.getElementById("postList"),
     updatedAt: document.getElementById("updatedAt"),
     toast: document.getElementById("toast")
   };
+  if (!el.form || !el.postList || !el.toast) return;
 
   /* ---------- helpers ---------- */
   function toast(msg){
@@ -375,43 +375,37 @@
     clearTimeout(toast._t);
     toast._t = setTimeout(function(){ el.toast.classList.remove("show"); }, 2400);
   }
-  function clip(text){
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text).catch(function(){ return legacyCopy(text); });
-    }
-    return Promise.resolve(legacyCopy(text));
-  }
-  function legacyCopy(text){
-    var ta = document.createElement("textarea");
-    ta.value = text;
-    ta.setAttribute("readonly", "");
-    ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.select();
-    var ok = false;
-    try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
-    document.body.removeChild(ta);
-    if (!ok) toast("복사가 안 됐어요. 길게 눌러 직접 복사해 주세요.");
-    return ok;
-  }
   function pad(n){ return n < 10 ? "0" + n : "" + n; }
   function fmtDate(d){
     var dt = new Date(d + "T00:00:00");
     if (isNaN(dt.getTime())) return d || "";
     return dt.getFullYear() + "." + pad(dt.getMonth() + 1) + "." + pad(dt.getDate());
   }
-  function nowStamp(){
+  function fmtStamp(v){
+    if (!v) return "";
+    if (/^\d{4}-\d{2}-\d{2}$/.test(v)) return fmtDate(v);
+    var dt = new Date(v);
+    if (isNaN(dt.getTime())) return String(v).slice(0, 10);
+    return dt.getFullYear() + "." + pad(dt.getMonth() + 1) + "." + pad(dt.getDate()) + " " + pad(dt.getHours()) + ":" + pad(dt.getMinutes());
+  }
+  function clock(){
     var d = new Date();
-    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes()) + " (KST)";
+    return pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
   }
   function showErr(msg){
     el.formErr.textContent = msg;
     el.formErr.classList.add("show");
   }
   function clearErr(){ el.formErr.textContent = ""; el.formErr.classList.remove("show"); }
+  function setLive(kind){
+    if (!el.updatedAt) return;
+    if (kind === "ok") el.updatedAt.textContent = "🟢 실시간 연결 · " + clock() + " 갱신";
+    else if (kind === "err") el.updatedAt.textContent = "⚪ 연결 재시도 중…";
+    else el.updatedAt.textContent = "⏳ 연결 중…";
+  }
 
   /* ---------- tabs ---------- */
-  function setTab(tab, push){
+  function setTab(tab){
     if (!TABS[tab]) tab = "free";
     state.tab = tab;
     el.tabs.forEach(function(btn){
@@ -421,7 +415,7 @@
     });
     var t = TABS[tab];
     el.tabDesc.textContent = t.desc;
-    el.panel.setAttribute("aria-labelledby", "tab-" + tab);
+    if (el.panel) el.panel.setAttribute("aria-labelledby", "tab-" + tab);
     el.title.placeholder = t.titlePh;
     el.body.placeholder = t.bodyPh;
     if (t.event) {
@@ -432,16 +426,13 @@
       el.eventFlag.textContent = "ℹ️ 건의·제보 글은 메가커피 추첨 대상이 아니에요";
     }
     renderPosts();
-    if (push) {
-      try { history.replaceState(null, "", "#" + tab); } catch(e){}
-    }
   }
   el.tabs.forEach(function(btn){
-    btn.addEventListener("click", function(){ setTab(btn.getAttribute("data-tab"), true); });
+    btn.addEventListener("click", function(){ setTab(btn.getAttribute("data-tab")); });
     btn.addEventListener("keydown", function(ev){
       var i = TAB_ORDER.indexOf(btn.getAttribute("data-tab"));
-      if (ev.key === "ArrowRight") { ev.preventDefault(); var n = el.tabs[(i + 1) % el.tabs.length]; n.focus(); setTab(n.getAttribute("data-tab"), true); }
-      if (ev.key === "ArrowLeft") { ev.preventDefault(); var p = el.tabs[(i + el.tabs.length - 1) % el.tabs.length]; p.focus(); setTab(p.getAttribute("data-tab"), true); }
+      if (ev.key === "ArrowRight") { ev.preventDefault(); var n = el.tabs[(i + 1) % el.tabs.length]; n.focus(); setTab(n.getAttribute("data-tab")); }
+      if (ev.key === "ArrowLeft") { ev.preventDefault(); var p = el.tabs[(i + el.tabs.length - 1) % el.tabs.length]; p.focus(); setTab(p.getAttribute("data-tab")); }
     });
   });
 
@@ -453,13 +444,14 @@
   }
   function updateCounts(){
     var c = countByTab();
-    document.querySelectorAll("[data-count]").forEach(function(node){
+    document.querySelectorAll(".tabs [data-count]").forEach(function(node){
       node.textContent = c[node.getAttribute("data-count")] + "개";
     });
   }
   function makePost(p){
     var card = document.createElement("article");
-    card.className = "post" + (p.operator ? " notice" : "");
+    card.className = "post" + (p.operator ? " post-op" : "");
+    card.setAttribute("data-post-id", p.id || "");
 
     var top = document.createElement("div");
     top.className = "post-top";
@@ -482,7 +474,7 @@
     top.appendChild(who);
 
     var date = document.createElement("span");
-    date.className = "date"; date.textContent = fmtDate(p.date);
+    date.className = "date"; date.textContent = fmtStamp(p.createdAt);
     top.appendChild(date);
     card.appendChild(top);
 
@@ -515,8 +507,9 @@
 
     var posts = state.posts.filter(function(p){ return p.tab === tab; });
     posts.sort(function(a, b){
-      if (!!b.operator - !!a.operator) return (!!b.operator - !!a.operator);
-      return String(b.date || "").localeCompare(String(a.date || ""));
+      var d = (b.ts || 0) - (a.ts || 0);
+      if (d !== 0) return d;
+      return (!!b.operator - !!a.operator);
     });
 
     if (!posts.length) {
@@ -538,31 +531,67 @@
     posts.forEach(function(p){ list.appendChild(makePost(p)); });
   }
 
-  /* ---------- load board_posts.json ---------- */
-  function loadPosts(){
-    fetch("board_posts.json?t=" + Date.now(), { cache: "no-store" })
-      .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(function(data){
-        var arr = (data && Array.isArray(data.posts)) ? data.posts : [];
-        state.posts = arr.filter(function(p){
-          return p && typeof p === "object" && TABS[p.tab] && typeof p.title === "string" && typeof p.body === "string";
-        }).map(function(p){
-          return {
-            id: String(p.id || ""),
-            tab: p.tab,
-            nickname: String(p.nickname || "익명").slice(0, 20),
-            operator: !!p.operator,
-            title: String(p.title || "").slice(0, 80),
-            body: String(p.body || "").slice(0, 1200),
-            date: String(p.date || "")
-          };
-        });
-        state.loaded = true;
-        el.updatedAt.textContent = data && data.updated ? "목록 갱신 " + fmtDate(String(data.updated)) : "";
-        updateCounts();
-        renderPosts();
-      })
-      .catch(function(){
+  /* ---------- Firestore REST ---------- */
+  function fstr(f, k){
+    return (f && f[k] && typeof f[k].stringValue === "string") ? f[k].stringValue : "";
+  }
+  function mapDoc(doc){
+    var f = (doc && doc.fields) || {};
+    var created = (f.createdAt && f.createdAt.timestampValue) || (doc && doc.createTime) || "";
+    return {
+      id: String((doc && doc.name) || "").split("/").pop(),
+      tab: fstr(f, "tab"),
+      nickname: fstr(f, "nickname").slice(0, 16) || "익명",
+      operator: !!(f.operator && f.operator.booleanValue === true),
+      title: fstr(f, "title").slice(0, 40),
+      body: fstr(f, "body").slice(0, 500),
+      createdAt: created,
+      ts: Date.parse(created) || 0
+    };
+  }
+  function signature(arr){
+    return arr.map(function(p){ return p.id; }).join("|");
+  }
+  function fetchPosts(first){
+    var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 9000) : null;
+    return fetch(FB_BASE + ":runQuery?key=" + FB_KEY, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ structuredQuery: {
+        from: [{ collectionId: "posts" }],
+        orderBy: [{ field: { fieldPath: "createdAt" }, direction: "DESCENDING" }],
+        limit: 200
+      }}),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(r){
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function(rows){
+      if (timer) clearTimeout(timer);
+      var arr = (Array.isArray(rows) ? rows : []).filter(function(x){ return x && x.document; })
+        .map(function(x){ return mapDoc(x.document); })
+        .filter(function(p){ return TABS[p.tab] && p.title && p.body; });
+      var ids = {};
+      arr.forEach(function(p){ ids[p.id] = true; });
+      /* 내가 방금 올린 글은 서버 목록에 나타날 때까지 유지 */
+      Object.keys(state.pending).forEach(function(id){
+        if (ids[id]) { delete state.pending[id]; return; }
+        arr.push(state.pending[id]);
+      });
+      var sig = signature(arr);
+      state.posts = arr;
+      state.loaded = true;
+      state.lastFetch = Date.now();
+      state.sig = sig;
+      updateCounts();
+      renderPosts();
+      setLive("ok");
+      return arr;
+    }).catch(function(err){
+      if (timer) clearTimeout(timer);
+      setLive("err");
+      if (!state.loaded) {
         state.loaded = true;
         state.posts = [];
         updateCounts();
@@ -574,10 +603,34 @@
         box.appendChild(ico);
         var b = document.createElement("b"); b.textContent = "공개 글 목록을 불러오지 못했어요";
         box.appendChild(b);
-        var s = document.createElement("span"); s.textContent = "잠시 후 새로고침해 주세요. 글쓰기는 그대로 이용할 수 있어요.";
+        var s = document.createElement("span"); s.textContent = "인터넷 연결을 확인해 주세요. 연결되면 자동으로 다시 불러와요.";
         box.appendChild(s);
         list.appendChild(box);
-      });
+      }
+      throw err;
+    });
+  }
+
+  /* ---------- cooldown (연속 도배 방지 30초) ---------- */
+  var cdTimer = null;
+  function getCooldownUntil(){
+    try { return parseInt(localStorage.getItem(CD_KEY) || "0", 10) + COOLDOWN_MS; } catch(e){ return 0; }
+  }
+  function startCooldown(until){
+    clearInterval(cdTimer);
+    function tick(){
+      var left = Math.ceil((until - Date.now()) / 1000);
+      if (left > 0) {
+        el.sendBtn.disabled = true;
+        el.sendBtn.textContent = "⏳ " + left + "초 후 다시 작성할 수 있어요";
+      } else {
+        clearInterval(cdTimer);
+        el.sendBtn.disabled = false;
+        el.sendBtn.textContent = BTN_TEXT;
+      }
+    }
+    tick();
+    cdTimer = setInterval(tick, 500);
   }
 
   /* ---------- form ---------- */
@@ -595,98 +648,142 @@
     var nick = el.nick.value.trim();
     var title = el.title.value.trim();
     var body = el.body.value.trim();
-    var email = el.email.value.trim();
 
     if (nick.length < 2) { showErr("닉네임을 2자 이상 적어 주세요."); el.nick.focus(); return null; }
     if (title.length < 2) { showErr("제목을 2자 이상 적어 주세요."); el.title.focus(); return null; }
     if (body.length < 5) { showErr("내용을 5자 이상 적어 주세요."); el.body.focus(); return null; }
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showErr("회신 이메일 형식을 확인해 주세요. (예: name@example.com)"); el.email.focus(); return null; }
     if (!el.agree.checked) { showErr("공개 게시 동의에 체크해 주세요."); el.agree.focus(); return null; }
     if (!el.safe.checked) { showErr("민감한 개인정보를 적지 않았는지 확인에 체크해 주세요."); el.safe.focus(); return null; }
-    if (/(010[-\s.]?\d{3,4}[-\s.]?\d{4})|(\d{6}[-\s]?[1-4]\d{6})/.test(body + " " + title)) {
-      showErr("전화번호·주민등록번호로 보이는 숫자가 있어요. 민감한 개인정보는 지우고 다시 보내 주세요.");
+    if (/(010[-\s.]?\d{3,4}[-\s.]?\d{4})|(\d{6}[-\s]?[1-4]\d{6})|(\d{2,6}-\d{2,6}-\d{4,8})/.test(body + " " + title + " " + nick)) {
+      showErr("전화번호·주민등록번호·계좌번호로 보이는 숫자가 있어요. 민감한 개인정보는 지우고 다시 적어 주세요.");
       el.body.focus(); return null;
     }
-    return { nick: nick, title: title, body: body, email: email, tab: state.tab };
+    if (/(https?:\/\/|www\.)/i.test(title + " " + body)) {
+      showErr("주소(링크)는 스팸 방지를 위해 자동 차단돼요. 주소 없이 기관명·공고명만 적어 주세요.");
+      el.body.focus(); return null;
+    }
+    var joined = (title + " " + body + " " + nick).toLowerCase().replace(/\s+/g, "");
+    for (var i = 0; i < BAD_WORDS.length; i++) {
+      if (joined.indexOf(BAD_WORDS[i]) !== -1) {
+        showErr("욕설·비방 표현이 포함돼 있어요. 순화해서 다시 적어 주세요.");
+        el.body.focus(); return null;
+      }
+    }
+    if (/(.)\1{9,}/.test(body) || /(.)\1{9,}/.test(title)) {
+      showErr("같은 글자를 10번 이상 반복할 수 없어요. 내용을 적어 주세요.");
+      el.body.focus(); return null;
+    }
+    var until = getCooldownUntil();
+    if (until > Date.now()) {
+      showErr("연속 도배 방지: " + Math.ceil((until - Date.now()) / 1000) + "초 후에 다시 올릴 수 있어요.");
+      return null;
+    }
+    return { nick: nick, title: title, body: body, tab: state.tab };
   }
 
-  function build(tab, nick, title, body, email){
-    var t = TABS[tab];
-    var subject = "[세상의 모든 복지 · " + t.label + "] " + title;
-    var line = "━━━━━━━━━━━━━━━━━━━━";
-    var bodyText =
-      "안녕하세요, 「세상의 모든 복지」 " + t.label + "에 글을 남깁니다.\n\n" +
-      "· 게시판: " + t.label + "\n" +
-      "· 닉네임: " + nick + "\n" +
-      "· 제목: " + title + "\n" +
-      "· 회신 이메일(비공개): " + (email || "없음") + "\n" +
-      "· 메가커피 이벤트 응모: " + (t.event ? "응모함" : "해당 없음(건의·제보)") + "\n" +
-      "· 작성 시각: " + nowStamp() + "\n\n" +
-      line + "\n" + body + "\n" + line + "\n\n" +
-      "· 공개 게시 동의: 예\n" +
-      "· 민감정보 없음 확인: 예\n";
-    return { subject: subject, bodyText: bodyText };
+  function makeId(){
+    return "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
   }
 
-  function openMail(subject, bodyText){
-    var url = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(bodyText);
-    window.location.href = url;
+  function submitPost(v){
+    var id = makeId();
+    var nowIso = new Date().toISOString();
+    var payload = { fields: {
+      tab: { stringValue: v.tab },
+      nickname: { stringValue: v.nick },
+      title: { stringValue: v.title },
+      body: { stringValue: v.body },
+      createdAt: { timestampValue: nowIso }
+    }};
+    return fetch(FB_BASE + "?key=" + FB_KEY + "&documentId=" + encodeURIComponent(id), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function(r){
+      if (!r.ok) {
+        var e = new Error("HTTP " + r.status);
+        e.status = r.status;
+        throw e;
+      }
+      return r.json();
+    }).then(function(doc){
+      var post = mapDoc(doc);
+      if (!post.id) post.id = id;
+      if (!post.createdAt) { post.createdAt = nowIso; post.ts = Date.parse(nowIso) || Date.now(); }
+      if (!post.tab) post.tab = v.tab;
+      if (!post.nickname) post.nickname = v.nick;
+      if (!post.title) post.title = v.title;
+      if (!post.body) post.body = v.body;
+      post.ts = post.ts || Date.now();
+      state.pending[post.id] = post;
+      state.posts.push(post);
+      state.sig = signature(state.posts);
+      return post;
+    });
   }
 
   el.form.addEventListener("submit", function(ev){
     ev.preventDefault();
+    if (state.sending) return;
     var v = validate();
     if (!v) return;
-    var built = build(v.tab, v.nick, v.title, v.body, v.email);
-    state.lastPayload = built.bodyText;
-    state.lastSubject = built.subject;
+    clearErr();
+    state.sending = true;
+    el.sendBtn.disabled = true;
+    el.sendBtn.textContent = "📡 공개 등록 중…";
 
-    el.resultPreview.textContent = "제목: " + built.subject + "\n\n" + built.bodyText;
-    el.resultTitle.textContent = "메일 앱이 열렸어요!";
-    el.resultMsg.innerHTML = "메일 앱에서 <b>보내기</b>를 누르면 접수 완료예요. 메일 앱이 안 열리면 아래 [내용 복사] 후 <b>" + EMAIL + "</b> 으로 보내 주세요.";
-    el.result.classList.add("show");
-
-    openMail(built.subject, built.bodyText);
-    toast("메일 앱으로 이동 중… 보내기를 꼭 눌러 주세요!");
-  });
-
-  el.copyBtn.addEventListener("click", function(){
-    var v = validate();
-    if (!v) return;
-    var built = build(v.tab, v.nick, v.title, v.body, v.email);
-    state.lastPayload = built.bodyText;
-    state.lastSubject = built.subject;
-    var text = "받는 사람: " + EMAIL + "\n제목: " + built.subject + "\n\n" + built.bodyText;
-    Promise.resolve(clip(text)).then(function(){
-      el.resultPreview.textContent = "받는 사람: " + EMAIL + "\n제목: " + built.subject + "\n\n" + built.bodyText;
-      el.resultTitle.textContent = "내용을 복사했어요!";
-      el.resultMsg.innerHTML = "메일(또는 카톡·문자)로 <b>" + EMAIL + "</b> 에게 붙여넣어 보내 주세요. 보내 주시면 접수 완료예요.";
+    submitPost(v).then(function(post){
+      state.sending = false;
+      el.form.reset();
+      updateCounters();
+      try { localStorage.setItem(CD_KEY, String(Date.now())); } catch(e){}
+      startCooldown(Date.now() + COOLDOWN_MS);
+      el.resultTitle.textContent = "🎉 글이 공개됐어요!";
+      el.resultMsg.textContent = "지금 바로 아래 [공개된 글] 맨 위에 올라갔어요. 다른 사람도 새로고침하면 같은 글을 볼 수 있어요.";
       el.result.classList.add("show");
-      toast("복사 완료! 메일로 " + EMAIL + " 에게 보내 주세요.");
+      if (state.tab !== post.tab) setTab(post.tab);
+      updateCounts();
+      renderPosts();
+      try { el.postList.scrollIntoView({ behavior: "smooth", block: "start" }); } catch(e){}
+      toast("등록 완료! 모두에게 공개됐어요");
+    }).catch(function(err){
+      state.sending = false;
+      var until = getCooldownUntil();
+      if (until > Date.now()) startCooldown(until);
+      else { el.sendBtn.disabled = false; el.sendBtn.textContent = BTN_TEXT; }
+      var st = err && err.status;
+      if (st === 403) showErr("등록이 막혔어요. 주소(링크)·욕설·개인정보·글자 수를 확인하고 다시 시도해 주세요.");
+      else if (st === 429) showErr("잠시 요청이 많아요. 조금 뒤에 다시 시도해 주세요.");
+      else showErr("등록에 실패했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.");
     });
   });
 
-  el.copyAfter.addEventListener("click", function(){
-    if (!state.lastPayload) return;
-    var text = "받는 사람: " + EMAIL + "\n제목: " + state.lastSubject + "\n\n" + state.lastPayload;
-    Promise.resolve(clip(text)).then(function(){ toast("복사 완료! 메일로 보내 주세요."); });
-  });
-
-  el.copyEmail.addEventListener("click", function(){
-    Promise.resolve(clip(EMAIL)).then(function(){ toast("주소가 복사됐어요: " + EMAIL); });
-  });
-
   /* ---------- init ---------- */
-  var initial = (location.hash || "").replace("#", "");
-  if (!TABS[initial]) {
-    try {
-      var q = new URLSearchParams(location.search).get("tab");
-      if (TABS[q]) initial = q;
-    } catch(e){}
-  }
-  setTab(TABS[initial] ? initial : "free", false);
+  var initial = "free";
+  try {
+    var q = new URLSearchParams(location.search).get("tab");
+    if (TABS[q]) initial = q;
+  } catch(e){}
+  setTab(initial);
   updateCounters();
-  loadPosts();
+  setLive("idle");
+  renderPosts();
+  fetchPosts(true).catch(function(){});
+  startCooldown(getCooldownUntil());
+
+  setInterval(function(){
+    if (document.visibilityState === "hidden") return;
+    if (state.sending) return;
+    if (Date.now() - state.lastFetch < POLL_MS - 500) return;
+    fetchPosts(false).catch(function(){});
+  }, POLL_MS);
+
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState === "visible" && Date.now() - state.lastFetch > 4000) fetchPosts(false).catch(function(){});
+  });
+  window.addEventListener("focus", function(){
+    if (Date.now() - state.lastFetch > 4000) fetchPosts(false).catch(function(){});
+  });
 })();
 </script>
 </body>
