@@ -1414,6 +1414,104 @@
   });
 })();
 </script>
+<!-- ── 첫 방문 업데이트 예고 팝업 (하루 1회 · 닫기 가능) ── -->
+<style>
+  .awe-pop{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(31,35,41,.48);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);overflow-y:auto}
+  .awe-pop.on{display:flex}
+  .awe-pop-card{position:relative;width:100%;max-width:430px;max-height:calc(100vh - 28px);overflow-y:auto;background:linear-gradient(180deg,#FFFBF4 0%,#FFF1E0 100%);border:1px solid #F3EADB;border-radius:26px;box-shadow:0 30px 70px -24px rgba(226,112,26,.5);padding:22px 20px 16px;text-align:left;animation:awePopIn .22s ease-out}
+  @keyframes awePopIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.awe-pop-card{animation:none}}
+  .awe-pop-x{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:999px;border:1px solid #EADFCB;background:#fff;color:#5E646C;font-size:16px;font-weight:700;line-height:1;cursor:pointer;display:grid;place-items:center}
+  .awe-pop-x:hover{background:#FFF7EE;color:#B5560E}
+  .awe-pop-head{display:flex;align-items:center;gap:12px;padding-right:38px}
+  .awe-pop-head img{width:54px;height:54px;border-radius:16px;flex:0 0 auto;display:block;object-fit:cover;box-shadow:0 10px 22px -12px rgba(226,112,26,.55)}
+  .awe-pop-title{margin:0;font-size:20px;font-weight:800;letter-spacing:-.04em;line-height:1.28;color:#1F2329}
+  .awe-pop-sub{margin:4px 0 0;font-size:13px;font-weight:600;color:#5E646C;line-height:1.5}
+  .awe-pop-list{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+  .awe-pop-list li{display:flex;align-items:flex-start;gap:9px;background:#fff;border:1px solid #F3EADB;border-radius:15px;padding:9px 11px}
+  .awe-pop-list .ico{flex:0 0 auto;font-size:17px;line-height:1.35}
+  .awe-pop-list b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.02em;color:#1F2329;line-height:1.35}
+  .awe-pop-list span{display:block;font-size:12px;color:#5E646C;line-height:1.45;margin-top:1px}
+  .awe-pop-free{margin:12px 0 0;text-align:center;font-size:12.5px;font-weight:800;letter-spacing:-.01em;color:#C2553E}
+  .awe-pop-btns{display:flex;gap:8px;margin-top:12px}
+  .awe-pop-btns button{flex:1 1 0;cursor:pointer;font-family:inherit;font-weight:800;font-size:13.5px;letter-spacing:-.01em;border-radius:999px;padding:11px 10px;line-height:1.2}
+  .awe-pop-hide{border:1.5px solid #EADFCB;background:#fff;color:#5E646C}
+  .awe-pop-hide:hover{background:#FFF7EE}
+  .awe-pop-ok{border:1.5px solid #FF8A2B;background:linear-gradient(135deg,#FF9F1C,#FF8A2B);color:#fff;box-shadow:0 12px 24px -14px rgba(226,112,26,.7)}
+  .awe-pop-ok:hover{filter:brightness(1.03)}
+  @media (max-width:400px){
+    .awe-pop{padding:10px}
+    .awe-pop-card{padding:18px 14px 12px;border-radius:22px}
+    .awe-pop-title{font-size:18px}
+    .awe-pop-sub{font-size:12.5px}
+    .awe-pop-list li{padding:8px 9px}
+    .awe-pop-list b{font-size:13px}
+    .awe-pop-list span{font-size:11.5px}
+  }
+</style>
+<div class="awe-pop" id="awUpdatePop" role="dialog" aria-modal="true" aria-labelledby="awUpdatePopTitle">
+  <div class="awe-pop-card" role="document">
+    <button class="awe-pop-x" type="button" data-awe-pop-close aria-label="닫기">✕</button>
+    <div class="awe-pop-head">
+      <img src="assets/app_icon_192.png" alt="세상의 모든 복지 앱 아이콘" width="54" height="54" />
+      <div>
+        <h2 class="awe-pop-title" id="awUpdatePopTitle">🚀 대규모 업데이트 진행 예정!</h2>
+        <p class="awe-pop-sub">더 똑똑해진 「세상의 모든 복지」가 곧 찾아옵니다</p>
+      </div>
+    </div>
+    <ul class="awe-pop-list">
+      <li><span class="ico" aria-hidden="true">🤖</span><div><b>복지 전문 AI 비서</b><span>내 조건에 맞춰 궁금한 지원금 바로 질문 (0원)</span></div></li>
+      <li><span class="ico" aria-hidden="true">🔔</span><div><b>수시·랜덤 공고 맞춤 알림</b><span>새로봄 우체국 공익적금·홍길동은행 등 뜨면 바로 알림</span></div></li>
+      <li><span class="ico" aria-hidden="true">⭐</span><div><b>관심 지원금 찜 &amp; 마감 D-day</b><span>놓치지 않게 D-7·D-3·D-day 자동 알림</span></div></li>
+      <li><span class="ico" aria-hidden="true">📚</span><div><b>전국 211건·장학금 확대</b><span>정부·지자체·민간·사단법인 총망라 (원격 실시간 갱신)</span></div></li>
+      <li><span class="ico" aria-hidden="true">🧾</span><div><b>바우처 지갑·신청서 PDF</b><span>9종 사용처 1초 검색 + 터치 몇 번으로 신청서 완성</span></div></li>
+    </ul>
+    <p class="awe-pop-free">광고 0 · 회원가입 0 · 인앱결제 0 · 100% 무료</p>
+    <div class="awe-pop-btns">
+      <button class="awe-pop-hide" type="button" data-awe-pop-hide>오늘 하루 보지 않기</button>
+      <button class="awe-pop-ok" type="button" data-awe-pop-close>확인</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  "use strict";
+  var KEY = "aw_update_popup_hide_v1";
+  function kstToday(){
+    return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  }
+  function getHidden(){
+    try { return localStorage.getItem(KEY) || ""; } catch(e){ return ""; }
+  }
+  function setHidden(){
+    try { localStorage.setItem(KEY, kstToday()); } catch(e){}
+  }
+  function init(){
+    var ov = document.getElementById("awUpdatePop");
+    if (!ov) return;
+    if (getHidden() === kstToday()) { ov.parentNode.removeChild(ov); return; }
+    function onKey(ev){ if (ev.key === "Escape") close(false); }
+    function close(remember){
+      if (remember) setHidden();
+      ov.className = "awe-pop";
+      document.removeEventListener("keydown", onKey);
+    }
+    ov.addEventListener("click", function(ev){
+      var t = ev.target;
+      if (t && t.closest) {
+        if (t.closest("[data-awe-pop-hide]")) { close(true); return; }
+        if (t.closest("[data-awe-pop-close]")) { close(false); return; }
+      }
+      if (t === ov) close(false); /* 바깥 배경 클릭 시 닫기 */
+    });
+    document.addEventListener("keydown", onKey);
+    ov.className = "awe-pop on";
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+
 <script src="stats_counter.js" defer></script>
 </body>
 </html>
