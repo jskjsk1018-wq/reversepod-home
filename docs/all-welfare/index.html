@@ -40,9 +40,27 @@
   .navlinks{display:flex;gap:2px;margin-left:20px}
   .navlinks a{padding:8px 12px;border-radius:10px;font-size:13.5px;font-weight:600;color:var(--sub)}
   .navlinks a:hover{background:var(--honey-soft);color:var(--honey-dark)}
-  .nav .cta{margin-left:auto;background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:13.5px;font-weight:700}
+  .nav .cta{margin-left:auto;background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:13.5px;font-weight:700;white-space:nowrap}
   .nav .cta:hover{background:#000}
-  @media (max-width:820px){.navlinks{display:none}}
+  .nav .board-btn{display:none}
+  @media (max-width:820px){
+    .navlinks{display:none}
+    .nav .board-btn{display:inline-flex;align-items:center;gap:4px;margin-left:auto;padding:9px 12px;border-radius:12px;background:var(--honey-pale);color:var(--honey-dark);border:1px solid #FFD9B5;font-size:13.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+    .nav .cta{margin-left:0}
+  }
+  @media (max-width:480px){
+    .nav{padding:0 12px;gap:6px}
+    .brand{font-size:15px;gap:6px}
+    .brand .mark{width:28px;height:28px;border-radius:9px}
+    .brand span{white-space:nowrap}
+    .nav .board-btn{padding:8px 10px;font-size:12.5px;border-radius:10px}
+    .nav .cta{padding:9px 10px;font-size:12.5px;border-radius:10px}
+  }
+  @media (max-width:352px){
+    .brand{font-size:13px;letter-spacing:-.04em}
+    .nav .board-btn{padding:7px 8px;font-size:12px}
+    .nav .cta{padding:8px 8px;font-size:12px}
+  }
 
   /* hero (초심플: 시그니처 로고 · 두 줄 제목 · 한 줄 설명 · 대표 사진 · 다운로드 버튼) */
   .hero{position:relative;overflow:hidden;padding:26px 0 20px;text-align:center}
@@ -80,23 +98,12 @@
   h2{margin:16px 0 12px;font-size:clamp(25px,3.6vw,38px);line-height:1.26;letter-spacing:-.04em;font-weight:800}
   .desc{color:var(--sub);font-size:15.5px;line-height:1.72;margin:0 auto;max-width:660px}
 
-  /* compare */
-  .cmp{margin-top:38px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
-  .cmp-row{display:grid;grid-template-columns:220px 1fr 40px;align-items:center;gap:16px;padding:20px 26px;border-top:1px solid var(--line)}
-  .cmp-row:first-child{border-top:0}
-  .cmp-name{font-size:15.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
-  .cmp-cover{font-size:14px;color:var(--sub);line-height:1.55}
-  .cmp-mark{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#F0F0F2;color:var(--muted);justify-self:end}
-  .cmp-mark svg{width:15px;height:15px}
-  .cmp-row.win{background:linear-gradient(120deg,var(--honey-soft),var(--butter));border-top-color:#FFE6CC}
-  .cmp-row.win .cmp-name{color:var(--honey-dark)}
-  .cmp-row.win .cmp-cover{color:var(--honey-dark);font-weight:700}
-  .cmp-row.win .cmp-mark{background:var(--honey);color:#fff}
-  @media (max-width:640px){
-    .cmp-row{grid-template-columns:1fr 32px;gap:6px 12px;padding:18px 18px}
-    .cmp-cover{grid-column:1 / -1;grid-row:2}
-    .cmp-mark{grid-row:1;grid-column:2}
-  }
+  /* why : 비교 카드 이미지 1장 */
+  .sec-head h2 .hl{color:var(--honey-deep)}
+  .why-figure{margin:30px auto 0;max-width:640px;border-radius:30px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:var(--butter)}
+  .why-figure a{display:block}
+  .why-figure img{width:100%;height:auto;display:block}
+  @media (max-width:640px){.why-figure{margin-top:22px;border-radius:24px}}
 
   /* numbers */
   .numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
@@ -235,6 +242,82 @@
     .ev-note{font-size:10.5px;margin-top:14px}
   }
 
+
+  /* ===== board (홈페이지 안 게시판 · board.html 스타일 이식) ===== */
+  #board{background:var(--soft);padding:88px 0 96px;border-top:1px solid var(--line)}
+  #board .bd-wrap{max-width:920px}
+  #board .event-card{margin-top:26px}
+  #board .safety{margin-top:14px;display:flex;gap:10px;align-items:flex-start;background:var(--peach-soft);border:1px solid #FFD9D3;border-radius:18px;padding:13px 15px;font-size:12.5px;line-height:1.6;color:#8A4636}
+  #board .safety b{color:#7A3728}
+  #board .safety .ico{flex:none;font-size:16px;line-height:1.35}
+  #board .tabs{position:sticky;top:64px;z-index:20;display:flex;gap:6px;margin-top:20px;padding:6px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 30px -24px rgba(226,112,26,.55)}
+  #board .tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:transparent;cursor:pointer;padding:10px 6px;border-radius:14px;font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.03em;color:var(--sub);transition:background .15s ease,color .15s ease}
+  #board .tab .t-count{font-size:11px;font-weight:700;color:var(--muted)}
+  #board .tab .t-label{display:inline-flex;align-items:center;gap:5px}
+  #board .tab[aria-selected="true"]{background:linear-gradient(135deg,var(--tangerine),var(--honey));color:#fff;box-shadow:0 14px 26px -16px rgba(255,138,43,.9)}
+  #board .tab[aria-selected="true"] .t-count{color:rgba(255,255,255,.92)}
+  @media (max-width:520px){#board .tab{font-size:12px;padding:9px 2px}#board .tab .t-label{flex-direction:column;gap:1px}}
+  #board .tab-desc{margin:12px 4px 0;text-align:center;font-size:13px;color:var(--sub);font-weight:600}
+  #board .card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:22px clamp(16px,3vw,28px);box-shadow:var(--shadow);margin-top:16px}
+  #board .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  #board .card-head h2{margin:0;font-size:19px;line-height:1.35;letter-spacing:-.03em;font-weight:800}
+  #board .card-head .hint{font-size:12px;color:var(--muted);font-weight:600}
+  #board .field{margin-top:14px}
+  #board .field label{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--ink);margin-bottom:6px}
+  #board .field label .req{color:var(--honey-deep);font-size:11.5px}
+  #board .field label .opt{color:var(--muted);font-size:11.5px;font-weight:700}
+  #board .field input[type="text"],#board .field input[type="email"],#board .field textarea{width:100%;font-family:inherit;font-size:14.5px;color:var(--ink);background:var(--soft);border:1px solid var(--line-strong);border-radius:14px;padding:12px 14px;outline:none;transition:border-color .15s ease,box-shadow .15s ease,background .15s ease;-webkit-appearance:none;appearance:none}
+  #board .field textarea{min-height:140px;resize:vertical;line-height:1.65}
+  #board .field input:focus,#board .field textarea:focus{background:#fff;border-color:var(--honey);box-shadow:0 0 0 4px rgba(255,138,43,.13)}
+  #board .field input::placeholder,#board .field textarea::placeholder{color:#B9BDC4}
+  #board .field .meta{display:flex;justify-content:space-between;gap:8px;margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.5}
+  #board .field .meta .over{color:var(--peach-text);font-weight:800}
+  #board .check{display:flex;align-items:flex-start;gap:9px;margin-top:10px;font-size:12.5px;line-height:1.55;color:var(--sub);cursor:pointer}
+  #board .check input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:var(--honey);cursor:pointer}
+  #board .check b{color:var(--ink)}
+  #board .form-err{margin-top:12px;display:none;background:var(--peach-soft);border:1px solid #FFD0C9;color:var(--peach-text);border-radius:14px;padding:10px 13px;font-size:12.5px;font-weight:700}
+  #board .form-err.show{display:block}
+  #board .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  #board .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;border-radius:16px;font-weight:800;font-size:14.5px;letter-spacing:-.01em;font-family:inherit;border:0;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease;text-align:center}
+  #board .btn:active{transform:translateY(1px)}
+  #board .btn-honey{background:linear-gradient(135deg,var(--tangerine),var(--honey));color:#fff;box-shadow:0 18px 38px -18px rgba(255,138,43,.75);flex:1 1 220px}
+  #board .btn-line{background:#fff;color:var(--ink);border:1px solid var(--line-strong);flex:1 1 140px;box-shadow:none}
+  #board .btn-line:hover{border-color:#FFD7A8}
+  #board .btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+  #board .event-flag{margin-top:12px;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:800;background:var(--butter-deep);color:var(--honey-dark)}
+  #board .event-flag.off{background:#F2F3F5;color:var(--sub)}
+  #board .result{display:none;margin-top:14px;background:var(--butter);border:1px solid #FFE6CC;border-radius:18px;padding:14px 15px}
+  #board .result.show{display:block}
+  #board .result b{font-size:13px;color:var(--honey-dark);display:block}
+  #board .result p{margin:5px 0 0;font-size:12.5px;color:var(--sub);line-height:1.65}
+  #board .result pre{margin:10px 0 0;white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:12.5px;line-height:1.6;color:var(--ink);background:#fff;border:1px dashed var(--line-strong);border-radius:12px;padding:10px 12px;max-height:190px;overflow:auto}
+  #board .result .actions{margin-top:10px}
+  #board .how{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  @media (max-width:640px){#board .how{grid-template-columns:1fr}}
+  #board .how div{background:var(--honey-soft);border:1px solid #FFE9C9;border-radius:16px;padding:12px 13px;font-size:12px;color:var(--sub);line-height:1.55}
+  #board .how b{display:block;color:var(--ink);font-size:12.5px;margin-bottom:2px}
+  #board .posts-card{margin-top:16px}
+  #board .posts{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+  #board .post{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 17px}
+  #board .post-op{background:linear-gradient(135deg,#FFFCF5,var(--butter));border-color:#FFE6CC}
+  #board .post-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  #board .avatar{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--honey-pale);color:var(--honey-dark);font-size:13px;font-weight:800}
+  #board .post-op .avatar{background:linear-gradient(135deg,var(--tangerine),var(--honey));color:#fff}
+  #board .who{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+  #board .who .nick{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+  #board .badge-op{display:inline-flex;padding:3px 8px;border-radius:999px;background:var(--honey-pale);color:var(--honey-dark);font-size:10.5px;font-weight:800}
+  #board .post .date{margin-left:auto;font-size:11.5px;color:var(--muted);font-weight:600}
+  #board .post h3{margin:9px 0 0;font-size:15.5px;line-height:1.4;letter-spacing:-.03em;font-weight:800}
+  #board .post p{margin:6px 0 0;font-size:13.5px;line-height:1.68;color:var(--sub);white-space:pre-wrap;word-break:break-word}
+  #board .empty{margin-top:14px;border:1px dashed var(--line-strong);border-radius:20px;padding:28px 16px;text-align:center;background:var(--soft)}
+  #board .empty .e-ico{font-size:28px}
+  #board .empty b{display:block;margin-top:8px;font-size:14.5px;letter-spacing:-.02em}
+  #board .empty span{display:block;margin-top:4px;font-size:12.5px;color:var(--sub);line-height:1.6}
+  #board .empty button{margin-top:12px;padding:10px 16px;border-radius:12px;border:0;background:var(--ink);color:#fff;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+  #board .list-note{margin-top:12px;font-size:11.5px;color:var(--muted);line-height:1.6;text-align:center}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:60;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 18px 34px -16px rgba(0,0,0,.5)}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
   /* footer */
   footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);font-size:12.5px;line-height:1.75}
   footer .top{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px}
@@ -247,14 +330,15 @@
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top"><img class="mark" src="assets/app_icon_192.png" alt="" width="32" height="32" />세상의 모든 복지</a>
+    <a class="brand" href="#top"><img class="mark" src="assets/app_icon_192.png" alt="" width="32" height="32" /><span>세상의 모든 복지</span></a>
     <nav class="navlinks">
       <a href="#why">왜 유일한가</a>
       <a href="#features">기능</a>
       <a href="#shots">미리보기</a>
+      <a href="#board">게시판</a>
       <a href="#free">무료 이용 안내</a>
-      <a href="board.html">게시판</a>
     </nav>
+    <a class="board-btn" href="#board" aria-label="게시판 바로가기">💬 게시판</a>
     <a class="cta" href="#download">앱 다운로드</a>
   </div>
 </header>
@@ -296,24 +380,6 @@
         </a>
       </div>
 
-      <!-- LAUNCH EVENT -->
-      <div class="event-card" role="note" aria-label="출시 기념 오픈 이벤트 안내">
-        <div class="ev-head">
-          <span class="ev-badge">🎉 출시 기념 오픈 이벤트</span>
-          <span class="ev-status">진행 중 · 게시판 열림</span>
-        </div>
-        <h3 class="ev-title">메가MGC커피 아메리카노 2,000원권 <em>50명</em> 랜덤 추첨!</h3>
-        <p class="ev-sub">총 10만 원 규모 · 자유게시판 또는 후기게시판에 글만 남기면 참여 완료</p>
-        <ol class="ev-steps">
-          <li class="ev-step"><span class="n">01</span>자유·후기 게시판 글 작성</li>
-          <li class="ev-arrow" aria-hidden="true">→</li>
-          <li class="ev-step"><span class="n">02</span>운영자 확인 후 공개 등록 = 자동 응모</li>
-          <li class="ev-arrow" aria-hidden="true">→</li>
-          <li class="ev-step"><span class="n">03</span>공정 랜덤 추첨 50명</li>
-        </ol>
-        <div class="ev-cta"><a class="btn btn-honey" href="board.html">게시판 열기 →</a></div>
-        <p class="ev-note">※ 스토어 별점·리뷰와 무관한 자체 게시판 참여 이벤트 · 공정 랜덤 추첨 · 오픈/마감/발표일 추후 공지 · 글은 운영자 확인 후 공개 등록</p>
-      </div>
     </div>
   </div>
 
@@ -322,31 +388,13 @@
     <div class="wrap">
       <div class="sec-head">
         <span class="eyebrow">왜 한국에서 하나뿐일까요?</span>
-        <h2>정부는 정부만, 재단은 장학금만,<br>사단법인은 각자 흩어져 있습니다.</h2>
-        <p class="desc">정부·지자체·민간 장학금·사단법인 긴급지원·내 복지 지갑·숨은 환급금 체커·복아힘 FAQ·중복 체커·AI 사유서·원터치 메일·팩스 발송 — 9가지를 한 앱에 담은 곳은 「세상의 모든 복지」가 유일합니다.</p>
+        <h2>다른 곳은 한 가지만,<br><span class="hl">세상의 모든 복지는 한 번에.</span></h2>
       </div>
-      <div class="cmp">
-        <div class="cmp-row">
-          <div class="cmp-name">복지로 · 보조금24</div>
-          <div class="cmp-cover">정부 지원금만 · 민간 장학금·사단법인 없음</div>
-          <div class="cmp-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></div>
-        </div>
-        <div class="cmp-row">
-          <div class="cmp-name">드림스폰 등 재단</div>
-          <div class="cmp-cover">장학금만</div>
-          <div class="cmp-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></div>
-        </div>
-        <div class="cmp-row">
-          <div class="cmp-name">개별 사단법인</div>
-          <div class="cmp-cover">각자 따로 흩어져 있음</div>
-          <div class="cmp-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></div>
-        </div>
-        <div class="cmp-row win">
-          <div class="cmp-name">세상의 모든 복지</div>
-          <div class="cmp-cover">정부 + 지자체 + 민간 장학금·사단법인 긴급지원 + 내 복지 지갑(바우처·급식카드 9종) + 숨은 환급금 체커 + 복아힘 FAQ(탈락 대응) + 사용처 상호 검색 + 중복 체커 + AI 사유서 + 2027 일정 알림 + 신청서 자동 PDF + 원터치 메일·팩스 발송(서버 저장 0)</div>
-          <div class="cmp-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        </div>
-      </div>
+      <figure class="why-figure">
+        <a href="assets/why_compare_1080.png" target="_blank" rel="noopener" aria-label="다른 곳과 세상의 모든 복지 비교 카드 이미지 크게 보기">
+          <img src="assets/why_compare_1080.png" width="1080" height="1080" loading="lazy" alt="다른 곳 — 복지로·보조금24는 정부 지원금만, 드림스폰 등 재단은 장학금만, 개별 사단법인은 각자 따로 흩어짐. 세상의 모든 복지 — ① 정부·지자체·민간·사단법인 한 번에 ② 내 복지 지갑·숨은 환급금·중복 체커 ③ 신청서 자동 PDF·광고 0·무료." />
+        </a>
+      </figure>
     </div>
   </section>
 
@@ -641,10 +689,129 @@
         </ul>
         <div class="cta">
           <a class="btn btn-honey" href="#download">⬇ 앱 다운로드</a>
-          <a class="btn btn-line" href="board.html">💬 자유게시판 · 후기 · 건의</a>
+          <a class="btn btn-line" href="#board">💬 자유게시판 · 후기 · 건의</a>
           <a class="btn btn-line" href="privacy.html">개인정보처리방침</a>
           <a class="btn btn-line" href="terms.html">이용약관 · 면책 고지</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOARD (홈페이지 안 게시판) -->
+  <section id="board" class="anchor">
+    <div class="wrap bd-wrap">
+      <div class="sec-head">
+        <span class="eyebrow">💬 세상의 모든 복지 커뮤니티</span>
+        <h2>자유게시판 · 이용 후기 · 건의·제보</h2>
+        <p class="desc">복지 정보 나눔부터 이용 후기, 빠진 지원금 제보까지 한곳에서 이어 주세요.</p>
+      </div>
+
+      <!-- LAUNCH EVENT -->
+      <div class="event-card" role="note" aria-label="출시 기념 오픈 이벤트 안내">
+        <div class="ev-head">
+          <span class="ev-badge">🎉 출시 기념 오픈 이벤트</span>
+          <span class="ev-status">진행 중 · 게시판 열림</span>
+        </div>
+        <h3 class="ev-title">메가MGC커피 아메리카노 2,000원권 <em>50명</em> 랜덤 추첨!</h3>
+        <p class="ev-sub">총 10만 원 규모 · 자유게시판 또는 이용 후기에 글만 남기면 참여 완료</p>
+        <ol class="ev-steps">
+          <li class="ev-step"><span class="n">01</span>자유·후기 게시판 글 작성</li>
+          <li class="ev-arrow" aria-hidden="true">→</li>
+          <li class="ev-step"><span class="n">02</span>운영자 확인 후 공개 등록 = 자동 응모</li>
+          <li class="ev-arrow" aria-hidden="true">→</li>
+          <li class="ev-step"><span class="n">03</span>공정 랜덤 추첨 50명</li>
+        </ol>
+        <p class="ev-note">※ 스토어 별점·리뷰와 무관한 자체 게시판 참여 이벤트 · 공정 랜덤 추첨 · 오픈/마감/발표일 추후 공지 · 당첨 안내는 글에 적어 주신 회신 이메일로 드려요.</p>
+      </div>
+
+      <!-- SAFETY -->
+      <div class="safety" role="note">
+        <span class="ico" aria-hidden="true">🛡️</span>
+        <span><b>개인정보 안전 안내</b> — 전화번호·주민등록번호·계좌번호·상세 주소 등 민감한 개인정보는 절대 적지 마세요. 광고·비방·허위 글은 운영자 확인 후 내려갈 수 있어요. 회신 이메일은 공개되지 않고 답변·당첨 안내에만 사용해요.</span>
+      </div>
+
+      <!-- TABS -->
+      <div class="tabs" role="tablist" aria-label="게시판 선택">
+        <button class="tab" role="tab" id="tab-free" data-tab="free" aria-controls="panel-board" aria-selected="true" type="button">
+          <span class="t-label">💬 자유게시판</span><span class="t-count" data-count="free">0</span>
+        </button>
+        <button class="tab" role="tab" id="tab-review" data-tab="review" aria-controls="panel-board" aria-selected="false" type="button">
+          <span class="t-label">⭐ 이용 후기</span><span class="t-count" data-count="review">0</span>
+        </button>
+        <button class="tab" role="tab" id="tab-suggest" data-tab="suggest" aria-controls="panel-board" aria-selected="false" type="button">
+          <span class="t-label">💡 건의·지원금 제보</span><span class="t-count" data-count="suggest">0</span>
+        </button>
+      </div>
+      <p class="tab-desc" id="tabDesc">복지 정보 나눔 · 응원 · 일상 이야기</p>
+
+      <div id="panel-board" role="tabpanel" aria-labelledby="tab-free">
+        <!-- WRITE -->
+        <section class="card" id="write" aria-labelledby="writeTitle">
+          <div class="card-head">
+            <h2 id="writeTitle">✍️ 글 남기기</h2>
+            <span class="hint" id="writeHint">운영자 확인 후 공개 등록</span>
+          </div>
+
+          <form id="postForm" novalidate>
+            <div class="field">
+              <label for="f-nick">닉네임 <span class="req">필수</span></label>
+              <input id="f-nick" name="nick" type="text" maxlength="12" autocomplete="off" placeholder="예: 복지요정 (2~12자)" />
+            </div>
+            <div class="field">
+              <label for="f-title">제목 <span class="req">필수</span></label>
+              <input id="f-title" name="title" type="text" maxlength="40" autocomplete="off" placeholder="예: 이번 주 복지 소식 같이 나눠요" />
+              <div class="meta"><span>2~40자</span><span id="titleCount">0 / 40</span></div>
+            </div>
+            <div class="field">
+              <label for="f-body">내용 <span class="req">필수</span></label>
+              <textarea id="f-body" name="body" maxlength="500" placeholder="나누고 싶은 이야기를 편하게 적어 주세요. (5~500자)"></textarea>
+              <div class="meta"><span>5~500자 · 민감한 개인정보는 적지 마세요</span><span id="bodyCount">0 / 500</span></div>
+            </div>
+            <div class="field">
+              <label for="f-email">회신 이메일 <span class="opt">선택 · 공개 안 됨</span></label>
+              <input id="f-email" name="email" type="email" maxlength="80" autocomplete="email" placeholder="답변이나 이벤트 당첨 안내를 받을 이메일" />
+            </div>
+
+            <label class="check"><input id="c-agree" type="checkbox" /><span><b>[필수]</b> 닉네임·제목·내용이 게시판에 공개되는 것에 동의해요.</span></label>
+            <label class="check"><input id="c-safe" type="checkbox" /><span><b>[필수]</b> 전화번호·주민등록번호·계좌번호 등 민감한 개인정보를 적지 않았어요.</span></label>
+
+            <div class="event-flag" id="eventFlag">🎁 이 글은 메가커피 이벤트에 자동 응모돼요</div>
+
+            <div class="form-err" id="formErr" role="alert"></div>
+
+            <div class="actions">
+              <button class="btn btn-honey" type="submit" id="sendBtn">✉️ 메일 앱으로 제출하기</button>
+              <button class="btn btn-line" type="button" id="copyBtn">📋 내용 복사하기</button>
+            </div>
+          </form>
+
+          <div class="result" id="result" aria-live="polite">
+            <b id="resultTitle">메일 앱이 열렸어요!</b>
+            <p id="resultMsg">메일 앱에서 <b>보내기</b>를 누르면 접수 완료예요. 메일 앱이 안 열리면 아래 [내용 복사] 후 <b>jskjsk1018@naver.com</b> 으로 보내 주세요.</p>
+            <pre id="resultPreview"></pre>
+            <div class="actions">
+              <button class="btn btn-line" type="button" id="copyAfter">📋 내용 복사</button>
+              <button class="btn btn-line" type="button" id="copyEmail">📮 주소 복사 (jskjsk1018@naver.com)</button>
+              <a class="btn btn-line" href="https://mail.naver.com/" target="_blank" rel="noopener noreferrer">네이버 메일 열기 ↗</a>
+            </div>
+          </div>
+
+          <div class="how" aria-label="게시판 운영 방식">
+            <div><b>① 글 작성</b>메일 앱으로 제출 → 운영자 메일함(jskjsk1018@naver.com)으로 접수</div>
+            <div><b>② 운영자 확인</b>확인 후 1~2일 안에 공개 목록에 등록</div>
+            <div><b>③ 공개 · 응모</b>자유·후기 글은 등록되는 순간 이벤트 자동 응모</div>
+          </div>
+          <p class="list-note">※ 지금은 <b>운영자 확인 후 공개 등록</b> 방식이에요(실시간 자동 게시 아님). 보낸 글이 바로 목록에 안 보여도 접수된 것이니 조금만 기다려 주세요.</p>
+        </section>
+
+        <!-- PUBLIC POSTS -->
+        <section class="card posts-card" aria-labelledby="postsTitle">
+          <div class="card-head">
+            <h2 id="postsTitle">📋 공개된 글</h2>
+            <span class="hint" id="updatedAt"></span>
+          </div>
+          <div class="posts" id="postList" aria-live="polite"></div>
+        </section>
       </div>
     </div>
   </section>
@@ -696,7 +863,7 @@
         대한민국 유일 원스톱 복지 플랫폼 · v1.0.7 (2026-12-24)
       </div>
       <div>
-        <a href="#why">왜 유일한가</a> · <a href="#features">기능</a> · <a href="#shots">미리보기</a> · <a href="#download">앱 다운로드</a> · <a href="#free">무료 이용 안내</a> · <a href="board.html">게시판</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a>
+        <a href="#why">왜 유일한가</a> · <a href="#features">기능</a> · <a href="#shots">미리보기</a> · <a href="#download">앱 다운로드</a> · <a href="#free">무료 이용 안내</a> · <a href="#board">게시판</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a>
       </div>
     </div>
     <div>© 2026 장성국 (세상의 모든 복지) · 무단 복제·재배포·리버스엔지니어링 금지<br />
@@ -705,5 +872,365 @@
   </div>
 </footer>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var EMAIL = "jskjsk1018@naver.com";
+  var TABS = {
+    free:    { label: "자유게시판",       emoji: "💬", desc: "복지 정보 나눔 · 응원 · 일상 이야기", titlePh: "예: 이번 주 복지 소식 같이 나눠요", bodyPh: "나누고 싶은 이야기를 편하게 적어 주세요. (5~500자)", event: true,  empty: "아직 자유게시판에 공개된 글이 없어요. 첫 글을 남겨 보세요!" },
+    review:  { label: "이용 후기",         emoji: "⭐", desc: "앱을 써 보고 어땠는지 들려주세요", titlePh: "예: 앱으로 신청서 PDF 만들어 제출했어요", bodyPh: "어떤 기능이 도움이 됐는지, 아쉬웠던 점은 무엇인지 적어 주세요. (5~500자)", event: true,  empty: "아직 공개된 이용 후기가 없어요. 첫 후기를 남겨 주세요!" },
+    suggest: { label: "건의·지원금 제보", emoji: "💡", desc: "빠진 지원금 제보 · 정보 오류 · 개선 아이디어", titlePh: "예: 이런 지원금도 추가해 주세요", bodyPh: "기관명·지원금 이름·공식 출처를 함께 적어 주시면 확인이 빨라요. (5~500자)", event: false, empty: "아직 공개된 건의·제보가 없어요. 제보를 남겨 주세요!" }
+  };
+  var TAB_ORDER = ["free", "review", "suggest"];
+  var state = { tab: "free", posts: [], loaded: false, lastPayload: null, lastSubject: "" };
+
+  var el = {
+    tabs: Array.prototype.slice.call(document.querySelectorAll("#board .tab")),
+    tabDesc: document.getElementById("tabDesc"),
+    panel: document.getElementById("panel-board"),
+    form: document.getElementById("postForm"),
+    nick: document.getElementById("f-nick"),
+    title: document.getElementById("f-title"),
+    body: document.getElementById("f-body"),
+    email: document.getElementById("f-email"),
+    agree: document.getElementById("c-agree"),
+    safe: document.getElementById("c-safe"),
+    titleCount: document.getElementById("titleCount"),
+    bodyCount: document.getElementById("bodyCount"),
+    eventFlag: document.getElementById("eventFlag"),
+    formErr: document.getElementById("formErr"),
+    sendBtn: document.getElementById("sendBtn"),
+    copyBtn: document.getElementById("copyBtn"),
+    result: document.getElementById("result"),
+    resultTitle: document.getElementById("resultTitle"),
+    resultMsg: document.getElementById("resultMsg"),
+    resultPreview: document.getElementById("resultPreview"),
+    copyAfter: document.getElementById("copyAfter"),
+    copyEmail: document.getElementById("copyEmail"),
+    postList: document.getElementById("postList"),
+    updatedAt: document.getElementById("updatedAt"),
+    toast: document.getElementById("toast")
+  };
+  if (!el.form || !el.postList || !el.toast) return;
+
+  /* ---------- helpers ---------- */
+  function toast(msg){
+    el.toast.textContent = msg;
+    el.toast.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ el.toast.classList.remove("show"); }, 2400);
+  }
+  function clip(text){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function(){ return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    if (!ok) toast("복사가 안 됐어요. 길게 눌러 직접 복사해 주세요.");
+    return ok;
+  }
+  function pad(n){ return n < 10 ? "0" + n : "" + n; }
+  function fmtDate(d){
+    var dt = new Date(d + "T00:00:00");
+    if (isNaN(dt.getTime())) return d || "";
+    return dt.getFullYear() + "." + pad(dt.getMonth() + 1) + "." + pad(dt.getDate());
+  }
+  function nowStamp(){
+    var d = new Date();
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes()) + " (KST)";
+  }
+  function showErr(msg){
+    el.formErr.textContent = msg;
+    el.formErr.classList.add("show");
+  }
+  function clearErr(){ el.formErr.textContent = ""; el.formErr.classList.remove("show"); }
+
+  /* ---------- tabs ---------- */
+  function setTab(tab){
+    if (!TABS[tab]) tab = "free";
+    state.tab = tab;
+    el.tabs.forEach(function(btn){
+      var on = btn.getAttribute("data-tab") === tab;
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+      btn.tabIndex = on ? 0 : -1;
+    });
+    var t = TABS[tab];
+    el.tabDesc.textContent = t.desc;
+    el.panel.setAttribute("aria-labelledby", "tab-" + tab);
+    el.title.placeholder = t.titlePh;
+    el.body.placeholder = t.bodyPh;
+    if (t.event) {
+      el.eventFlag.className = "event-flag";
+      el.eventFlag.textContent = "🎁 이 글은 메가커피 이벤트에 자동 응모돼요";
+    } else {
+      el.eventFlag.className = "event-flag off";
+      el.eventFlag.textContent = "ℹ️ 건의·제보 글은 메가커피 추첨 대상이 아니에요";
+    }
+    renderPosts();
+  }
+  el.tabs.forEach(function(btn){
+    btn.addEventListener("click", function(){ setTab(btn.getAttribute("data-tab")); });
+    btn.addEventListener("keydown", function(ev){
+      var i = TAB_ORDER.indexOf(btn.getAttribute("data-tab"));
+      if (ev.key === "ArrowRight") { ev.preventDefault(); var n = el.tabs[(i + 1) % el.tabs.length]; n.focus(); setTab(n.getAttribute("data-tab")); }
+      if (ev.key === "ArrowLeft") { ev.preventDefault(); var p = el.tabs[(i + el.tabs.length - 1) % el.tabs.length]; p.focus(); setTab(p.getAttribute("data-tab")); }
+    });
+  });
+
+  /* ---------- posts render (all text via textContent → XSS safe) ---------- */
+  function countByTab(){
+    var c = { free: 0, review: 0, suggest: 0 };
+    state.posts.forEach(function(p){ if (c[p.tab] !== undefined) c[p.tab]++; });
+    return c;
+  }
+  function updateCounts(){
+    var c = countByTab();
+    document.querySelectorAll("#board [data-count]").forEach(function(node){
+      node.textContent = c[node.getAttribute("data-count")] + "개";
+    });
+  }
+  function makePost(p){
+    var card = document.createElement("article");
+    card.className = "post" + (p.operator ? " post-op" : "");
+
+    var top = document.createElement("div");
+    top.className = "post-top";
+
+    var av = document.createElement("span");
+    av.className = "avatar"; av.setAttribute("aria-hidden", "true");
+    av.textContent = (p.nickname || "?").trim().charAt(0) || "?";
+    top.appendChild(av);
+
+    var who = document.createElement("div");
+    who.className = "who";
+    var nick = document.createElement("span");
+    nick.className = "nick"; nick.textContent = p.nickname || "익명";
+    who.appendChild(nick);
+    if (p.operator) {
+      var b = document.createElement("span");
+      b.className = "badge-op"; b.textContent = "운영자";
+      who.appendChild(b);
+    }
+    top.appendChild(who);
+
+    var date = document.createElement("span");
+    date.className = "date"; date.textContent = fmtDate(p.date);
+    top.appendChild(date);
+    card.appendChild(top);
+
+    var h = document.createElement("h3");
+    h.textContent = p.title || "(제목 없음)";
+    card.appendChild(h);
+
+    var body = document.createElement("p");
+    body.textContent = p.body || "";
+    card.appendChild(body);
+
+    return card;
+  }
+  function renderPosts(){
+    var list = el.postList;
+    while (list.firstChild) list.removeChild(list.firstChild);
+    var tab = state.tab;
+    var t = TABS[tab];
+
+    if (!state.loaded) {
+      var loading = document.createElement("div");
+      loading.className = "empty";
+      var li = document.createElement("span"); li.textContent = "⏳";
+      loading.appendChild(li);
+      var lb = document.createElement("b"); lb.textContent = "공개 글 목록을 불러오는 중이에요…";
+      loading.appendChild(lb);
+      list.appendChild(loading);
+      return;
+    }
+
+    var posts = state.posts.filter(function(p){ return p.tab === tab; });
+    posts.sort(function(a, b){
+      if (!!b.operator - !!a.operator) return (!!b.operator - !!a.operator);
+      return String(b.date || "").localeCompare(String(a.date || ""));
+    });
+
+    if (!posts.length) {
+      var empty = document.createElement("div");
+      empty.className = "empty";
+      var ico = document.createElement("div"); ico.className = "e-ico"; ico.textContent = t.emoji;
+      empty.appendChild(ico);
+      var eb = document.createElement("b"); eb.textContent = t.empty;
+      empty.appendChild(eb);
+      var es = document.createElement("span"); es.textContent = "위 [글 남기기]에서 첫 글을 남겨 주세요.";
+      empty.appendChild(es);
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.textContent = "✍️ 글 쓰러 가기";
+      btn.addEventListener("click", function(){ document.getElementById("write").scrollIntoView({ behavior: "smooth", block: "start" }); el.nick.focus(); });
+      empty.appendChild(btn);
+      list.appendChild(empty);
+      return;
+    }
+    posts.forEach(function(p){ list.appendChild(makePost(p)); });
+  }
+
+  /* ---------- load board_posts.json ---------- */
+  function loadPosts(){
+    fetch("board_posts.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function(data){
+        var arr = (data && Array.isArray(data.posts)) ? data.posts : [];
+        state.posts = arr.filter(function(p){
+          return p && typeof p === "object" && TABS[p.tab] && typeof p.title === "string" && typeof p.body === "string";
+        }).map(function(p){
+          return {
+            id: String(p.id || ""),
+            tab: p.tab,
+            nickname: String(p.nickname || "익명").slice(0, 20),
+            operator: !!p.operator,
+            title: String(p.title || "").slice(0, 80),
+            body: String(p.body || "").slice(0, 1200),
+            date: String(p.date || "")
+          };
+        });
+        state.loaded = true;
+        el.updatedAt.textContent = data && data.updated ? "목록 갱신 " + fmtDate(String(data.updated)) : "";
+        updateCounts();
+        renderPosts();
+      })
+      .catch(function(){
+        state.loaded = true;
+        state.posts = [];
+        updateCounts();
+        var list = el.postList;
+        while (list.firstChild) list.removeChild(list.firstChild);
+        var box = document.createElement("div");
+        box.className = "empty";
+        var ico = document.createElement("div"); ico.className = "e-ico"; ico.textContent = "📡";
+        box.appendChild(ico);
+        var b = document.createElement("b"); b.textContent = "공개 글 목록을 불러오지 못했어요";
+        box.appendChild(b);
+        var s = document.createElement("span"); s.textContent = "잠시 후 새로고침해 주세요. 글쓰기는 그대로 이용할 수 있어요.";
+        box.appendChild(s);
+        list.appendChild(box);
+      });
+  }
+
+  /* ---------- form ---------- */
+  function updateCounters(){
+    el.titleCount.textContent = el.title.value.length + " / 40";
+    el.bodyCount.textContent = el.body.value.length + " / 500";
+    el.titleCount.className = el.title.value.length >= 40 ? "over" : "";
+    el.bodyCount.className = el.body.value.length >= 500 ? "over" : "";
+  }
+  el.title.addEventListener("input", updateCounters);
+  el.body.addEventListener("input", updateCounters);
+
+  function validate(){
+    clearErr();
+    var nick = el.nick.value.trim();
+    var title = el.title.value.trim();
+    var body = el.body.value.trim();
+    var email = el.email.value.trim();
+
+    if (nick.length < 2) { showErr("닉네임을 2자 이상 적어 주세요."); el.nick.focus(); return null; }
+    if (title.length < 2) { showErr("제목을 2자 이상 적어 주세요."); el.title.focus(); return null; }
+    if (body.length < 5) { showErr("내용을 5자 이상 적어 주세요."); el.body.focus(); return null; }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showErr("회신 이메일 형식을 확인해 주세요. (예: name@example.com)"); el.email.focus(); return null; }
+    if (!el.agree.checked) { showErr("공개 게시 동의에 체크해 주세요."); el.agree.focus(); return null; }
+    if (!el.safe.checked) { showErr("민감한 개인정보를 적지 않았는지 확인에 체크해 주세요."); el.safe.focus(); return null; }
+    if (/(010[-\s.]?\d{3,4}[-\s.]?\d{4})|(\d{6}[-\s]?[1-4]\d{6})/.test(body + " " + title)) {
+      showErr("전화번호·주민등록번호로 보이는 숫자가 있어요. 민감한 개인정보는 지우고 다시 보내 주세요.");
+      el.body.focus(); return null;
+    }
+    return { nick: nick, title: title, body: body, email: email, tab: state.tab };
+  }
+
+  function build(tab, nick, title, body, email){
+    var t = TABS[tab];
+    var subject = "[세상의 모든 복지 · " + t.label + "] " + title;
+    var line = "━━━━━━━━━━━━━━━━━━━━";
+    var bodyText =
+      "안녕하세요, 「세상의 모든 복지」 " + t.label + "에 글을 남깁니다.\n\n" +
+      "· 게시판: " + t.label + "\n" +
+      "· 닉네임: " + nick + "\n" +
+      "· 제목: " + title + "\n" +
+      "· 회신 이메일(비공개): " + (email || "없음") + "\n" +
+      "· 메가커피 이벤트 응모: " + (t.event ? "응모함" : "해당 없음(건의·제보)") + "\n" +
+      "· 작성 시각: " + nowStamp() + "\n\n" +
+      line + "\n" + body + "\n" + line + "\n\n" +
+      "· 공개 게시 동의: 예\n" +
+      "· 민감정보 없음 확인: 예\n";
+    return { subject: subject, bodyText: bodyText };
+  }
+
+  function openMail(subject, bodyText){
+    var url = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(bodyText);
+    window.location.href = url;
+  }
+
+  el.form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var v = validate();
+    if (!v) return;
+    var built = build(v.tab, v.nick, v.title, v.body, v.email);
+    state.lastPayload = built.bodyText;
+    state.lastSubject = built.subject;
+
+    el.resultPreview.textContent = "제목: " + built.subject + "\n\n" + built.bodyText;
+    el.resultTitle.textContent = "메일 앱이 열렸어요!";
+    el.resultMsg.innerHTML = "메일 앱에서 <b>보내기</b>를 누르면 접수 완료예요. 메일 앱이 안 열리면 아래 [내용 복사] 후 <b>" + EMAIL + "</b> 으로 보내 주세요.";
+    el.result.classList.add("show");
+
+    openMail(built.subject, built.bodyText);
+    toast("메일 앱으로 이동 중… 보내기를 꼭 눌러 주세요!");
+  });
+
+  el.copyBtn.addEventListener("click", function(){
+    var v = validate();
+    if (!v) return;
+    var built = build(v.tab, v.nick, v.title, v.body, v.email);
+    state.lastPayload = built.bodyText;
+    state.lastSubject = built.subject;
+    var text = "받는 사람: " + EMAIL + "\n제목: " + built.subject + "\n\n" + built.bodyText;
+    Promise.resolve(clip(text)).then(function(){
+      el.resultPreview.textContent = "받는 사람: " + EMAIL + "\n제목: " + built.subject + "\n\n" + built.bodyText;
+      el.resultTitle.textContent = "내용을 복사했어요!";
+      el.resultMsg.innerHTML = "메일(또는 카톡·문자)로 <b>" + EMAIL + "</b> 에게 붙여넣어 보내 주세요. 보내 주시면 접수 완료예요.";
+      el.result.classList.add("show");
+      toast("복사 완료! 메일로 " + EMAIL + " 에게 보내 주세요.");
+    });
+  });
+
+  el.copyAfter.addEventListener("click", function(){
+    if (!state.lastPayload) return;
+    var text = "받는 사람: " + EMAIL + "\n제목: " + state.lastSubject + "\n\n" + state.lastPayload;
+    Promise.resolve(clip(text)).then(function(){ toast("복사 완료! 메일로 보내 주세요."); });
+  });
+
+  el.copyEmail.addEventListener("click", function(){
+    Promise.resolve(clip(EMAIL)).then(function(){ toast("주소가 복사됐어요: " + EMAIL); });
+  });
+
+  /* ---------- init ---------- */
+  var initial = "free";
+  try {
+    var q = new URLSearchParams(location.search).get("tab");
+    if (TABS[q]) initial = q;
+  } catch(e){}
+  setTab(TABS[initial] ? initial : "free");
+  updateCounters();
+  loadPosts();
+})();
+</script>
 </body>
 </html>
