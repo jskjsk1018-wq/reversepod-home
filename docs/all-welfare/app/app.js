@@ -1,7 +1,7 @@
 /* 세상의 모든 복지 — 아이폰 웹앱(PWA) v2.1 코어 엔진
  * Android 앱(all-welfare v1.1.0)의 매칭·검색·지갑·사용처 판정·환급금·중복 체커·일정·FAQ·사유서 로직을
  * 브라우저(0원 · 서버 저장 0 · localStorage만)로 그대로 옮겼습니다.
- * v2.1: 211건(신규 16건 포함) 별도 데이터(./data/benefits_pwa.json) · 의도 파악 복지 AI · 인앱 알림함.
+ * v2.2: 알림함 정리(마감 지난 2026 회차 제외 · 민간·기업·사단법인 최상단 · 내 조건만 필터 · 2027 새 공고 대기/알림받기).
  */
 (function () {
   "use strict";
@@ -12,7 +12,7 @@
 
   var K = {
     fav: "aw_favs_v1", tip: "aw_ios_tip_v1", prof: "aw_profiles_v1", wallet: "aw_wallet_v1",
-    tools: "aw_tools_v1", seen: "aw_privacy_intro_v1", newprog: "aw_newprog_v1", sched: "aw_sched_alert_v1",
+    tools: "aw_tools_v1", seen: "aw_privacy_intro_v1", newprog: "aw_newprog_v1", sched: "aw_sched_alert_v1", watch2027: "aw_watch_2027_v1",
     draft: "aw_draft_v1"
   };
 
@@ -1128,14 +1128,18 @@
     };
   }
 
-  /* ═══════════════════════ 인앱 알림함 (v2.1) ═══════════════════════
+  /* ═══════════════════════ 인앱 알림함 (v2.2) ═══════════════════════
    * iOS PWA는 백그라운드 푸시를 받지 못하므로 화면을 열 때마다
-   * 211건 데이터·2027 일정·지갑 D-day로 알림을 자동 계산한다. 읽음 상태만 localStorage. */
+   * 211건 데이터·2027 일정·지갑 D-day로 알림을 자동 계산한다. 읽음·알림신청 상태만 localStorage.
+   * v2.2: ① 민간·기업·사단법인 새 공고 최상단 강조 ② 마감 지난 2026 회차는 알림에서 빼고
+   *       '2027 새 공고 대기'(직접 알림받기)로 이동 ③ 내 조건만(기본 ON) 필터. */
   var NOTIF_KEY = "aw_notif_read_v1";
   var NOTIF_GROUPS = [
-    { key: "new", label: "이번 주 새 지원금", icon: "🆕" },
+    { key: "watchopen", label: "기다리던 2027 공고 오픈", icon: "🔔" },
+    { key: "private", label: "민간·기업·사단법인 새 공고", icon: "🤝" },
     { key: "dday", label: "소멸·마감 임박 D-day", icon: "⏰" },
-    { key: "schedule", label: "다가오는 접수 일정", icon: "📅" }
+    { key: "public", label: "정부·지자체 새 공고", icon: "🏛️" },
+    { key: "schedule", label: "다가오는 2027 접수 일정", icon: "📅" }
   ];
   function notifReadMap() {
     var m = readJSON(NOTIF_KEY, {});
@@ -1150,24 +1154,72 @@
     writeJSON(NOTIF_KEY, m);
   }
   function notifMD(d) { return (d.getMonth() + 1) + "월 " + d.getDate() + "일"; }
+  /* 알림 전용 조건 맞춤 — 기존 MatchEngine + 생애주기(출산·영유아) 무관 항목 제외 */
+  function notifMatch(p, prof) {
+    if (!p) return false;
+    if (!matchEvaluate(p, prof)) return false;
+    var txt = (p.title || "") + " " + (p.keywords || []).join(" ") + " " + ((CAT[p.category] || {}).label || "");
+    var birthish = /기저귀|조제분유|출산|임신|산후|영유아|아동수당|부모급여|첫만남|육아수당|아이맞이|신생아/.test(txt);
+    if (birthish) {
+      var hhOk = prof.household && prof.household !== "GENERAL" && (p.households || []).indexOf(prof.household) !== -1;
+      if (!hhOk && prof.ageBand !== "INFANT") return false;
+    }
+    if (p.eventBased) {
+      var hhOk2 = prof.household && prof.household !== "GENERAL" && (p.households || []).indexOf(prof.household) !== -1;
+      if (!hhOk2) return false;
+    }
+    return true;
+  }
+  /* 바우처 D-day도 내 조건과 무관한 생애주기(출산·영유아 등)는 알림에서 뺀다 */
+  function notifVoucherFits(t, prof) {
+    var hh = prof.household, childHh = (hh === "SINGLE_PARENT" || hh === "WITH_CHILD" || hh === "MULTI_CHILD");
+    var young = prof.ageBand === "INFANT" || prof.ageBand === "CHILD";
+    if (t === "DIAPER" || t === "FORMULA" || t === "FIRST_MEETING") return young || childHh;
+    if (t === "CHILD_MEAL" || t === "EDUCATION" || t === "HYGIENE" || t === "SPORTS" || t === "FOOD") return young || prof.ageBand === "YOUTH" || childHh;
+    return true;
+  }
+  function notifMineOn() {
+    var prof = activeProfile();
+    return !!(S.notifMine && !profileEmpty(prof));
+  }
   function notifBuild() {
     var out = [];
     if (!S.dataLoaded) return out;
-    var today = todayD();
+    var today = todayD(), prof = activeProfile(), mineOn = notifMineOn();
+    function ok(p) { return !mineOn || notifMatch(p, prof); }
 
-    /* 1) 이번 주 새 지원금 — 민간·사단법인 / 지자체 공고를 먼저, 그중 대표 공고(홍길동은행)를 맨 위에 강조 */
-    var newProgs = S.newIds.map(function (id) { return S.byId[id]; }).filter(Boolean);
+    /* 0) 🔔 기다리던 2027 공고 오픈 — '2027 알림받기' 해 둔 항목이 실제로 열리면 최상단 강조 */
+    var openedWatched = {};
+    Object.keys(watchMap()).forEach(function (id) {
+      var p = S.byId[id]; if (!p) return;
+      var ph = progPhase(p, today);
+      if (ph.key !== "active") return;
+      if (!ok(p)) return;
+      openedWatched[p.id] = 1;
+      out.push({ id: "watchopen:" + p.id, group: "watchopen", kind: "program", programId: p.id, icon: "🔔",
+        gold: p.orgType === "PRIVATE" ? "민간·핵심" : null, tag: "기다리던 2027 공고 오픈!", tagCls: "gold",
+        title: p.title + (ph.dday != null ? " · " + (ph.dday === 0 ? "오늘 마감" : "D-" + ph.dday) : ""),
+        body: aiBrief(p.benefit || p.summary, 68),
+        meta: (ORG[p.orgType] || "") + " · " + ((CAT[p.category] || {}).label || "") + (p.deadlineLabel ? " · " + p.deadlineLabel : ""),
+        target: { type: "program", programId: p.id } });
+    });
+
+    /* 1) 새 공고 — 민간·기업·사단법인(private) 먼저, 정부·지자체(public)는 후순위.
+     *    마감 지난 2026 회차(예: 신한홍길동은행)는 여기서 빼고 2027 대기 목록으로 보낸다. */
     var orgRank = { PRIVATE: 0, LOCAL: 1, GOV: 2 };
-    var NEW_PIN = { "shinhan-honggildong-scholarship": 1 };
+    var newProgs = S.newIds.map(function (id) { return S.byId[id]; }).filter(Boolean)
+      .filter(function (p) { return progPhase(p, today).key !== "ended" && !openedWatched[p.id]; });
     newProgs.sort(function (a, b) {
-      return ((NEW_PIN[b.id] ? 1 : 0) - (NEW_PIN[a.id] ? 1 : 0)) ||
-        ((orgRank[a.orgType] == null ? 3 : orgRank[a.orgType]) - (orgRank[b.orgType] == null ? 3 : orgRank[b.orgType])) ||
+      return ((orgRank[a.orgType] == null ? 3 : orgRank[a.orgType]) - (orgRank[b.orgType] == null ? 3 : orgRank[b.orgType])) ||
         ((b.hot ? 1 : 0) - (a.hot ? 1 : 0)) || a.title.localeCompare(b.title, "ko");
     });
     newProgs.forEach(function (p) {
+      if (!ok(p)) return;
+      var ph = progPhase(p, today), priv = p.orgType === "PRIVATE";
       out.push({
-        id: "new:" + p.id, group: "new", kind: "program", programId: p.id,
-        icon: p.orgType === "PRIVATE" ? "🤝" : (p.orgType === "LOCAL" ? "🏙️" : "🏛️"),
+        id: "new:" + p.id, group: priv ? "private" : "public", kind: "program", programId: p.id,
+        icon: priv ? "🤝" : (p.orgType === "LOCAL" ? "🏙️" : "🏛️"),
+        gold: priv ? "민간·핵심" : null, tag: phaseOpenLabel(ph), tagCls: "new",
         title: p.title,
         body: aiBrief(p.benefit || p.summary, 68),
         meta: (ORG[p.orgType] || "") + " · " + ((CAT[p.category] || {}).label || "") + (p.deadlineLabel ? " · " + p.deadlineLabel : ""),
@@ -1182,6 +1234,7 @@
       if (!rv.fixedExpiry) return;
       var dd = ddayOf(rv.expiryDate, today);
       if (dd < 0 || dd > 7) return;
+      if (mineOn && !notifVoucherFits(t, prof)) return;
       var e = wEntry(t), enabled = !!e.enabled;
       rows.push({ dd: dd, group: "dday", id: "dday:voucher:" + t, kind: "wallet", voucherType: t, icon: rv.emoji,
         title: rv.title + (dd === 0 ? " 오늘 소멸" : " D-" + dd + " 소멸"),
@@ -1193,7 +1246,7 @@
     var babyBirth = wAnchorBirth("FIRST_MEETING");
     if (babyBirth) {
       var bw = babyWindowOf(babyBirth, today);
-      if (bw && bw.within60 && bw.daysLeft <= 7) {
+      if (bw && bw.within60 && bw.daysLeft <= 7 && (!mineOn || notifVoucherFits("FIRST_MEETING", prof))) {
         rows.push({ dd: bw.daysLeft, group: "dday", id: "dday:baby60", kind: "wallet", voucherType: "FIRST_MEETING", icon: "👶",
           title: "첫만남이용권 출생 60일 " + (bw.daysLeft === 0 ? "오늘 마감" : "D-" + bw.daysLeft + " 마감"),
           body: "출생 " + bw.elapsedDays + "일째 · " + bw.deadlineLabel + "까지 신청하면 24개월분 전액을 받아요",
@@ -1205,6 +1258,7 @@
       var d = parseISO(p.deadline); if (!d) return;
       var dd = daysBetween(today, d);
       if (dd < 0 || dd > 7) return;
+      if (!ok(p)) return;
       rows.push({ dd: dd, group: "dday", id: "dday:prog:" + p.id, kind: "program", programId: p.id, icon: "⏳",
         title: (dd === 0 ? "오늘 마감" : "D-" + dd + " 마감") + " · " + p.title,
         body: aiBrief(p.deadlineLabel || (p.deadline + " 마감"), 34) + " · " + aiBrief(p.benefit, 46),
@@ -1231,6 +1285,7 @@
       var d = parseISO(p.deadline); if (!d) return;
       var dd = daysBetween(today, d);
       if (dd <= 7 || dd > 30) return;
+      if (!ok(p)) return;
       out.push({ id: "sched:prog:" + p.id, group: "schedule", kind: "program", programId: p.id, icon: "🗓️",
         title: "D-" + dd + " · " + p.title + " 마감",
         body: aiBrief(p.deadlineLabel || (p.deadline + " 마감"), 70),
@@ -1245,6 +1300,29 @@
   }
   function notifUnreadCount() {
     return notifAll().filter(function (it) { return !it.read; }).length;
+  }
+  /* ⏳ 2027 새 공고 대기 목록 — 민간·기업·사단법인 최상단 정렬 · 상단 배지에는 카운트하지 않는다 */
+  function notifWaitList() {
+    var today = todayD(), prof = activeProfile(), mineOn = notifMineOn();
+    var rank = { PRIVATE: 0, LOCAL: 1, GOV: 2 };
+    var out = [];
+    S.programs.forEach(function (p) {
+      var ph = progPhase(p, today);
+      if (ph.key !== "ended") return;
+      if (mineOn && !notifMatch(p, prof)) return;
+      out.push({ p: p, ph: ph, watched: isWatched(p.id) });
+    });
+    out.sort(function (a, b) {
+      return ((rank[a.p.orgType] == null ? 3 : rank[a.p.orgType]) - (rank[b.p.orgType] == null ? 3 : rank[b.p.orgType])) ||
+        ((b.watched ? 1 : 0) - (a.watched ? 1 : 0)) || a.p.title.localeCompare(b.p.title, "ko");
+    });
+    return out;
+  }
+  function notifNewSummary() {
+    var today = todayD();
+    var all = S.newIds.map(function (id) { return S.byId[id]; }).filter(Boolean);
+    var ended = all.filter(function (p) { return progPhase(p, today).key === "ended"; });
+    return { total: all.length, ended: ended.length, active: all.length - ended.length, endedIds: ended.map(function (p) { return p.id; }) };
   }
 
   /* ═══════════════════════ 사유서 · 신청서 자동 작성 ═══════════════════════ */
@@ -1408,6 +1486,153 @@
     S.newIds = ids.filter(function (id) { return st.seen[id] != null && st.seen[id] >= c; });
   }
 
+  /* ═══════════════════════ 2027 새 공고 대기 · 알림받기 (v2.2) ═══════════════════════
+   * 2026-12-25 211건 전수 점검 — 2026 회차가 이미 끝난 정기·시즌형 지원금 59건.
+   * 값은 '예년 기준 예상 시기'일 뿐 공식 2027 날짜가 아니다(확정 전).
+   * 데이터에 2027 공식 날짜(deadline 또는 기간 텍스트의 미래 날짜)가 들어오면 자동으로 해제된다. */
+  var WAIT_2027 = {
+    "youth-monthly-rent": "3~5월",
+    "daejeon-youth-rent": "8~9월",
+    "youth-tomorrow-savings": "5월",
+    "earned-income-credit": "5~6월 (정기분)",
+    "child-tax-credit": "5~6월",
+    "samsung-dream": "3~4월",
+    "kkumsujeo": "10~11월",
+    "culture-nuri": "1~11월",
+    "sports-voucher": "11월",
+    "k-art-young-creator": "3월",
+    "daejeon-newlywed-jeonse-interest": "2~12월",
+    "saerobom-savings": "4월",
+    "mom-is-hero": "5월",
+    "shinhan-honggildong-scholarship": "9~11월",
+    "honggildong-bank": "회차별 (예년 3·7·11월)",
+    "beautiful-single-mom": "11월",
+    "science-voucher": "4~6월",
+    "daejeon-cert-fee": "공고 시 (예년 일정 미확인)",
+    "seoul-youth-rent": "5월",
+    "seoul-youth-allowance": "5월",
+    "gyeonggi-interview-allowance": "공고 시 (예년 일정 미확인)",
+    "incheon-youth-rent": "3~5월",
+    "busan-didimdol-card": "3월",
+    "daegu-youth-deposit-interest": "6~11월",
+    "gwangju-cert-fee": "11월",
+    "gwangju-jobup-lecture": "10월~충원 시",
+    "ulsan-youth-housing-cost": "3월",
+    "sejong-youth-deposit-interest": "3월~예산 소진 시",
+    "gangwon-didimdol-savings": "3~4월·6~7월",
+    "chungnam-youth-deposit-interest": "10월",
+    "jeonbuk-youth-allowance": "3월",
+    "jeonbuk-double-savings": "3월",
+    "jeonnam-youth-housing-cost": "3월",
+    "gyeongbuk-love-dream-allowance": "4월~예산 소진 시",
+    "gyeongbuk-newlywed-rent": "1월~예산 소진 시",
+    "jeju-moving-cost": "공고 시 (예년 일정 미확인)",
+    "shinhan-crisis-family": "3~11월",
+    "lotte-hope-scholarship": "5~6월",
+    "worldvision-dream": "1~2월",
+    "childfund-ireader": "10~11월",
+    "hamkke-digital": "2~3월",
+    "walktogether-housing": "2~4월",
+    "ktng-sang": "8월",
+    "blue-lighthouse": "2~3월·8~9월",
+    "lifelong-voucher": "3월 이후 (시·도별 순차)",
+    "sancheong-empty-house-youth": "2월",
+    "miryang-empty-home-rent": "연초 (5월 마감)",
+    "hope-savings-account": "2~3월·6~7월·9~11월 (지자체별)",
+    "seoul-talent-univ-scholarship": "8월",
+    "incheon-student-loan-interest": "7~8월",
+    "daegu-student-loan-relief": "9월",
+    "ulsan-student-loan-interest": "1월·7~8월",
+    "sejong-ido-scholarship": "7~8월",
+    "gangwon-student-loan-interest": "8월",
+    "chungbuk-student-loan-interest": "2~3월·7~8월",
+    "chungnam-student-loan-interest": "9월",
+    "jeonnam-student-loan-interest": "1~2월·7~8월",
+    "gyeongnam-student-loan-interest": "7~9월",
+    "jeju-talent-scholarship": "6월",
+  };
+  function textDates(p) {
+    var txt = [p.deadlineLabel || "", p.applyPeriod || ""].join(" ");
+    var out = [], m, re = /(20\d{2})\s*(?:년|[.\-])\s*(\d{1,2})\s*(?:월|[.\-])\s*(\d{1,2})\s*(?:일)?/g;
+    while ((m = re.exec(txt))) {
+      var d = new Date(+m[1], +m[2] - 1, +m[3]);
+      if (d.getFullYear() === +m[1] && d.getMonth() === +m[2] - 1 && d.getDate() === +m[3]) out.push(d);
+    }
+    var re2 = /(20\d{2})\s*시즌\s*(\d{1,2})\s*[.월]\s*(\d{1,2})/g;
+    while ((m = re2.exec(txt))) {
+      var d2 = new Date(+m[1], +m[2] - 1, +m[3]);
+      if (d2.getFullYear() === +m[1] && d2.getMonth() === +m[2] - 1 && d2.getDate() === +m[3]) out.push(d2);
+    }
+    return out;
+  }
+  function progOpenDate(p, today) {
+    today = today || todayD();
+    var src = null, dl = String(p.deadlineLabel || "");
+    if (dl.indexOf("오픈") !== -1) {
+      var mo = /(20\d{2})\s*[.\-]\s*(\d{1,2})\s*[.\-]\s*(\d{1,2})/.exec(dl);
+      if (mo) src = mo[0];
+    }
+    if (!src) {
+      /* 신청 기간 맨 앞(시작일)만 본다 — 마감일·사용기한을 오픈일로 착각하지 않도록 */
+      var head = String(p.applyPeriod || "").split("·")[0].split("~")[0].slice(0, 26);
+      var m = /(20\d{2})\s*[.\-]\s*(\d{1,2})\s*[.\-]\s*(\d{1,2})/.exec(head);
+      if (!m) return null;
+      src = m[0];
+    }
+    var d3 = /(20\d{2})\s*[.\-]\s*(\d{1,2})\s*[.\-]\s*(\d{1,2})/.exec(src);
+    if (!d3) return null;
+    var d = new Date(+d3[1], +d3[2] - 1, +d3[3]);
+    if (isNaN(d.getTime())) return null;
+    return daysBetween(today, d) > 0 ? d : null;
+  }
+  /* 오늘 날짜 기준 지원금 상태: ended(2026 회차 마감·2027 대기) / active(마감일 있음) / open(상시) */
+  function progPhase(p, today) {
+    if (!p) return { key: "open" };
+    today = today || todayD();
+    if (p.deadline) {
+      var dl = parseISO(p.deadline);
+      if (dl) {
+        var dd = daysBetween(today, dl);
+        if (dd < 0) return { key: "ended", endedOn: dl, waitMonth: WAIT_2027[p.id] || ((dl.getMonth() + 1) + "월") };
+        return { key: "active", deadline: dl, dday: dd, openOn: progOpenDate(p, today) };
+      }
+    }
+    if (WAIT_2027[p.id]) {
+      var fut = textDates(p).filter(function (d) { return daysBetween(today, d) >= 0; });
+      if (fut.length) {
+        fut.sort(function (a, b) { return a - b; });
+        var last = fut[fut.length - 1];
+        return { key: "active", deadline: last, dday: daysBetween(today, last), openOn: progOpenDate(p, today) };
+      }
+      return { key: "ended", endedOn: null, waitMonth: WAIT_2027[p.id] };
+    }
+    var txt = [p.deadlineLabel || "", p.applyPeriod || ""].join(" ");
+    if (/2027\s*년?\s*(공고|모집|시행)/.test(txt) && !/상시/.test(txt)) return { key: "ended", endedOn: null, waitMonth: "공고 시 (예년 일정 미확인)" };
+    return { key: "open" };
+  }
+  function phaseOpenLabel(ph) {
+    if (ph && ph.openOn) return "NEW · " + (ph.openOn.getMonth() + 1) + "월 " + ph.openOn.getDate() + "일 오픈";
+    return "NEW · 오픈";
+  }
+  function waitMonthText(ph) { return (ph && ph.waitMonth) ? ph.waitMonth : "일정 미확인"; }
+  function waitPeriodLabel(ph) { return "예년 기준: " + waitMonthText(ph) + " 전후 예상 — 확정 전"; }
+  function progRefText(p) {
+    var a = p.applyPeriod || "", b = p.deadlineLabel || "";
+    var t = (a && a !== "상시") ? a : (b || a);
+    return String(t || "").slice(0, 120);
+  }
+
+  /* 2027 공고 알림받기 — localStorage(aw_watch_2027_v1) 저장 */
+  function watchMap() { var m = readJSON(K.watch2027, {}); return (m && typeof m === "object" && !Array.isArray(m)) ? m : {}; }
+  function isWatched(id) { return !!watchMap()[id]; }
+  function watchCount() { return Object.keys(watchMap()).length; }
+  function toggleWatch(id) {
+    var m = watchMap();
+    if (m[id]) delete m[id]; else m[id] = Date.now();
+    writeJSON(K.watch2027, m);
+    return !!m[id];
+  }
+
   /* ═══════════════════════ 상태 ═══════════════════════ */
   var S = {
     programs: [], byId: {}, dataDate: "", dataLoaded: false, dataError: false,
@@ -1424,7 +1649,7 @@
     sched: { month: 1, onlyMine: true },
     faq: { cat: "", open: {} },
     ai: { query: "", answer: null },
-    newIds: [], privacySeen: false,
+    newIds: [], notifMine: true, privacySeen: false,
     scrollMemo: {}
   };
 
@@ -1559,6 +1784,10 @@
     FAQ_ITEMS: FAQ_ITEMS, FAQ_CATS: FAQ_CATS, FAQ_COMPARE: FAQ_COMPARE, FAQ_STEPS: FAQ_STEPS,
     aiFind: aiFind, aiAnswerOf: aiAnswerOf, aiBrief: aiBrief, AI_INTENTS: AI_INTENTS, SUGGESTED_QUESTIONS: D.suggestedQuestions,
     NOTIF_KEY: NOTIF_KEY, NOTIF_GROUPS: NOTIF_GROUPS, notifAll: notifAll, notifUnreadCount: notifUnreadCount, notifMarkRead: notifMarkRead,
+    NOTIF_WAIT_KEY: "aw_watch_2027_v1", WAIT_2027: WAIT_2027, progPhase: progPhase, phaseOpenLabel: phaseOpenLabel,
+    waitMonthText: waitMonthText, waitPeriodLabel: waitPeriodLabel, progRefText: progRefText,
+    isWatched: isWatched, watchCount: watchCount, toggleWatch: toggleWatch, notifWaitList: notifWaitList,
+    notifMatch: notifMatch, notifVoucherFits: notifVoucherFits, notifMineOn: notifMineOn, notifNewSummary: notifNewSummary,
     DRAFT_STYLES: DRAFT_STYLES, DRAFT_LENGTHS: DRAFT_LENGTHS, buildDraft: buildDraft, buildAutoDoc: buildAutoDoc, draftUsePlan: draftUsePlan, draftFileName: draftFileName,
     QUICK_SEARCH_TAGS: D.quickSearchTags, CHECK_BENEFITS: D.checkBenefits, CHANNELS: D.channels
   };

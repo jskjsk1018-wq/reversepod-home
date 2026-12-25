@@ -1,6 +1,7 @@
 /* 세상의 모든 복지 — 아이폰 웹앱(PWA) v2.1 화면(UI)
  * Android 앱 홈·3초 찾기·지갑·체커·사용처·환급금·사유서·일정·FAQ 화면을 1:1 구조로 옮겼습니다.
  * v2.1: 헤더 🔔 알림함(미확인 배지·시트) · 의도 파악 복지 AI 답변 시트.
+ * v2.2: 마감 지난 2026 회차(→2027 새 공고 대기·🔔 알림받기) · 민간·기업·사단법인 최상단 · 내 조건만 필터.
  */
 (function () {
   "use strict";
@@ -33,11 +34,24 @@
   function pill(t, cls) { return '<span class="pill ' + (cls || "pill-honey") + '">' + esc(t) + "</span>"; }
   function badgeOrg(t) { return '<span class="badge ' + (t === "GOV" ? "badge-gov" : (t === "LOCAL" ? "badge-local" : "badge-private")) + '">' + esc(ORG[t] || t) + "</span>"; }
   function badgeCat(c) { return '<span class="badge badge-cat">' + esc(CAT[c] ? CAT[c].label : c) + "</span>"; }
+  function phaseBadge(p) {
+    if (!AW.progPhase) return "";
+    var ph = AW.progPhase(p);
+    if (ph.key === "ended") {
+      var y = ph.endedOn ? ph.endedOn.getFullYear() : 2026;
+      return '<span class="badge badge-ended">' + y + " 시즌 마감 · " + (y + 1) + " 새 공고 대기</span>";
+    }
+    if (S.newIds && S.newIds.indexOf(p.id) !== -1 && (ph.key === "active" || ph.key === "open")) {
+      return '<span class="badge badge-newopen">' + esc(AW.phaseOpenLabel(ph)) + "</span>";
+    }
+    return "";
+  }
   function badgeList(p) {
     var out = [badgeOrg(p.orgType), badgeCat(p.category)];
     if (p.hot) out.push('<span class="badge badge-hot">★ 대표</span>');
     if (p.tentative) out.push('<span class="badge badge-soon">업데이트 예정</span>');
     else if (p.eventBased) out.push('<span class="badge badge-event">상황 발생 시</span>');
+    var pb = phaseBadge(p); if (pb) out.push(pb);
     return out.join("");
   }
   function regionShort(p) {
@@ -65,13 +79,18 @@
   function cardHTML(p, reasons) {
     var on = !!S.favs[p.id];
     var rs = (reasons || []).map(function (r) { return "<span>" + esc(r) + "</span>"; }).join("");
+    var ph = AW.progPhase(p), ended = ph.key === "ended", wOn = ended && AW.isWatched(p.id);
+    var watchBtn = ended ? '<button type="button" class="watch-btn' + (wOn ? " on" : "") + '" data-watch2027="' + esc(p.id) + '" aria-pressed="' + (wOn ? "true" : "false") + '">' + watchBtnLabel(wOn) + "</button>" : "";
     return '<article class="card" data-open="' + esc(p.id) + '">' +
       '<div class="badges">' + badgeList(p) + "</div>" +
       "<h3>" + esc(p.title) + "</h3>" +
       '<div class="meta">' + esc(p.org) + " · " + esc(regionShort(p)) + "</div>" +
+      (ended ? '<div class="waitline">⏳ 2027 새 공고 대기 <span>' + esc(AW.waitPeriodLabel(ph)) + "</span></div>" +
+                '<div class="waitref">원본 기간: ' + esc(AW.progRefText(p)) + "</div>" : "") +
       '<p class="sum">' + esc(p.summary) + "</p>" +
       (rs ? '<div class="reasons">' + rs + "</div>" : "") +
       '<div class="card-foot">' +
+        watchBtn +
         '<button type="button" class="fav-btn' + (on ? " on" : "") + '" data-fav="' + esc(p.id) + '" aria-pressed="' + on + '">' + favLabel(on) + "</button>" +
         '<span class="more">자세히 보기 →</span>' +
       "</div></article>";
@@ -121,7 +140,7 @@
     h += '<div class="duo">' +
       '<button type="button" class="softcard' + (S.newIds.length > 0 ? " peach" : "") + '" data-act="open-new">' +
         '<div class="k">이번 주 새 지원금</div><div class="v"><b>' + S.newIds.length + "</b><span>건</span></div>" +
-        '<div class="d">눌러서 새 혜택 보기 →</div></button>' +
+        '<div class="d">' + (function () { var ns = AW.notifNewSummary(); return ns.ended ? ("진행 " + ns.active + "건 · 지난 회차 " + ns.ended + "건 →") : "눌러서 새 혜택 보기 →"; })() + '</div></button>' +
       '<button type="button" class="softcard' + (favN > 0 ? " honey" : "") + '" data-act="tab" data-arg="fav">' +
         '<div class="k">찜한 지원금</div><div class="v"><b>' + favN + "</b><span>건</span></div>" +
         '<div class="d">' + (favN > 0 ? "마감 D-7 · D-3 · D-day 표시" : "상세에서 ♡ 찜을 눌러 보세요") + "</div></button>" +
@@ -827,6 +846,15 @@
     h += '<div class="sheet-head"><div class="badges">' + badgeList(p) + "</div>" +
       '<h2 id="sheetTitle">' + esc(p.title) + "</h2>" +
       '<div class="sheet-org">' + esc(p.org) + " · " + esc(regionLabel(p)) + "</div></div>";
+    var phS = AW.progPhase(p);
+    if (phS.key === "ended") {
+      var ey = phS.endedOn ? phS.endedOn.getFullYear() : 2026, wOnS = AW.isWatched(p.id);
+      h += '<div class="waitbox"><div class="wt">⏳ ' + ey + " 시즌 마감 · " + (ey + 1) + " 새 공고 대기 중</div>" +
+        '<div class="ws">' + esc(AW.waitPeriodLabel(phS)) + " · 공식 2027 일정이 나오면 자동으로 갱신돼요</div>" +
+        '<div class="wr">원본 기간: ' + esc(p.applyPeriod || p.deadlineLabel || "-") + "</div>" +
+        '<button type="button" class="watch-btn big' + (wOnS ? " on" : "") + '" data-watch2027="' + esc(p.id) + '" aria-pressed="' + (wOnS ? "true" : "false") + '">' + watchBtnLabel(wOnS) + "</button>" +
+        '<div class="wnote">웹앱은 백그라운드 푸시가 지원되지 않아, 앱을 열 때 맨 위 알림함으로 바로 알려드려요.</div></div>';
+    }
     if (p.tentative) h += '<div class="soon-note">🕒 업데이트 예정 — 아직 공고 전인 시행 예정 제도예요. 확정 공고가 나오면 이 내용이 업데이트돼요.</div>';
     if (p.eventBased && !p.tentative) h += '<div class="event-note">ℹ️ 출산·질병·사고·실직 등 해당 상황이 있을 때 신청하는 지원금이에요.</div>';
     if (p.deadlineLabel || p.deadline) h += '<div style="margin-top:10px"><span class="badge badge-dday">⏰ ' + esc(p.deadlineLabel || p.deadline) + "</span></div>";
@@ -1018,34 +1046,92 @@
     var da = $("#memDay"); if (da) S.memberDraft.birthDay = parseInt(AW.digitsOnly(da.value), 10) || 0;
   }
 
-  /* ── 인앱 알림함 시트 (v2.1) ── */
+  /* ── 인앱 알림함 시트 (v2.2) ── */
+  function watchBtnLabel(on) { return on ? "✓ 알림 신청됨" : "🔔 2027 알림받기"; }
+  function syncWatchButtons(id) {
+    var on = AW.isWatched(id);
+    $all('[data-watch2027="' + id + '"]').forEach(function (b) {
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.innerHTML = watchBtnLabel(on);
+      var it = b.closest(".witem"); if (it) it.classList.toggle("watched", on);
+    });
+    var wn = $("#waitWatchN"); if (wn) wn.textContent = AW.watchCount() + "건";
+  }
   function notifRowHTML(it) {
-    return '<button type="button" class="nrow' + (it.read ? " read" : "") + '" data-act="notif-open" data-arg="' + esc(it.id) + '">' +
+    var tags = "";
+    if (it.gold) tags += '<span class="ntag gold">' + esc(it.gold) + "</span>";
+    if (it.tag) tags += '<span class="ntag ' + esc(it.tagCls || "new") + '">' + esc(it.tag) + "</span>";
+    return '<button type="button" class="nrow' + (it.read ? " read" : "") + (it.group === "watchopen" ? " hotopen" : "") + '" data-act="notif-open" data-arg="' + esc(it.id) + '">' +
       '<span class="nic" aria-hidden="true">' + esc(it.icon) + "</span>" +
-      '<span class="ntx"><b>' + esc(it.title) + (it.read ? "" : '<i class="ndot" aria-label="안 읽음"></i>') + "</b>" +
+      '<span class="ntx">' + (tags ? '<span class="ntags">' + tags + "</span>" : "") + "<b>" + esc(it.title) + (it.read ? "" : '<i class="ndot" aria-label="안 읽음"></i>') + "</b>" +
       "<small>" + esc(it.body) + "</small><em>" + esc(it.meta) + "</em></span>" +
       '<span class="narr" aria-hidden="true">→</span></button>';
+  }
+  function waitRowHTML(w) {
+    var p = w.p, ph = w.ph, priv = p.orgType === "PRIVATE";
+    return '<div class="witem' + (w.watched ? " watched" : "") + '">' +
+      '<button type="button" class="wmain" data-open="' + esc(p.id) + '">' +
+        '<span class="wttl">' + (priv ? '<span class="ntag gold">민간·핵심</span>' : "") + esc(p.title) + "</span>" +
+        '<span class="wsub">⏳ 2027 새 공고 대기 · ' + esc(AW.waitPeriodLabel(ph)) + "</span>" +
+        '<span class="wref">원본 기간: ' + esc(AW.progRefText(p)) + "</span>" +
+      "</button>" +
+      '<button type="button" class="watch-btn wbtn' + (w.watched ? " on" : "") + '" data-watch2027="' + esc(p.id) + '" aria-pressed="' + (w.watched ? "true" : "false") + '">' + watchBtnLabel(w.watched) + "</button>" +
+    "</div>";
+  }
+  function wait2027HTML() {
+    var list = AW.notifWaitList();
+    if (!list.length) return "";
+    var watchedN = list.filter(function (w) { return w.watched; }).length;
+    var privN = list.filter(function (w) { return w.p.orgType === "PRIVATE"; }).length;
+    return '<details class="wait2027" id="wait2027Box"><summary>' +
+      '<span class="ws-t">⏳ 2027 새 공고 대기 중 <b>' + list.length + "건</b></span>" +
+      '<span class="ws-s">민간·기업·사단법인 ' + privN + '건 먼저 · 🔔 알림 신청 <b id="waitWatchN">' + watchedN + "건</b></span>" +
+      "</summary>" +
+      '<div class="wnote" style="margin:8px 2px 0">웹앱은 백그라운드 푸시가 지원되지 않아, 앱을 열 때 맨 위 알림함으로 바로 알려드려요.</div>' +
+      '<div class="wlist">' + list.map(waitRowHTML).join("") + "</div></details>";
+  }
+  function notifCondHTML() {
+    var prof = AW.activeProfile();
+    if (AW.profileEmpty(prof)) {
+      return '<button type="button" class="notif-cta" data-act="notif-go-match">3초 내 조건 고르면 나한테 맞는 알림만 떠요 →</button>';
+    }
+    var on = !!S.notifMine;
+    return '<div class="notif-cond">' +
+      '<button type="button" class="nchip' + (on ? " on" : "") + '" data-act="notif-mine" data-arg="on" aria-pressed="' + on + '">내 조건만</button>' +
+      '<button type="button" class="nchip' + (!on ? " on" : "") + '" data-act="notif-mine" data-arg="off" aria-pressed="' + (!on) + '">전체 보기</button>' +
+      '<span class="ncsub">' + esc(AW.profileSummary(prof)) + " 기준</span></div>";
   }
   function notifSheetHTML() {
     var items = AW.notifAll();
     var unread = items.filter(function (x) { return !x.read; }).length;
+    var mineOn = AW.notifMineOn();
+    var ns = AW.notifNewSummary();
     var h = '<div class="sheet-head"><div class="badges"><span class="badge badge-hot">🔔 알림함</span><span class="badge badge-event">기기에서 자동 계산 · 백그라운드 푸시 0</span></div>' +
-      '<h2 id="sheetTitle">알림</h2><div class="sheet-org">안 읽은 알림 ' + unread + "건 · 지원금 " + S.programs.length + "건·2027 일정·지갑 D-day 기준</div></div>";
+      '<h2 id="sheetTitle">알림</h2><div class="sheet-org">안 읽은 알림 ' + unread + "건" + (mineOn ? " · 내 조건만" : "") + " · 지원금 " + S.programs.length + "건·2027 일정·지갑 D-day 기준</div></div>";
+    h += notifCondHTML();
     if (!items.length) {
-      h += '<div class="empty" style="margin:16px 0 0"><b>새 알림이 없어요</b>지원금 데이터를 불러오는 중이거나 지금 챙길 알림이 없어요.</div>';
-      return h;
+      h += '<div class="empty" style="margin:16px 0 0"><b>새 알림이 없어요</b>' + (mineOn ? "내 조건에 맞는 알림이 지금은 없어요 — ‘전체 보기’로 바꾸면 모든 알림을 볼 수 있어요." : "지원금 데이터를 불러오는 중이거나 지금 챙길 알림이 없어요.") + "</div>";
     }
+    var waitDone = false, hasPrivate = items.some(function (x) { return x.group === "private"; });
     AW.NOTIF_GROUPS.forEach(function (g) {
       var list = items.filter(function (x) { return x.group === g.key; });
-      if (!list.length) return;
-      var gUnread = list.filter(function (x) { return !x.read; }).length;
-      h += '<div class="sec"><h4>' + esc(g.icon) + " " + esc(g.label) + " " + list.length + "건" +
-        (gUnread ? ' · <span style="color:var(--danger)">안 읽음 ' + gUnread + "</span>" : "") + "</h4>";
-      if (g.key === "new") h += '<button type="button" class="notif-all-link" data-act="notif-newlist">새 지원금 ' + list.length + "건만 모아 보기 →</button>";
-      h += list.map(notifRowHTML).join("");
-      h += "</div>";
+      if (list.length) {
+        var gUnread = list.filter(function (x) { return !x.read; }).length;
+        h += '<div class="sec"><h4>' + esc(g.icon) + " " + esc(g.label) + " " + list.length + "건" +
+          (gUnread ? ' · <span style="color:var(--danger)">안 읽음 ' + gUnread + "건</span>" : "") + "</h4>";
+        if (g.key === "private") h += '<div class="gnote">💛 민간·기업·사단법인 공고는 자동신청이 안 되는 경우가 많아요 — 열리면 바로 챙기세요!</div>';
+        h += list.map(notifRowHTML).join("");
+        if (g.key === "private") {
+          h += '<button type="button" class="notif-all-link" data-act="notif-newlist">새 지원금 ' + ns.total + "건 모아 보기 (진행 " + ns.active + " · 지난 회차 " + ns.ended + ") →</button>";
+          if (ns.ended) h += '<div class="notif-note">이미 지난 2026 회차 ' + ns.ended + "건은 알림에서 뺐어요 — 2027 새 회차가 열리면 자동으로 다시 알려드려요!</div>";
+        }
+        h += "</div>";
+      }
+      if (!waitDone && (g.key === "private" || (g.key === "watchopen" && !hasPrivate))) { h += wait2027HTML(); waitDone = true; }
     });
-    h += '<p class="sheet-disc">알림은 이 기기에서 지원금 ' + S.programs.length + '건·2027 일정·지갑 D-day로 자동 계산해요. iOS 웹앱은 백그라운드 푸시를 지원하지 않아 앱을 열었을 때 보여드려요. 읽음 상태는 이 기기에만 저장돼요.</p>';
+    if (!waitDone) h += wait2027HTML();
+    h += '<p class="sheet-disc">알림은 이 기기에서 지원금 ' + S.programs.length + '건·2027 일정·지갑 D-day로 자동 계산해요. 웹앱은 백그라운드 푸시가 지원되지 않아, 앱을 열 때 맨 위 알림함으로 바로 알려드려요. 읽음·알림 신청 상태는 이 기기에만 저장돼요.</p>';
     return h;
   }
   function refreshNotifBadge() {
@@ -1274,6 +1360,13 @@
       render(false);
     },
     "notif-sheet": function () { openNotifSheet(); },
+    "notif-mine": function (a) {
+      S.notifMine = (a !== "off");
+      refreshNotifBadge();
+      showSheet("notif", null, notifSheetHTML(),
+        '<button type="button" class="btn-fav" data-act="notif-read-all">모두 읽음</button><button type="button" class="btn-go" data-act="close-sheet">닫기</button>');
+    },
+    "notif-go-match": function () { push("match"); },
     "notif-open": function (id) { openNotifItem(id); },
     "notif-read-all": function () {
       AW.notifMarkRead(AW.notifAll().map(function (x) { return x.id; }));
@@ -1474,6 +1567,15 @@
     document.addEventListener("click", function (e) {
       var favBtn = e.target.closest("[data-fav]");
       if (favBtn) { e.preventDefault(); e.stopPropagation(); toggleFav(favBtn.getAttribute("data-fav")); return; }
+      var watchBtn = e.target.closest("[data-watch2027]");
+      if (watchBtn) {
+        e.preventDefault(); e.stopPropagation();
+        var wid = watchBtn.getAttribute("data-watch2027");
+        var won = AW.toggleWatch(wid);
+        syncWatchButtons(wid);
+        toast(won ? "2027 새 공고가 열리면 알림함 맨 위로 알려드려요" : "2027 알림을 해제했어요");
+        return;
+      }
       var actEl = e.target.closest("[data-act]");
       if (actEl) {
         var act = actEl.getAttribute("data-act"), arg = actEl.getAttribute("data-arg") || "";

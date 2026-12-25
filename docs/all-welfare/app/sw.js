@@ -1,9 +1,9 @@
-/* 세상의 모든 복지 — 아이폰(iOS) 웹앱(PWA) v2.1 서비스 워커
+/* 세상의 모든 복지 — 아이폰(iOS) 웹앱(PWA) v2.2 서비스 워커
  * 0원 정적 캐시 · 네트워크 우선 + 캐시 폴백
  * 개인정보·계정·서버 저장 없음. 지원금 데이터는 웹앱 전용 ./data/benefits_pwa.json(211건)을 읽는다.
  * (공용 all-welfare/data/benefits.json 195건은 Android·홈페이지용으로 그대로 둔다)
  */
-var CACHE = 'allwelfare-pwa-v3';
+var CACHE = 'allwelfare-pwa-v4';
 var SHELL = [
   './',
   './index.html',
