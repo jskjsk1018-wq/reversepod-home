@@ -79,7 +79,11 @@
   .btn-honey:hover{box-shadow:0 22px 42px -18px rgba(255,138,43,.85)}
   .btn-line{background:#fff;color:var(--ink);border:1px solid var(--line-strong)}
   .btn-ink{background:var(--ink);color:#fff}
+  .hero .cta{flex-wrap:wrap;gap:10px}
   .hero .cta .btn{padding:16px 30px;border-radius:18px;font-size:16px}
+  .hero .cta .btn-ios{padding:14px 22px;border-radius:16px;font-size:14.5px}
+  .cta-note{margin:12px auto 0;max-width:640px;font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.6}
+  .cta-note b{color:var(--sub);font-weight:800}
   .hero .shot{margin:20px auto 0;max-width:860px;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);aspect-ratio:5/4;background:var(--butter-deep)}
   .hero .shot img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}
   @media (min-width:821px){
@@ -150,6 +154,14 @@
   .btn-store .store-txt small{font-size:11.5px;font-weight:700;opacity:.92}
   .btn-store .store-txt strong{font-size:17px;font-weight:800;letter-spacing:-.02em}
   .store-note{margin:0;font-size:12.5px;color:var(--muted);line-height:1.6}
+  .ios-webapp{margin-top:24px;padding:26px 22px;border-radius:26px;border:1px solid #FFD9B8;background:linear-gradient(135deg,#FFF9F0,#FFEDDC);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+  .ios-webapp h3{margin:0;font-size:clamp(19px,2.4vw,24px);letter-spacing:-.03em;font-weight:800}
+  .ios-webapp h3 .hl{color:var(--honey-deep)}
+  .ios-webapp p{margin:0;font-size:13.5px;color:var(--sub);line-height:1.65;max-width:560px}
+  .ios-webapp p b{color:var(--ink)}
+  .ios-steps{list-style:none;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:2px 0 0;padding:0}
+  .ios-steps li{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;color:var(--sub)}
+  .ios-steps li b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--honey);color:#fff;font-size:11px;line-height:1}
   .apk-alt{margin-top:26px;border:1px solid var(--line);border-radius:22px;background:var(--soft);padding:0 18px}
   .apk-alt summary{cursor:pointer;padding:16px 4px;font-size:13.5px;font-weight:700;color:var(--sub);list-style:none}
   .apk-alt summary::-webkit-details-marker{display:none}
@@ -353,7 +365,9 @@
       <p class="lead">정부·지자체·민간 183건을 무료로 찾아요.</p>
       <div class="cta">
         <a class="btn btn-honey" href="https://m.onestore.co.kr/v2/ko-kr/app/0001015736" target="_blank" rel="noopener noreferrer">원스토어에서 다운로드 →</a>
+        <a class="btn btn-line btn-ios" href="app/">🍎 아이폰(iOS)은 웹앱으로 바로 쓰기</a>
       </div>
+      <p class="cta-note"><b>Android 전용</b> 원스토어 · APK 설치 &nbsp;·&nbsp; <b>아이폰(iOS)</b> 홈 화면에 추가하는 무료 웹앱</p>
       <div class="shot"><img src="assets/hero_main.jpg" alt="따뜻한 아침 햇살 아래 골목을 걸어가는 가족의 뒷모습 일러스트" /></div>
     </div>
   </section>
@@ -635,9 +649,9 @@
   <section id="download" class="anchor">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow">원스토어 공식 출시</span>
+        <span class="eyebrow">Android 전용 · 원스토어 공식 출시</span>
         <h2>원스토어에서 바로 설치하세요</h2>
-        <p class="desc">「세상의 모든 복지」 v1.0.7 · Android 8.0(API 26) 이상 · 100% 무료 · 광고 없음</p>
+        <p class="desc">「세상의 모든 복지」 v1.0.7 · Android 8.0(API 26) 이상 · 100% 무료 · 광고 없음<br />아이폰(iOS)·아이패드는 아래 <b>웹앱(PWA)</b>을 이용해 주세요.</p>
       </div>
       <div class="store-cta">
         <a class="btn btn-honey btn-store" href="https://m.onestore.co.kr/v2/ko-kr/app/0001015736" target="_blank" rel="noopener noreferrer" aria-label="원스토어에서 세상의 모든 복지 다운로드 (새 창으로 열기)">
@@ -650,6 +664,17 @@
         <div class="step"><b><span class="n">1</span>원스토어에서 다운로드</b><span>공식 원스토어 페이지에서 설치 버튼을 누릅니다.</span></div>
         <div class="step"><b><span class="n">2</span>설치</b><span>원스토어 앱이 없으면 설치 안내에 따라 원스토어를 먼저 설치합니다.</span></div>
         <div class="step"><b><span class="n">3</span>바로 사용</b><span>로그인 없이 지원금 183건을 바로 볼 수 있어요.</span></div>
+      </div>
+      <div class="ios-webapp">
+        <span class="pill pill-white">🍎 아이폰(iOS) · 아이패드</span>
+        <h3>아이폰은 <span class="hl">웹앱(PWA)</span>으로 바로 쓰세요</h3>
+        <p>앱스토어 설치 없이 0원 — Safari에서 <b>공유 → 홈 화면에 추가</b>만 누르면 앱처럼 열려요. 지원금 검색·맞춤 매칭·상세·찜 모두 그대로.</p>
+        <a class="btn btn-ink" href="app/">🍎 아이폰 웹앱 열기 →</a>
+        <ol class="ios-steps">
+          <li><b>1</b>Safari로 열기</li>
+          <li><b>2</b>공유 ⬆ 버튼</li>
+          <li><b>3</b>홈 화면에 추가</li>
+        </ol>
       </div>
       <details class="apk-alt">
         <summary>APK 직접 다운로드 (개발 · 테스트용)</summary>
