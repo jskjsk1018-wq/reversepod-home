@@ -1,15 +1,18 @@
-/* 세상의 모든 복지 — 아이폰(iOS) 웹앱(PWA) 서비스 워커
+/* 세상의 모든 복지 — 아이폰(iOS) 웹앱(PWA) v2.0 서비스 워커
  * 0원 정적 캐시 · 네트워크 우선 + 캐시 폴백
  * 개인정보·계정·서버 저장 없음. 지원금 데이터는 라이브 ../data/benefits.json 을 그대로 읽는다.
  */
-var CACHE = 'allwelfare-pwa-v1';
+var CACHE = 'allwelfare-pwa-v2';
 var SHELL = [
   './',
   './index.html',
+  './data.js',
+  './app.js',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon-180.png',
+  './img/hero_welfare.jpg',
   '../data/benefits.json'
 ];
 var NET_TIMEOUT_MS = 4500;
@@ -86,7 +89,9 @@ self.addEventListener('fetch', function (event) {
             });
           });
         }
-        return new Response('offline', { status: 504 });
+        return caches.match(req, { ignoreSearch: true }).then(function (h3) {
+          return h3 || new Response('offline', { status: 504 });
+        });
       });
     })
   );

@@ -1,7 +1,7 @@
 {
   "name": "세상의 모든 복지",
   "short_name": "세상의복지",
-  "description": "정부·지자체·민간·사단법인 지원금을 3초 만에 찾아주는 무료 복지 웹앱. 광고 0 · 서버 저장 0.",
+  "description": "정부·지자체·민간·사단법인 지원금 195건을 3초 만에 찾는 무료 복지 웹앱(PWA). 내 복지 지갑(바우처 12종)·사용처 판정·숨은 환급금 체커·중복 체커·사유서 초안·2027 일정·복아힘 FAQ. 광고 0 · 서버 저장 0.",
   "lang": "ko",
   "dir": "ltr",
   "id": "./",
@@ -11,7 +11,11 @@
   "orientation": "portrait",
   "background_color": "#FFF9F0",
   "theme_color": "#FFF9F0",
-  "categories": ["lifestyle", "utilities", "government"],
+  "categories": [
+    "lifestyle",
+    "utilities",
+    "government"
+  ],
   "icons": [
     {
       "src": "icons/icon-192.png",
