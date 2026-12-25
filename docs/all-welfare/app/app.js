@@ -1,12 +1,13 @@
-/* 세상의 모든 복지 — 아이폰 웹앱(PWA) v2.0 코어 엔진
+/* 세상의 모든 복지 — 아이폰 웹앱(PWA) v2.1 코어 엔진
  * Android 앱(all-welfare v1.1.0)의 매칭·검색·지갑·사용처 판정·환급금·중복 체커·일정·FAQ·사유서 로직을
  * 브라우저(0원 · 서버 저장 0 · localStorage만)로 그대로 옮겼습니다.
+ * v2.1: 211건(신규 16건 포함) 별도 데이터(./data/benefits_pwa.json) · 의도 파악 복지 AI · 인앱 알림함.
  */
 (function () {
   "use strict";
 
   var D = window.AW_DATA;
-  var DATA_URL = "../data/benefits.json";
+  var DATA_URL = "./data/benefits_pwa.json";
   var PAGE = 30;
 
   var K = {
@@ -968,9 +969,27 @@
   /* ═══════════════════════ FAQ ═══════════════════════ */
   var FAQ_ITEMS = D.faqItems, FAQ_CATS = D.faqCategories, FAQ_COMPARE = D.faqCompare, FAQ_STEPS = D.faqSteps;
 
-  /* ═══════════════════════ AI 질문 (오프라인 DB 검색 이식) ═══════════════════════ */
+  /* ═══════════════════════ AI 질문 (오프라인 DB 검색 이식 + v2.1 의도 파악 스마트 답변) ═══════════════════════ */
   var STOPWORDS = ["받을", "수", "있나요", "있어", "있어요", "있나", "있습니까", "어떻게", "뭐", "뭐가", "뭐있어", "알려줘", "알려주세요", "신청", "지원금", "지원", "궁금해요", "궁금", "해요", "하나요", "되나요", "좀", "저", "제가", "나는", "내가", "방법", "어떤", "받고", "싶어요", "가능", "무엇", "인가요", "있을까요", "될까요", "할까요", "대한", "관해", "관한", "그리고", "또는", "이나", "은", "는", "이", "가"];
   var SYNONYM_GROUPS = [["월세", "임대", "주거", "청년월세"], ["애기", "아이", "아기", "출산", "육아", "아동", "부양"], ["병원비", "의료비", "진료비"], ["할인", "감면"], ["전기", "전기요금"], ["장학", "장학금"], ["대출", "융자"], ["광주광역시", "광주특별시", "전남광주", "광주"], ["전라남도", "전남"]];
+  /* 질문 의도 사전 — 질문에 들어 있으면 의도를 인식해 관련 지원금을 우선 정렬하고 요약 문장을 만든다. */
+  var AI_INTENTS = [
+    { key: "single_parent", label: "한부모·조손", keys: ["한부모", "미혼모", "미혼부", "조손", "싱글맘", "싱글대디"] },
+    { key: "rent", label: "월세·주거", keys: ["월세", "전세", "임대", "보증금", "주거", "집세", "전세자금"] },
+    { key: "scholarship", label: "장학금·학자금", keys: ["장학", "장학금", "학자금", "등록금", "학비", "국가장학"] },
+    { key: "bank", label: "은행·긴급생계비", keys: ["홍길동은행", "은행", "긴급생계비"] },
+    { key: "emergency", label: "긴급생활비", keys: ["긴급", "생계비", "당장", "급해", "생활비", "돈이없", "위기", "빚"] },
+    { key: "youth", label: "청년", keys: ["청년", "사회초년생", "취준"] },
+    { key: "birth", label: "출산·육아", keys: ["출산", "임신", "아기", "출생", "육아", "산후", "보육", "분유", "기저귀", "첫만남"] },
+    { key: "medical", label: "의료·병원비", keys: ["의료", "병원", "진료", "수술", "치료", "약값", "병원비"] },
+    { key: "energy", label: "전기·난방", keys: ["전기", "가스", "난방", "에너지", "공과금"] },
+    { key: "transport", label: "교통", keys: ["교통", "버스", "지하철", "기차", "모두의카드", "패스"] },
+    { key: "food", label: "식비·식품", keys: ["식비", "식품", "급식", "밥", "먹을", "장보기", "마트"] },
+    { key: "culture", label: "문화·여가", keys: ["문화", "공연", "영화", "도서", "여가", "관람"] },
+    { key: "education", label: "교육·교재", keys: ["교육급여", "교재", "학용품", "교육비", "학교"] },
+    { key: "job", label: "취업·일자리", keys: ["취업", "일자리", "알바", "아르바이트", "창업"] },
+    { key: "loan", label: "대출·이자", keys: ["대출", "융자", "이자"] }
+  ];
   function aiMaskPii(input) {
     var out = String(input || "");
     out = out.replace(/\d{6}-?\d{7}/g, "***").replace(/01[016789]-?\d{3,4}-?\d{4}/g, "***");
@@ -992,6 +1011,13 @@
     });
     return out.filter(function (v, i, a) { return v && a.indexOf(v) === i; });
   }
+  function aiIntentOf(query) {
+    var q = normalize(query), out = [];
+    AI_INTENTS.forEach(function (it) {
+      for (var i = 0; i < it.keys.length; i++) if (q.indexOf(normalize(it.keys[i])) !== -1) { out.push(it); return; }
+    });
+    return out;
+  }
   function aiScoreProgram(p, toks) {
     var title = normalize(p.title), org = normalize(p.org), kw = normalize((p.keywords || []).join(" "));
     var body = normalize([p.summary, p.benefit, p.eligibility, p.overlapNote, p.sido, p.sigungu].join(" "));
@@ -1005,6 +1031,26 @@
     if (s > 0) { if (p.hot) s += 1; if (p.eventBased) s -= 1; }
     return Math.max(0, s);
   }
+  function aiIntentBoost(p, intents) {
+    if (!intents.length) return 0;
+    var title = normalize(p.title), kw = normalize((p.keywords || []).join(" ")), org = normalize(p.org);
+    var body = normalize([p.summary, p.benefit, p.eligibility].join(" "));
+    var s = 0;
+    intents.forEach(function (it) {
+      var best = 0;
+      it.keys.forEach(function (k) {
+        var nk = normalize(k); if (!nk) return;
+        var v = 0;
+        if (title.indexOf(nk) !== -1) v = 8;
+        else if (kw.indexOf(nk) !== -1) v = 6;
+        else if (org.indexOf(nk) !== -1) v = 3;
+        else if (body.indexOf(nk) !== -1) v = 2;
+        if (v > best) best = v;
+      });
+      s += best;
+    });
+    return s;
+  }
   function aiBestFaq(toks) {
     var best = null, bs = 0;
     FAQ_ITEMS.forEach(function (f) {
@@ -1017,30 +1063,188 @@
   function aiFind(query) {
     var masked = aiMaskPii(String(query || "").trim()).slice(0, 120);
     var toks = aiQueryTokens(masked);
-    if (!toks.length) return { query: masked, programs: [], faq: null };
+    var intents = aiIntentOf(masked);
+    if (!toks.length && !intents.length) return { query: masked, programs: [], total: 0, faq: null, intents: [] };
     var scored = [];
-    S.programs.forEach(function (p) { var s = aiScoreProgram(p, toks); if (s > 0) scored.push({ p: p, s: s }); });
+    S.programs.forEach(function (p) {
+      var s = aiScoreProgram(p, toks) + aiIntentBoost(p, intents);
+      if (s > 0) scored.push({ p: p, s: s });
+    });
     scored.sort(function (a, b) {
       return (b.s - a.s) || ((a.p.eventBased ? 1 : 0) - (b.p.eventBased ? 1 : 0)) || ((b.p.hot ? 1 : 0) - (a.p.hot ? 1 : 0)) || a.p.title.localeCompare(b.p.title, "ko");
     });
-    return { query: masked, programs: scored.slice(0, 3).map(function (x) { return x.p; }), faq: aiBestFaq(toks) };
+    return { query: masked, programs: scored.slice(0, 3).map(function (x) { return x.p; }), total: scored.length, faq: aiBestFaq(toks), intents: intents };
+  }
+  function aiBrief(text, max) {
+    var s = String(text || "").replace(/\s+/g, " ").trim();
+    if (!s) return "";
+    if (s.length <= max) return s;
+    return s.slice(0, max - 1).replace(/[\s,·;:]+$/, "") + "…";
+  }
+  function aiApplyWhereOf(p) {
+    var m = String(p.applyMethod || "").replace(/\s+/g, " ").trim();
+    var first = m.split(/\s*(?:→|\n)\s*/)[0] || m;
+    return aiBrief(first, 80);
+  }
+  function aiNoteOf(p, today) {
+    if (!p) return "";
+    if (p.deadline) {
+      var d = parseISO(p.deadline);
+      if (d) {
+        var dd = daysBetween(today, d);
+        if (dd < 0) return "공고된 마감일(" + (p.deadlineLabel || p.deadline) + ")이 지난 회차예요. 다음 회차·다음 해 공고를 확인하세요.";
+        if (dd <= 7) return "마감까지 " + (dd === 0 ? "오늘" : "D-" + dd) + " 남았어요. 공식 공고에서 서류·접수처를 확인하세요.";
+      }
+    }
+    if (!p.tentative && /회차|예산 소진|조기/.test(String(p.deadlineLabel || p.applyPeriod || ""))) {
+      return "회차·예산에 따라 접수가 열리고 닫혀요 — 신청 전 공식 공고에서 지금 접수 중인지 꼭 확인하세요.";
+    }
+    return "";
   }
   function aiAnswerOf(query) {
     var res = aiFind(query);
     var top = res.programs[0];
     if (!top) {
-      return { conclusion: "앱 DB에서 관련 지원금을 찾지 못했어요. 조건을 조금 넓혀 다시 물어보거나 129·복지로에서 확인해 보세요.",
-        target: "", amount: "", programs: [], faq: res.faq,
-        sourceNote: res.faq ? ("복아힘 FAQ · " + res.faq.question) : "복지로 · 129" };
+      return { query: res.query, conclusion: "앱 DB(" + S.programs.length + "건)에서 관련 지원금을 찾지 못했어요. 조건을 조금 넓혀 다시 물어보거나 129·복지로에서 확인해 보세요.",
+        target: "", amount: "", applyWhere: "", applyPeriod: "", org: "", deadlineLabel: "", note: "",
+        programs: [], faq: res.faq, intents: [], sourceNote: res.faq ? ("복아힘 FAQ · " + res.faq.question) : "복지로 · 129" };
     }
-    var first = String(top.summary || "").trim().split(". ")[0].replace(/\.$/, "").slice(0, 90);
+    var labels = res.intents.map(function (x) { return x.label; }).slice(0, 2);
+    var lead = labels.length ? ("'" + labels.join("·") + "' 기준으로 관련 지원금 " + res.total + "건을 찾았어요.")
+                             : ("질문과 관련된 지원금 " + res.total + "건을 찾았어요.");
+    var conclusion = lead + " 대표로 「" + top.title + "」 — " + aiBrief(top.summary, 110);
+    if (conclusion.length > 240) conclusion = conclusion.slice(0, 239) + "…";
     return {
-      conclusion: (top.title + " 지원을 확인해 보세요. " + first + ".").slice(0, 200),
-      target: String(top.eligibility || "").slice(0, 200),
-      amount: String(top.benefit || "").slice(0, 200),
-      programs: res.programs, faq: res.faq,
+      query: res.query, conclusion: conclusion, total: res.total,
+      target: String(top.eligibility || "").slice(0, 240),
+      amount: String(top.benefit || "").slice(0, 240),
+      applyWhere: aiApplyWhereOf(top),
+      applyPeriod: String(top.applyPeriod || "").slice(0, 170),
+      org: top.org,
+      deadlineLabel: top.deadlineLabel || (top.deadline || ""),
+      note: aiNoteOf(top, todayD()),
+      programs: res.programs, faq: res.faq, intents: res.intents,
       sourceNote: (top.org + " · " + top.sourceName).slice(0, 200)
     };
+  }
+
+  /* ═══════════════════════ 인앱 알림함 (v2.1) ═══════════════════════
+   * iOS PWA는 백그라운드 푸시를 받지 못하므로 화면을 열 때마다
+   * 211건 데이터·2027 일정·지갑 D-day로 알림을 자동 계산한다. 읽음 상태만 localStorage. */
+  var NOTIF_KEY = "aw_notif_read_v1";
+  var NOTIF_GROUPS = [
+    { key: "new", label: "이번 주 새 지원금", icon: "🆕" },
+    { key: "dday", label: "소멸·마감 임박 D-day", icon: "⏰" },
+    { key: "schedule", label: "다가오는 접수 일정", icon: "📅" }
+  ];
+  function notifReadMap() {
+    var m = readJSON(NOTIF_KEY, {});
+    return (m && typeof m === "object" && !Array.isArray(m)) ? m : {};
+  }
+  function notifMarkRead(ids) {
+    var list = Array.isArray(ids) ? ids : [ids];
+    var m = notifReadMap(), now = Date.now();
+    list.forEach(function (id) { if (id) m[id] = now; });
+    var cutoff = now - 90 * 86400000;
+    Object.keys(m).forEach(function (k) { if (typeof m[k] !== "number" || m[k] < cutoff) delete m[k]; });
+    writeJSON(NOTIF_KEY, m);
+  }
+  function notifMD(d) { return (d.getMonth() + 1) + "월 " + d.getDate() + "일"; }
+  function notifBuild() {
+    var out = [];
+    if (!S.dataLoaded) return out;
+    var today = todayD();
+
+    /* 1) 이번 주 새 지원금 — 민간·사단법인 / 지자체 공고를 먼저, 그중 대표 공고(홍길동은행)를 맨 위에 강조 */
+    var newProgs = S.newIds.map(function (id) { return S.byId[id]; }).filter(Boolean);
+    var orgRank = { PRIVATE: 0, LOCAL: 1, GOV: 2 };
+    var NEW_PIN = { "shinhan-honggildong-scholarship": 1 };
+    newProgs.sort(function (a, b) {
+      return ((NEW_PIN[b.id] ? 1 : 0) - (NEW_PIN[a.id] ? 1 : 0)) ||
+        ((orgRank[a.orgType] == null ? 3 : orgRank[a.orgType]) - (orgRank[b.orgType] == null ? 3 : orgRank[b.orgType])) ||
+        ((b.hot ? 1 : 0) - (a.hot ? 1 : 0)) || a.title.localeCompare(b.title, "ko");
+    });
+    newProgs.forEach(function (p) {
+      out.push({
+        id: "new:" + p.id, group: "new", kind: "program", programId: p.id,
+        icon: p.orgType === "PRIVATE" ? "🤝" : (p.orgType === "LOCAL" ? "🏙️" : "🏛️"),
+        title: p.title,
+        body: aiBrief(p.benefit || p.summary, 68),
+        meta: (ORG[p.orgType] || "") + " · " + ((CAT[p.category] || {}).label || "") + (p.deadlineLabel ? " · " + p.deadlineLabel : ""),
+        target: { type: "program", programId: p.id }
+      });
+    });
+
+    /* 2) 소멸·마감 임박 D-day — 바우처 소멸(D-7 이내) + 출생 60일 + 지원금 마감(D-7 이내) */
+    var rows = [];
+    VTYPES.forEach(function (t) {
+      var rv = wResolve(t);
+      if (!rv.fixedExpiry) return;
+      var dd = ddayOf(rv.expiryDate, today);
+      if (dd < 0 || dd > 7) return;
+      var e = wEntry(t), enabled = !!e.enabled;
+      rows.push({ dd: dd, group: "dday", id: "dday:voucher:" + t, kind: "wallet", voucherType: t, icon: rv.emoji,
+        title: rv.title + (dd === 0 ? " 오늘 소멸" : " D-" + dd + " 소멸"),
+        body: enabled ? (notifMD(rv.expiryDate) + "까지 · 남은 금액 " + won(Math.max(0, wRemaining(t))) + "을 모두 사용하세요")
+                      : (notifMD(rv.expiryDate) + " 소멸 예정 · 지갑에서 켜면 남은 금액과 D-day를 관리할 수 있어요"),
+        meta: (enabled ? "내 지갑 사용 중" : "바우처 소멸 안내") + " · " + notifMD(rv.expiryDate),
+        target: { type: "wallet", voucherType: t } });
+    });
+    var babyBirth = wAnchorBirth("FIRST_MEETING");
+    if (babyBirth) {
+      var bw = babyWindowOf(babyBirth, today);
+      if (bw && bw.within60 && bw.daysLeft <= 7) {
+        rows.push({ dd: bw.daysLeft, group: "dday", id: "dday:baby60", kind: "wallet", voucherType: "FIRST_MEETING", icon: "👶",
+          title: "첫만남이용권 출생 60일 " + (bw.daysLeft === 0 ? "오늘 마감" : "D-" + bw.daysLeft + " 마감"),
+          body: "출생 " + bw.elapsedDays + "일째 · " + bw.deadlineLabel + "까지 신청하면 24개월분 전액을 받아요",
+          meta: "출생일 " + babyBirth + " 기준", target: { type: "wallet", voucherType: "FIRST_MEETING" } });
+      }
+    }
+    S.programs.forEach(function (p) {
+      if (!p.deadline) return;
+      var d = parseISO(p.deadline); if (!d) return;
+      var dd = daysBetween(today, d);
+      if (dd < 0 || dd > 7) return;
+      rows.push({ dd: dd, group: "dday", id: "dday:prog:" + p.id, kind: "program", programId: p.id, icon: "⏳",
+        title: (dd === 0 ? "오늘 마감" : "D-" + dd + " 마감") + " · " + p.title,
+        body: aiBrief(p.deadlineLabel || (p.deadline + " 마감"), 34) + " · " + aiBrief(p.benefit, 46),
+        meta: p.org, target: { type: "program", programId: p.id } });
+    });
+    rows.sort(function (a, b) { return a.dd - b.dd; });
+    rows.forEach(function (r) { out.push(r); });
+
+    /* 3) 다가오는 접수 일정 — 2027 일정(45일 안 시작·21일 안 종료) + 8~30일 뒤 마감 지원금 */
+    var todayIso = isoOf(today), d21 = isoOf(addDays(today, 21)), d45 = isoOf(addDays(today, 45));
+    SCHED.forEach(function (it, idx) {
+      var sd = it.startDate || "", ed = it.endDate || "";
+      var startSoon = sd && sd >= todayIso && sd <= d45;
+      var endsSoon = ed && ed >= todayIso && ed <= d21;
+      if (!startSoon && !endsSoon) return;
+      out.push({ id: "sched:" + idx, group: "schedule", kind: "schedule", month: it.month, icon: "📅",
+        title: it.title,
+        body: (sd || "상시") + (ed ? " ~ " + ed : "") + " · " + aiBrief(it.note, 46),
+        meta: it.org + " · " + (SCHED_STATUS[it.status] || it.status),
+        target: { type: "schedule", month: it.month } });
+    });
+    S.programs.forEach(function (p) {
+      if (!p.deadline) return;
+      var d = parseISO(p.deadline); if (!d) return;
+      var dd = daysBetween(today, d);
+      if (dd <= 7 || dd > 30) return;
+      out.push({ id: "sched:prog:" + p.id, group: "schedule", kind: "program", programId: p.id, icon: "🗓️",
+        title: "D-" + dd + " · " + p.title + " 마감",
+        body: aiBrief(p.deadlineLabel || (p.deadline + " 마감"), 70),
+        meta: p.org + " · " + ((CAT[p.category] || {}).label || ""),
+        target: { type: "program", programId: p.id } });
+    });
+    return out;
+  }
+  function notifAll() {
+    var read = notifReadMap();
+    return notifBuild().map(function (it) { it.read = !!read[it.id]; return it; });
+  }
+  function notifUnreadCount() {
+    return notifAll().filter(function (it) { return !it.read; }).length;
   }
 
   /* ═══════════════════════ 사유서 · 신청서 자동 작성 ═══════════════════════ */
@@ -1257,6 +1461,16 @@
     return fetch(DATA_URL, { cache: "no-store" }).then(function (res) {
       if (!res.ok) throw new Error("HTTP " + res.status);
       return res.json();
+    }).catch(function (err) {
+      // 네트워크 실패 → 서비스워커/브라우저 오프라인 캐시 폴백
+      if (window.caches && caches.match) {
+        var path = new URL(DATA_URL, location.href).pathname;
+        return caches.match(path).then(function (hit) {
+          if (hit) return hit.json();
+          return caches.match(DATA_URL).then(function (h2) { if (h2) return h2.json(); throw err; });
+        }).catch(function () { throw err; });
+      }
+      throw err;
     }).then(function (json) {
       var list = (json && json.programs) || [];
       if (!list.length) throw new Error("empty");
@@ -1343,7 +1557,8 @@
     VERDICT_LABEL: VERDICT_LABEL, MERCHANT_EXAMPLES: D.merchantExamples,
     SCHED: SCHED, SCHED_STATUS: SCHED_STATUS, scheduleByMonth: scheduleByMonth, scheduleForProfile: scheduleForProfile, scheduleMonthCounts: scheduleMonthCounts, MONTH_LABELS: D.monthLabels,
     FAQ_ITEMS: FAQ_ITEMS, FAQ_CATS: FAQ_CATS, FAQ_COMPARE: FAQ_COMPARE, FAQ_STEPS: FAQ_STEPS,
-    aiFind: aiFind, aiAnswerOf: aiAnswerOf, SUGGESTED_QUESTIONS: D.suggestedQuestions,
+    aiFind: aiFind, aiAnswerOf: aiAnswerOf, aiBrief: aiBrief, AI_INTENTS: AI_INTENTS, SUGGESTED_QUESTIONS: D.suggestedQuestions,
+    NOTIF_KEY: NOTIF_KEY, NOTIF_GROUPS: NOTIF_GROUPS, notifAll: notifAll, notifUnreadCount: notifUnreadCount, notifMarkRead: notifMarkRead,
     DRAFT_STYLES: DRAFT_STYLES, DRAFT_LENGTHS: DRAFT_LENGTHS, buildDraft: buildDraft, buildAutoDoc: buildAutoDoc, draftUsePlan: draftUsePlan, draftFileName: draftFileName,
     QUICK_SEARCH_TAGS: D.quickSearchTags, CHECK_BENEFITS: D.checkBenefits, CHANNELS: D.channels
   };

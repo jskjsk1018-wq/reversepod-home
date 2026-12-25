@@ -1,19 +1,21 @@
-/* 세상의 모든 복지 — 아이폰(iOS) 웹앱(PWA) v2.0 서비스 워커
+/* 세상의 모든 복지 — 아이폰(iOS) 웹앱(PWA) v2.1 서비스 워커
  * 0원 정적 캐시 · 네트워크 우선 + 캐시 폴백
- * 개인정보·계정·서버 저장 없음. 지원금 데이터는 라이브 ../data/benefits.json 을 그대로 읽는다.
+ * 개인정보·계정·서버 저장 없음. 지원금 데이터는 웹앱 전용 ./data/benefits_pwa.json(211건)을 읽는다.
+ * (공용 all-welfare/data/benefits.json 195건은 Android·홈페이지용으로 그대로 둔다)
  */
-var CACHE = 'allwelfare-pwa-v2';
+var CACHE = 'allwelfare-pwa-v3';
 var SHELL = [
   './',
   './index.html',
   './data.js',
   './app.js',
+  './ui.js',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon-180.png',
   './img/hero_welfare.jpg',
-  '../data/benefits.json'
+  './data/benefits_pwa.json'
 ];
 var NET_TIMEOUT_MS = 4500;
 
@@ -66,7 +68,7 @@ self.addEventListener('fetch', function (event) {
   try { url = new URL(req.url); } catch (e) { return; }
   if (url.origin !== self.location.origin) return; // 외부 공식 사이트 링크는 건드리지 않는다
 
-  var isData = url.pathname.indexOf('/data/benefits.json') !== -1;
+  var isData = url.pathname.indexOf('/data/benefits_pwa.json') !== -1;
   var isNav = req.mode === 'navigate';
 
   event.respondWith(

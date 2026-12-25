@@ -1,5 +1,6 @@
-/* 세상의 모든 복지 — 아이폰 웹앱(PWA) v2.0 화면(UI)
+/* 세상의 모든 복지 — 아이폰 웹앱(PWA) v2.1 화면(UI)
  * Android 앱 홈·3초 찾기·지갑·체커·사용처·환급금·사유서·일정·FAQ 화면을 1:1 구조로 옮겼습니다.
+ * v2.1: 헤더 🔔 알림함(미확인 배지·시트) · 의도 파악 복지 AI 답변 시트.
  */
 (function () {
   "use strict";
@@ -17,7 +18,7 @@
     faq: ["복아힘 FAQ · 탈락 대응", "소득인정액·사적이전소득·이의신청·환수 예방"]
   };
   var TAB_META = {
-    find: ["지원금 찾기", "195건 검색 · 필터 · 맞춤 매칭"],
+    find: ["지원금 찾기", "{N}건 검색 · 필터 · 맞춤 매칭"],
     wallet: ["내 복지 지갑", "바우처 잔액 · 사용 내역 · 소멸 D-day"],
     tools: ["체커 · 도구", "중복 · 환급금 · 사용처 · 사유서 · 일정 · FAQ"],
     fav: ["내 찜 · 안내", "이 기기에만 저장돼요"]
@@ -106,7 +107,7 @@
       '<div class="ai-input"><input id="aiQ" type="text" enterkeyhint="search" autocomplete="off" placeholder="예: 한부모가족 지원금 뭐 있어?" value="' + esc(S.ai.query) + '" aria-label="복지 질문" />' +
       '<button type="button" data-act="ai-ask">물어보기</button></div>' +
       '<div class="chips">' + AW.SUGGESTED_QUESTIONS.map(function (q) { return '<button type="button" class="chip sm" data-act="ai-chip" data-arg="' + esc(q) + '">' + esc(q) + "</button>"; }).join("") + "</div>" +
-      '<div class="note">AI 키 없이도 이 기기에서 앱 DB(195건 + 복아힘 FAQ)로 바로 찾아요 · 질문 내용은 저장하지 않아요</div>' +
+      '<div class="note">AI 키 없이도 이 기기에서 앱 DB(' + S.programs.length + '건 + 복아힘 FAQ)로 바로 찾아요 · 질문 내용은 저장하지 않아요</div>' +
     "</div>";
     /* 받을 수 있는 지원금 */
     h += '<button type="button" class="countcard" data-act="open-count">' +
@@ -892,23 +893,41 @@
   function openAISheet(q) {
     var ans = AW.aiAnswerOf(q);
     S.ai.answer = ans;
-    var h = '<div class="sheet-head"><div class="badges"><span class="badge badge-hot">앱 DB 검색 결과</span><span class="badge badge-event">무료 · 오프라인 · 질문 저장 안 함</span></div>' +
+    var h = '<div class="sheet-head"><div class="badges"><span class="badge badge-hot">복지 AI · 앱 DB 검색</span><span class="badge badge-event">무료 · 오프라인 · 질문 저장 안 함</span></div>' +
       '<h2 id="sheetTitle">“' + esc(q) + '”</h2></div>' +
       '<div class="sheet-sum">' + esc(ans.conclusion) + "</div>";
+    if (ans.intents && ans.intents.length) {
+      h += '<div class="chips wrap" style="margin-top:8px">' + ans.intents.map(function (it) {
+        return '<span class="ai-intent">#' + esc(it.label) + "</span>";
+      }).join("") + "</div>";
+    }
     if (ans.programs.length) {
-      h += '<div class="sec"><h4>📌 관련 지원금 ' + ans.programs.length + "건</h4>" + ans.programs.map(function (p) {
-        return '<button type="button" class="tool" style="margin-top:6px" data-act="sheet-prog" data-arg="' + esc(p.id) + '">' +
-          '<div class="tx"><b>' + esc(p.title) + "</b><small>" + esc(p.org) + " · " + esc((CAT[p.category] || {}).label || "") + "</small></div>" +
+      h += '<div class="sec"><h4>⚡ 핵심 요약</h4><div class="ai-kv">';
+      h += '<div><small>💰 핵심 금액·지원 내용</small><p>' + esc(ans.amount) + "</p></div>";
+      h += '<div><small>🎯 대상</small><p>' + esc(ans.target) + "</p></div>";
+      h += '<div><small>📍 신청처</small><p>' + esc(ans.org) + (ans.applyWhere ? " · " + esc(ans.applyWhere) : "") + "</p></div>";
+      h += '<div><small>🗓 신청 기간</small><p>' + esc(ans.applyPeriod || "-") + (ans.deadlineLabel ? " · " + esc(ans.deadlineLabel) : "") + "</p></div>";
+      h += "</div>";
+      if (ans.note) h += '<div class="ai-note">⚠️ ' + esc(ans.note) + "</div>";
+      h += "</div>";
+      h += '<div class="sec"><h4>📌 관련 지원금 ' + ans.programs.length + '건 <span style="color:var(--muted);font-weight:700">· 전체 ' + (ans.total || ans.programs.length) + '건 중 핵심</span></h4>' + ans.programs.map(function (p) {
+        return '<button type="button" class="ai-prog" data-act="sheet-prog" data-arg="' + esc(p.id) + '">' +
+          '<div class="tx"><b>' + esc(p.title) + "</b><small>" + esc(p.org) + " · " + esc((CAT[p.category] || {}).label || "") + (p.deadlineLabel ? " · " + esc(p.deadlineLabel) : "") + "</small>" +
+          "<em>" + esc(AW.aiBrief(p.benefit || p.summary, 66)) + "</em></div>" +
           '<span class="go">상세 →</span></button>';
       }).join("") + "</div>";
-      h += '<div class="sec"><h4>🎯 대상</h4><div class="box"><p>' + esc(ans.target) + "</p></div></div>";
-      h += '<div class="sec"><h4>💰 지원 내용</h4><div class="box"><p>' + esc(ans.amount) + "</p></div></div>";
+      h += '<button type="button" class="big-go" data-act="ai-find-more" data-arg="' + esc(q) + '" style="margin-top:8px">찾기에서 ‘' + esc(q) + "’ 전체 결과 보기 →</button>";
+    } else {
+      h += '<div class="sec"><h4>💡 이렇게 물어보세요</h4><div class="box"><p>예: “한부모가족 지원금 뭐 있어?”, “홍길동은행 긴급생계비 받을 수 있어?”, “청년 월세 지원 받을 수 있나요?”처럼 조건이나 지원금 이름을 넣어 물어보세요.</p></div></div>';
     }
     if (ans.faq) {
       h += '<div class="sec"><h4>💬 관련 FAQ · ' + esc(ans.faq.category) + '</h4><div class="box"><p><b>' + esc(ans.faq.question) + "</b></p><p>" + esc(ans.faq.answer) + "</p></div></div>";
     }
     h += '<div class="sec"><h4>📍 출처</h4><div class="box src"><p>' + esc(ans.sourceNote) + "</p></div></div>" +
-      '<p class="sheet-disc">앱 DB(195건 + 복아힘 FAQ)에서만 검색했어요 · 질문 내용은 저장하지 않아요. 참고용 정보이며 최종 자격은 공식 기관 심사로 결정돼요.</p>';
+      '<div class="sec"><h4>💬 다른 질문 해보기</h4><div class="chips wrap" style="margin-top:2px">' + AW.SUGGESTED_QUESTIONS.filter(function (x) { return x !== q; }).map(function (x) {
+        return '<button type="button" class="chip sm" data-act="ai-chip" data-arg="' + esc(x) + '">' + esc(x) + "</button>";
+      }).join("") + "</div></div>" +
+      '<p class="sheet-disc">앱 DB(' + S.programs.length + '건 + 복아힘 FAQ)에서만 찾았어요 · 유료 AI 키 없이 기기 안에서 계산 · 질문 내용은 저장하지 않아요. 참고용 정보이며 최종 자격은 공식 기관 심사로 결정돼요.</p>';
     showSheet("ai", q, h, '<button type="button" class="btn-fav" data-act="close-sheet">닫기</button><button type="button" class="btn-go" data-act="sheet-match">3초 내 조건으로 찾기 →</button>');
   }
 
@@ -999,20 +1018,108 @@
     var da = $("#memDay"); if (da) S.memberDraft.birthDay = parseInt(AW.digitsOnly(da.value), 10) || 0;
   }
 
+  /* ── 인앱 알림함 시트 (v2.1) ── */
+  function notifRowHTML(it) {
+    return '<button type="button" class="nrow' + (it.read ? " read" : "") + '" data-act="notif-open" data-arg="' + esc(it.id) + '">' +
+      '<span class="nic" aria-hidden="true">' + esc(it.icon) + "</span>" +
+      '<span class="ntx"><b>' + esc(it.title) + (it.read ? "" : '<i class="ndot" aria-label="안 읽음"></i>') + "</b>" +
+      "<small>" + esc(it.body) + "</small><em>" + esc(it.meta) + "</em></span>" +
+      '<span class="narr" aria-hidden="true">→</span></button>';
+  }
+  function notifSheetHTML() {
+    var items = AW.notifAll();
+    var unread = items.filter(function (x) { return !x.read; }).length;
+    var h = '<div class="sheet-head"><div class="badges"><span class="badge badge-hot">🔔 알림함</span><span class="badge badge-event">기기에서 자동 계산 · 백그라운드 푸시 0</span></div>' +
+      '<h2 id="sheetTitle">알림</h2><div class="sheet-org">안 읽은 알림 ' + unread + "건 · 지원금 " + S.programs.length + "건·2027 일정·지갑 D-day 기준</div></div>";
+    if (!items.length) {
+      h += '<div class="empty" style="margin:16px 0 0"><b>새 알림이 없어요</b>지원금 데이터를 불러오는 중이거나 지금 챙길 알림이 없어요.</div>';
+      return h;
+    }
+    AW.NOTIF_GROUPS.forEach(function (g) {
+      var list = items.filter(function (x) { return x.group === g.key; });
+      if (!list.length) return;
+      var gUnread = list.filter(function (x) { return !x.read; }).length;
+      h += '<div class="sec"><h4>' + esc(g.icon) + " " + esc(g.label) + " " + list.length + "건" +
+        (gUnread ? ' · <span style="color:var(--danger)">안 읽음 ' + gUnread + "</span>" : "") + "</h4>";
+      if (g.key === "new") h += '<button type="button" class="notif-all-link" data-act="notif-newlist">새 지원금 ' + list.length + "건만 모아 보기 →</button>";
+      h += list.map(notifRowHTML).join("");
+      h += "</div>";
+    });
+    h += '<p class="sheet-disc">알림은 이 기기에서 지원금 ' + S.programs.length + '건·2027 일정·지갑 D-day로 자동 계산해요. iOS 웹앱은 백그라운드 푸시를 지원하지 않아 앱을 열었을 때 보여드려요. 읽음 상태는 이 기기에만 저장돼요.</p>';
+    return h;
+  }
+  function refreshNotifBadge() {
+    var n = AW.notifUnreadCount();
+    $all(".bell-chip").forEach(function (b) {
+      var badge = b.querySelector(".nbadge");
+      if (badge) { badge.textContent = n > 99 ? "99+" : String(n); badge.hidden = n === 0; }
+      b.setAttribute("aria-label", n ? "알림 " + n + "건 안 읽음 · 알림함 열기" : "알림함 열기");
+    });
+  }
+  function bellHTML() {
+    var n = AW.notifUnreadCount();
+    return '<button type="button" class="bell-chip" data-act="notif-sheet" aria-label="' + (n ? "알림 " + n + "건 안 읽음 · 알림함 열기" : "알림함 열기") + '">🔔' +
+      '<span class="nbadge"' + (n ? "" : " hidden") + ">" + (n > 99 ? "99+" : n) + "</span></button>";
+  }
+  function openNotifSheet() {
+    showSheet("notif", null, notifSheetHTML(),
+      '<button type="button" class="btn-fav" data-act="notif-read-all">모두 읽음</button><button type="button" class="btn-go" data-act="close-sheet">닫기</button>');
+  }
+  function openNotifItem(id) {
+    var items = AW.notifAll(), it = null;
+    for (var i = 0; i < items.length; i++) if (items[i].id === id) { it = items[i]; break; }
+    if (!it) return;
+    AW.notifMarkRead(id);
+    var t = it.target || {};
+    if (t.type === "program" && S.byId[t.programId]) {
+      refreshNotifBadge();
+      openSheet(t.programId);
+      return;
+    }
+    hideSheetDom();
+    refreshNotifBadge();
+    if (t.type === "wallet") {
+      S.tab = "wallet"; S.sub = null;
+      try { history.replaceState({ key: "tab:wallet" }, ""); } catch (e) {}
+      render(false);
+      var el = document.getElementById("v-" + t.voucherType);
+      if (el) setTimeout(function () {
+        var y = el.getBoundingClientRect().top + window.scrollY - 66;
+        window.scrollTo(0, Math.max(0, y));
+      }, 80);
+      return;
+    }
+    if (t.type === "schedule") {
+      S.sched.month = t.month; S.tab = "home"; S.sub = "schedule";
+      try { history.replaceState({ key: "sub:schedule" }, ""); } catch (e) {}
+      render(false);
+      return;
+    }
+    if (t.type === "newlist") {
+      S.tab = "find"; S.sub = null; S.find.query = ""; S.find.filters = AW.freshFindFilters(); S.find.onlyNew = true; S.find.onlyMatched = false;
+      try { history.replaceState({ key: "tab:find" }, ""); } catch (e) {}
+      render(false);
+      return;
+    }
+  }
+
   /* ═══════════════════════ 렌더 · 라우터 ═══════════════════════ */
   function topbarHTML() {
     var favN = Object.keys(S.favs).length;
-    var right = '<button type="button" class="fav-chip" data-act="tab" data-arg="fav" aria-label="내 찜 목록 열기">♥ <span>' + favN + "</span></button>";
+    var right = '<div class="right">' + bellHTML() +
+      '<button type="button" class="fav-chip" data-act="tab" data-arg="fav" aria-label="내 찜 목록 열기">♥ <span>' + favN + "</span></button></div>";
     if (S.sub) {
       var meta = SUB_META[S.sub] || ["", ""];
       return '<div class="left"><button type="button" class="back" data-act="back" aria-label="뒤로 가기">←</button>' +
         '<div class="brand-t"><b>' + esc(meta[0]) + "</b><small>" + esc(meta[1]) + "</small></div></div>" + right;
     }
     if (S.tab === "home") {
-      return '<div class="left"><div class="brand-ic">복</div><div class="brand-t"><b>세상의 모든 복지</b></div></div><span class="pill pill-honey">무료 · 광고 0</span>';
+      return '<div class="left"><div class="brand-ic">복</div><div class="brand-t"><b>세상의 모든 복지</b></div></div>' +
+        '<div class="right"><span class="pill pill-honey">무료 · 광고 0</span>' + bellHTML() + "</div>";
     }
     var t = TAB_META[S.tab] || ["", ""];
-    return '<div class="left"><div class="brand-ic" style="background:linear-gradient(135deg,#FF9F1C,#FF8A2B)">복</div><div class="brand-t"><b>' + esc(t[0]) + "</b><small>" + esc(t[1]) + "</small></div></div>" + right;
+    var tsub = String(t[1]).replace("{N}", S.programs.length);
+    return '<div class="left"><div class="brand-ic" style="background:linear-gradient(135deg,#FF9F1C,#FF8A2B)">복</div><div class="brand-t"><b>' + esc(t[0]) + "</b><small>" + esc(tsub) + "</small></div></div>" + right;
   }
   function refreshFavBadge() {
     var n = Object.keys(S.favs).length;
@@ -1030,6 +1137,7 @@
       if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
     });
     refreshFavBadge();
+    refreshNotifBadge();
     if (key === "find") refreshFind();
     if (key === "merchant") refreshMerchant();
     if (keepScroll) window.scrollTo(0, y); else window.scrollTo(0, 0);
@@ -1159,6 +1267,27 @@
     "dismiss-privacy": function () { S.privacySeen = true; AW.writeStr(K.seen, "1"); render(true); },
     "ai-ask": function () { askAI(); },
     "ai-chip": function (a) { S.ai.query = a; askAI(); },
+    "ai-find-more": function (q) {
+      hideSheetDom();
+      S.tab = "find"; S.sub = null; S.find.query = q; S.find.filters = AW.freshFindFilters(); S.find.onlyNew = false; S.find.onlyMatched = false;
+      try { history.replaceState({ key: "tab:find" }, ""); } catch (e) {}
+      render(false);
+    },
+    "notif-sheet": function () { openNotifSheet(); },
+    "notif-open": function (id) { openNotifItem(id); },
+    "notif-read-all": function () {
+      AW.notifMarkRead(AW.notifAll().map(function (x) { return x.id; }));
+      refreshNotifBadge();
+      showSheet("notif", null, notifSheetHTML(),
+        '<button type="button" class="btn-fav" data-act="notif-read-all">모두 읽음</button><button type="button" class="btn-go" data-act="close-sheet">닫기</button>');
+      toast("모두 읽음으로 표시했어요");
+    },
+    "notif-newlist": function () {
+      hideSheetDom(); refreshNotifBadge();
+      S.tab = "find"; S.sub = null; S.find.query = ""; S.find.filters = AW.freshFindFilters(); S.find.onlyNew = true; S.find.onlyMatched = false;
+      try { history.replaceState({ key: "tab:find" }, ""); } catch (e) {}
+      render(false);
+    },
     "close-sheet": function () { closeSheet(false); },
     "sheet-prog": function (a) { openSheet(a); },
     "sheet-match": function () { openSubFromSheet("match"); },
