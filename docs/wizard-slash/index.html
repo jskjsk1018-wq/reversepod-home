@@ -966,6 +966,29 @@ window.WSSprites = {"chars": {"wizard_idle": {"url": "data:image/webp;base64,Ukl
       flickers.push({ light: pl, base: 1.9, amp: 0.42, phase: i * 1.3, speed: 10.5 + i });
     });
 
+    // ---- 부서진 바닥 파편·잔해 (광장 가장자리에 흩어진 cracked slab / rubble)
+    var debrisMat = new THREE.MeshPhongMaterial({ color: 0x33464c, shininess: 6, flatShading: true });
+    var debrisMat2 = new THREE.MeshPhongMaterial({ color: 0x24343a, shininess: 4, flatShading: true });
+    for (var dd = 0; dd < 30; dd++) {
+      var da = rng() * Math.PI * 2;
+      var dr = 10.3 + rng() * 4.7;
+      var ddx = Math.cos(da) * dr, ddz = Math.sin(da) * dr;
+      var sz = 0.34 + rng() * 0.72;
+      var piece;
+      if (dd % 3 === 0) {
+        // 갈라진 바닥 석판 조각
+        piece = new THREE.Mesh(new THREE.BoxGeometry(sz * 1.8, 0.15 + rng() * 0.1, sz * 1.15), dd % 2 ? debrisMat : debrisMat2);
+        piece.rotation.set((rng() - 0.5) * 0.22, rng() * 3.14, (rng() - 0.5) * 0.22);
+        piece.position.set(ddx, 0.05 + rng() * 0.06, ddz);
+      } else {
+        // 부서진 돌덩이 파편
+        piece = new THREE.Mesh(new THREE.DodecahedronGeometry(sz * 0.55, 0), dd % 2 ? debrisMat : debrisMat2);
+        piece.rotation.set(rng() * 3, rng() * 3, rng() * 3);
+        piece.position.set(ddx, sz * 0.24, ddz);
+      }
+      scene.add(piece);
+    }
+
     // ---- 지하 미스트용 먼지/반딧불 (환경 파티클, 가산)
     var fireflyGeo = new THREE.BufferGeometry();
     var FF = 70, ffArr = new Float32Array(FF * 3), ffCol = new Float32Array(FF * 3);
@@ -2162,6 +2185,7 @@ window.WSSprites = {"chars": {"wizard_idle": {"url": "data:image/webp;base64,Ukl
         W.spawnRing(e.slamX, e.slamZ, 0.4, R * 0.62, 0xffb46a, 0.4, { opacity: 0.85 });
         W.spawnParticles(e.slamX, 0.6, e.slamZ, [0.95, 0.62, 0.3], 56, { spMin: 3, spMax: 12, life: 0.8, gravity: -10, up: 1.25, jitter: 2.6 });
         W.spawnParticles(e.slamX, 0.5, e.slamZ, [0.45, 1.0, 0.7], 20, { spMin: 2, spMax: 8, life: 0.7, gravity: -7, up: 1.5, jitter: 2.2 });
+        W.spawnParticles(e.slamX, 0.45, e.slamZ, [0.52, 0.6, 0.64], 22, { spMin: 2.5, spMax: 9, life: 0.9, gravity: -14, up: 1.3, jitter: 2.8 });
         W.spawnFx('fx_explosion', { x: e.slamX, y: 0.8, z: e.slamZ, s0: 3.0, s1: 8.0, life: 0.5, fadeIn: 0.04, fadeOut: 0.6, opacity: 0.8 });
         W.shake(1.0); W.zoomPunch(0.7);
         S.hitstopT = Math.max(S.hitstopT, 0.04);
