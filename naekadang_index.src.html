@@ -1,0 +1,247 @@
+<!doctype html>
+<!--
+  Copyright (c) 2026 장성국 (Seongguk Jang). All Rights Reserved.
+  본 소프트웨어 및 소스 코드는 저작권자의 사전 서면 허가 없이 복제, 수정, 배포, 역공학 또는 상업적으로 이용할 수 없습니다.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>네카당 AI — 네이버·카카오·당근을 AI가 무료로 대신!</title>
+<meta name="description" content="남는 공기계 한 대로 네이버·카카오·당근을 AI가 무료로 대신 확인하고 답장합니다. 설치 3단계 · 0원 · 사람이 만지면 즉시 정지. 비공식 개인 제작 무료 자동화 도구." />
+<meta name="theme-color" content="#FFD43B" />
+<meta property="og:title" content="네카당 AI — 네이버·카카오·당근을 AI가 무료로 대신!" />
+<meta property="og:description" content="공기계 한 대면 끝 · 설치 3단계 · 0원. 사람이 만지면 즉시 정지, 결제 전 [허용] 먼저." />
+<meta property="og:image" content="assets/naekadang/hero.png" />
+<style>
+  :root{
+    --yellow:#FFE066; --yellow2:#FFD43B; --cream:#FFF4CC; --card:#FFFFFF;
+    --ink:#2B2200; --dim:#7C6B3A; --green:#03C75A; --orange:#FF6F0F; --line:#F1E0A4;
+    --r:26px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    background:var(--cream); color:var(--ink); line-height:1.5; -webkit-font-smoothing:antialiased;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+
+  /* ── 상단 바 ── */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(255,244,204,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:60px;gap:10px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:19px;letter-spacing:-.02em}
+  .brand img{width:34px;height:34px}
+  .nav .btn{font-size:13px;padding:9px 14px}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:800;border-radius:16px;
+       padding:14px 20px;font-size:15.5px;line-height:1;border:0;cursor:pointer;white-space:nowrap}
+  .btn-green{background:var(--green);color:#fff;box-shadow:0 8px 22px rgba(3,199,90,.28)}
+  .btn-orange{background:var(--orange);color:#fff;box-shadow:0 8px 22px rgba(255,111,15,.26)}
+  .btn-white{background:#fff;color:var(--ink);box-shadow:0 4px 14px rgba(80,60,0,.08)}
+  .btn-ghost{background:#fff;color:var(--green);border:2px solid var(--green)}
+
+  /* ── 히어로 ── */
+  .hero{background:linear-gradient(135deg,#FFEC9B 0%,#FFE066 42%,#FFD43B 100%);position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;right:-120px;top:-140px;width:420px;height:420px;border-radius:50%;background:rgba(3,199,90,.14)}
+  .hero::after{content:"";position:absolute;left:-120px;bottom:-160px;width:340px;height:340px;border-radius:50%;background:rgba(255,111,15,.13)}
+  .hero-in{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:center;padding:34px 0 28px}
+  .hero-logo{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .hero-logo img{width:64px;height:64px}
+  .hero-logo b{font-size:clamp(30px,5vw,46px);font-weight:900;letter-spacing:-.03em;line-height:1}
+  .hero-logo small{display:block;font-size:12.5px;font-weight:700;color:var(--dim);letter-spacing:.02em;margin-top:2px}
+  .hero h1{font-size:clamp(24px,4vw,38px);font-weight:800;letter-spacing:-.03em;line-height:1.16}
+  .hero h1 em{font-style:normal;color:var(--green);font-weight:900}
+  .hero .sub{font-size:clamp(14px,2vw,17px);font-weight:700;margin-top:10px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  .chip{font-size:13px;font-weight:800;padding:6px 14px;border-radius:999px}
+  .chip.g{background:var(--green);color:#fff}.chip.y{background:#fff;color:var(--ink)}.chip.o{background:var(--orange);color:#fff}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+  .hero-screen{position:relative;justify-self:center}
+  .hero-screen img{width:min(300px,72vw);border-radius:30px;border:7px solid #2B2200;box-shadow:0 22px 50px rgba(60,44,0,.28)}
+  .float-tag{position:absolute;left:-22px;top:16%;background:#fff;border-radius:14px;padding:7px 11px;font-size:12px;font-weight:800;
+             box-shadow:0 8px 20px rgba(80,60,0,.16);white-space:nowrap}
+  .float-tag.t2{top:auto;bottom:16%;left:auto;right:-18px}
+
+  /* ── 섹션 ── */
+  section{padding:30px 0 6px}
+  .h2{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .h2::before{content:"";width:6px;height:30px;border-radius:4px;background:var(--green)}
+  .h2 b{font-size:clamp(21px,3.2vw,28px);font-weight:900;letter-spacing:-.02em}
+  .h2 span{font-size:13.5px;color:var(--dim);font-weight:600}
+
+  /* 3초 시작 타일 */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .step{border-radius:22px;padding:18px 16px;color:#fff;display:flex;flex-direction:column;gap:4px;min-height:128px;box-shadow:0 10px 26px rgba(80,60,0,.10)}
+  .step .n{font-size:13px;font-weight:800;opacity:.9}
+  .step .t{font-size:20px;font-weight:900;letter-spacing:-.02em;margin-top:auto}
+  .step .d{font-size:13px;opacity:.92;font-weight:600}
+  .step.g{background:var(--green)}.step.o{background:var(--orange)}.step.y{background:var(--yellow2);color:var(--ink)}
+
+  /* 기능 배너 카드 */
+  .feats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .feat{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 16px;display:flex;gap:13px;align-items:center}
+  .feat .ic{flex:0 0 54px;height:54px;border-radius:18px;display:grid;place-items:center;font-size:27px}
+  .feat .ic.g{background:#E1F7EA}.feat .ic.o{background:#FFEBDD}.feat .ic.y{background:#FFF3B8}
+  .feat b{display:block;font-size:16.5px;font-weight:900;letter-spacing:-.02em}
+  .feat small{display:block;font-size:12.5px;color:var(--dim);font-weight:600;margin-top:2px}
+
+  /* 화면 사진 */
+  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}
+  .shot{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+  .shot img{width:100%;height:auto}
+  .shot figcaption{padding:10px 13px;font-size:13px;font-weight:800;display:flex;align-items:center;gap:6px}
+  .shot .dot{width:9px;height:9px;border-radius:50%}
+
+  /* 받기 */
+  .dl{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .dlcard{border-radius:24px;padding:20px;color:#fff;display:flex;flex-direction:column;gap:8px}
+  .dlcard.g{background:linear-gradient(135deg,#05D466,#03A64B)}
+  .dlcard.o{background:linear-gradient(135deg,#FF8A34,#F05E00)}
+  .dlcard h3{font-size:21px;font-weight:900;letter-spacing:-.02em}
+  .dlcard p{font-size:13px;font-weight:600;opacity:.95}
+  .dlcard .btn{align-self:flex-start;margin-top:6px}
+  .dlcard code{font-size:11px;opacity:.8;word-break:break-all;font-family:ui-monospace,Consolas,monospace}
+
+  footer{margin-top:34px;background:var(--yellow2);padding:24px 0 30px}
+  footer .unofficial{font-size:13px;font-weight:800;color:var(--ink)}
+  footer .copy{font-size:12px;color:#6B5A2A;margin-top:8px;font-weight:600}
+  footer .links{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:12.5px;font-weight:700;color:#5A4B1C}
+
+  @media (max-width:760px){
+    .hero-in{grid-template-columns:1fr;padding:24px 0 22px;text-align:left}
+    .hero-screen{order:-1;justify-self:start;margin-bottom:4px}
+    .hero-screen img{width:min(230px,62vw)}
+    .float-tag{display:none}
+    .steps{grid-template-columns:1fr}
+    .step{min-height:0;gap:2px;padding:15px 16px}
+    .step .t{margin-top:0;font-size:19px}
+    .feats{grid-template-columns:1fr}
+    .shots{grid-template-columns:1fr 1fr}
+    .shots .shot:last-child{grid-column:1 / -1}
+    .shot figcaption{font-size:11.5px;padding:8px 10px}
+    .dl{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><img src="assets/naekadang/logo.png" alt="네카당 AI 로고" /><span>네카당 AI</span></a>
+    <a class="btn btn-green" href="#download">⬇️ 무료 받기</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 히어로 배너 -->
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <div class="hero-logo">
+          <img src="assets/naekadang/logo.png" alt="네카당 AI" />
+          <div><b>네카당 AI</b><small>NAEKADANG AI · 무료 자동화 비서</small></div>
+        </div>
+        <h1>네이버 · 카카오 · 당근을<br /><em>AI가 무료로</em> 대신!</h1>
+        <p class="sub">공기계 한 대면 끝 · 설치 3단계 · 0원</p>
+        <div class="chips"><span class="chip g">네이버</span><span class="chip y">카카오</span><span class="chip o">당근</span></div>
+        <div class="hero-cta">
+          <a class="btn btn-green" href="apk/NaeKaDangAI-v0.5.0-debug.apk">⬇️ 안드로이드 APK · v0.5.0</a>
+          <a class="btn btn-orange" href="pc/NaeKaDangAI-PC-v1.2.0.zip">🖥️ PC 버전 · v1.2.0</a>
+        </div>
+      </div>
+      <div class="hero-screen">
+        <img src="assets/naekadang/screen_home.png" alt="네카당 AI 홈 화면" />
+        <span class="float-tag">✋ 사람이 만지면 즉시 정지</span>
+        <span class="float-tag t2">🛡 결제 전 [허용] 먼저</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 한눈에 보는 배너 이미지 -->
+  <section>
+    <div class="wrap">
+      <a href="assets/naekadang/hero.png" target="_blank" rel="noopener"><img src="assets/naekadang/hero.png" alt="네카당 AI 소개 배너 — 네이버·카카오·당근을 AI가 무료로 대신!" style="width:100%;border-radius:26px;border:1px solid var(--line);box-shadow:0 12px 30px rgba(80,60,0,.12)" /></a>
+    </div>
+  </section>
+
+  <!-- 3초 만에 시작 -->
+  <section id="start">
+    <div class="wrap">
+      <div class="h2"><b>3초 만에 시작</b><span>누르기만 하면 끝</span></div>
+      <div class="steps">
+        <div class="step g"><span class="n">STEP 1</span><span class="t">설치 마법사 3단계</span><span class="d">제한된 설정 · 접근성 · 배터리</span></div>
+        <div class="step o"><span class="n">STEP 2</span><span class="t">6자리 코드 · QR 연결</span><span class="d">AI에 한 번만 붙여넣기</span></div>
+        <div class="step y"><span class="n">STEP 3</span><span class="t">AI가 무료로 대신!</span><span class="d">확인 · 답장 · 정리까지</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 핵심 기능 -->
+  <section id="features">
+    <div class="wrap">
+      <div class="h2"><b>핵심 기능</b><span>안심하고 맡길 수 있는 이유</span></div>
+      <div class="feats">
+        <div class="feat"><div class="ic o">✋</div><div><b>사람이 만지면 AI 즉시 정지</b><small>화면 터치·볼륨 키 감지 → [▶ 다시 시작] 누르기 전까지 멈춤</small></div></div>
+        <div class="feat"><div class="ic g">🛡</div><div><b>결제·송금·삭제는 [허용] 먼저</b><small>위험 동작 전 폰 화면에 [✅ 허용] / [⛔ 거부] 창</small></div></div>
+        <div class="feat"><div class="ic y">🔗</div><div><b>주소가 바뀌어도 고정 조회 주소 하나</b><small>0원 · 로그인 없음 · ntfy 고정 주소로 지금 주소 자동 갱신</small></div></div>
+        <div class="feat"><div class="ic g">🧭</div><div><b>3단계 설치 마법사</b><small>설정 화면을 자동으로 열고, 완료되면 초록 체크 ✓</small></div></div>
+        <div class="feat"><div class="ic o">📱</div><div><b>공기계 하나로 7가지</b><small>효도 가드 · 셀러 매니저 · 가계부 · 혜택 · 택배 · 안부 · 소리 감지</small></div></div>
+        <div class="feat"><div class="ic y">🤖</div><div><b>무료 Gemini 키 한 번이면 AI 연결</b><small>유료 API 없이 0원으로 동작</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 실제 화면 -->
+  <section id="screens">
+    <div class="wrap">
+      <div class="h2"><b>실제 화면</b><span>앱 코드 그대로 렌더한 미리보기</span></div>
+      <div class="shots">
+        <figure class="shot"><img src="assets/naekadang/screen_home.png" alt="네카당 AI 홈 화면" /><figcaption><span class="dot" style="background:var(--green)"></span>홈 화면</figcaption></figure>
+        <figure class="shot"><img src="assets/naekadang/screen_wizard.png" alt="네카당 AI 3단계 설치 마법사" /><figcaption><span class="dot" style="background:var(--orange)"></span>설치 마법사</figcaption></figure>
+        <figure class="shot"><img src="assets/naekadang/screen_pc.png" alt="네카당 AI PC 상태창" /><figcaption><span class="dot" style="background:var(--yellow2)"></span>PC 상태창</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 받기 -->
+  <section id="download">
+    <div class="wrap">
+      <div class="h2"><b>무료로 받기</b><span>0원 · 광고 없음 · 개인 제작</span></div>
+      <div class="dl">
+        <div class="dlcard g">
+          <h3>📱 안드로이드 앱 v0.5.0</h3>
+          <p>Android 8.0+ · 덮어쓰기 업데이트 가능 · 21 MB</p>
+          <a class="btn btn-white" href="apk/NaeKaDangAI-v0.5.0-debug.apk">⬇️ APK 내려받기</a>
+          <code>apk/NaeKaDangAI-v0.5.0-debug.apk</code>
+        </div>
+        <div class="dlcard o">
+          <h3>🖥️ PC 앱 v1.2.0</h3>
+          <p>Windows 10/11 · 압축 풀고 네카당AI_실행.bat 더블클릭</p>
+          <a class="btn btn-white" href="pc/NaeKaDangAI-PC-v1.2.0.zip">⬇️ PC 버전 내려받기</a>
+          <code>pc/NaeKaDangAI-PC-v1.2.0.zip</code>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="unofficial">비공식 · 네이버/카카오/당근과 제휴되지 않은 개인 제작 무료 자동화 도구</div>
+    <div class="copy">© 2026 장성국 (Seongguk Jang) · NAEKADANG AI. All Rights Reserved. 무단 복제·수정·재배포·상업적 판매 금지.</div>
+    <div class="links">
+      <a href="https://github.com/jskjsk1018-wq/reversepod-home/releases" target="_blank" rel="noopener noreferrer">릴리스 보기</a>
+      <a href="latest.json">latest.json</a>
+      <a href="../all-welfare/">세상의 모든 복지</a>
+      <a href="../law/">모두의 법비서</a>
+      <a href="../puppy-village/">강아지 빌리지</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

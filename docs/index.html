@@ -3,563 +3,226 @@
   Copyright (c) 2026 장성국 (Seongguk Jang). All Rights Reserved.
   본 소프트웨어 및 소스 코드는 저작권자의 사전 서면 허가 없이 복제, 수정, 배포, 역공학 또는 상업적으로 이용할 수 없습니다.
 -->
-<html lang="ko" data-wide>
+<html lang="ko">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>리버스팟 ReversePod — 남는 공기계로 만드는 24시간 AI 비서</title>
-<meta name="description" content="서랍 속 안드로이드 공기계 한 대를 24시간 AI 비서로. 효도 가드, 셀러 매니저, 자동 가계부, 부모님 안부 체크까지." />
+<title>네카당 AI — 네이버·카카오·당근을 AI가 무료로 대신!</title>
+<meta name="description" content="남는 공기계 한 대로 네이버·카카오·당근을 AI가 무료로 대신 확인하고 답장합니다. 설치 3단계 · 0원 · 사람이 만지면 즉시 정지. 비공식 개인 제작 무료 자동화 도구." />
+<meta name="theme-color" content="#FFD43B" />
+<meta property="og:title" content="네카당 AI — 네이버·카카오·당근을 AI가 무료로 대신!" />
+<meta property="og:description" content="공기계 한 대면 끝 · 설치 3단계 · 0원. 사람이 만지면 즉시 정지, 결제 전 [허용] 먼저." />
+<meta property="og:image" content="assets/naekadang/hero.png" />
 <style>
-  :root {
-    --bg: #04120d;
-    --bg-2: #082018;
-    --card: rgba(13, 38, 29, 0.72);
-    --card-border: rgba(52, 211, 153, 0.16);
-    --text: #ecf7f2;
-    --muted: #94b8aa;
-    --accent: #22e58a;
-    --accent-2: #10b981;
-    --accent-soft: rgba(34, 229, 138, 0.12);
-    --radius: 20px;
+  :root{
+    --yellow:#FFE066; --yellow2:#FFD43B; --cream:#FFF4CC; --card:#FFFFFF;
+    --ink:#2B2200; --dim:#7C6B3A; --green:#03C75A; --orange:#FF6F0F; --line:#F1E0A4;
+    --r:26px;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-    background:
-      radial-gradient(1100px 600px at 80% -10%, rgba(16, 185, 129, 0.22), transparent 60%),
-      radial-gradient(900px 500px at 10% 25%, rgba(5, 150, 105, 0.14), transparent 60%),
-      linear-gradient(180deg, #04120d 0%, #071b14 50%, #030e0a 100%);
-    color: var(--text);
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-    padding-bottom: env(safe-area-inset-bottom);
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    background:var(--cream); color:var(--ink); line-height:1.5; -webkit-font-smoothing:antialiased;
+    padding-bottom:env(safe-area-inset-bottom);
   }
-  a { color: inherit; text-decoration: none; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
 
-  /* Nav */
-  .nav {
-    position: sticky; top: 0; z-index: 50;
-    backdrop-filter: blur(16px);
-    background: rgba(4, 18, 13, 0.78);
-    border-bottom: 1px solid rgba(52, 211, 153, 0.12);
-  }
-  .nav-inner {
-    display: flex; align-items: center; justify-content: space-between;
-    height: 68px; gap: 16px;
-  }
-  .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
-  .brand-mark {
-    width: 34px; height: 34px; border-radius: 10px;
-    background: linear-gradient(135deg, #22e58a, #059669);
-    color: #03150e; display: grid; place-items: center;
-    font-weight: 900; font-size: 18px;
-    box-shadow: 0 6px 20px rgba(34, 229, 138, 0.28);
-  }
-  .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--muted); }
-  .nav-links a:hover { color: var(--text); }
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 14px;
-    transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
-    cursor: pointer; border: none;
-  }
-  .btn-primary {
-    background: linear-gradient(135deg, #22e58a, #10b981);
-    color: #03160f;
-    box-shadow: 0 8px 26px rgba(34, 229, 138, 0.28);
-  }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(34, 229, 138, 0.38); }
-  .btn-ghost {
-    background: rgba(255,255,255,0.05);
-    color: var(--text);
-    border: 1px solid var(--card-border);
-  }
-  .btn-ghost:hover { background: rgba(34, 229, 138, 0.1); border-color: rgba(34, 229, 138, 0.35); }
+  /* ── 상단 바 ── */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(255,244,204,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:60px;gap:10px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:19px;letter-spacing:-.02em}
+  .brand img{width:34px;height:34px}
+  .nav .btn{font-size:13px;padding:9px 14px}
 
-  /* Hero */
-  .hero { padding: 64px 0 72px; }
-  .hero-grid {
-    display: grid; grid-template-columns: 1.02fr 1fr; gap: 44px; align-items: center;
-  }
-  .pill {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 6px 14px; border-radius: 999px;
-    background: var(--accent-soft); border: 1px solid rgba(34, 229, 138, 0.3);
-    color: var(--accent); font-size: 12.5px; font-weight: 700; letter-spacing: 0.02em;
-    margin-bottom: 20px;
-  }
-  .hero h1 {
-    font-size: clamp(32px, 4.4vw, 52px);
-    line-height: 1.16; font-weight: 800; letter-spacing: -0.03em;
-    margin-bottom: 18px;
-  }
-  .hero h1 span {
-    background: linear-gradient(90deg, #5efca8, #10b981);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  }
-  .hero p {
-    font-size: 16.5px; color: var(--muted); max-width: 480px; margin-bottom: 30px;
-  }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
-  .hero-meta { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; color: var(--muted); }
-  .hero-meta span b { color: var(--text); font-weight: 600; }
-  .hero-visual {
-    position: relative; border-radius: 26px; overflow: hidden;
-    border: 1px solid rgba(34, 229, 138, 0.28);
-    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), 0 0 60px rgba(16, 185, 129, 0.16);
-    background: #061a13;
-  }
-  .hero-visual img { width: 100%; display: block; object-fit: cover; aspect-ratio: 16/10; }
-  .hero-badge {
-    position: absolute; left: 18px; bottom: 18px;
-    padding: 10px 16px; border-radius: 14px;
-    background: rgba(4, 18, 13, 0.82); backdrop-filter: blur(12px);
-    border: 1px solid rgba(34, 229, 138, 0.25);
-    font-size: 13px;
-  }
-  .hero-badge strong { color: var(--accent); display: block; font-size: 13.5px; }
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:800;border-radius:16px;
+       padding:14px 20px;font-size:15.5px;line-height:1;border:0;cursor:pointer;white-space:nowrap}
+  .btn-green{background:var(--green);color:#fff;box-shadow:0 8px 22px rgba(3,199,90,.28)}
+  .btn-orange{background:var(--orange);color:#fff;box-shadow:0 8px 22px rgba(255,111,15,.26)}
+  .btn-white{background:#fff;color:var(--ink);box-shadow:0 4px 14px rgba(80,60,0,.08)}
+  .btn-ghost{background:#fff;color:var(--green);border:2px solid var(--green)}
 
-  /* Section */
-  section { padding: 64px 0; }
-  .sec-head { max-width: 640px; margin-bottom: 38px; }
-  .sec-kicker {
-    color: var(--accent); font-size: 12.5px; font-weight: 800;
-    letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px;
-  }
-  .sec-head h2 { font-size: clamp(24px, 3.2vw, 36px); letter-spacing: -0.025em; line-height: 1.25; margin-bottom: 10px; }
-  .sec-head p { color: var(--muted); font-size: 15.5px; }
+  /* ── 히어로 ── */
+  .hero{background:linear-gradient(135deg,#FFEC9B 0%,#FFE066 42%,#FFD43B 100%);position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;right:-120px;top:-140px;width:420px;height:420px;border-radius:50%;background:rgba(3,199,90,.14)}
+  .hero::after{content:"";position:absolute;left:-120px;bottom:-160px;width:340px;height:340px;border-radius:50%;background:rgba(255,111,15,.13)}
+  .hero-in{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:center;padding:34px 0 28px}
+  .hero-logo{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .hero-logo img{width:64px;height:64px}
+  .hero-logo b{font-size:clamp(30px,5vw,46px);font-weight:900;letter-spacing:-.03em;line-height:1}
+  .hero-logo small{display:block;font-size:12.5px;font-weight:700;color:var(--dim);letter-spacing:.02em;margin-top:2px}
+  .hero h1{font-size:clamp(24px,4vw,38px);font-weight:800;letter-spacing:-.03em;line-height:1.16}
+  .hero h1 em{font-style:normal;color:var(--green);font-weight:900}
+  .hero .sub{font-size:clamp(14px,2vw,17px);font-weight:700;margin-top:10px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  .chip{font-size:13px;font-weight:800;padding:6px 14px;border-radius:999px}
+  .chip.g{background:var(--green);color:#fff}.chip.y{background:#fff;color:var(--ink)}.chip.o{background:var(--orange);color:#fff}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+  .hero-screen{position:relative;justify-self:center}
+  .hero-screen img{width:min(300px,72vw);border-radius:30px;border:7px solid #2B2200;box-shadow:0 22px 50px rgba(60,44,0,.28)}
+  .float-tag{position:absolute;left:-22px;top:16%;background:#fff;border-radius:14px;padding:7px 11px;font-size:12px;font-weight:800;
+             box-shadow:0 8px 20px rgba(80,60,0,.16);white-space:nowrap}
+  .float-tag.t2{top:auto;bottom:16%;left:auto;right:-18px}
 
-  /* Showcase photo cards */
-  .showcase-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-  .show-card {
-    background: var(--card); border: 1px solid var(--card-border);
-    border-radius: var(--radius); overflow: hidden;
-    transition: transform .2s ease, border-color .2s ease;
-    display: flex; flex-direction: column;
-  }
-  .show-card:hover { transform: translateY(-4px); border-color: rgba(34, 229, 138, 0.42); }
-  .show-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
-  .show-body { padding: 22px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
-  .show-tag {
-    display: inline-block; width: fit-content; font-size: 11.5px; font-weight: 700;
-    color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px;
-  }
-  .show-body h3 { font-size: 18px; font-weight: 700; letter-spacing: -0.015em; }
-  .show-body p { font-size: 14px; color: var(--muted); }
+  /* ── 섹션 ── */
+  section{padding:30px 0 6px}
+  .h2{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .h2::before{content:"";width:6px;height:30px;border-radius:4px;background:var(--green)}
+  .h2 b{font-size:clamp(21px,3.2vw,28px);font-weight:900;letter-spacing:-.02em}
+  .h2 span{font-size:13.5px;color:var(--dim);font-weight:600}
 
-  /* Compact v0.4.0 feature pills */
-  .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .feat-item {
-    background: rgba(9, 29, 22, 0.65); border: 1px solid var(--card-border);
-    border-radius: 16px; padding: 20px;
-  }
-  .feat-item .ico { font-size: 22px; margin-bottom: 10px; display: block; }
-  .feat-item h4 { font-size: 15.5px; font-weight: 700; margin-bottom: 6px; }
-  .feat-item p { font-size: 13.5px; color: var(--muted); }
+  /* 3초 시작 타일 */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .step{border-radius:22px;padding:18px 16px;color:#fff;display:flex;flex-direction:column;gap:4px;min-height:128px;box-shadow:0 10px 26px rgba(80,60,0,.10)}
+  .step .n{font-size:13px;font-weight:800;opacity:.9}
+  .step .t{font-size:20px;font-weight:900;letter-spacing:-.02em;margin-top:auto}
+  .step .d{font-size:13px;opacity:.92;font-weight:600}
+  .step.g{background:var(--green)}.step.o{background:var(--orange)}.step.y{background:var(--yellow2);color:var(--ink)}
 
-  /* Steps + Download box */
-  .split-box {
-    display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 26px; align-items: stretch;
-  }
-  .panel {
-    background: var(--card); border: 1px solid var(--card-border);
-    border-radius: var(--radius); padding: 30px;
-  }
-  .step-list { list-style: none; display: grid; gap: 16px; margin-top: 18px; }
-  .step-list li { display: flex; gap: 14px; align-items: flex-start; }
-  .step-num {
-    flex: 0 0 30px; height: 30px; border-radius: 9px;
-    background: var(--accent-soft); color: var(--accent);
-    display: grid; place-items: center; font-weight: 800; font-size: 13.5px;
-    border: 1px solid rgba(34, 229, 138, 0.25);
-  }
-  .step-list strong { display: block; font-size: 15px; margin-bottom: 2px; }
-  .step-list span { font-size: 13.5px; color: var(--muted); }
+  /* 기능 배너 카드 */
+  .feats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .feat{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 16px;display:flex;gap:13px;align-items:center}
+  .feat .ic{flex:0 0 54px;height:54px;border-radius:18px;display:grid;place-items:center;font-size:27px}
+  .feat .ic.g{background:#E1F7EA}.feat .ic.o{background:#FFEBDD}.feat .ic.y{background:#FFF3B8}
+  .feat b{display:block;font-size:16.5px;font-weight:900;letter-spacing:-.02em}
+  .feat small{display:block;font-size:12.5px;color:var(--dim);font-weight:600;margin-top:2px}
 
-  .dl-stack { display: grid; gap: 12px; margin-top: 20px; }
-  .dl-row {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 14px 16px; border-radius: 14px;
-    background: rgba(4, 18, 13, 0.6); border: 1px solid var(--card-border);
-  }
-  .dl-row strong { display: block; font-size: 14.5px; }
-  .dl-row small { color: var(--muted); font-size: 12.5px; }
+  /* 화면 사진 */
+  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}
+  .shot{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+  .shot img{width:100%;height:auto}
+  .shot figcaption{padding:10px 13px;font-size:13px;font-weight:800;display:flex;align-items:center;gap:6px}
+  .shot .dot{width:9px;height:9px;border-radius:50%}
 
-  /* Footer */
-  footer {
-    border-top: 1px solid rgba(52, 211, 153, 0.12);
-    padding: 36px 0 48px; color: var(--muted); font-size: 13px;
-  }
-  .foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; }
+  /* 받기 */
+  .dl{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .dlcard{border-radius:24px;padding:20px;color:#fff;display:flex;flex-direction:column;gap:8px}
+  .dlcard.g{background:linear-gradient(135deg,#05D466,#03A64B)}
+  .dlcard.o{background:linear-gradient(135deg,#FF8A34,#F05E00)}
+  .dlcard h3{font-size:21px;font-weight:900;letter-spacing:-.02em}
+  .dlcard p{font-size:13px;font-weight:600;opacity:.95}
+  .dlcard .btn{align-self:flex-start;margin-top:6px}
+  .dlcard code{font-size:11px;opacity:.8;word-break:break-all;font-family:ui-monospace,Consolas,monospace}
 
-  @media (max-width: 900px) {
-    .hero-grid, .showcase-grid, .feat-grid, .split-box { grid-template-columns: 1fr; }
-    .hero-grid { gap: 22px; }
-    .hero-visual { order: -1; }
-    .hero h1 { font-size: 28px; margin-bottom: 10px; }
-    .hero p { font-size: 14.5px; margin-bottom: 18px; }
-    .pill { margin-bottom: 12px; font-size: 11.5px; }
-    .nav-links { display: none; }
-    .hero { padding: 20px 0 36px; }
-    section { padding: 38px 0; }
+  footer{margin-top:34px;background:var(--yellow2);padding:24px 0 30px}
+  footer .unofficial{font-size:13px;font-weight:800;color:var(--ink)}
+  footer .copy{font-size:12px;color:#6B5A2A;margin-top:8px;font-weight:600}
+  footer .links{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:12.5px;font-weight:700;color:#5A4B1C}
+
+  @media (max-width:760px){
+    .hero-in{grid-template-columns:1fr;padding:24px 0 22px;text-align:left}
+    .hero-screen{order:-1;justify-self:start;margin-bottom:4px}
+    .hero-screen img{width:min(230px,62vw)}
+    .float-tag{display:none}
+    .steps{grid-template-columns:1fr}
+    .step{min-height:0;gap:2px;padding:15px 16px}
+    .step .t{margin-top:0;font-size:19px}
+    .feats{grid-template-columns:1fr}
+    .shots{grid-template-columns:1fr 1fr}
+    .shots .shot:last-child{grid-column:1 / -1}
+    .shot figcaption{font-size:11.5px;padding:8px 10px}
+    .dl{grid-template-columns:1fr}
   }
 </style>
 </head>
 <body>
 
 <header class="nav">
-  <div class="wrap nav-inner">
-    <a class="brand" href="#top">
-      <span class="brand-mark">ㄹ</span>
-      <span>리버스팟 <small style="font-weight:500;color:var(--muted);font-size:12px;">v0.4.8</small></span>
-    </a>
-    <nav class="nav-links">
-      <a href="#services">제공 서비스</a>
-      <a href="#features">v0.4.8 신기능</a>
-      <a href="#who">누구에게 맞나</a>
-      <a href="#fixed">고정 주소</a>
-      <a href="#start">시작하기</a>
-      <a href="guide.html">사용 가이드</a>
-    </nav>
-    <a class="btn btn-primary" href="https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.8-debug.apk">APK 받기</a>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><img src="assets/naekadang/logo.png" alt="네카당 AI 로고" /><span>네카당 AI</span></a>
+    <a class="btn btn-green" href="#download">⬇️ 무료 받기</a>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero">
-    <div class="wrap hero-grid">
+  <!-- 히어로 배너 -->
+  <div class="hero">
+    <div class="wrap hero-in">
       <div>
-        <div class="pill">● v0.4.8 · AI 연결 Gemini 3.5 Flash-Lite 모델 교체 · 503 폴백</div>
-        <h1>서랍 속 공기계 한 대로<br /><span>24시간 일하는 AI 비서</span></h1>
-        <p>피싱 차단 효도 가드부터 셀러 주문·댓글 관리, 자동 가계부, 부모님 안부 체크까지. 남는 안드로이드 공기계에 앱 하나만 설치하면 바로 시작됩니다.<br><span style="color:var(--muted);font-size:13.5px;">공기계를 가진 분·개발자, 그리고 <b>자녀가 대신 세팅해 드리는 부모님 효도폰</b>에 맞춘 앱입니다.</span></p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.8-debug.apk">⬇️ 리버스팟 v0.4.8 APK</a>
-          <a class="btn btn-ghost" href="ReversePod_Tunnel.bat">⚡ 원클릭 PC 터널 (.bat)</a>
-          <a class="btn btn-ghost" href="guide.html">📖 사용 가이드</a>
+        <div class="hero-logo">
+          <img src="assets/naekadang/logo.png" alt="네카당 AI" />
+          <div><b>네카당 AI</b><small>NAEKADANG AI · 무료 자동화 비서</small></div>
         </div>
-        <div class="hero-meta">
-          <span><b>Android 8.0+</b> 지원</span>
-          <span><b>금융·인증 29개 앱</b> 자동 차단</span>
-          <span><b>로컬 &amp; 원격</b> 동시 제어</span>
+        <h1>네이버 · 카카오 · 당근을<br /><em>AI가 무료로</em> 대신!</h1>
+        <p class="sub">공기계 한 대면 끝 · 설치 3단계 · 0원</p>
+        <div class="chips"><span class="chip g">네이버</span><span class="chip y">카카오</span><span class="chip o">당근</span></div>
+        <div class="hero-cta">
+          <a class="btn btn-green" href="apk/NaeKaDangAI-v0.5.0-debug.apk">⬇️ 안드로이드 APK · v0.5.0</a>
+          <a class="btn btn-orange" href="pc/NaeKaDangAI-PC-v1.2.0.zip">🖥️ PC 버전 · v1.2.0</a>
         </div>
       </div>
-
-      <div class="hero-visual">
-        <img src="assets/hero.png" alt="AI 리버스 공기계 비서 리버스팟" />
-        <div class="hero-badge">
-          <strong>AI Reverse · ReversePod v0.4.8</strong>
-          알림 읽기 · 화면 제어 · 실시간 보안 가드
-        </div>
+      <div class="hero-screen">
+        <img src="assets/naekadang/screen_home.png" alt="네카당 AI 홈 화면" />
+        <span class="float-tag">✋ 사람이 만지면 즉시 정지</span>
+        <span class="float-tag t2">🛡 결제 전 [허용] 먼저</span>
       </div>
     </div>
-  </section>
+  </div>
 
-  <section id="services">
+  <!-- 한눈에 보는 배너 이미지 -->
+  <section>
     <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-kicker">SERVICES</div>
-        <h2>어떤 일을 대신해 주나요?</h2>
-        <p>복잡한 설정 없이 필요한 모드만 켜 두면 공기계가 24시간 대신 지켜봅니다.</p>
-      </div>
+      <a href="assets/naekadang/hero.png" target="_blank" rel="noopener"><img src="assets/naekadang/hero.png" alt="네카당 AI 소개 배너 — 네이버·카카오·당근을 AI가 무료로 대신!" style="width:100%;border-radius:26px;border:1px solid var(--line);box-shadow:0 12px 30px rgba(80,60,0,.12)" /></a>
+    </div>
+  </section>
 
-      <div class="showcase-grid">
-        <article class="show-card">
-          <img src="assets/feat_guard.png" alt="효도 가드 피싱 차단" />
-          <div class="show-body">
-            <span class="show-tag">보안 · 부모님 케어</span>
-            <h3>효도 가드 &amp; 원격 긴급 경고</h3>
-            <p>문자·카톡의 피싱 링크와 원격제어 유도 키워드를 즉시 감지해 잠금화면 위에 전체 경고음 팝업을 띄우고 가족에게 알립니다.</p>
-          </div>
-        </article>
-
-        <article class="show-card">
-          <img src="assets/feat_seller.png" alt="1인 셀러 및 크리에이터 매니저" />
-          <div class="show-body">
-            <span class="show-tag">셀러 · 크리에이터</span>
-            <h3>주문·댓글·매출 자동 정리</h3>
-            <p>스마트스토어·유튜브·인스타·틱톡 알림을 주문·문의·댓글·매출로 자동 분류해 하루 리포트로 딱 정리해 줍니다.</p>
-          </div>
-        </article>
-
-        <article class="show-card">
-          <img src="assets/feat_home.png" alt="24시간 안부 체크 및 생활 관리" />
-          <div class="show-body">
-            <span class="show-tag">24시간 생활 비서</span>
-            <h3>안부 체크 · 택배 · 자동 가계부</h3>
-            <p>결제 내역 자동 가계부, 택배 송장·도착 분류, 12시간 이상 휴대폰 미사용 시 안부 알림까지 한 번에 챙깁니다.</p>
-          </div>
-        </article>
+  <!-- 3초 만에 시작 -->
+  <section id="start">
+    <div class="wrap">
+      <div class="h2"><b>3초 만에 시작</b><span>누르기만 하면 끝</span></div>
+      <div class="steps">
+        <div class="step g"><span class="n">STEP 1</span><span class="t">설치 마법사 3단계</span><span class="d">제한된 설정 · 접근성 · 배터리</span></div>
+        <div class="step o"><span class="n">STEP 2</span><span class="t">6자리 코드 · QR 연결</span><span class="d">AI에 한 번만 붙여넣기</span></div>
+        <div class="step y"><span class="n">STEP 3</span><span class="t">AI가 무료로 대신!</span><span class="d">확인 · 답장 · 정리까지</span></div>
       </div>
     </div>
   </section>
 
+  <!-- 핵심 기능 -->
   <section id="features">
     <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-kicker">WHAT'S NEW · V0.4.8</div>
-        <h2>v0.4.8 — AI 연결을 지금 동작하는 Gemini 3.5 Flash-Lite 모델로 다시 연결했습니다</h2>
-      </div>
-
-      <div class="feat-grid">
-        <div class="feat-item">
-          <span class="ico">🤖</span>
-          <h4>AI 연결 모델 재교체 — gemini-3.5-flash-lite</h4>
-          <p><code>gemini-2.5-flash</code> 가 신규 사용자 제공 종료(404)가 되면서 실패하던 문제를 고쳤습니다. <b>AI 연결</b> 카드·<code>/ask-ai</code> 모두 지금 무료 티어에서 즉답하는 <b><code>gemini-3.5-flash-lite</code></b> 로 호출합니다.</p>
-        </div>
-        <div class="feat-item">
-          <span class="ico">🔁</span>
-          <h4>모델 자동 폴백 — 404 · 503</h4>
-          <p>모델이 닫혔거나(<b>404</b>) 일시 과부하(<b>503</b>)면 <code>gemini-flash-lite-latest</code> → <code>gemini-3.1-flash-lite</code> 순으로 한 번 더 시도합니다. 그때 성공한 모델 이름을 상태·응답에 표시합니다.</p>
-        </div>
-        <div class="feat-item">
-          <span class="ico">🔑</span>
-          <h4>MCP 인증 — X-Api-Key 헤더 허용</h4>
-          <p><code>/mcp</code> 를 포함한 모든 인증 검사가 <b><code>X-Api-Key</code> / <code>x-api-key</code></b> 헤더를 <code>X-ReversePod-Token</code>·<code>Authorization: Bearer</code> 와 <b>같은 토큰</b>으로 인정합니다. 외부 AI 커넥터(Meta 등) 호환.</p>
-        </div>
-        <div class="feat-item">
-          <span class="ico">☁️</span>
-          <h4>Cloudflare IPv4 엣지 강제</h4>
-          <p>실행 인자에 <code>--edge-ip-version 4</code>(+ <code>--protocol http2</code>)를 넣어, 한국 통신사 IPv6 회선에서 <code>cloudflared</code> 가 지연·<b>530</b> 을 내고 곧바로 핑기로 폴백하던 현상을 막았습니다.</p>
-        </div>
-        <div class="feat-item">
-          <span class="ico">🔁</span>
-          <h4>핑기 폴백 → 10분마다 Cloudflare 자동 복귀</h4>
-          <p>Cloudflare 우선 설정에서 핑기로 넘어가도 <b>10분마다</b> <b>핑기 주소는 끊지 않고</b> 옆에서 Cloudflare 를 한 번 더 열어 봅니다. 주소가 잡히면 그때 갈아타고 새 주소를 웹훅으로 알립니다. 실패하면 핑기 주소는 그대로 유지합니다.</p>
-        </div>
-        <div class="feat-item">
-          <span class="ico">⚡</span>
-          <h4>530 · 연결 끊김 즉시 재연결</h4>
-          <p>HTTP 530(Cloudflare 원본 없음)·DNS 실패는 그대로 즉시 교체하고, Cloudflare 엔진의 <b>연결 끊김(EOF)</b>도 2초 재확인 후 바로 다시 연결합니다. Cloudflare 530 으로 핑기 전환한 경우에도 10분 뒤 자동 복귀를 예약합니다.</p>
-        </div>
-        <div class="feat-item">
-          <span class="ico">🎚️</span>
-          <h4>스위치 · 문구 · 실제 엔진 일치</h4>
-          <p>설정 스위치를 바꾸면 <b>지금 돌고 있는 엔진에도 즉시</b> 적용됩니다(핑기 고정 → 바로 핑기, Cloudflare 우선 → 바로 재시도). <code>GET /tunnel</code> 의 <code>preferredEngine</code> 이 실행 엔진을 잘못 표시하던 버그도 고쳤습니다.</p>
-        </div>
-        <div class="feat-item">
-          <span class="ico">🔋</span>
-          <h4>첫 화면 배터리 최적화 제외 권장</h4>
-          <p>앱 첫 화면 터널 카드에 <b>배터리 최적화 제외 권장</b> 한 줄 안내를 추가했습니다. 누르면 시스템 설정으로 이동하고, 이미 제외돼 있으면 자동으로 숨겨집니다.</p>
-        </div>
-        <div class="feat-item">
-          <span class="ico">🧟</span>
-          <h4>HTTP 530 · DNS 좀비 즉시 교체 (v0.4.5~)</h4>
-          <p>화면엔 <b>연결됨</b>인데 바깥은 <code>530</code>·<code>DNS 없음</code>인 좀비 터널을 <b>한 번에</b> 잡습니다. 2초 뒤 재확인 후 <b>15초 안에</b> 새 터널로 갈아탑니다.</p>
-        </div>
-        <div class="feat-item">
-          <span class="ico">☁️</span>
-          <h4>Cloudflare 터널 = 만료 없음</h4>
-          <p><code>cloudflared</code>(arm64)를 앱에 내장했습니다. 계정 없이 <code>…trycloudflare.com</code> 주소를 열고 <b>1시간 만료가 없습니다.</b> 실행이 막히면 핑기로 자동 전환되고, 핑기는 45분에 미리 교체합니다.</p>
-        </div>
-        <div class="feat-item">
-          <span class="ico">📋</span>
-          <h4>붙여넣기 · 한 번에</h4>
-          <p>네이버 스마트에디터 ONE·인스타그램·당근마켓처럼 <b>글자 입력을 막던 앱</b>에도 AI가 글을 넣습니다. 안 되면 <b>길게 눌러 뜬 "붙여넣기" 팝업을 대신 눌러 줍니다.</b></p>
-        </div>
-        <div class="feat-item">
-          <span class="ico">👆</span>
-          <h4>길게 누르기</h4>
-          <p>좌표나 화면 요소를 기본 800ms 동안 누릅니다. 컨텍스트 메뉴·붙여넣기 팝업을 띄우는 단계입니다.</p>
-        </div>
-        <div class="feat-item">
-          <span class="ico">↔️</span>
-          <h4>제스처 스와이프</h4>
-          <p>긴 페이지·블로그 에디터에서도 막힘 없이 이동합니다. 좌표로 정확히, 또는 방향 한 마디로.</p>
-        </div>
-        <div class="feat-item">
-          <span class="ico">👑</span>
-          <h4>팀장 AI · 4슬롯</h4>
-          <p>피클·Gemini·클로드·외부 에이전트를 슬롯에 등록하고, 팀장 1개만 폰을 조작합니다. 나머지는 대기·보고 모드로 상태만 읽습니다.</p>
-        </div>
-        <div class="feat-item">
-          <span class="ico">⚡</span>
-          <h4>원클릭 터널 + 자동 복구</h4>
-          <p>PC 없이 앱이 직접 외부 주소를 열고 QR·프롬프트에 자동으로 꽂습니다. 끊기면 새 주소로 다시 연결하고, <b>새 주소는 설정한 웹훅으로 자동 통보</b>합니다. 무료 핑기 터널은 <b>45분에 만료 전 미리 교체</b>하고, 만료가 없는 <b>Cloudflare 터널을 1순위</b>로 씁니다.</p>
-        </div>
-        <div class="feat-item">
-          <span class="ico">🎬</span>
-          <h4>매크로 녹화·재생</h4>
-          <p>카톡 확인, 당근마켓 채팅 확인, 네이버 로그인 같은 반복 동작을 한 번 녹화해 ▶ 재생 한 번으로 끝냅니다.</p>
-        </div>
-        <div class="feat-item">
-          <span class="ico">🚨</span>
-          <h4>키워드 워치독</h4>
-          <p>피싱·송금·배송·병원·당근·네고 같은 낱말이 알림에 뜨면 바로 알림과 음성으로 알려 줍니다.</p>
-        </div>
-        <div class="feat-item">
-          <span class="ico">🥕</span>
-          <h4>당근마켓·카톡·네이버·유튜브</h4>
-          <p>한국인이 매일 쓰는 앱 알림을 한 곳에서: 거래·주문·문의·댓글로 나누고 필요한 것만 챙깁니다.</p>
-        </div>
-        <div class="feat-item">
-          <span class="ico">🤖</span>
-          <h4>Gemini 무료 키 한 번 연결</h4>
-          <p>키를 넣고 [연결]만 누르면 끝. 키는 폰 안에만 저장되고 로그·리포트에 남지 않습니다.</p>
-        </div>
+      <div class="h2"><b>핵심 기능</b><span>안심하고 맡길 수 있는 이유</span></div>
+      <div class="feats">
+        <div class="feat"><div class="ic o">✋</div><div><b>사람이 만지면 AI 즉시 정지</b><small>화면 터치·볼륨 키 감지 → [▶ 다시 시작] 누르기 전까지 멈춤</small></div></div>
+        <div class="feat"><div class="ic g">🛡</div><div><b>결제·송금·삭제는 [허용] 먼저</b><small>위험 동작 전 폰 화면에 [✅ 허용] / [⛔ 거부] 창</small></div></div>
+        <div class="feat"><div class="ic y">🔗</div><div><b>주소가 바뀌어도 고정 조회 주소 하나</b><small>0원 · 로그인 없음 · ntfy 고정 주소로 지금 주소 자동 갱신</small></div></div>
+        <div class="feat"><div class="ic g">🧭</div><div><b>3단계 설치 마법사</b><small>설정 화면을 자동으로 열고, 완료되면 초록 체크 ✓</small></div></div>
+        <div class="feat"><div class="ic o">📱</div><div><b>공기계 하나로 7가지</b><small>효도 가드 · 셀러 매니저 · 가계부 · 혜택 · 택배 · 안부 · 소리 감지</small></div></div>
+        <div class="feat"><div class="ic y">🤖</div><div><b>무료 Gemini 키 한 번이면 AI 연결</b><small>유료 API 없이 0원으로 동작</small></div></div>
       </div>
     </div>
   </section>
 
-
-  <section id="who">
+  <!-- 실제 화면 -->
+  <section id="screens">
     <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-kicker">WHO IT'S FOR</div>
-        <h2>누구에게 맞는 앱인가</h2>
-        <p>누구나 설치해서 바로 쓰는 앱이 아닙니다. 아래 세 경우에 가장 잘 맞고, 그 밖의 경우에는 <b>되는 일과 안 되는 일</b>을 먼저 확인해 주세요.</p>
-      </div>
-      <div class="feat-grid">
-        <div class="feat-item">
-          <span class="ico">📦</span>
-          <h4>① 서랍 속 공기계가 있는 분</h4>
-          <p>안 쓰는 안드로이드 폰을 충전기에 꽂아 두고 24시간 비서로 씁니다. 주 폰에 설치할 이유는 거의 없습니다.</p>
-        </div>
-        <div class="feat-item">
-          <span class="ico">🛠️</span>
-          <h4>② 개발자 · 자동화하는 분</h4>
-          <p>REST·MCP로 에이전트를 붙이고, 팀장 AI 슬롯·매크로·워치독을 직접 설계합니다. 문서의 API 목록이 곧 사양서입니다.</p>
-        </div>
-        <div class="feat-item">
-          <span class="ico">👨‍👩‍👧</span>
-          <h4>③ 부모님 효도폰을 대신 세팅하는 자녀</h4>
-          <p>부모님 댁 공기계(또는 여분 폰)에 설치해 피싱 경고·안부 체크·큰 글씨 음성 답장을 켜 드립니다. <b>처음 세팅은 자녀가 도와드리는 것을 전제</b>로 만들었습니다.</p>
-        </div>
-      </div>
-      <div class="panel" style="margin-top:18px;border-color:rgba(255,194,75,0.35);">
-        <div class="sec-kicker" style="color:#ffc24b;">솔직하게 말씀드립니다</div>
-        <h3 style="font-size:18px;margin-bottom:8px;">설치는 “앱 설치”에서 끝나지 않습니다</h3>
-        <p style="font-size:14px;color:var(--muted);">리버스팟은 알림 읽기·화면 조작 권한을 쓰기 때문에, 설치 후 <b>① 알림 접근 ② 접근성(제한된 설정 허용) ③ 배터리 최적화 제외</b>를 직접 켜야 동작합니다. 이 세 가지를 켜지 않으면 앱은 열리지만 아무 일도 하지 않습니다. 부모님께 “앱 하나 깔아 드렸다”로 끝내면 대부분 동작하지 않습니다.</p>
+      <div class="h2"><b>실제 화면</b><span>앱 코드 그대로 렌더한 미리보기</span></div>
+      <div class="shots">
+        <figure class="shot"><img src="assets/naekadang/screen_home.png" alt="네카당 AI 홈 화면" /><figcaption><span class="dot" style="background:var(--green)"></span>홈 화면</figcaption></figure>
+        <figure class="shot"><img src="assets/naekadang/screen_wizard.png" alt="네카당 AI 3단계 설치 마법사" /><figcaption><span class="dot" style="background:var(--orange)"></span>설치 마법사</figcaption></figure>
+        <figure class="shot"><img src="assets/naekadang/screen_pc.png" alt="네카당 AI PC 상태창" /><figcaption><span class="dot" style="background:var(--yellow2)"></span>PC 상태창</figcaption></figure>
       </div>
     </div>
   </section>
 
-  <section id="requirements">
+  <!-- 받기 -->
+  <section id="download">
     <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-kicker">BEFORE YOU INSTALL</div>
-        <h2>설치 전 꼭 필요한 설정 3가지</h2>
-        <p>이 셋은 <b>선택이 아니라 필수</b>입니다. 통과하지 못하면 해당 기능이 조용히 동작하지 않습니다.</p>
-      </div>
-      <div class="split-box">
-        <div class="panel">
-          <ol class="step-list">
-            <li><span class="step-num">1</span><div><strong>배터리 사용 “제한 없음”</strong><span>설정 → 배터리 → 백그라운드 사용 제한 → 리버스팟 = 제한 없음. 안 하면 몇 시간 뒤 앱이 재워져 알림·가드가 멈춥니다.</span></div></li>
-            <li><span class="step-num">2</span><div><strong>화면 잠금은 “해제 유지”</strong><span>공기계를 충전기에 꽂고 잠금을 풀어 둡니다(자동 잠금 해제·화면 켜짐 유지). 잠금이 걸리면 접근성 기반 화면 조작과 매크로 재생이 제한됩니다.</span></div></li>
-            <li><span class="step-num">3</span><div><strong>“제한된 설정 허용” 켜기</strong><span>Android 13+ 는 설정 → 앱 → 리버스팟 → 점 3개 → 제한된 설정 허용을 먼저 켜야 접근성 스위치가 켜집니다.</span></div></li>
-          </ol>
+      <div class="h2"><b>무료로 받기</b><span>0원 · 광고 없음 · 개인 제작</span></div>
+      <div class="dl">
+        <div class="dlcard g">
+          <h3>📱 안드로이드 앱 v0.5.0</h3>
+          <p>Android 8.0+ · 덮어쓰기 업데이트 가능 · 21 MB</p>
+          <a class="btn btn-white" href="apk/NaeKaDangAI-v0.5.0-debug.apk">⬇️ APK 내려받기</a>
+          <code>apk/NaeKaDangAI-v0.5.0-debug.apk</code>
         </div>
-        <div class="panel">
-          <div class="sec-kicker">안 하면 생기는 일</div>
-          <h3 style="font-size:18px;margin-bottom:10px;">증상별 원인</h3>
-          <div style="display:grid;gap:10px;font-size:13.5px;color:var(--muted);">
-            <div><b style="color:var(--text);">밤에만 알림이 끊긴다</b><br>배터리 최적화 또는 제조사 야간 절전. 리버스팟을 예외로 두세요.</div>
-            <div><b style="color:var(--text);">접근성 스위치가 회색이다</b><br>“제한된 설정 허용”을 켜지 않은 경우입니다.</div>
-            <div><b style="color:var(--text);">화면 조작·매크로가 안 된다</b><br>접근성 서비스가 꺼졌거나 기기가 잠겨 있는 경우입니다.</div>
-            <div><b style="color:var(--text);">화면엔 연결됐는데 AI는 끊긴다고 한다</b><br>핑기 좀비 터널입니다. v0.4.3은 <b>만료가 없는 Cloudflare 터널을 1순위</b>로 열고, 핑기를 쓸 때는 <b>45분에 미리 교체</b>합니다. <b>터널 자동 복구</b>를 켜면 30초마다 바깥에서 확인해 스스로 새 주소로 갈아탑니다.</div>
-            <div><b style="color:var(--text);">터널 주소가 계속 바뀐다</b><br>무료 핑기 터널은 1시간마다 만료됩니다. 아래 <b>고정 주소</b> 안내를 보세요.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="fixed">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-kicker">FIXED ADDRESS · 0원</div>
-        <h2>터널 주소가 바뀌지 않게 — Cloudflare Tunnel</h2>
-        <p>무료 핑기 터널은 <b>1시간마다 주소가 바뀝니다</b>. v0.4.x는 새 주소를 웹훅으로 자동 통보하지만, 아예 <b>고정 주소</b>를 쓰면 아무것도 바꿀 필요가 없습니다. Cloudflare Tunnel은 <b>무료</b>입니다.</p>
-      </div>
-      <div class="split-box">
-        <div class="panel">
-          <div class="sec-kicker">방법 A · 계정 없이 1분 (주소는 임시)</div>
-          <h3 style="font-size:17px;margin-bottom:8px;">cloudflared quick tunnel</h3>
-          <p style="font-size:13.5px;color:var(--muted);">공기계와 같은 와이파이의 PC에서 실행합니다. <code>https://xxxx.trycloudflare.com</code> 주소가 나오고, 앱의 <b>터널 주소</b> 칸에 넣으면 됩니다. 창을 닫으면 주소가 사라집니다(고정 아님).</p>
-          <p style="font-size:13.5px;color:var(--muted);margin-top:8px;">아래 <b>ReversePod_Cloudflare.bat</b>을 더블클릭하면 이 명령을 대신 실행합니다(IP 입력 한 번, <code>cloudflared</code> 자동 다운로드).</p>
-          <pre style="background:rgba(0,0,0,0.35);border:1px solid var(--card-border);border-radius:12px;padding:12px;font-size:12px;overflow:auto;color:#b9f5d6;">cloudflared tunnel --url http://공기계IP:8777</pre>
-        </div>
-        <div class="panel">
-          <div class="sec-kicker">방법 B · 0원 고정 도메인</div>
-          <h3 style="font-size:17px;margin-bottom:8px;">Cloudflare 계정 + 내 도메인</h3>
-          <p style="font-size:13.5px;color:var(--muted);">이미 가진 도메인을 Cloudflare에 연결했다면 <b>추가 비용 0원</b>으로 고정 주소를 만들 수 있습니다. 도메인이 없다면 도메인 값만 따로 듭니다(연 1~2만원대).</p>
-          <pre style="background:rgba(0,0,0,0.35);border:1px solid var(--card-border);border-radius:12px;padding:12px;font-size:12px;overflow:auto;color:#b9f5d6;">cloudflared tunnel login
-cloudflared tunnel create reversepod
-cloudflared tunnel route dns reversepod pod.example.com
-cloudflared tunnel run --url http://공기계IP:8777 reversepod</pre>
-        </div>
-      </div>
-      <div class="panel" style="margin-top:18px;">
-        <div class="sec-kicker">앱 쪽 설정</div>
-        <p style="font-size:14px;color:var(--muted);">고정 주소를 만들었다면 앱의 <b>터널 주소</b> 칸에 그 주소를 넣고 [저장]하세요. QR·셋업 프롬프트가 자동으로 갱신됩니다. <b>새 주소가 바뀔 때 알림을 받고 싶다면</b> [새 주소 자동 알림 웹훅]에 슬랙·디스코드·내 서버 URL을 넣어 두면, 주소가 바뀔 때마다 <code>{"event":"tunnel_updated","url":"…","prevUrl":"…"}</code> 를 보냅니다. 에이전트는 그 이벤트만 받아 접속 주소를 바꾸면 되고, <b>토큰(페어링 코드)은 그대로</b>입니다.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="start">
-    <div class="wrap split-box">
-      <div class="panel">
-        <div class="sec-kicker">QUICK START</div>
-        <h3 style="font-size:22px;margin-bottom:6px;">5분 설치 &amp; 연결 순서</h3>
-        <p style="font-size:14px;color:var(--muted);">공기계에 설치하고 QR 코드 또는 원클릭 터널로 연결하세요. <b>배터리 제한 없음 · 잠금 해제 유지 · 제한된 설정 허용</b>은 필수입니다.</p>
-        <ol class="step-list">
-          <li>
-            <span class="step-num">1</span>
-            <div><strong>APK 설치 &amp; 권한 켜기</strong><span>알림 접근 · 접근성(제한된 설정 허용) · 배터리 최적화 제외를 켭니다.</span></div>
-          </li>
-          <li>
-            <span class="step-num">2</span>
-            <div><strong>서버 시작 &amp; QR 연결</strong><span>같은 Wi-Fi의 PC 에이전트가 QR 스캔 또는 6자리 코드로 10초 만에 페어링됩니다.</span></div>
-          </li>
-          <li>
-            <span class="step-num">3</span>
-            <div><strong>밖에서도 접속 (앱 안 원클릭 터널)</strong><span>앱의 <b>[⚡ 원클릭 터널 열기]</b> 한 번이면 외부 주소가 만들어져 QR·프롬프트에 자동으로 들어갑니다. 주소가 자주 바뀌면 <a href="#fixed" style="color:var(--accent);">Cloudflare Tunnel 고정 주소</a>를 쓰세요.</span></div>
-          </li>
-        </ol>
-      </div>
-
-      <div class="panel">
-        <div class="sec-kicker">DOWNLOADS</div>
-        <h3 style="font-size:22px;margin-bottom:6px;">최신 배포 파일 (리버스팟 v0.4.8 · AI 팀 오피스 v1.0.3)</h3>
-        <p style="font-size:14px;color:var(--muted);">모든 파일은 공식 릴리스에서 직접 제공됩니다.</p>
-        <div class="dl-stack">
-          <div class="dl-row">
-            <div><strong>ReversePod v0.4.8 APK</strong><small>Android 8.0+ · 오리지널 빌드 · 고정 서명(덮어쓰기 업데이트)</small></div>
-            <a class="btn btn-primary" href="https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.8-debug.apk">다운로드</a>
-          </div>
-          <div class="dl-row">
-            <div><strong>ReversePod_Tunnel.bat</strong><small>윈도우 원클릭 pinggy 터널 실행기</small></div>
-            <a class="btn btn-ghost" href="ReversePod_Tunnel.bat">받기</a>
-          </div>
-          <div class="dl-row">
-            <div><strong>ReversePod_Cloudflare.bat</strong><small>집 PC에서 주소가 바뀌지 않는 터널 (IP 입력 1회 · cloudflared 자동 다운로드)</small></div>
-            <a class="btn btn-ghost" href="ReversePod_Cloudflare.bat">받기</a>
-          </div>
-          <div class="dl-row">
-            <div><strong>v0.4.0~v0.4.7 → v0.4.8 설치 안내</strong><small>같은 고정 서명이라 지우지 않고 그대로 업데이트됩니다(v0.2.0 만 한 번 지우고 설치).</small></div>
-            <a class="btn btn-ghost" href="guide.html">가이드</a>
-          </div>
-          <div class="dl-row">
-            <div><strong>AI 팀 오피스 v1.0.3 APK</strong><small>💬 팀 단톡방 회의판 — 한 줄 입력으로 리버스 팀장 지시 → 제미나이 초안 → Groq 팩폭 검수 → OpenRouter 대안 → 제미나이 2턴 수정안 → 리버스 최종 결론(리버스팟 실행·전달·지시서 복사) · 유튜브 13채널 실시간 RSS · 1분 연결 마법사 · Android 8.0+ · 오리지널 빌드</small></div>
-            <a class="btn btn-primary" href="https://jskjsk1018-wq.github.io/reversepod-home/apk/AITeamOffice-v1.0.3-debug.apk">다운로드</a>
-          </div>
-          <div class="dl-row">
-            <div><strong>세상의 모든 복지 v1.0.7 — 원스토어 공식 출시</strong><small>정부·지자체·민간 지원금 183건 한곳에 · 3초 맞춤 매칭 · 내 복지 지갑 · 복지 AI 질문 · AI 사유서 초안 · 100% 무료 · Android 8.0+</small></div>
-            <span style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-primary" href="https://m.onestore.co.kr/v2/ko-kr/app/0001015736" target="_blank" rel="noopener noreferrer">원스토어에서 받기</a><a class="btn btn-ghost" href="all-welfare/">공식 홈페이지</a></span>
-          </div>
-          <div class="dl-row">
-            <div><strong>전자책 · AI 팀 오피스 사용법 가이드 v1.0</strong><small>AI 팀 오피스 v1.0.1 기준(전자책) · A4 32쪽 · 설치·무료 AI 키 연결·리버스팟 연결·프롬프트 7종·1분 통합 지시서·FAQ 수록 · 인쇄·보관용 PDF</small></div>
-            <a class="btn btn-primary" href="AITeamOffice_Guide_v1.0.pdf">PDF 받기</a>
-          </div>
-          <div class="dl-row">
-            <div><strong>전자책 · 리버스팟 + 피클 실전 가이드 v4.0</strong><small>리버스팟 v0.4.6 / PC v1.0.3 기준 · A4 36쪽 · 복붙 프롬프트 24선 포함 · 인쇄·보관용 PDF</small></div>
-            <a class="btn btn-primary" href="ReversePod_Pickle_Guide_v4.pdf">PDF 받기</a>
-          </div>
-          <div class="dl-row">
-            <div><strong>웹 가이드 v3.0 (온라인 열람)</strong><small>v0.4.0 기준 · 62쪽 · 팀장 AI 4슬롯 · 원클릭 터널 · 매크로 · 워치독 &amp; API 29종 — 브라우저에서 바로 보기</small></div>
-            <a class="btn btn-ghost" href="guide.html">열기</a>
-          </div>
+        <div class="dlcard o">
+          <h3>🖥️ PC 앱 v1.2.0</h3>
+          <p>Windows 10/11 · 압축 풀고 네카당AI_실행.bat 더블클릭</p>
+          <a class="btn btn-white" href="pc/NaeKaDangAI-PC-v1.2.0.zip">⬇️ PC 버전 내려받기</a>
+          <code>pc/NaeKaDangAI-PC-v1.2.0.zip</code>
         </div>
       </div>
     </div>
@@ -567,50 +230,18 @@ cloudflared tunnel run --url http://공기계IP:8777 reversepod</pre>
 </main>
 
 <footer>
-  <div class="wrap foot-inner">
-    <div>© 2026 장성국 (Seongguk Jang) · ReversePod. All Rights Reserved. 무단 복제·수정·재배포·상업적 판매 금지.</div>
-    <div>공식 배포 저장소 · <a href="https://github.com/jskjsk1018-wq/reversepod-home/releases" style="color:var(--accent);">릴리스 보기</a></div>
+  <div class="wrap">
+    <div class="unofficial">비공식 · 네이버/카카오/당근과 제휴되지 않은 개인 제작 무료 자동화 도구</div>
+    <div class="copy">© 2026 장성국 (Seongguk Jang) · NAEKADANG AI. All Rights Reserved. 무단 복제·수정·재배포·상업적 판매 금지.</div>
+    <div class="links">
+      <a href="https://github.com/jskjsk1018-wq/reversepod-home/releases" target="_blank" rel="noopener noreferrer">릴리스 보기</a>
+      <a href="latest.json">latest.json</a>
+      <a href="../all-welfare/">세상의 모든 복지</a>
+      <a href="../law/">모두의 법비서</a>
+      <a href="../puppy-village/">강아지 빌리지</a>
+    </div>
   </div>
 </footer>
-
-<!-- 방문자·다운로드 카운터 (화면에 숫자를 표시하지 않음 · 백그라운드 비동기 기록)
-     무료 카운터: abacus.jasoncameron.dev · namespace: reversepod-home
-     조회: curl -s https://abacus.jasoncameron.dev/get/reversepod-home/visits -->
-<script>
-(function () {
-  var API = "https://abacus.jasoncameron.dev/hit/reversepod-home/";
-  function hit(key) {
-    var url = API + key + "?t=" + Date.now() + Math.random().toString(36).slice(2, 6);
-    try {
-      // keepalive: 버튼 클릭으로 페이지를 떠나거나 파일이 내려받는 중에도 요청이 끊기지 않게
-      fetch(url, { method: "GET", mode: "cors", cache: "no-store", credentials: "omit", keepalive: true })
-        .catch(function () { try { new Image().src = url; } catch (e) {} });
-    } catch (e) { try { new Image().src = url; } catch (e2) {} }
-  }
-  window.rpCount = hit;
-
-  // 1) 페이지뷰 — 페이지를 열 때마다 +1
-  hit("visits");
-
-  // 2) 순방문자 — 이 브라우저에서는 처음 한 번만
-  try {
-    if (!localStorage.getItem("rp_uv")) {
-      localStorage.setItem("rp_uv", String(Date.now()));
-      hit("visitors");
-    }
-  } catch (e) { hit("visitors"); }
-
-  // 3) 다운로드 버튼 클릭 — APK / 원클릭 터널 .bat
-  document.addEventListener("click", function (ev) {
-    var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
-    if (!a) return;
-    var h = String(a.getAttribute("href") || "").toLowerCase().split("?")[0].split("#")[0];
-    if (/\.apk$/.test(h)) hit("apk-downloads");
-    else if (/cloudflare[^\/]*\.bat$/.test(h)) hit("bat-cloudflare");
-    else if (/\.bat$/.test(h)) hit("bat-tunnel");
-  }, true);
-})();
-</script>
 
 </body>
 </html>

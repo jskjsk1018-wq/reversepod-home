@@ -1,30 +1,30 @@
 {
-  "app": "ReversePod",
-  "name": "리버스팟",
-  "version": "0.4.8",
-  "tag": "v0.4.8",
-  "apk": "https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.8-debug.apk",
-  "apk_stable": "https://jskjsk1018-wq.github.io/reversepod-home/apk/ReversePod-v0.4.8-debug.apk",
+  "app": "NaeKaDangAI",
+  "name": "네카당 AI",
+  "version": "0.5.0",
+  "tag": "v0.5.0",
+  "apk": "https://jskjsk1018-wq.github.io/reversepod-home/apk/NaeKaDangAI-v0.5.0-debug.apk",
+  "apk_stable": "https://jskjsk1018-wq.github.io/reversepod-home/apk/NaeKaDangAI-v0.5.0-debug.apk",
   "release_page": "https://jskjsk1018-wq.github.io/reversepod-home/",
-  "sha256": "e13503ab7cf9015cc319852082624d6ff27bb91332ff1dfb7a7643e02d7c2112",
-  "size": 21135213,
-  "versionCode": 12,
-  "builtAt": "2026-12-20T02:22:00Z",
+  "sha256": "9ec7553a1c283cb92b4efca91f840eb37474e667cf4410e459f552e13fd5148c",
+  "size": 21185881,
+  "versionCode": 14,
+  "builtAt": "2026-12-26T00:30:00Z",
   "highlights": [
-    "AI 연결 Gemini 모델 재교체 — gemini-2.5-flash 신규 사용자 제공 종료(404) → 지금 즉답하는 gemini-3.5-flash-lite (AI 연결 카드·/ask-ai·/ai 모두)",
-    "폴백 확장 — gemini-flash-lite-latest · gemini-3.1-flash-lite, 404(모델 종료)뿐 아니라 503(일시 과부하)도 다음 모델로 넘어감",
-    "단위테스트 69개 PASS(AiLinkModelTest 4개 갱신) · 고정 서명 73d288d4…89fcc6 (v0.4.7과 동일 덮어쓰기) · versionCode 12"
+    "🎨 브랜드 리빌딩 — 「리버스팟 ReversePod」 → 「네카당 AI NAEKADANG AI」 (네이버·카카오·당근을 AI가 무료로 대신!)",
+    "노랑(#FFE066/#FFD43B) 바탕 + 네이버 초록(#03C75A) + 당근 주황(#FF6F0F) 배너형 UI · 맨 상단 로고+히어로 배너 · 원탭 타일 3개(🤖 AI 연결 · ⚡ 원클릭 터널 · 🧭 설치 마법사)",
+    "비공식 안내 한 줄 고정 표시 · 기존 기능 100% 유지(사람 개입 즉시 정지 · 안전 게이트 · ntfy 고정 조회 since=24h · 3단계 설치 마법사)",
+    "단위테스트 106/106 PASS · 고정 서명 73d288d4…0489fcc6 (v0.4.9와 동일 덮어쓰기) · versionCode 14 · 21 MB"
   ],
   "pc": {
-    "version": "1.0.3",
-    "zip": "https://jskjsk1018-wq.github.io/reversepod-home/pc/ReversePod-PC-v1.0.3.zip",
-    "sha256": "542b356f91faac9e193c4bdf28ccf2cdd8e370fed01042febdcef1c5031f48e0",
-    "size": 88584,
+    "version": "1.2.0",
+    "zip": "https://jskjsk1018-wq.github.io/reversepod-home/pc/NaeKaDangAI-PC-v1.2.0.zip",
+    "sha256": "4a6d32ff99612fdacec981fb22388040c3a2091a6c313866efe821ad154a0dc4",
+    "size": 111776,
     "highlights": [
-      "이전 리버스팟 PC 가 8777 포트를 잡고 있으면 자기 자신 제외 자동 종료 후 8777 로 시작",
-      "웹훅 중복 전송 금지 · 하루 200건/5분 48회 한도 · 429 면 다음 채널로",
-      "백업 채널(tunnel.webhook_backups) + 상태창에 '웹훅 정상 / 백업 채널 사용 중' 표시",
-      "530 · DNS 실패는 한 번에 좀비 확정 → 즉시 새 터널(Cloudflare 530 이면 pinggy 로 전환)"
+      "🎨 네카당 AI PC v1.2.0 — 노랑 히어로 배너 + 초록/주황 버튼 상태창 · 네카당AI_실행.bat",
+      "Webhook 알림 [네카당 AI PC] · 상태창 하단 비공식 안내 한 줄",
+      "v1.1.0 기능 전부 유지(사람 개입 즉시 정지 · 안전 게이트 · 고정 조회 릴레이 · 캡처 가속) · 테스트 298 OK"
     ]
   },
   "releaseAssets": true

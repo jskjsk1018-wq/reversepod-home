@@ -1,190 +1,84 @@
 <!doctype html>
 <!--
   Copyright (c) 2026 장성국 (Seongguk Jang). All Rights Reserved.
-  리버스팟 PC — Windows 노트북용 1클릭 설치 안내
 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>리버스팟 PC — 노트북을 AI의 손발로 (Windows 10/11)</title>
-<meta name="description" content="압축 풀고 실행 파일 하나만 더블클릭하면 끝. Windows 노트북을 AI가 보고 누르고 입력하고, 명령을 조용히 실행하고, 정해진 폴더에 파일을 쓰는 리버스팟 PC v1.0.3." />
+<title>네카당 AI PC v1.2.0 — 노트북을 AI의 손발로 (Windows 10/11)</title>
+<meta name="description" content="네카당 AI PC v1.2.0 — 네이버·카카오·당근을 AI가 무료로 대신! 노란 배너 상태창, 사람 개입 즉시 정지, 안전 게이트, 고정 조회 주소. 비공식 개인 제작 무료 자동화 도구." />
+<meta name="theme-color" content="#FFD43B" />
 <style>
-  :root {
-    --bg: #04120d; --card: rgba(13, 38, 29, 0.72); --card-border: rgba(52, 211, 153, 0.16);
-    --text: #ecf7f2; --muted: #94b8aa; --accent: #22e58a; --accent-2: #10b981;
-    --accent-soft: rgba(34, 229, 138, 0.12); --radius: 20px;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-    background:
-      radial-gradient(1100px 600px at 80% -10%, rgba(16, 185, 129, 0.22), transparent 60%),
-      radial-gradient(900px 500px at 10% 25%, rgba(5, 150, 105, 0.14), transparent 60%),
-      linear-gradient(180deg, #04120d 0%, #071b14 50%, #030e0a 100%);
-    color: var(--text); line-height: 1.65; -webkit-font-smoothing: antialiased;
-  }
-  a { color: inherit; text-decoration: none; }
-  .wrap { max-width: 900px; margin: 0 auto; padding: 0 22px 80px; }
-  header { padding: 64px 0 28px; }
-  .badge {
-    display: inline-block; font-size: 12px; letter-spacing: .12em; font-weight: 700;
-    color: var(--accent); background: var(--accent-soft); border: 1px solid var(--card-border);
-    padding: 6px 12px; border-radius: 999px; margin-bottom: 18px;
-  }
-  h1 { font-size: clamp(30px, 6vw, 46px); line-height: 1.18; letter-spacing: -.02em; }
-  h1 span { color: var(--accent); }
-  .sub { color: var(--muted); font-size: 17px; margin-top: 14px; max-width: 640px; }
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 9px; padding: 15px 24px; border-radius: 14px;
-    font-weight: 800; font-size: 16px; border: 1px solid transparent;
-  }
-  .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #04120d; }
-  .btn-ghost { border-color: var(--card-border); background: var(--card); color: var(--text); }
-  .meta { color: var(--muted); font-size: 13px; margin-top: 14px; }
-  section { margin-top: 46px; }
-  h2 { font-size: 21px; letter-spacing: -.01em; margin-bottom: 16px; }
-  .card {
-    background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius);
-    padding: 22px 22px; backdrop-filter: blur(8px);
-  }
-  .steps { display: grid; gap: 14px; }
-  .step { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; }
-  .num {
-    width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
-    background: var(--accent-soft); border: 1px solid var(--card-border); color: var(--accent);
-    font-weight: 900; font-size: 17px;
-  }
-  .step h3 { font-size: 16px; margin-bottom: 4px; }
-  .step p { color: var(--muted); font-size: 14.5px; }
-  code {
-    font-family: ui-monospace, "Consolas", monospace; font-size: 13px; color: var(--accent);
-    background: rgba(0,0,0,.32); padding: 2px 7px; border-radius: 6px;
-  }
-  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
-  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid rgba(148,184,170,.14); vertical-align: top; }
-  th { color: var(--muted); font-weight: 600; font-size: 13px; }
-  ul.plain { list-style: none; display: grid; gap: 9px; font-size: 15px; }
-  ul.plain li::before { content: "✓"; color: var(--accent); font-weight: 900; margin-right: 9px; }
-  .warn { border-left: 3px solid #f0ad4e; padding-left: 14px; color: #ffd79a; font-size: 14px; }
-  footer { margin-top: 56px; color: var(--muted); font-size: 13px; }
+  :root{--yellow:#FFE066;--yellow2:#FFD43B;--cream:#FFF4CC;--ink:#2B2200;--dim:#7C6B3A;--green:#03C75A;--orange:#FF6F0F;--line:#F1E0A4}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:820px;margin:0 auto;padding:0 18px}
+  .hero{background:linear-gradient(135deg,#FFEC9B,#FFE066 42%,#FFD43B);padding:34px 0 28px}
+  .logo{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .logo img{width:58px;height:58px}
+  .logo b{font-size:34px;font-weight:900;letter-spacing:-.03em}
+  .logo small{display:block;font-size:12.5px;font-weight:700;color:var(--dim)}
+  h1{font-size:clamp(23px,4.6vw,34px);font-weight:900;letter-spacing:-.03em;line-height:1.2}
+  .sub{font-weight:700;margin-top:8px;font-size:15.5px}
+  .btn{display:inline-flex;align-items:center;gap:7px;font-weight:800;border-radius:16px;padding:14px 20px;font-size:15.5px;margin-top:16px}
+  .btn-green{background:var(--green);color:#fff}
+  .btn-orange{background:var(--orange);color:#fff}
+  section{padding:26px 0 4px}
+  h2{font-size:21px;font-weight:900;letter-spacing:-.02em;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+  h2::before{content:"";width:6px;height:26px;border-radius:4px;background:var(--green)}
+  .shot img{width:100%;border-radius:22px;border:1px solid var(--line);box-shadow:0 12px 30px rgba(80,60,0,.12)}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px}
+  .card b{display:block;font-size:16px;font-weight:900}
+  .card small{display:block;font-size:12.5px;color:var(--dim);font-weight:600;margin-top:3px}
+  ol{padding-left:22px;font-weight:700;font-size:15px}
+  ol li{margin:8px 0}
+  code{background:#fff;border:1px solid var(--line);border-radius:8px;padding:2px 7px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+  footer{margin-top:30px;background:var(--yellow2);padding:22px 0 28px;font-size:12.5px}
+  footer b{font-size:13px;font-weight:800}
+  footer p{color:#6B5A2A;font-weight:600;margin-top:6px}
+  @media(max-width:640px){.cards{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="badge">WINDOWS 10 / 11 · v1.0.3</div>
-    <h1>노트북 한 대가<br /><span>AI의 눈과 손</span>이 됩니다</h1>
-    <p class="sub">
-      압축을 풀고 <strong>리버스팟_실행.bat</strong> 하나만 더블클릭하면,
-      서버·터널·상태창이 한 번에 뜹니다. 파이썬이 없어도 자동으로 준비합니다.
-    </p>
-    <div class="cta">
-      <a class="btn btn-primary" href="ReversePod-PC-v1.0.3.zip" download>⬇ 리버스팟 PC 내려받기</a>
-      <a class="btn btn-ghost" href="../index.html">← 안드로이드 리버스팟</a>
-    </div>
-    <div class="meta">Windows 10/11 64비트 · 관리자 권한 불필요 · 약 87KB · v1.0.3 (2026-12-18)</div>
-  </header>
-
-  <section>
-    <h2>v1.0.3 에서 새로 생긴 것 (4건)</h2>
-    <div class="card">
-      <table>
-        <tr><th>8777 포트 자동 정리</th><td>새 판을 켜면 <strong>이전 리버스팟 PC(자기 자신·부모 제외)</strong>를 찾아
-          종료하고 8777 로 깔끔하게 시작합니다. 다른 프로그램이 쓰고 있으면 <strong>건드리지 않고</strong> 다음 포트로 비켜 갑니다.
-          (예전엔 새 판이 8778 로 밀려나는데 터널은 8777 로 열려 <em>옛 코드가 계속 응답</em>했습니다.)</td></tr>
-        <tr><th>429 근본 해결</th><td>주소가 실제로 바뀔 때만 1회 전송(같은 주소 6시간 억제) ·
-          하루 200건·5분 48회 한도 안에서만 전송 · 429 를 받으면 <code>Retry-After</code> 동안 그 채널을 쉬게 하고
-          <strong>즉시 다음 채널로</strong>. 같은 주소를 재시도로 두드려 한도를 더 태우던 동작을 없앴습니다.</td></tr>
-        <tr><th>백업 채널 + 상태 표시</th><td>순서: <strong>내 웹훅 → 백업 웹훅(<code>config.json</code> 의
-          <code>tunnel.webhook_backups</code> · 디스코드·슬랙·내 서버) → 백업 ntfy 토픽</strong>.
-          상태창에 <strong>웹훅 정상 / 백업 채널 사용 중 / 전송 실패</strong> 와 오늘 전송 건수가 한눈에 보입니다.</td></tr>
-        <tr><th>530 · DNS 좀비 즉시 교체</th><td>30초마다 <code>/health</code> 확인은 그대로, 실패를
-          <code>530</code>·<code>dns</code>·<code>timeout</code> 으로 나눠 <strong>530·DNS 는 한 번에 좀비 확정</strong>
-          → 기다리지 않고 새 터널로. Cloudflare 530 이면 이번 실행은 pinggy 로 자동 전환합니다.</td></tr>
-      </table>
-      <p class="warn" style="margin-top:14px">이미 받은 분은 이 v1.0.3 으로 덮어쓰시면 됩니다(설정·토큰 그대로). 이전 파일도 남겨 두었습니다 —
-        <a href="ReversePod-PC-v1.0.2.zip" download style="color:var(--accent)">v1.0.2</a> ·
-        <a href="ReversePod-PC-v1.0.1.zip" download style="color:var(--accent)">v1.0.1</a> ·
-        <a href="ReversePod-PC-v1.0.0.zip" download style="color:var(--accent)">v1.0.0</a></p>
-    </div>
-  </section>
-
-  <section>
-    <h2>3단계면 끝</h2>
-    <div class="card steps">
-      <div class="step">
-        <div class="num">1</div>
-        <div>
-          <h3>압축 풀기</h3>
-          <p>받은 zip 을 바탕화면에 풉니다. 폴더는 그대로 두세요.</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="num">2</div>
-        <div>
-          <h3><code>리버스팟_실행.bat</code> 더블클릭</h3>
-          <p>처음 한 번만 1~3분. 파이썬·부품을 알아서 준비하고, 작은 상태창이 함께 뜹니다.
-             “Windows의 PC 보호” 창이 뜨면 <strong>추가 정보 → 실행</strong>.</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="num">3</div>
-        <div>
-          <h3>주소와 토큰만 복사</h3>
-          <p>상태창의 <strong>[바깥 주소]</strong> 와 <strong>[보안 토큰]</strong> 옆 <em>복사</em> 버튼으로 두 개만 AI에게 보내면 끝.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>상태창에 다 보입니다</h2>
-    <div class="card">
-      <ul class="plain">
-        <li>현재 연결 상태 (초록 = 바깥에서 접속 가능)</li>
-        <li>바깥 주소 · 로컬 주소 · 복사 버튼</li>
-        <li>6자리 보안 토큰 — 기본은 ●●●●●●, 보기/복사</li>
-        <li>터널 종류와 재연결 횟수, 최근 기록</li>
-        <li>일시정지 (AI 조작 즉시 정지) · 토큰 새로 만들기</li>
-      </ul>
-    </div>
-  </section>
-
-  <section>
-    <h2>무엇을 할 수 있나</h2>
-    <div class="card">
-      <table>
-        <tr><th>화면</th><td>전체 화면·특정 창 캡처 (JPEG/PNG, 축소·비율 좌표)</td></tr>
-        <tr><th>마우스</th><td>클릭 · 더블클릭 · 우클릭 · 이동 · 드래그 · 스크롤</td></tr>
-        <tr><th>키보드</th><td>한글 입력(클립보드+Ctrl+V) · 키 · 단축키(ctrl+c, alt+tab)</td></tr>
-        <tr><th>창</th><td>열린 창 목록 · 창 앞으로 · URL 열기</td></tr>
-        <tr><th>백그라운드</th><td>별도 프로필 크롬을 마우스 간섭 없이 조작 + 탭 본문 글자 읽기</td></tr>
-        <tr><th>명령 실행</th><td>허용 폴더에서 창 없이 실행 (최대 120초, 위험 명령 차단)</td></tr>
-        <tr><th>파일</th><td>정해진 폴더에 읽기/쓰기/목록 — <code>.bak</code> 자동 보관</td></tr>
-        <tr><th>연결</th><td>cloudflared 자동 · 끊기면 자동 재연결 · 새 주소 웹훅 통보</td></tr>
-      </table>
-    </div>
-  </section>
-
-  <section>
-    <h2>안전</h2>
-    <div class="card">
-      <ul class="plain">
-        <li>6자리 토큰 없이는 아무것도 안 됩니다 (틀리면 1분 차단)</li>
-        <li>토큰은 화면·로그·웹훅 어디에도 원문으로 남지 않습니다</li>
-        <li>명령·파일도 약속된 폴더 안에서만, 위험 명령은 실행 전에 거부합니다</li>
-        <li>기본은 이 PC 안에서만 열리고, 바깥은 터널로만 통합니다</li>
-        <li>일시정지 버튼 하나로 원격 조작을 즉시 멈춥니다</li>
-      </ul>
-      <p class="warn" style="margin-top:14px">검은 콘솔 창은 그대로 두세요. 창을 닫으면 서버도 꺼집니다.</p>
-    </div>
-  </section>
-
-  <footer>
-    © 2026 AI Reverse / ReversePod · <a href="../guide.html">사용 가이드</a>
-  </footer>
+<div class="hero">
+  <div class="wrap">
+    <div class="logo"><img src="../assets/naekadang/logo.png" alt="네카당 AI" /><div><b>네카당 AI PC</b><small>NAEKADANG AI PC · v1.2.0</small></div></div>
+    <h1>네이버 · 카카오 · 당근을<br />AI가 무료로 대신!</h1>
+    <p class="sub">노트북을 AI의 눈과 손으로 · Windows 10/11 · 0원</p>
+    <a class="btn btn-orange" href="NaeKaDangAI-PC-v1.2.0.zip">⬇️ PC 버전 내려받기 (v1.2.0)</a>
+  </div>
 </div>
+
+<section class="wrap"><div class="shot"><img src="../assets/naekadang/screen_pc.png" alt="네카당 AI PC 상태창" /></div></section>
+
+<section class="wrap">
+  <h2>이렇게 쓰면 끝</h2>
+  <ol>
+    <li>압축을 풀고 <code>네카당AI_실행.bat</code> 더블클릭</li>
+    <li>상태창의 <b>바깥 주소</b>와 <b>6자리 토큰</b>을 복사해 AI에게 전달</li>
+    <li>AI가 움직이면 사람이 마우스·키보드를 만지는 순간 <b>즉시 정지</b>, 결제·삭제 전엔 <b>[허용]/[거부]</b> 창</li>
+  </ol>
+</section>
+
+<section class="wrap">
+  <h2>v1.2.0 핵심</h2>
+  <div class="cards">
+    <div class="card"><b>🎨 노랑 히어로 상태창</b><small>네이버 초록 · 당근 주황 버튼 · 밝은 로그창</small></div>
+    <div class="card"><b>✋ 사람 개입 즉시 정지</b><small>사람이 마우스·키보드를 건드리면 AI 일시정지</small></div>
+    <div class="card"><b>🛡 안전 게이트</b><small>결제·송금·삭제·계정설정 전 로컬 확인 창</small></div>
+    <div class="card"><b>🔗 고정 조회 주소</b><small>터널 주소가 바뀌어도 한 주소로 항상 최신</small></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>비공식 · 네이버/카카오/당근과 제휴되지 않은 개인 제작 무료 자동화 도구</b>
+    <p>© 2026 장성국 (Seongguk Jang) · NAEKADANG AI. All Rights Reserved.</p>
+    <p><a href="../">← 네카당 AI 홈으로</a></p>
+  </div>
+</footer>
 </body>
 </html>
