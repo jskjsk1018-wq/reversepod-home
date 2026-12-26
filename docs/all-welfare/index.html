@@ -878,7 +878,7 @@
         대한민국 유일 원스톱 복지 플랫폼 · v1.0.7 (2026-12-24)
       </div>
       <div>
-        <a href="#why">왜 유일한가</a> · <a href="#features">기능</a> · <a href="#shots">미리보기</a> · <a href="#download">앱 다운로드</a> · <a href="#free">무료 이용 안내</a> · <a href="#board">게시판</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a>
+        <a href="#why">왜 유일한가</a> · <a href="#features">기능</a> · <a href="#shots">미리보기</a> · <a href="#download">앱 다운로드</a> · <a href="#free">무료 이용 안내</a> · <a href="#board">게시판</a> · <a href="#" data-awe-pop-open>🔔 새 소식</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a>
       </div>
     </div>
     <div>© 2026 장성국 (세상의 모든 복지) · 무단 복제·재배포·리버스엔지니어링 금지<br />
@@ -1440,11 +1440,12 @@
   });
 })();
 </script>
-<!-- ── 첫 방문 업데이트 예고 팝업 (하루 1회 · 닫기 가능) ── -->
+<!-- ── 첫 방문 새 소식 팝업 (업데이트 예정 · 신규 복지 / 하루 1회 · 다시 열기 가능) ── -->
 <style>
   .awe-pop{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(31,35,41,.48);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);overflow-y:auto}
   .awe-pop.on{display:flex}
-  .awe-pop-card{position:relative;width:100%;max-width:430px;max-height:calc(100vh - 28px);overflow-y:auto;background:linear-gradient(180deg,#FFFBF4 0%,#FFF1E0 100%);border:1px solid #F3EADB;border-radius:26px;box-shadow:0 30px 70px -24px rgba(226,112,26,.5);padding:22px 20px 16px;text-align:left;animation:awePopIn .22s ease-out}
+  .awe-pop-card{position:relative;width:100%;max-width:440px;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(180deg,#FFFBF4 0%,#FFF1E0 100%);border:1px solid #F3EADB;border-radius:26px;box-shadow:0 30px 70px -24px rgba(226,112,26,.5);padding:22px 20px 16px;text-align:left;animation:awePopIn .22s ease-out}
+  .awe-pop-card:focus{outline:none}
   @keyframes awePopIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){.awe-pop-card{animation:none}}
   .awe-pop-x{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:999px;border:1px solid #EADFCB;background:#fff;color:#5E646C;font-size:16px;font-weight:700;line-height:1;cursor:pointer;display:grid;place-items:center}
@@ -1453,11 +1454,29 @@
   .awe-pop-head img{width:54px;height:54px;border-radius:16px;flex:0 0 auto;display:block;object-fit:cover;box-shadow:0 10px 22px -12px rgba(226,112,26,.55)}
   .awe-pop-title{margin:0;font-size:20px;font-weight:800;letter-spacing:-.04em;line-height:1.28;color:#1F2329}
   .awe-pop-sub{margin:4px 0 0;font-size:13px;font-weight:600;color:#5E646C;line-height:1.5}
-  .awe-pop-list{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
-  .awe-pop-list li{display:flex;align-items:flex-start;gap:9px;background:#fff;border:1px solid #F3EADB;border-radius:15px;padding:9px 11px}
-  .awe-pop-list .ico{flex:0 0 auto;font-size:17px;line-height:1.35}
-  .awe-pop-list b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.02em;color:#1F2329;line-height:1.35}
-  .awe-pop-list span{display:block;font-size:12px;color:#5E646C;line-height:1.45;margin-top:1px}
+  .awe-pop-tabs{display:flex;gap:5px;margin-top:14px;padding:5px;background:rgba(255,255,255,.82);border:1px solid #F3EADB;border-radius:16px}
+  .awe-pop-tab{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;border:0;background:transparent;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.03em;color:#5E646C;padding:9px 6px;border-radius:12px;line-height:1.25;white-space:nowrap}
+  .awe-pop-tab:hover{color:#B5560E}
+  .awe-pop-tab[aria-selected="true"]{background:linear-gradient(135deg,#FF9F1C,#FF8A2B);color:#fff;box-shadow:0 12px 24px -16px rgba(255,138,43,.9)}
+  .awe-pop-panel{margin-top:10px}
+  .awe-pop-panel[hidden]{display:none}
+  .awe-pop-date{display:inline-flex;align-items:center;gap:5px;margin:0 2px 8px;font-size:11.5px;font-weight:800;color:#B5560E;letter-spacing:-.01em}
+  .awe-pop-item{display:flex;align-items:flex-start;gap:9px;background:#fff;border:1px solid #F3EADB;border-radius:16px;padding:11px 12px}
+  .awe-pop-item + .awe-pop-item{margin-top:8px}
+  .awe-pop-item .ico{flex:0 0 auto;font-size:17px;line-height:1.3}
+  .awe-pop-item .txt{flex:1 1 auto;min-width:0}
+  .awe-pop-item b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.02em;color:#1F2329;line-height:1.38}
+  .awe-pop-item .desc{display:block;margin-top:3px;font-size:12px;color:#5E646C;line-height:1.5}
+  .awe-pop-due{display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:3px 9px;border-radius:999px;background:#FFF3D6;color:#B5560E;font-size:11.5px;font-weight:800;letter-spacing:-.01em}
+  .awe-pop-state{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:3px 9px;border-radius:999px;background:#FFF3D6;color:#B5560E;font-size:11.5px;font-weight:800;letter-spacing:-.01em}
+  .awe-pop-state::before{content:"";width:5px;height:5px;border-radius:50%;background:#F59A2E;flex:none}
+  .awe-pop-state.now{background:#EAFBF1;color:#1B7A4B}
+  .awe-pop-state.now::before{background:#22A568}
+  .awe-pop-go{display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:4px 10px;border-radius:999px;border:1px solid #FFD9B5;background:#FFF9EC;color:#B5560E;font-size:11.5px;font-weight:800;letter-spacing:-.01em}
+  .awe-pop-go:hover{background:#FFF1E0}
+  .awe-pop-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
+  .awe-pop-row .awe-pop-state,.awe-pop-row .awe-pop-go{margin-top:0}
+  .awe-pop-note{margin:10px 2px 0;font-size:11.5px;color:#A2A6AD;line-height:1.55;letter-spacing:-.01em}
   .awe-pop-free{margin:12px 0 0;text-align:center;font-size:12.5px;font-weight:800;letter-spacing:-.01em;color:#C2553E}
   .awe-pop-btns{display:flex;gap:8px;margin-top:12px}
   .awe-pop-btns button{flex:1 1 0;cursor:pointer;font-family:inherit;font-weight:800;font-size:13.5px;letter-spacing:-.01em;border-radius:999px;padding:11px 10px;line-height:1.2}
@@ -1470,39 +1489,107 @@
     .awe-pop-card{padding:18px 14px 12px;border-radius:22px}
     .awe-pop-title{font-size:18px}
     .awe-pop-sub{font-size:12.5px}
-    .awe-pop-list li{padding:8px 9px}
-    .awe-pop-list b{font-size:13px}
-    .awe-pop-list span{font-size:11.5px}
+    .awe-pop-tab{font-size:12px;padding:9px 4px;gap:4px}
+    .awe-pop-item{padding:10px 10px;gap:8px}
+    .awe-pop-item b{font-size:13px}
+    .awe-pop-item .desc{font-size:11.5px}
+    .awe-pop-due,.awe-pop-state,.awe-pop-go{font-size:11px}
   }
+  /* 닫은 뒤에도 다시 여는 '새 소식' 버튼 (하단 우측 고정) */
+  .awe-news-fab{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:110;display:inline-flex;align-items:center;gap:5px;padding:10px 14px;border-radius:999px;border:1px solid #FFD9B5;background:#fff;color:#B5560E;font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.02em;line-height:1.2;box-shadow:0 14px 30px -14px rgba(226,112,26,.55);cursor:pointer}
+  .awe-news-fab:hover{background:#FFF7EE}
+  .awe-news-fab[hidden]{display:none}
 </style>
-<div class="awe-pop" id="awUpdatePop" role="dialog" aria-modal="true" aria-labelledby="awUpdatePopTitle">
-  <div class="awe-pop-card" role="document">
+<div class="awe-pop" id="awNewsPop" role="dialog" aria-modal="true" aria-labelledby="awNewsPopTitle">
+  <div class="awe-pop-card" role="document" tabindex="-1">
     <button class="awe-pop-x" type="button" data-awe-pop-close aria-label="닫기">✕</button>
     <div class="awe-pop-head">
       <img src="assets/app_icon_192.png" alt="세상의 모든 복지 앱 아이콘" width="54" height="54" />
       <div>
-        <h2 class="awe-pop-title" id="awUpdatePopTitle">🚀 대규모 업데이트 진행 예정!</h2>
-        <p class="awe-pop-sub">더 똑똑해진 「세상의 모든 복지」가 곧 찾아옵니다</p>
+        <h2 class="awe-pop-title" id="awNewsPopTitle">🔔 세상의 모든 복지 새 소식</h2>
+        <p class="awe-pop-sub">업데이트 예정 공지와 새로 나온 복지·장학 소식</p>
       </div>
     </div>
-    <ul class="awe-pop-list">
-      <li><span class="ico" aria-hidden="true">🤖</span><div><b>복지 전문 AI 비서</b><span>내 조건에 맞춰 궁금한 지원금 바로 질문 (0원)</span></div></li>
-      <li><span class="ico" aria-hidden="true">🔔</span><div><b>수시·랜덤 공고 맞춤 알림</b><span>새로봄 우체국 공익적금·홍길동은행 등 뜨면 바로 알림</span></div></li>
-      <li><span class="ico" aria-hidden="true">⭐</span><div><b>관심 지원금 찜 &amp; 마감 D-day</b><span>놓치지 않게 D-7·D-3·D-day 자동 알림</span></div></li>
-      <li><span class="ico" aria-hidden="true">📚</span><div><b>전국 211건·장학금 확대</b><span>정부·지자체·민간·사단법인 총망라 (원격 실시간 갱신)</span></div></li>
-      <li><span class="ico" aria-hidden="true">🧾</span><div><b>바우처 지갑·신청서 PDF</b><span>9종 사용처 1초 검색 + 터치 몇 번으로 신청서 완성</span></div></li>
-    </ul>
+
+    <div class="awe-pop-tabs" role="tablist" aria-label="새 소식 구분">
+      <button class="awe-pop-tab" id="awNewsTabUpdate" role="tab" type="button" aria-selected="true" aria-controls="awNewsPanelUpdate" tabindex="0">🛠️ 업데이트 예정</button>
+      <button class="awe-pop-tab" id="awNewsTabNew" role="tab" type="button" aria-selected="false" aria-controls="awNewsPanelNew" tabindex="-1">🆕 신규 복지·장학</button>
+    </div>
+
+    <!-- TAB 1: 업데이트 예정 공지 -->
+    <div class="awe-pop-panel" id="awNewsPanelUpdate" role="tabpanel" aria-labelledby="awNewsTabUpdate">
+      <div class="awe-pop-item">
+        <span class="ico" aria-hidden="true">🤖</span>
+        <div class="txt">
+          <b>원스토어(Android) v1.0.9 심사 진행 중</b>
+          <span class="desc">복지 공고 195건 신규 반영 준비 · 심사 승인되는 대로 자동 업데이트돼요.</span>
+          <span class="awe-pop-state">심사 승인 후 순차 적용 · 업데이트 예정</span>
+        </div>
+      </div>
+      <div class="awe-pop-item">
+        <span class="ico" aria-hidden="true">🍎</span>
+        <div class="txt">
+          <b>아이폰(iOS) 웹앱 v2.2 — 지금 바로 이용 가능</b>
+          <span class="desc">211건 + 2027 새 공고 알림받기 · 민간 핵심 필터 · 내 조건만 보기</span>
+          <div class="awe-pop-row">
+            <span class="awe-pop-state now">지금 이용 가능</span>
+            <a class="awe-pop-go" href="app/">아이폰 웹앱 열기 →</a>
+          </div>
+        </div>
+      </div>
+      <p class="awe-pop-note">※ 새 복지 공고는 앱을 다시 설치하지 않아도 원격으로 순차 반영돼요.</p>
+    </div>
+
+    <!-- TAB 2: 신규 복지·장학 소식 -->
+    <div class="awe-pop-panel" id="awNewsPanelNew" role="tabpanel" aria-labelledby="awNewsTabNew" hidden>
+      <p class="awe-pop-date">✅ 2026.12.26 공식 공고 확인</p>
+      <div class="awe-pop-item">
+        <span class="ico" aria-hidden="true">🎓</span>
+        <div class="txt">
+          <b>DB김준기문화재단 드림리더 장학생</b>
+          <span class="desc">생활비 장학금 학기당 400만 원(최대 2년·4회) · 전국 4년제 3학년, 학자금 8구간 이하 우대</span>
+          <span class="awe-pop-due">~2027.01.07(목) 오후 5시</span>
+        </div>
+      </div>
+      <div class="awe-pop-item">
+        <span class="ico" aria-hidden="true">🎶</span>
+        <div class="txt">
+          <b>우리금융다문화장학재단 합창단원</b>
+          <span class="desc">7~16세 다문화가족 자녀 · 교육비·단복·공연비 전액 지원(최대 50명 · 오디션 2027.01.23)</span>
+          <span class="awe-pop-due">~2027.01.17(일) 오후 11시</span>
+        </div>
+      </div>
+      <div class="awe-pop-item">
+        <span class="ico" aria-hidden="true">🌱</span>
+        <div class="txt">
+          <b>우양재단 마루·나래·다솜 장학생</b>
+          <span class="desc">생활비성 학기당 150만 원(최대 4학기) · 수도권 4년제 3학년 1학기 진학 예정 등</span>
+          <span class="awe-pop-due">~2027.01.15(금) 23:59</span>
+        </div>
+      </div>
+      <div class="awe-pop-item">
+        <span class="ico" aria-hidden="true">🏠</span>
+        <div class="txt">
+          <b>제49회 굿패밀리 대원 장학생</b>
+          <span class="desc">2027학년도 상반기 신규 모집 공고 등록 · 세부 일정·금액은 재단 공고문 확인</span>
+          <span class="awe-pop-due">2027학년도 상반기 공고</span>
+        </div>
+      </div>
+      <p class="awe-pop-note">※ 금액·마감은 기관 사정으로 바뀔 수 있어요. 신청 전 공식 공고를 꼭 확인해 주세요.</p>
+    </div>
+
     <p class="awe-pop-free">광고 0 · 회원가입 0 · 인앱결제 0 · 100% 무료</p>
     <div class="awe-pop-btns">
       <button class="awe-pop-hide" type="button" data-awe-pop-hide>오늘 하루 보지 않기</button>
-      <button class="awe-pop-ok" type="button" data-awe-pop-close>확인</button>
+      <button class="awe-pop-ok" type="button" data-awe-pop-close>닫기</button>
     </div>
   </div>
 </div>
+<button class="awe-news-fab" id="awNewsFab" type="button" aria-haspopup="dialog" aria-controls="awNewsPop" hidden>🔔 새 소식</button>
 <script>
 (function(){
   "use strict";
-  var KEY = "aw_update_popup_hide_v1";
+  var KEY = "aw_news_popup_hide_v2";
   function kstToday(){
     return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
   }
@@ -1513,15 +1600,64 @@
     try { localStorage.setItem(KEY, kstToday()); } catch(e){}
   }
   function init(){
-    var ov = document.getElementById("awUpdatePop");
+    var ov = document.getElementById("awNewsPop");
+    var fab = document.getElementById("awNewsFab");
     if (!ov) return;
-    if (getHidden() === kstToday()) { ov.parentNode.removeChild(ov); return; }
-    function onKey(ev){ if (ev.key === "Escape") close(false); }
+    var card = ov.querySelector(".awe-pop-card");
+    var tabs = Array.prototype.slice.call(ov.querySelectorAll('[role="tab"]'));
+    var isOpen = false;
+    var lastFocus = null;
+
+    function selectTab(i){
+      tabs.forEach(function(t, idx){
+        var on = idx === i;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        var p = document.getElementById(t.getAttribute("aria-controls"));
+        if (p) p.hidden = !on;
+      });
+    }
+    tabs.forEach(function(t, i){
+      t.addEventListener("click", function(){ selectTab(i); });
+      t.addEventListener("keydown", function(ev){
+        if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") {
+          ev.preventDefault();
+          var n = ev.key === "ArrowRight" ? (i + 1) % tabs.length : (i + tabs.length - 1) % tabs.length;
+          tabs[n].focus(); selectTab(n);
+        }
+      });
+    });
+
+    function onKey(ev){
+      if (ev.key === "Escape") { close(false); return; }
+      if (ev.key !== "Tab" || !card) return;
+      var f = Array.prototype.slice.call(card.querySelectorAll('button, a[href]')).filter(function(n){ return n.offsetParent !== null; });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (ev.shiftKey && (document.activeElement === first || document.activeElement === card)) { ev.preventDefault(); last.focus(); }
+      else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+    }
+    function show(){
+      if (isOpen) return;
+      isOpen = true;
+      lastFocus = document.activeElement;
+      ov.className = "awe-pop on";
+      if (fab) fab.hidden = true;
+      document.addEventListener("keydown", onKey);
+      document.documentElement.style.overflow = "hidden";
+      if (card) { try { card.focus({ preventScroll: true }); } catch(e) { card.focus(); } }
+    }
     function close(remember){
       if (remember) setHidden();
+      if (!isOpen) return;
+      isOpen = false;
       ov.className = "awe-pop";
+      if (fab) fab.hidden = false;
       document.removeEventListener("keydown", onKey);
+      document.documentElement.style.overflow = "";
+      if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch(e){} }
     }
+
     ov.addEventListener("click", function(ev){
       var t = ev.target;
       if (t && t.closest) {
@@ -1530,8 +1666,14 @@
       }
       if (t === ov) close(false); /* 바깥 배경 클릭 시 닫기 */
     });
-    document.addEventListener("keydown", onKey);
-    ov.className = "awe-pop on";
+    if (fab) fab.addEventListener("click", function(){ show(); });
+    Array.prototype.slice.call(document.querySelectorAll("[data-awe-pop-open]")).forEach(function(el){
+      el.addEventListener("click", function(ev){ ev.preventDefault(); show(); });
+    });
+
+    selectTab(0);
+    if (getHidden() === kstToday()) { if (fab) fab.hidden = false; }
+    else show();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
