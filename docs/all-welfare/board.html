@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>자유게시판 · 이용 후기 · 건의 | 세상의 모든 복지</title>
-<meta name="description" content="「세상의 모든 복지」 공식 게시판 — 자유게시판 · 이용 후기 · 건의·지원금 제보. 글을 남기면 메가MGC커피 아메리카노 2,000원권 50명 랜덤 추첨에 자동 응모! (등록 즉시 공개 · 실시간)" />
+<title>자유게시판 · 이용 후기 | 세상의 모든 복지</title>
+<meta name="description" content="「세상의 모든 복지」 공식 게시판 — 자유게시판 · 이용 후기. 글을 남기면 메가MGC커피 아메리카노 2,000원권 50명 랜덤 추첨에 자동 응모! (등록 즉시 공개 · 실시간)" />
 <meta name="theme-color" content="#FF8A2B" />
-<meta property="og:title" content="자유게시판 · 이용 후기 · 건의 | 세상의 모든 복지" />
-<meta property="og:description" content="복지 정보 나눔·이용 후기·지원금 제보를 한곳에서. 글 남기면 메가MGC커피 2,000원권 50명 랜덤 추첨 자동 응모!" />
+<meta property="og:title" content="자유게시판 · 이용 후기 | 세상의 모든 복지" />
+<meta property="og:description" content="복지 정보 나눔·이용 후기를 한곳에서. 글 남기면 메가MGC커피 2,000원권 50명 랜덤 추첨 자동 응모!" />
 <meta property="og:image" content="assets/hero_main.jpg" />
 <link rel="icon" type="image/png" href="assets/app_icon_192.png" />
 <link rel="apple-touch-icon" href="assets/app_icon_192.png" />
@@ -196,9 +196,10 @@
     <div class="glow"></div>
     <div class="wrap inner">
       <span class="pill pill-soft">💬 세상의 모든 복지 커뮤니티</span>
-      <h1>자유게시판 · 이용 후기<br><span class="hl">건의·지원금 제보</span></h1>
-      <p class="lead">복지 정보 나눔부터 이용 후기, 빠진 지원금 제보까지 한곳에서 이어 주세요.</p>
+      <h1>자유게시판 · <span class="hl">이용 후기</span></h1>
+      <p class="lead">복지 정보 나눔부터 이용 후기까지 한곳에서 이어 주세요.</p>
       <a class="here-home" href="index.html#board">🏠 홈페이지에서도 게시판을 바로 볼 수 있어요 →</a>
+      <a class="here-home" href="index.html#story">🍚 만원의 행복 한 줄 사연 접수 게시판 →</a>
     </div>
   </section>
 
@@ -234,9 +235,6 @@
       </button>
       <button class="tab" role="tab" id="tab-review" data-tab="review" aria-controls="panel-board" aria-selected="false" type="button">
         <span class="t-label">⭐ 이용 후기</span><span class="t-count" data-count="review">0</span>
-      </button>
-      <button class="tab" role="tab" id="tab-suggest" data-tab="suggest" aria-controls="panel-board" aria-selected="false" type="button">
-        <span class="t-label">💡 건의·지원금 제보</span><span class="t-count" data-count="suggest">0</span>
       </button>
     </div>
     <p class="tab-desc" id="tabDesc">복지 정보 나눔 · 응원 · 일상 이야기</p>
@@ -340,10 +338,9 @@
 
   var TABS = {
     free:    { label: "자유게시판",       emoji: "💬", desc: "복지 정보 나눔 · 응원 · 일상 이야기", titlePh: "예: 이번 주 복지 소식 같이 나눠요", bodyPh: "나누고 싶은 이야기를 편하게 적어 주세요. (5~500자)", event: true,  empty: "아직 자유게시판에 공개된 글이 없어요. 첫 글을 남겨 보세요!" },
-    review:  { label: "이용 후기",         emoji: "⭐", desc: "앱을 써 보고 어땠는지 들려주세요", titlePh: "예: 앱으로 신청서 PDF 만들어 제출했어요", bodyPh: "어떤 기능이 도움이 됐는지, 아쉬웠던 점은 무엇인지 적어 주세요. (5~500자)", event: true,  empty: "아직 공개된 이용 후기가 없어요. 첫 후기를 남겨 주세요!" },
-    suggest: { label: "건의·지원금 제보", emoji: "💡", desc: "빠진 지원금 제보 · 정보 오류 · 개선 아이디어", titlePh: "예: 이런 지원금도 추가해 주세요", bodyPh: "기관명·지원금 이름·공고일을 함께 적어 주시면 확인이 빨라요. (주소·링크는 넣지 마세요 · 5~500자)", event: false, empty: "아직 공개된 건의·제보가 없어요. 제보를 남겨 주세요!" }
+    review:  { label: "이용 후기",         emoji: "⭐", desc: "앱을 써 보고 어땠는지 들려주세요", titlePh: "예: 앱으로 신청서 PDF 만들어 제출했어요", bodyPh: "어떤 기능이 도움이 됐는지, 아쉬웠던 점은 무엇인지 적어 주세요. (5~500자)", event: true,  empty: "아직 공개된 이용 후기가 없어요. 첫 후기를 남겨 주세요!" }
   };
-  var TAB_ORDER = ["free", "review", "suggest"];
+  var TAB_ORDER = ["free", "review"];
   var BAD_WORDS = ["씨발", "시발", "ㅅㅂ", "개새끼", "좆", "지랄", "병신", "ㅂㅅ", "미친년", "미친놈", "닥쳐", "꺼져", "죽어라", "김치녀", "한남충", "틀딱", "맘충", "보지", "자지", "창녀", "걸레", "장애인새끼", "뒤져", "엿먹어", "개같은", "썅"];
 
   var state = { tab: "free", posts: [], pending: {}, loaded: false, sending: false, lastFetch: 0, sig: "" };
@@ -422,13 +419,8 @@
     if (el.panel) el.panel.setAttribute("aria-labelledby", "tab-" + tab);
     el.title.placeholder = t.titlePh;
     el.body.placeholder = t.bodyPh;
-    if (t.event) {
-      el.eventFlag.className = "event-flag";
-      el.eventFlag.textContent = "🎁 이 글은 메가커피 이벤트에 자동 응모돼요";
-    } else {
-      el.eventFlag.className = "event-flag off";
-      el.eventFlag.textContent = "ℹ️ 건의·제보 글은 메가커피 추첨 대상이 아니에요";
-    }
+    el.eventFlag.className = "event-flag";
+    el.eventFlag.textContent = "🎁 이 글은 메가커피 이벤트에 자동 응모돼요";
     renderPosts();
   }
   el.tabs.forEach(function(btn){
@@ -442,7 +434,7 @@
 
   /* ---------- posts render (all text via textContent → XSS safe) ---------- */
   function countByTab(){
-    var c = { free: 0, review: 0, suggest: 0 };
+    var c = { free: 0, review: 0 };
     state.posts.forEach(function(p){ if (c[p.tab] !== undefined) c[p.tab]++; });
     return c;
   }

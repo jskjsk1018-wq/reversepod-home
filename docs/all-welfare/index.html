@@ -202,7 +202,7 @@
   .social-band{padding:22px 0 0}
   .social-head{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
   .social-head b{font-size:clamp(17px,2.4vw,21px);letter-spacing:-.03em;font-weight:800;color:var(--ink);line-height:1.4}
-  .social-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:920px;margin:20px auto 0}
+  .social-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:980px;margin:20px auto 0}
   .social-btn{display:flex;align-items:center;gap:12px;min-width:0;padding:11px 18px 11px 11px;border-radius:999px;background:#fff;border:1px solid var(--line-strong);box-shadow:0 16px 34px -26px rgba(226,112,26,.55);transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease}
   .social-btn:hover{border-color:#FFD7A8;box-shadow:0 18px 38px -22px rgba(255,138,43,.6);transform:translateY(-1px)}
   .social-btn:active{transform:translateY(1px)}
@@ -211,6 +211,7 @@
   .social-btn.yt .logo{background:#FFF0EF;border-color:#FFD9D6}
   .social-btn.nv .logo{background:#EAFBF1;border-color:#C6EFD8}
   .social-btn.gg .logo{background:#FFF1E8;border-color:#FFD9C2}
+  .social-btn.kk .logo{background:#FFF9D6;border-color:#F1E08F}
   .social-btn .txt{display:flex;flex-direction:column;min-width:0;text-align:left;line-height:1.32}
   .social-btn .txt strong{font-size:14.5px;font-weight:800;letter-spacing:-.03em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .social-btn .txt span{font-size:12px;font-weight:700;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -237,6 +238,9 @@
   .ev-note{margin:17px auto 0;max-width:660px;font-size:11.5px;line-height:1.6;color:var(--muted);letter-spacing:-.01em}
   .ev-cta{display:flex;justify-content:center;margin-top:18px}
   .ev-cta .btn{padding:13px 24px;border-radius:16px;font-size:14.5px}
+  @media (max-width:820px){
+    .social-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
   @media (max-width:680px){
     .social-links{gap:8px;margin-top:16px}
     .social-btn{flex-direction:column;gap:8px;padding:13px 5px 11px;border-radius:22px;text-align:center}
@@ -258,78 +262,128 @@
 
   /* ===== board (홈페이지 안 게시판 · board.html 스타일 이식) ===== */
   #board{background:var(--soft);padding:88px 0 96px;border-top:1px solid var(--line)}
-  #board .bd-wrap{max-width:920px}
-  #board .event-card{margin-top:26px}
-  #board .safety{margin-top:14px;display:flex;gap:10px;align-items:flex-start;background:var(--peach-soft);border:1px solid #FFD9D3;border-radius:18px;padding:13px 15px;font-size:12.5px;line-height:1.6;color:#8A4636}
-  #board .safety b{color:#7A3728}
-  #board .safety .ico{flex:none;font-size:16px;line-height:1.35}
-  #board .tabs{position:sticky;top:64px;z-index:20;display:flex;gap:6px;margin-top:20px;padding:6px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 30px -24px rgba(226,112,26,.55)}
-  #board .tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:transparent;cursor:pointer;padding:10px 6px;border-radius:14px;font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.03em;color:var(--sub);transition:background .15s ease,color .15s ease}
-  #board .tab .t-count{font-size:11px;font-weight:700;color:var(--muted)}
-  #board .tab .t-label{display:inline-flex;align-items:center;gap:5px}
-  #board .tab[aria-selected="true"]{background:linear-gradient(135deg,var(--tangerine),var(--honey));color:#fff;box-shadow:0 14px 26px -16px rgba(255,138,43,.9)}
-  #board .tab[aria-selected="true"] .t-count{color:rgba(255,255,255,.92)}
-  @media (max-width:520px){#board .tab{font-size:12px;padding:9px 2px}#board .tab .t-label{flex-direction:column;gap:1px}}
-  #board .tab-desc{margin:12px 4px 0;text-align:center;font-size:13px;color:var(--sub);font-weight:600}
-  #board .card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:22px clamp(16px,3vw,28px);box-shadow:var(--shadow);margin-top:16px}
-  #board .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-  #board .card-head h2{margin:0;font-size:19px;line-height:1.35;letter-spacing:-.03em;font-weight:800}
-  #board .card-head .hint{font-size:12px;color:var(--muted);font-weight:600}
-  #board .field{margin-top:14px}
-  #board .field label{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--ink);margin-bottom:6px}
-  #board .field label .req{color:var(--honey-deep);font-size:11.5px}
-  #board .field label .opt{color:var(--muted);font-size:11.5px;font-weight:700}
-  #board .field input[type="text"],#board .field input[type="email"],#board .field textarea{width:100%;font-family:inherit;font-size:14.5px;color:var(--ink);background:var(--soft);border:1px solid var(--line-strong);border-radius:14px;padding:12px 14px;outline:none;transition:border-color .15s ease,box-shadow .15s ease,background .15s ease;-webkit-appearance:none;appearance:none}
-  #board .field textarea{min-height:140px;resize:vertical;line-height:1.65}
-  #board .field input:focus,#board .field textarea:focus{background:#fff;border-color:var(--honey);box-shadow:0 0 0 4px rgba(255,138,43,.13)}
-  #board .field input::placeholder,#board .field textarea::placeholder{color:#B9BDC4}
-  #board .field .meta{display:flex;justify-content:space-between;gap:8px;margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.5}
-  #board .field .meta .over{color:var(--peach-text);font-weight:800}
-  #board .check{display:flex;align-items:flex-start;gap:9px;margin-top:10px;font-size:12.5px;line-height:1.55;color:var(--sub);cursor:pointer}
-  #board .check input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:var(--honey);cursor:pointer}
-  #board .check b{color:var(--ink)}
-  #board .form-err{margin-top:12px;display:none;background:var(--peach-soft);border:1px solid #FFD0C9;color:var(--peach-text);border-radius:14px;padding:10px 13px;font-size:12.5px;font-weight:700}
-  #board .form-err.show{display:block}
-  #board .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-  #board .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;border-radius:16px;font-weight:800;font-size:14.5px;letter-spacing:-.01em;font-family:inherit;border:0;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease;text-align:center}
-  #board .btn:active{transform:translateY(1px)}
-  #board .btn-honey{background:linear-gradient(135deg,var(--tangerine),var(--honey));color:#fff;box-shadow:0 18px 38px -18px rgba(255,138,43,.75);flex:1 1 220px}
-  #board .btn-line{background:#fff;color:var(--ink);border:1px solid var(--line-strong);flex:1 1 140px;box-shadow:none}
-  #board .btn-line:hover{border-color:#FFD7A8}
-  #board .btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
-  #board .event-flag{margin-top:12px;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:800;background:var(--butter-deep);color:var(--honey-dark)}
-  #board .event-flag.off{background:#F2F3F5;color:var(--sub)}
-  #board .result{display:none;margin-top:14px;background:var(--butter);border:1px solid #FFE6CC;border-radius:18px;padding:14px 15px}
-  #board .result.show{display:block}
-  #board .result b{font-size:13px;color:var(--honey-dark);display:block}
-  #board .result p{margin:5px 0 0;font-size:12.5px;color:var(--sub);line-height:1.65}
-  #board .result pre{margin:10px 0 0;white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:12.5px;line-height:1.6;color:var(--ink);background:#fff;border:1px dashed var(--line-strong);border-radius:12px;padding:10px 12px;max-height:190px;overflow:auto}
-  #board .result .actions{margin-top:10px}
-  #board .how{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-  @media (max-width:640px){#board .how{grid-template-columns:1fr}}
-  #board .how div{background:var(--honey-soft);border:1px solid #FFE9C9;border-radius:16px;padding:12px 13px;font-size:12px;color:var(--sub);line-height:1.55}
-  #board .how b{display:block;color:var(--ink);font-size:12.5px;margin-bottom:2px}
-  #board .posts-card{margin-top:16px}
-  #board .posts{display:flex;flex-direction:column;gap:10px;margin-top:14px}
-  #board .post{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 17px}
-  #board .post-op{background:linear-gradient(135deg,#FFFCF5,var(--butter));border-color:#FFE6CC}
-  #board .post-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-  #board .avatar{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--honey-pale);color:var(--honey-dark);font-size:13px;font-weight:800}
-  #board .post-op .avatar{background:linear-gradient(135deg,var(--tangerine),var(--honey));color:#fff}
-  #board .who{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
-  #board .who .nick{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
-  #board .badge-op{display:inline-flex;padding:3px 8px;border-radius:999px;background:var(--honey-pale);color:var(--honey-dark);font-size:10.5px;font-weight:800}
-  #board .post .date{margin-left:auto;font-size:11.5px;color:var(--muted);font-weight:600}
-  #board .post h3{margin:9px 0 0;font-size:15.5px;line-height:1.4;letter-spacing:-.03em;font-weight:800}
-  #board .post p{margin:6px 0 0;font-size:13.5px;line-height:1.68;color:var(--sub);white-space:pre-wrap;word-break:break-word}
-  #board .empty{margin-top:14px;border:1px dashed var(--line-strong);border-radius:20px;padding:28px 16px;text-align:center;background:var(--soft)}
-  #board .empty .e-ico{font-size:28px}
-  #board .empty b{display:block;margin-top:8px;font-size:14.5px;letter-spacing:-.02em}
-  #board .empty span{display:block;margin-top:4px;font-size:12.5px;color:var(--sub);line-height:1.6}
-  #board .empty button{margin-top:12px;padding:10px 16px;border-radius:12px;border:0;background:var(--ink);color:#fff;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
-  #board .list-note{margin-top:12px;font-size:11.5px;color:var(--muted);line-height:1.6;text-align:center}
+  #board .bd-wrap,#story .bd-wrap{max-width:920px}
+  #board .event-card,#story .event-card{margin-top:26px}
+  #board .safety,#story .safety{margin-top:14px;display:flex;gap:10px;align-items:flex-start;background:var(--peach-soft);border:1px solid #FFD9D3;border-radius:18px;padding:13px 15px;font-size:12.5px;line-height:1.6;color:#8A4636}
+  #board .safety b,#story .safety b{color:#7A3728}
+  #board .safety .ico,#story .safety .ico{flex:none;font-size:16px;line-height:1.35}
+  #board .tabs,#story .tabs{position:sticky;top:64px;z-index:20;display:flex;gap:6px;margin-top:20px;padding:6px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 30px -24px rgba(226,112,26,.55)}
+  #board .tab,#story .tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:transparent;cursor:pointer;padding:10px 6px;border-radius:14px;font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.03em;color:var(--sub);transition:background .15s ease,color .15s ease}
+  #board .tab .t-count,#story .tab .t-count{font-size:11px;font-weight:700;color:var(--muted)}
+  #board .tab .t-label,#story .tab .t-label{display:inline-flex;align-items:center;gap:5px}
+  #board .tab[aria-selected="true"],#story .tab[aria-selected="true"]{background:linear-gradient(135deg,var(--tangerine),var(--honey));color:#fff;box-shadow:0 14px 26px -16px rgba(255,138,43,.9)}
+  #board .tab[aria-selected="true"] .t-count,#story .tab[aria-selected="true"] .t-count{color:rgba(255,255,255,.92)}
+  @media (max-width:520px){#board .tab,#story .tab{font-size:12px;padding:9px 2px}#board .tab .t-label,#story .tab .t-label{flex-direction:column;gap:1px}}
+  #board .tab-desc,#story .tab-desc{margin:12px 4px 0;text-align:center;font-size:13px;color:var(--sub);font-weight:600}
+  #board .card,#story .card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:22px clamp(16px,3vw,28px);box-shadow:var(--shadow);margin-top:16px}
+  #board .card-head,#story .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  #board .card-head h2,#story .card-head h2{margin:0;font-size:19px;line-height:1.35;letter-spacing:-.03em;font-weight:800}
+  #board .card-head .hint,#story .card-head .hint{font-size:12px;color:var(--muted);font-weight:600}
+  #board .field,#story .field{margin-top:14px}
+  #board .field label,#story .field label{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--ink);margin-bottom:6px}
+  #board .field label .req,#story .field label .req{color:var(--honey-deep);font-size:11.5px}
+  #board .field label .opt,#story .field label .opt{color:var(--muted);font-size:11.5px;font-weight:700}
+  #board .field input[type="text"],#story .field input[type="text"],#board .field input[type="email"],#story .field input[type="email"],#board .field textarea,#story .field textarea{width:100%;font-family:inherit;font-size:14.5px;color:var(--ink);background:var(--soft);border:1px solid var(--line-strong);border-radius:14px;padding:12px 14px;outline:none;transition:border-color .15s ease,box-shadow .15s ease,background .15s ease;-webkit-appearance:none;appearance:none}
+  #board .field textarea,#story .field textarea{min-height:140px;resize:vertical;line-height:1.65}
+  #board .field input:focus,#story .field input:focus,#board .field textarea:focus,#story .field textarea:focus{background:#fff;border-color:var(--honey);box-shadow:0 0 0 4px rgba(255,138,43,.13)}
+  #board .field input::placeholder,#story .field input::placeholder,#board .field textarea::placeholder,#story .field textarea::placeholder{color:#B9BDC4}
+  #board .field .meta,#story .field .meta{display:flex;justify-content:space-between;gap:8px;margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.5}
+  #board .field .meta .over,#story .field .meta .over{color:var(--peach-text);font-weight:800}
+  #board .check,#story .check{display:flex;align-items:flex-start;gap:9px;margin-top:10px;font-size:12.5px;line-height:1.55;color:var(--sub);cursor:pointer}
+  #board .check input,#story .check input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:var(--honey);cursor:pointer}
+  #board .check b,#story .check b{color:var(--ink)}
+  #board .form-err,#story .form-err{margin-top:12px;display:none;background:var(--peach-soft);border:1px solid #FFD0C9;color:var(--peach-text);border-radius:14px;padding:10px 13px;font-size:12.5px;font-weight:700}
+  #board .form-err.show,#story .form-err.show{display:block}
+  #board .actions,#story .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  #board .btn,#story .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;border-radius:16px;font-weight:800;font-size:14.5px;letter-spacing:-.01em;font-family:inherit;border:0;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease;text-align:center}
+  #board .btn:active,#story .btn:active{transform:translateY(1px)}
+  #board .btn-honey,#story .btn-honey{background:linear-gradient(135deg,var(--tangerine),var(--honey));color:#fff;box-shadow:0 18px 38px -18px rgba(255,138,43,.75);flex:1 1 220px}
+  #board .btn-line,#story .btn-line{background:#fff;color:var(--ink);border:1px solid var(--line-strong);flex:1 1 140px;box-shadow:none}
+  #board .btn-line:hover,#story .btn-line:hover{border-color:#FFD7A8}
+  #board .btn[disabled],#story .btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+  #board .event-flag,#story .event-flag{margin-top:12px;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:800;background:var(--butter-deep);color:var(--honey-dark)}
+  #board .event-flag.off,#story .event-flag.off{background:#F2F3F5;color:var(--sub)}
+  #board .result,#story .result{display:none;margin-top:14px;background:var(--butter);border:1px solid #FFE6CC;border-radius:18px;padding:14px 15px}
+  #board .result.show,#story .result.show{display:block}
+  #board .result b,#story .result b{font-size:13px;color:var(--honey-dark);display:block}
+  #board .result p,#story .result p{margin:5px 0 0;font-size:12.5px;color:var(--sub);line-height:1.65}
+  #board .result pre,#story .result pre{margin:10px 0 0;white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:12.5px;line-height:1.6;color:var(--ink);background:#fff;border:1px dashed var(--line-strong);border-radius:12px;padding:10px 12px;max-height:190px;overflow:auto}
+  #board .result .actions,#story .result .actions{margin-top:10px}
+  #board .how,#story .how{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  @media (max-width:640px){#board .how,#story .how{grid-template-columns:1fr}}
+  #board .how div,#story .how div{background:var(--honey-soft);border:1px solid #FFE9C9;border-radius:16px;padding:12px 13px;font-size:12px;color:var(--sub);line-height:1.55}
+  #board .how b,#story .how b{display:block;color:var(--ink);font-size:12.5px;margin-bottom:2px}
+  #board .posts-card,#story .posts-card{margin-top:16px}
+  #board .posts,#story .posts{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+  #board .post,#story .post{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 17px}
+  #board .post-op,#story .post-op{background:linear-gradient(135deg,#FFFCF5,var(--butter));border-color:#FFE6CC}
+  #board .post-top,#story .post-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  #board .avatar,#story .avatar{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--honey-pale);color:var(--honey-dark);font-size:13px;font-weight:800}
+  #board .post-op .avatar,#story .post-op .avatar{background:linear-gradient(135deg,var(--tangerine),var(--honey));color:#fff}
+  #board .who,#story .who{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+  #board .who .nick,#story .who .nick{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+  #board .badge-op,#story .badge-op{display:inline-flex;padding:3px 8px;border-radius:999px;background:var(--honey-pale);color:var(--honey-dark);font-size:10.5px;font-weight:800}
+  #board .post .date,#story .post .date{margin-left:auto;font-size:11.5px;color:var(--muted);font-weight:600}
+  #board .post h3,#story .post h3{margin:9px 0 0;font-size:15.5px;line-height:1.4;letter-spacing:-.03em;font-weight:800}
+  #board .post p,#story .post p{margin:6px 0 0;font-size:13.5px;line-height:1.68;color:var(--sub);white-space:pre-wrap;word-break:break-word}
+  #board .empty,#story .empty{margin-top:14px;border:1px dashed var(--line-strong);border-radius:20px;padding:28px 16px;text-align:center;background:var(--soft)}
+  #board .empty .e-ico,#story .empty .e-ico{font-size:28px}
+  #board .empty b,#story .empty b{display:block;margin-top:8px;font-size:14.5px;letter-spacing:-.02em}
+  #board .empty span,#story .empty span{display:block;margin-top:4px;font-size:12.5px;color:var(--sub);line-height:1.6}
+  #board .empty button,#story .empty button{margin-top:12px;padding:10px 16px;border-radius:12px;border:0;background:var(--ink);color:#fff;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+  #board .list-note,#story .list-note{margin-top:12px;font-size:11.5px;color:var(--muted);line-height:1.6;text-align:center}
   .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:60;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 18px 34px -16px rgba(0,0,0,.5)}
   .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ===== 🍚 만원의 행복 (2027-01-01 시작 · 한 줄 사연 게시판 · 공식 채널 4종) ===== */
+  .manwon{padding:26px 0 10px}
+  .mw-hero{max-width:980px;margin:0 auto;text-align:center}
+  .mw-banner{display:block;border-radius:30px;overflow:hidden;border:1px solid #FFE2C2;box-shadow:0 30px 60px -34px rgba(226,112,26,.55);background:#FFF8EE;transition:transform .15s ease,box-shadow .15s ease}
+  .mw-banner:hover{transform:translateY(-1px);box-shadow:0 34px 64px -32px rgba(226,112,26,.62)}
+  .mw-banner img{width:100%;height:auto;display:block}
+  .mw-line{margin:16px auto 0;font-size:clamp(14px,2.1vw,17.5px);font-weight:700;letter-spacing:-.02em;color:var(--sub);line-height:1.55}
+  .mw-line b{color:var(--honey-dark);font-weight:800}
+  .mw-facts{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 0;padding:0}
+  .mw-facts li{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:var(--butter);border:1px solid #FFE6C6;color:var(--honey-dark);font-size:12.5px;font-weight:800;letter-spacing:-.01em;line-height:1.35}
+  @media (max-width:640px){
+    .manwon{padding:14px 0 4px}
+    .mw-banner{border-radius:20px}
+    .mw-line{margin-top:12px;font-size:13.5px}
+    .mw-facts{gap:6px;margin-top:10px}
+    .mw-facts li{padding:7px 11px;font-size:11.5px}
+  }
+
+  /* 한 줄 사연 접수 게시판 (배너 바로 아래 · #board 스타일 공유) */
+  #story{background:var(--soft);padding:34px 0 62px;border-top:1px solid var(--line)}
+  #story .sec-head h2{font-size:clamp(24px,3.3vw,34px)}
+  #story .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin-top:22px}
+  @media (max-width:860px){#story .story-grid{grid-template-columns:1fr}}
+  #story .story-grid .card{margin-top:0}
+  #story .field textarea{min-height:84px;resize:vertical}
+  #story .gate{margin-top:14px;display:flex;gap:10px;align-items:flex-start;border-radius:16px;padding:12px 14px;font-size:12.5px;line-height:1.6;font-weight:600}
+  #story .gate:empty{display:none}
+  #story .gate.pre{background:#FFF7E6;border:1px solid #FFE0AE;color:#8A5A22}
+  #story .gate.open{background:#EAFBF1;border:1px solid #BFE9D2;color:#1B7A4B}
+  #story .gate .ico{flex:none;font-size:16px;line-height:1.35}
+  #story .gate b{font-weight:800}
+  #story .story-count{display:inline-block;margin-left:6px;padding:3px 9px;border-radius:999px;background:var(--honey-pale);color:var(--honey-dark);font-size:11.5px;font-weight:800;letter-spacing:-.01em;vertical-align:middle}
+  #story .story-post .story-text{font-size:15px;line-height:1.65;font-weight:600;color:var(--ink)}
+  #story .posts-card .list-note{margin-top:14px}
+
+  /* 공식 채널 4종 · 카카오 QR 모달 */
+  .qr-row{display:flex;justify-content:center;margin-top:14px}
+  .qr-open{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:999px;border:1px solid #F1E08F;background:#FFFBE5;color:#5B4A00;font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.01em;line-height:1.3;cursor:pointer}
+  .qr-open:hover{background:#FFF4BF}
+  .qr-modal{position:fixed;inset:0;z-index:130;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(31,35,41,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+  .qr-modal[hidden]{display:none}
+  .qr-card{position:relative;width:100%;max-width:330px;background:#fff;border:1px solid var(--line);border-radius:26px;padding:24px 20px 20px;text-align:center;box-shadow:0 30px 70px -24px rgba(0,0,0,.45)}
+  .qr-card h3{margin:0;font-size:18px;letter-spacing:-.03em;font-weight:800}
+  .qr-card p{margin:8px 0 0;font-size:13px;color:var(--sub);line-height:1.6}
+  .qr-card img{width:220px;max-width:72%;height:auto;margin:14px auto 0;border:1px solid var(--line);border-radius:18px}
+  .qr-card .qr-url{font-weight:800;color:var(--honey-dark);font-size:12.5px;word-break:break-all}
+  .qr-card .qr-go{margin-top:14px;width:100%;padding:13px 18px;font-size:14px;border-radius:16px}
+  .qr-x{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:999px;border:1px solid var(--line-strong);background:#fff;color:var(--sub);font-size:16px;font-weight:700;line-height:1;cursor:pointer;display:grid;place-items:center}
+  .qr-x:hover{background:var(--soft);color:var(--honey-dark)}
 
   /* footer */
   footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);font-size:12.5px;line-height:1.75}
@@ -345,6 +399,7 @@
   <div class="wrap nav">
     <a class="brand" href="#top"><img class="mark" src="assets/app_icon_192.png" alt="" width="32" height="32" /><span>세상의 모든 복지</span></a>
     <nav class="navlinks">
+      <a href="#blessing">🍚 만원의 행복</a>
       <a href="#why">왜 유일한가</a>
       <a href="#features">기능</a>
       <a href="#shots">미리보기</a>
@@ -357,6 +412,125 @@
 </header>
 
 <main id="top">
+
+  <!-- ============================================================
+       🍚 「만원의 행복」 (2027-01-01 시작 · 자체 나눔 · 외부 모금 없음)
+       화면 배치 순서: ① 만원의 행복 v2 배너 → ② 한 줄 사연 접수 게시판 → ③ 공식 채널 4종
+       ============================================================ -->
+  <section class="manwon anchor" id="blessing" aria-label="세상의 모든 복지 · 만원의 행복">
+    <div class="wrap">
+      <div class="mw-hero">
+        <a class="mw-banner" href="#story" aria-label="만원의 행복 — 한 줄 사연 접수 게시판으로 이동">
+          <img src="assets/manwon_banner_v2.png" width="1493" height="640" fetchpriority="high" alt="2027년 1월 1일 시작 · 자체 나눔 — 세상의 모든 복지 만원의 행복. 매달 10분께, 따뜻한 한 끼를 나눕니다. 한 줄 사연 접수 · 오픈채팅방 입장 후 1만 원 쿠폰 지급 · 모금 없음" />
+        </a>
+        <p class="mw-line"><b>2027년 1월 1일 시작</b> · 매달 10분께 <b>1만 원 식사 쿠폰</b> · <b>외부 모금 없음</b></p>
+        <ul class="mw-facts">
+          <li>🍚 매달 10명 내외 · 1만 원 상당 모바일 식사 쿠폰</li>
+          <li>✍️ 한 줄 사연으로 접수</li>
+          <li>💬 오픈채팅방 입장 후 쿠폰 지급</li>
+          <li>🤝 외부 모금 없음 · 운영자 자체 나눔</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🍚 한 줄 사연 접수 게시판 (만원의 행복 배너 바로 아래 · 기존 '건의' 탭은 삭제) -->
+  <section class="anchor" id="story" aria-labelledby="storyTitle">
+    <div class="wrap bd-wrap">
+      <div class="sec-head">
+        <span class="eyebrow">🍚 만원의 행복 · 한 줄 사연 접수</span>
+        <h2 id="storyTitle">한 줄 사연 접수 게시판</h2>
+        <p class="desc">닉네임과 <b>한 줄 사연</b>만 남겨 주세요. 매달 10분 내외를 선정해 <b>1만 원 상당 모바일 식사 쿠폰</b>을 드려요. 가족·생활 형편·하고 싶은 이야기 무엇이든 좋아요. (전화번호·주민등록번호·계좌번호는 절대 적지 마세요)</p>
+      </div>
+
+      <div class="story-grid">
+        <!-- STORY WRITE -->
+        <section class="card" id="storyWrite" aria-labelledby="storyWriteTitle">
+          <div class="card-head">
+            <h2 id="storyWriteTitle">✍️ 한 줄 사연 남기기</h2>
+            <span class="hint">🟢 실시간 · 접수 즉시 게시판에 공개</span>
+          </div>
+
+          <div class="gate" id="storyGate" role="status"></div>
+
+          <form id="storyForm" novalidate>
+            <div class="field">
+              <label for="s-nick">닉네임 <span class="req">필수</span></label>
+              <input id="s-nick" name="s-nick" type="text" maxlength="16" autocomplete="off" placeholder="예: 복지요정 (2~16자)" />
+            </div>
+            <div class="field">
+              <label for="s-body">한 줄 사연 <span class="req">필수</span></label>
+              <textarea id="s-body" name="s-body" rows="2" maxlength="120" placeholder="예: 이번 달 식비가 빠듯해서 가족과 따뜻한 한 끼가 간절해요."></textarea>
+              <div class="meta"><span>5~120자 · 게시판에 공개돼요</span><span id="sBodyCount">0 / 120</span></div>
+            </div>
+
+            <label class="check"><input id="s-agree" type="checkbox" /><span><b>[필수]</b> 닉네임·사연이 게시판에 공개되는 것에 동의해요.</span></label>
+            <label class="check"><input id="s-safe" type="checkbox" /><span><b>[필수]</b> 전화번호·주민등록번호·계좌번호 등 민감한 개인정보를 적지 않았어요.</span></label>
+
+            <div class="form-err" id="storyErr" role="alert"></div>
+
+            <div class="actions">
+              <button class="btn btn-honey" type="submit" id="storySendBtn">📮 사연 접수하기</button>
+            </div>
+          </form>
+
+          <div class="result" id="storyResult" aria-live="polite">
+            <b id="storyResultTitle">🍚 사연이 접수됐어요!</b>
+            <p id="storyResultMsg">아래 [접수된 한 줄 사연] 맨 위에 올라갔어요. 매달 10분 내외를 선정해 오픈채팅방 입장 후 1만 원 식사 쿠폰을 드려요.</p>
+          </div>
+
+          <div class="how" aria-label="만원의 행복 접수·지급 방식">
+            <div><b>① 접수</b>닉네임 + 한 줄 사연</div>
+            <div><b>② 선정</b>매달 10명 내외</div>
+            <div><b>③ 지급</b>오픈채팅 입장 후 1만 원 쿠폰</div>
+          </div>
+          <p class="list-note">※ 사연은 <b>접수 즉시 게시판에 공개</b>돼요. 모금·후원 계좌는 받지 않아요(외부 모금 없음 · 운영자 자체 나눔). 광고·비방·개인정보가 담긴 사연은 운영자가 내릴 수 있어요.</p>
+        </section>
+
+        <!-- STORY LIST -->
+        <section class="card posts-card" aria-labelledby="storyListTitle">
+          <div class="card-head">
+            <h2 id="storyListTitle">📋 접수된 한 줄 사연 <span class="story-count" id="storyCount"></span></h2>
+            <span class="hint" id="storyUpdatedAt"></span>
+          </div>
+          <div class="posts" id="storyList" aria-live="polite"></div>
+          <p class="list-note">💬 선정되신 분은 <b>오픈채팅방 입장 후 1만 원 식사 쿠폰</b>을 받아요. 아래 [카카오] 버튼 또는 PC용 QR을 이용해 주세요.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFICIAL CHANNELS (4종: 유튜브 · 네이버 블로그 · 구글 블로그 · 카카오) -->
+  <div class="social-band anchor" id="channels" aria-label="공식 채널 바로가기">
+    <div class="wrap">
+      <div class="social-head">
+        <span class="pill pill-soft">📺 공식 채널 바로가기</span>
+        <b>유튜브 · 블로그 · 카카오톡에서 복지 소식을 이어서 받아보세요</b>
+      </div>
+      <div class="social-links">
+        <a class="social-btn yt" href="https://www.youtube.com/@allwelfare_kr" target="_blank" rel="noopener noreferrer" title="유튜브 · 세상의 모든 복지" aria-label="유튜브 세상의 모든 복지 채널 새 창으로 열기">
+          <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="4.5" fill="#FF0000"/><path d="M10 8.6v6.8l5.8-3.4z" fill="#fff"/></svg></span>
+          <span class="txt"><strong>유튜브</strong><span>세상의 모든 복지</span></span>
+        </a>
+        <a class="social-btn nv" href="https://blog.naver.com/jskjskjsk1018" target="_blank" rel="noopener noreferrer" title="네이버 블로그 · 세상의 모든 복지" aria-label="네이버 블로그 세상의 모든 복지 채널 새 창으로 열기">
+          <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#03C75A"/><path d="M16.273 12.845 7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727z" transform="translate(4.8 4.8) scale(.6)" fill="#fff"/></svg></span>
+          <span class="txt"><strong>네이버 블로그</strong><span>세상의 모든 복지</span></span>
+        </a>
+        <a class="social-btn gg" href="https://smart-life-pick.blogspot.com/" target="_blank" rel="noopener noreferrer" title="구글 블로그 · 생활혜택 노트" aria-label="구글 블로그 생활혜택 노트 채널 새 창으로 열기">
+          <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#FF5722"/><path fill="#fff" fill-rule="evenodd" d="M7.2 4.6h5.9a3.75 3.75 0 0 1 0 7.5h-.5a3.85 3.85 0 0 1 0 7.4H7.2a1.6 1.6 0 0 1-1.6-1.6V6.2a1.6 1.6 0 0 1 1.6-1.6zM9 7.4v3.2h3.6a1.6 1.6 0 0 0 0-3.2zM9 13v3.8h3.9a1.9 1.9 0 0 0 0-3.8z"/></svg></span>
+          <span class="txt"><strong>구글 블로그</strong><span>생활혜택 노트</span></span>
+        </a>
+        <a class="social-btn kk" href="https://open.kakao.com/o/gw6xoe3i" target="_blank" rel="noopener noreferrer" title="카카오톡 오픈채팅 · 세상의 모든 복지 만원의 행복" aria-label="카카오톡 오픈채팅방 새 창으로 열기">
+          <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#FEE500"/><path fill="#3C1E1E" d="M12 5.4c-3.8 0-6.9 2.4-6.9 5.4 0 1.9 1.2 3.6 3.1 4.6l-.8 2.8c-.1.3.2.5.5.4l3.4-2c.2 0 .5.1.7.1 3.8 0 6.9-2.4 6.9-5.4S15.8 5.4 12 5.4z"/></svg></span>
+          <span class="txt"><strong>카카오</strong><span>오픈채팅 입장</span></span>
+        </a>
+      </div>
+      <div class="qr-row">
+        <button type="button" class="qr-open" data-qr-open aria-haspopup="dialog" aria-controls="qrModal">📱 PC에서는 QR로 카카오톡 오픈채팅 입장</button>
+      </div>
+    </div>
+  </div>
+
   <!-- HERO -->
   <section class="hero">
     <div class="glow"></div>
@@ -372,31 +546,6 @@
       <div class="shot"><img src="assets/hero_main.jpg" alt="따뜻한 아침 햇살 아래 골목을 걸어가는 가족의 뒷모습 일러스트" /></div>
     </div>
   </section>
-
-  <!-- OFFICIAL CHANNELS -->
-  <div class="social-band anchor" id="channels" aria-label="공식 유튜브·블로그 바로가기">
-    <div class="wrap">
-      <div class="social-head">
-        <span class="pill pill-soft">📺 공식 채널 바로가기</span>
-        <b>유튜브 · 블로그에서 복지 소식을 이어서 받아보세요</b>
-      </div>
-      <div class="social-links">
-        <a class="social-btn yt" href="https://www.youtube.com/@allwelfare_kr" target="_blank" rel="noopener noreferrer" title="유튜브 · 세상의 모든 복지" aria-label="유튜브 세상의 모든 복지 채널 새 창으로 열기">
-          <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="4.5" fill="#FF0000"/><path d="M10 8.6v6.8l5.8-3.4z" fill="#fff"/></svg></span>
-          <span class="txt"><strong>유튜브</strong><span>세상의 모든 복지</span></span>
-        </a>
-        <a class="social-btn nv" href="https://blog.naver.com/jskjskjsk1018" target="_blank" rel="noopener noreferrer" title="네이버 블로그 · 세상의 모든 복지" aria-label="네이버 블로그 세상의 모든 복지 채널 새 창으로 열기">
-          <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#03C75A"/><path d="M16.273 12.845 7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727z" transform="translate(4.8 4.8) scale(.6)" fill="#fff"/></svg></span>
-          <span class="txt"><strong>네이버 블로그</strong><span>세상의 모든 복지</span></span>
-        </a>
-        <a class="social-btn gg" href="https://smart-life-pick.blogspot.com/" target="_blank" rel="noopener noreferrer" title="구글 블로그 · 생활혜택 노트" aria-label="구글 블로그 생활혜택 노트 채널 새 창으로 열기">
-          <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#FF5722"/><path fill="#fff" fill-rule="evenodd" d="M7.2 4.6h5.9a3.75 3.75 0 0 1 0 7.5h-.5a3.85 3.85 0 0 1 0 7.4H7.2a1.6 1.6 0 0 1-1.6-1.6V6.2a1.6 1.6 0 0 1 1.6-1.6zM9 7.4v3.2h3.6a1.6 1.6 0 0 0 0-3.2zM9 13v3.8h3.9a1.9 1.9 0 0 0 0-3.8z"/></svg></span>
-          <span class="txt"><strong>구글 블로그</strong><span>생활혜택 노트</span></span>
-        </a>
-      </div>
-
-    </div>
-  </div>
 
   <!-- WHY UNIQUE -->
   <section id="why" class="anchor">
@@ -715,7 +864,7 @@
         </ul>
         <div class="cta">
           <a class="btn btn-honey" href="#download">⬇ 앱 다운로드</a>
-          <a class="btn btn-line" href="#board">💬 자유게시판 · 후기 · 건의</a>
+          <a class="btn btn-line" href="#board">💬 자유게시판 · 이용 후기</a>
           <a class="btn btn-line" href="privacy.html">개인정보처리방침</a>
           <a class="btn btn-line" href="terms.html">이용약관 · 면책 고지</a>
         </div>
@@ -728,8 +877,8 @@
     <div class="wrap bd-wrap">
       <div class="sec-head">
         <span class="eyebrow">💬 세상의 모든 복지 커뮤니티</span>
-        <h2>자유게시판 · 이용 후기 · 건의·제보</h2>
-        <p class="desc">복지 정보 나눔부터 이용 후기, 빠진 지원금 제보까지 한곳에서 이어 주세요.</p>
+        <h2>자유게시판 · 이용 후기</h2>
+        <p class="desc">복지 정보 나눔부터 이용 후기까지 한곳에서 이어 주세요. <b>🍚 만원의 행복 한 줄 사연</b>은 위 [한 줄 사연 접수 게시판]에서 받아요.</p>
       </div>
 
       <!-- LAUNCH EVENT -->
@@ -763,9 +912,6 @@
         </button>
         <button class="tab" role="tab" id="tab-review" data-tab="review" aria-controls="panel-board" aria-selected="false" type="button">
           <span class="t-label">⭐ 이용 후기</span><span class="t-count" data-count="review">0</span>
-        </button>
-        <button class="tab" role="tab" id="tab-suggest" data-tab="suggest" aria-controls="panel-board" aria-selected="false" type="button">
-          <span class="t-label">💡 건의·지원금 제보</span><span class="t-count" data-count="suggest">0</span>
         </button>
       </div>
       <p class="tab-desc" id="tabDesc">복지 정보 나눔 · 응원 · 일상 이야기</p>
@@ -870,6 +1016,10 @@
           <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#FF5722"/><path fill="#fff" fill-rule="evenodd" d="M7.2 4.6h5.9a3.75 3.75 0 0 1 0 7.5h-.5a3.85 3.85 0 0 1 0 7.4H7.2a1.6 1.6 0 0 1-1.6-1.6V6.2a1.6 1.6 0 0 1 1.6-1.6zM9 7.4v3.2h3.6a1.6 1.6 0 0 0 0-3.2zM9 13v3.8h3.9a1.9 1.9 0 0 0 0-3.8z"/></svg></span>
           <span class="txt"><strong>구글 블로그</strong><span>생활혜택 노트</span></span>
         </a>
+        <a class="social-btn kk" href="https://open.kakao.com/o/gw6xoe3i" target="_blank" rel="noopener noreferrer" title="카카오톡 오픈채팅 · 세상의 모든 복지 만원의 행복" aria-label="카카오톡 오픈채팅방 새 창으로 열기">
+          <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#FEE500"/><path fill="#3C1E1E" d="M12 5.4c-3.8 0-6.9 2.4-6.9 5.4 0 1.9 1.2 3.6 3.1 4.6l-.8 2.8c-.1.3.2.5.5.4l3.4-2c.2 0 .5.1.7.1 3.8 0 6.9-2.4 6.9-5.4S15.8 5.4 12 5.4z"/></svg></span>
+          <span class="txt"><strong>카카오</strong><span>오픈채팅 입장</span></span>
+        </a>
       </div>
     </div>
     <div class="top">
@@ -878,7 +1028,7 @@
         대한민국 유일 원스톱 복지 플랫폼 · v1.0.7 (2026-12-24)
       </div>
       <div>
-        <a href="#why">왜 유일한가</a> · <a href="#features">기능</a> · <a href="#shots">미리보기</a> · <a href="#download">앱 다운로드</a> · <a href="#free">무료 이용 안내</a> · <a href="#board">게시판</a> · <a href="#" data-awe-pop-open>🔔 새 소식</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a>
+        <a href="#blessing">🍚 만원의 행복</a> · <a href="#why">왜 유일한가</a> · <a href="#features">기능</a> · <a href="#shots">미리보기</a> · <a href="#download">앱 다운로드</a> · <a href="#free">무료 이용 안내</a> · <a href="#board">게시판</a> · <a href="#" data-awe-pop-open>🔔 새 소식</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a>
       </div>
     </div>
     <div>© 2026 장성국 (세상의 모든 복지) · 무단 복제·재배포·리버스엔지니어링 금지<br />
@@ -889,14 +1039,56 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- 카카오톡 오픈채팅 QR 모달 (PC용) -->
+<div class="qr-modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle" hidden>
+  <div class="qr-card" role="document">
+    <button type="button" class="qr-x" data-qr-close aria-label="닫기">✕</button>
+    <h3 id="qrModalTitle">💬 카카오톡 오픈채팅 입장</h3>
+    <p>PC에서는 카카오톡으로 아래 QR을 스캔해 입장하세요.</p>
+    <img src="assets/kakao_openchat_qr.jpg" width="220" height="220" alt="카카오톡 오픈채팅방 QR 코드" loading="lazy" />
+    <p class="qr-url">open.kakao.com/o/gw6xoe3i</p>
+    <a class="btn btn-honey qr-go" href="https://open.kakao.com/o/gw6xoe3i" target="_blank" rel="noopener noreferrer">카카오 오픈채팅 입장 →</a>
+  </div>
+</div>
+<script>
+(function(){
+  "use strict";
+  var modal = document.getElementById("qrModal");
+  if (!modal) return;
+  var lastFocus = null;
+  function open(){
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    var x = modal.querySelector(".qr-x");
+    if (x) { try { x.focus(); } catch(e){} }
+  }
+  function close(){
+    modal.hidden = true;
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch(e){} }
+  }
+  Array.prototype.slice.call(document.querySelectorAll("[data-qr-open]")).forEach(function(btn){
+    btn.addEventListener("click", open);
+  });
+  modal.addEventListener("click", function(ev){
+    var t = ev.target;
+    if (t === modal || (t && t.closest && t.closest("[data-qr-close]"))) close();
+  });
+  document.addEventListener("keydown", function(ev){
+    if (ev.key === "Escape" && !modal.hidden) close();
+  });
+})();
+</script>
+
 <script>
 (function(){
   "use strict";
 
   /* ================================================================
-     세상의 모든 복지 게시판 — 0원 실시간 공개 게시판
+     세상의 모든 복지 — 0원 실시간 공개 게시판 + 🍚 만원의 행복 한 줄 사연 게시판
      Firebase Firestore (Spark 무료 플랜) REST API 직접 연결
-     · 글 등록 = 즉시 전 세계 누구나 조회 (12초마다 자동 새로고침)
+     · 자유게시판·이용 후기 = 글 등록 즉시 누구나 조회 (12초마다 자동 새로고침)
+     · 한 줄 사연 = 같은 posts 컬렉션에 tab "suggest" 값으로 저장
+       (Firestore 보안 규칙이 tab을 free / review / suggest 만 허용 → 규칙 변경 없이 사연 전용으로 재사용)
      · 수정/삭제 불가 규칙(서버 보안 규칙), 링크·운영자 사칭 서버 차단
      ================================================================ */
   var FB_PROJECT = "all-welfare-board";
@@ -906,20 +1098,32 @@
   var POLL_MS = 12000;
   var COOLDOWN_MS = 30000;
   var CD_KEY = "allwelfare_board_last_post_v1";
+  var STORY_CD_KEY = "allwelfare_story_last_post_v1";
   var BTN_TEXT = "📮 바로 공개 등록하기";
+  var STORY_BTN_TEXT = "📮 사연 접수하기";
   /* 피클 미니앱 안에서는 바깥 인터넷이 막혀 있어 같은 폴더 app.py(api/)를 거쳐 Firestore에 연결한다.
      GitHub Pages 홈페이지에서는 api/ 가 없으므로(404) Firestore REST로 바로 연결한다. */
   var API_MODE = null; /* "proxy" | "direct" */
 
+  /* 게시판 탭 — 기존 '건의' 탭은 삭제 (자유게시판 · 이용 후기 2개) */
   var TABS = {
-    free:    { label: "자유게시판",       emoji: "💬", desc: "복지 정보 나눔 · 응원 · 일상 이야기", titlePh: "예: 이번 주 복지 소식 같이 나눠요", bodyPh: "나누고 싶은 이야기를 편하게 적어 주세요. (5~500자)", event: true,  empty: "아직 자유게시판에 공개된 글이 없어요. 첫 글을 남겨 보세요!" },
-    review:  { label: "이용 후기",         emoji: "⭐", desc: "앱을 써 보고 어땠는지 들려주세요", titlePh: "예: 앱으로 신청서 PDF 만들어 제출했어요", bodyPh: "어떤 기능이 도움이 됐는지, 아쉬웠던 점은 무엇인지 적어 주세요. (5~500자)", event: true,  empty: "아직 공개된 이용 후기가 없어요. 첫 후기를 남겨 주세요!" },
-    suggest: { label: "건의·지원금 제보", emoji: "💡", desc: "빠진 지원금 제보 · 정보 오류 · 개선 아이디어", titlePh: "예: 이런 지원금도 추가해 주세요", bodyPh: "기관명·지원금 이름·공고일을 함께 적어 주시면 확인이 빨라요. (주소·링크는 넣지 마세요 · 5~500자)", event: false, empty: "아직 공개된 건의·제보가 없어요. 제보를 남겨 주세요!" }
+    free:   { emoji: "💬", desc: "복지 정보 나눔 · 응원 · 일상 이야기", titlePh: "예: 이번 주 복지 소식 같이 나눠요", bodyPh: "나누고 싶은 이야기를 편하게 적어 주세요. (5~500자)", empty: "아직 자유게시판에 공개된 글이 없어요. 첫 글을 남겨 보세요!" },
+    review: { emoji: "⭐", desc: "앱을 써 보고 어땠는지 들려주세요", titlePh: "예: 앱으로 신청서 PDF 만들어 제출했어요", bodyPh: "어떤 기능이 도움이 됐는지, 아쉬웠던 점은 무엇인지 적어 주세요. (5~500자)", empty: "아직 공개된 이용 후기가 없어요. 첫 후기를 남겨 주세요!" }
   };
-  var TAB_ORDER = ["free", "review", "suggest"];
+  var TAB_ORDER = ["free", "review"];
+
+  /* 🍚 만원의 행복 · 한 줄 사연 접수 게시판
+     · 저장 값(tab)은 "suggest" — Firestore 보안 규칙이 허용하는 값(free/review/suggest)을 그대로 쓴다.
+     · 2027년 1월 1일(금) 00:00 KST부터 접수 — 그 전에는 안내만 보여 주고 접수 버튼을 잠근다.
+     · 기존 '건의' 운영자 안내 글(operator:true)은 사연 목록에서 제외한다. */
+  var STORY_TAB = "suggest";
+  var STORY_MIN = 5, STORY_MAX = 120, STORY_TITLE_MAX = 40;
+  var STORY_OPEN_AT = Date.parse("2027-01-01T00:00:00+09:00");
+  var STORY_OPEN_LABEL = "2027년 1월 1일(금) 0시";
+
   var BAD_WORDS = ["씨발", "시발", "ㅅㅂ", "개새끼", "좆", "지랄", "병신", "ㅂㅅ", "미친년", "미친놈", "닥쳐", "꺼져", "죽어라", "김치녀", "한남충", "틀딱", "맘충", "보지", "자지", "창녀", "걸레", "장애인새끼", "뒤져", "엿먹어", "개같은", "썅"];
 
-  var state = { tab: "free", posts: [], pending: {}, loaded: false, sending: false, lastFetch: 0, sig: "" };
+  var state = { tab: "free", posts: [], pending: {}, loaded: false, sending: false, sendingStory: false, lastFetch: 0, sig: "" };
 
   var el = {
     tabs: Array.prototype.slice.call(document.querySelectorAll(".tabs .tab")),
@@ -943,6 +1147,26 @@
     updatedAt: document.getElementById("updatedAt"),
     toast: document.getElementById("toast")
   };
+
+  var story = {
+    form: document.getElementById("storyForm"),
+    gate: document.getElementById("storyGate"),
+    nick: document.getElementById("s-nick"),
+    body: document.getElementById("s-body"),
+    agree: document.getElementById("s-agree"),
+    safe: document.getElementById("s-safe"),
+    bodyCount: document.getElementById("sBodyCount"),
+    err: document.getElementById("storyErr"),
+    sendBtn: document.getElementById("storySendBtn"),
+    result: document.getElementById("storyResult"),
+    resultTitle: document.getElementById("storyResultTitle"),
+    resultMsg: document.getElementById("storyResultMsg"),
+    list: document.getElementById("storyList"),
+    updatedAt: document.getElementById("storyUpdatedAt"),
+    count: document.getElementById("storyCount")
+  };
+  var hasStory = !!(story.form && story.list && story.body);
+
   if (!el.form || !el.postList || !el.toast) return;
 
   /* ---------- helpers ---------- */
@@ -969,19 +1193,36 @@
     var d = new Date();
     return pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
   }
-  function showErr(msg){
-    el.formErr.textContent = msg;
-    el.formErr.classList.add("show");
-  }
-  function clearErr(){ el.formErr.textContent = ""; el.formErr.classList.remove("show"); }
+  function clearNode(node){ while (node.firstChild) node.removeChild(node.firstChild); }
+  function showErr(node, msg){ node.textContent = msg; node.classList.add("show"); }
+  function hideErr(node){ node.textContent = ""; node.classList.remove("show"); }
   function setLive(kind){
     if (!el.updatedAt) return;
     if (kind === "ok") el.updatedAt.textContent = "🟢 실시간 연결 · " + clock() + " 갱신";
     else if (kind === "err") el.updatedAt.textContent = "⚪ 연결 재시도 중…";
     else el.updatedAt.textContent = "⏳ 연결 중…";
   }
+  function setStoryLive(kind){
+    if (!hasStory || !story.updatedAt) return;
+    if (kind === "ok") story.updatedAt.textContent = "🟢 실시간 연결 · " + clock() + " 갱신";
+    else if (kind === "err") story.updatedAt.textContent = "⚪ 연결 재시도 중…";
+    else story.updatedAt.textContent = "⏳ 연결 중…";
+  }
+  function badWordsHit(text){
+    var joined = String(text || "").toLowerCase().replace(/\s+/g, "");
+    for (var i = 0; i < BAD_WORDS.length; i++) {
+      if (joined.indexOf(BAD_WORDS[i]) !== -1) return true;
+    }
+    return false;
+  }
+  function privacyHit(text){
+    return /(010[-\s.]?\d{3,4}[-\s.]?\d{4})|(\d{6}[-\s]?[1-4]\d{6})|(\d{2,6}-\d{2,6}-\d{4,8})/.test(String(text || ""));
+  }
+  function linkHit(text){
+    return /(https?:\/\/|www\.)/i.test(String(text || ""));
+  }
 
-  /* ---------- tabs ---------- */
+  /* ---------- tabs (자유게시판 · 이용 후기) ---------- */
   function setTab(tab){
     if (!TABS[tab]) tab = "free";
     state.tab = tab;
@@ -991,16 +1232,13 @@
       btn.tabIndex = on ? 0 : -1;
     });
     var t = TABS[tab];
-    el.tabDesc.textContent = t.desc;
+    if (el.tabDesc) el.tabDesc.textContent = t.desc;
     if (el.panel) el.panel.setAttribute("aria-labelledby", "tab-" + tab);
-    el.title.placeholder = t.titlePh;
-    el.body.placeholder = t.bodyPh;
-    if (t.event) {
+    if (el.title) el.title.placeholder = t.titlePh;
+    if (el.body) el.body.placeholder = t.bodyPh;
+    if (el.eventFlag) {
       el.eventFlag.className = "event-flag";
       el.eventFlag.textContent = "🎁 이 글은 메가커피 이벤트에 자동 응모돼요";
-    } else {
-      el.eventFlag.className = "event-flag off";
-      el.eventFlag.textContent = "ℹ️ 건의·제보 글은 메가커피 추첨 대상이 아니에요";
     }
     renderPosts();
   }
@@ -1013,18 +1251,26 @@
     });
   });
 
-  /* ---------- posts render (all text via textContent → XSS safe) ---------- */
+  /* ---------- counts ---------- */
+  function isStoryPost(p){ return !!(p && p.tab === STORY_TAB && !p.operator); }
   function countByTab(){
-    var c = { free: 0, review: 0, suggest: 0 };
-    state.posts.forEach(function(p){ if (c[p.tab] !== undefined) c[p.tab]++; });
+    var c = { free: 0, review: 0, story: 0 };
+    state.posts.forEach(function(p){
+      if (c[p.tab] !== undefined) c[p.tab]++;
+      if (isStoryPost(p)) c.story++;
+    });
     return c;
   }
   function updateCounts(){
     var c = countByTab();
     document.querySelectorAll(".tabs [data-count]").forEach(function(node){
-      node.textContent = c[node.getAttribute("data-count")] + "개";
+      var k = node.getAttribute("data-count");
+      if (c[k] !== undefined) node.textContent = c[k] + "개";
     });
+    if (hasStory && story.count) story.count.textContent = c.story > 0 ? "접수 " + c.story + "건" : "2027.01.01 접수 시작";
   }
+
+  /* ---------- board posts render (all text via textContent → XSS safe) ---------- */
   function makePost(p){
     var card = document.createElement("article");
     card.className = "post" + (p.operator ? " post-op" : "");
@@ -1067,17 +1313,14 @@
   }
   function renderPosts(){
     var list = el.postList;
-    while (list.firstChild) list.removeChild(list.firstChild);
+    clearNode(list);
     var tab = state.tab;
     var t = TABS[tab];
 
     if (!state.loaded) {
       var loading = document.createElement("div");
       loading.className = "empty";
-      var li = document.createElement("span"); li.textContent = "⏳";
-      loading.appendChild(li);
-      var lb = document.createElement("b"); lb.textContent = "공개 글 목록을 불러오는 중이에요…";
-      loading.appendChild(lb);
+      loading.textContent = "⏳ 공개 글 목록을 불러오는 중이에요…";
       list.appendChild(loading);
       return;
     }
@@ -1108,7 +1351,79 @@
     posts.forEach(function(p){ list.appendChild(makePost(p)); });
   }
 
+  /* ---------- 🍚 한 줄 사연 목록 ---------- */
+  function makeStory(p){
+    var card = document.createElement("article");
+    card.className = "post story-post";
+    card.setAttribute("data-post-id", p.id || "");
+
+    var top = document.createElement("div");
+    top.className = "post-top";
+    var av = document.createElement("span");
+    av.className = "avatar"; av.setAttribute("aria-hidden", "true");
+    av.textContent = (p.nickname || "?").trim().charAt(0) || "?";
+    top.appendChild(av);
+
+    var who = document.createElement("div");
+    who.className = "who";
+    var nick = document.createElement("span");
+    nick.className = "nick"; nick.textContent = p.nickname || "익명";
+    who.appendChild(nick);
+    top.appendChild(who);
+
+    var date = document.createElement("span");
+    date.className = "date"; date.textContent = fmtStamp(p.createdAt);
+    top.appendChild(date);
+    card.appendChild(top);
+
+    var body = document.createElement("p");
+    body.className = "story-text"; body.textContent = p.body || "";
+    card.appendChild(body);
+
+    return card;
+  }
+  function renderStories(){
+    if (!hasStory) return;
+    var list = story.list;
+    clearNode(list);
+
+    if (!state.loaded) {
+      var loading = document.createElement("div");
+      loading.className = "empty";
+      loading.textContent = "⏳ 접수된 사연을 불러오는 중이에요…";
+      list.appendChild(loading);
+      return;
+    }
+
+    var posts = state.posts.filter(isStoryPost);
+    posts.sort(function(a, b){ return (b.ts || 0) - (a.ts || 0); });
+
+    if (!posts.length) {
+      var open = Date.now() >= STORY_OPEN_AT;
+      var empty = document.createElement("div");
+      empty.className = "empty";
+      var ico = document.createElement("div"); ico.className = "e-ico"; ico.textContent = "🍚";
+      empty.appendChild(ico);
+      var eb = document.createElement("b");
+      eb.textContent = open ? "아직 접수된 사연이 없어요. 첫 사연을 남겨 주세요!" : "2027년 1월 1일부터 한 줄 사연 접수를 시작해요";
+      empty.appendChild(eb);
+      var es = document.createElement("span");
+      es.textContent = open ? "위 [한 줄 사연 남기기]에서 사연을 남겨 주세요." : "1월 1일 0시가 되면 이 화면에서 바로 접수할 수 있어요.";
+      empty.appendChild(es);
+      if (open) {
+        var btn = document.createElement("button");
+        btn.type = "button"; btn.textContent = "✍️ 사연 쓰러 가기";
+        btn.addEventListener("click", function(){ document.getElementById("storyWrite").scrollIntoView({ behavior: "smooth", block: "start" }); if (story.nick) story.nick.focus(); });
+        empty.appendChild(btn);
+      }
+      list.appendChild(empty);
+      return;
+    }
+    posts.forEach(function(p){ list.appendChild(makeStory(p)); });
+  }
+
   /* ---------- Firestore REST ---------- */
+  function allowedTab(tab){ return !!TABS[tab] || tab === STORY_TAB; }
   function fstr(f, k){
     return (f && f[k] && typeof f[k].stringValue === "string") ? f[k].stringValue : "";
   }
@@ -1149,7 +1464,7 @@
       return r.json();
     }).then(function(j){
       if (!j || j.ok !== true || !Array.isArray(j.posts)) { var e2 = new Error("bad proxy answer"); e2.noProxy = true; throw e2; }
-      return j.posts.map(normalizePost).filter(function(p){ return TABS[p.tab] && p.title && p.body; });
+      return j.posts.map(normalizePost).filter(function(p){ return allowedTab(p.tab) && p.title && p.body; });
     });
   }
 
@@ -1172,7 +1487,7 @@
       if (timer) clearTimeout(timer);
       return (Array.isArray(rows) ? rows : []).filter(function(x){ return x && x.document; })
         .map(function(x){ return mapDoc(x.document); })
-        .filter(function(p){ return TABS[p.tab] && p.title && p.body; });
+        .filter(function(p){ return allowedTab(p.tab) && p.title && p.body; });
     });
   }
 
@@ -1180,6 +1495,20 @@
     if (API_MODE === "proxy") return proxyLoad();
     if (API_MODE === "direct") return directLoad();
     return proxyLoad().then(function(arr){ API_MODE = "proxy"; return arr; }, function(){ API_MODE = "direct"; return directLoad(); });
+  }
+
+  function loadFailedBox(list){
+    if (!list) return;
+    clearNode(list);
+    var box = document.createElement("div");
+    box.className = "empty";
+    var ico = document.createElement("div"); ico.className = "e-ico"; ico.textContent = "📡";
+    box.appendChild(ico);
+    var b = document.createElement("b"); b.textContent = "공개 글 목록을 불러오지 못했어요";
+    box.appendChild(b);
+    var s = document.createElement("span"); s.textContent = "인터넷 연결을 확인해 주세요. 연결되면 자동으로 다시 불러와요.";
+    box.appendChild(s);
+    list.appendChild(box);
   }
 
   function fetchPosts(first){
@@ -1198,53 +1527,91 @@
       state.sig = sig;
       updateCounts();
       renderPosts();
+      renderStories();
       setLive("ok");
+      setStoryLive("ok");
       return arr;
     }).catch(function(err){
       setLive("err");
+      setStoryLive("err");
       if (!state.loaded) {
         state.loaded = true;
         state.posts = [];
         updateCounts();
-        var list = el.postList;
-        while (list.firstChild) list.removeChild(list.firstChild);
-        var box = document.createElement("div");
-        box.className = "empty";
-        var ico = document.createElement("div"); ico.className = "e-ico"; ico.textContent = "📡";
-        box.appendChild(ico);
-        var b = document.createElement("b"); b.textContent = "공개 글 목록을 불러오지 못했어요";
-        box.appendChild(b);
-        var s = document.createElement("span"); s.textContent = "인터넷 연결을 확인해 주세요. 연결되면 자동으로 다시 불러와요.";
-        box.appendChild(s);
-        list.appendChild(box);
+        loadFailedBox(el.postList);
+        if (hasStory) loadFailedBox(story.list);
       }
       throw err;
     });
   }
 
   /* ---------- cooldown (연속 도배 방지 30초) ---------- */
-  var cdTimer = null;
-  function getCooldownUntil(){
-    try { return parseInt(localStorage.getItem(CD_KEY) || "0", 10) + COOLDOWN_MS; } catch(e){ return 0; }
-  }
-  function startCooldown(until){
-    clearInterval(cdTimer);
-    function tick(){
-      var left = Math.ceil((until - Date.now()) / 1000);
-      if (left > 0) {
-        el.sendBtn.disabled = true;
-        el.sendBtn.textContent = "⏳ " + left + "초 후 다시 작성할 수 있어요";
-      } else {
-        clearInterval(cdTimer);
-        el.sendBtn.disabled = false;
-        el.sendBtn.textContent = BTN_TEXT;
-      }
+  function makeCooldown(key, btn, baseText){
+    var timer = null;
+    function getUntil(){
+      try { return parseInt(localStorage.getItem(key) || "0", 10) + COOLDOWN_MS; } catch(e){ return 0; }
     }
-    tick();
-    cdTimer = setInterval(tick, 500);
+    function stop(){
+      clearInterval(timer); timer = null;
+      btn.disabled = false; btn.textContent = baseText;
+    }
+    function start(until){
+      clearInterval(timer); timer = null;
+      if (!(until > Date.now())) { stop(); return; }
+      function tick(){
+        var left = Math.ceil((until - Date.now()) / 1000);
+        if (left > 0) {
+          btn.disabled = true;
+          btn.textContent = "⏳ " + left + "초 후 다시 작성할 수 있어요";
+        } else {
+          clearInterval(timer); timer = null;
+          btn.disabled = false; btn.textContent = baseText;
+        }
+      }
+      tick();
+      timer = setInterval(tick, 500);
+    }
+    function mark(){
+      try { localStorage.setItem(key, String(Date.now())); } catch(e){}
+    }
+    return { getUntil: getUntil, start: start, stop: stop, mark: mark };
+  }
+  var boardCd = makeCooldown(CD_KEY, el.sendBtn, BTN_TEXT);
+  var storyCd = hasStory ? makeCooldown(STORY_CD_KEY, story.sendBtn, STORY_BTN_TEXT) : null;
+
+  /* ---------- 🍚 사연 접수 시작 시각 게이트 (2027-01-01 00:00 KST) ---------- */
+  var storyGateMode = null;
+  function setGate(kind, ico, strong, rest){
+    story.gate.className = "gate " + kind;
+    clearNode(story.gate);
+    var i = document.createElement("span"); i.className = "ico"; i.setAttribute("aria-hidden", "true"); i.textContent = ico;
+    story.gate.appendChild(i);
+    var t = document.createElement("span");
+    var b = document.createElement("b"); b.textContent = strong;
+    t.appendChild(b);
+    t.appendChild(document.createTextNode(rest));
+    story.gate.appendChild(t);
+  }
+  function refreshStoryGate(){
+    if (!hasStory) return;
+    var pre = Date.now() < STORY_OPEN_AT;
+    if (pre) {
+      if (storyGateMode === "pre") return;
+      storyGateMode = "pre";
+      setGate("pre", "🕐", "접수 시작 전이에요 — " + STORY_OPEN_LABEL + "부터 접수",
+        " · 지금은 사연을 미리 보낼 수 없어요. " + STORY_OPEN_LABEL + "가 지나면 이 화면에서 바로 접수돼요.");
+      story.sendBtn.disabled = true;
+      story.sendBtn.textContent = "🕐 " + STORY_OPEN_LABEL + "부터 접수";
+      return;
+    }
+    if (storyGateMode === "open") return;
+    storyGateMode = "open";
+    setGate("open", "🟢", "접수 중 — 지금 한 줄 사연을 남길 수 있어요",
+      " · 매달 10명 내외를 선정해 오픈채팅방 입장 후 1만 원 식사 쿠폰을 드려요.");
+    storyCd.start(storyCd.getUntil());
   }
 
-  /* ---------- form ---------- */
+  /* ---------- board form ---------- */
   function updateCounters(){
     el.titleCount.textContent = el.title.value.length + " / 40";
     el.bodyCount.textContent = el.body.value.length + " / 500";
@@ -1255,41 +1622,83 @@
   el.body.addEventListener("input", updateCounters);
 
   function validate(){
-    clearErr();
+    hideErr(el.formErr);
     var nick = el.nick.value.trim();
     var title = el.title.value.trim();
     var body = el.body.value.trim();
 
-    if (nick.length < 2) { showErr("닉네임을 2자 이상 적어 주세요."); el.nick.focus(); return null; }
-    if (title.length < 2) { showErr("제목을 2자 이상 적어 주세요."); el.title.focus(); return null; }
-    if (body.length < 5) { showErr("내용을 5자 이상 적어 주세요."); el.body.focus(); return null; }
-    if (!el.agree.checked) { showErr("공개 게시 동의에 체크해 주세요."); el.agree.focus(); return null; }
-    if (!el.safe.checked) { showErr("민감한 개인정보를 적지 않았는지 확인에 체크해 주세요."); el.safe.focus(); return null; }
-    if (/(010[-\s.]?\d{3,4}[-\s.]?\d{4})|(\d{6}[-\s]?[1-4]\d{6})|(\d{2,6}-\d{2,6}-\d{4,8})/.test(body + " " + title + " " + nick)) {
-      showErr("전화번호·주민등록번호·계좌번호로 보이는 숫자가 있어요. 민감한 개인정보는 지우고 다시 적어 주세요.");
+    if (nick.length < 2) { showErr(el.formErr, "닉네임을 2자 이상 적어 주세요."); el.nick.focus(); return null; }
+    if (title.length < 2) { showErr(el.formErr, "제목을 2자 이상 적어 주세요."); el.title.focus(); return null; }
+    if (body.length < 5) { showErr(el.formErr, "내용을 5자 이상 적어 주세요."); el.body.focus(); return null; }
+    if (!el.agree.checked) { showErr(el.formErr, "공개 게시 동의에 체크해 주세요."); el.agree.focus(); return null; }
+    if (!el.safe.checked) { showErr(el.formErr, "민감한 개인정보를 적지 않았는지 확인에 체크해 주세요."); el.safe.focus(); return null; }
+    if (privacyHit(body + " " + title + " " + nick)) {
+      showErr(el.formErr, "전화번호·주민등록번호·계좌번호로 보이는 숫자가 있어요. 민감한 개인정보는 지우고 다시 적어 주세요.");
       el.body.focus(); return null;
     }
-    if (/(https?:\/\/|www\.)/i.test(title + " " + body)) {
-      showErr("주소(링크)는 스팸 방지를 위해 자동 차단돼요. 주소 없이 기관명·공고명만 적어 주세요.");
+    if (linkHit(title + " " + body)) {
+      showErr(el.formErr, "주소(링크)는 스팸 방지를 위해 자동 차단돼요. 주소 없이 기관명·공고명만 적어 주세요.");
       el.body.focus(); return null;
     }
-    var joined = (title + " " + body + " " + nick).toLowerCase().replace(/\s+/g, "");
-    for (var i = 0; i < BAD_WORDS.length; i++) {
-      if (joined.indexOf(BAD_WORDS[i]) !== -1) {
-        showErr("욕설·비방 표현이 포함돼 있어요. 순화해서 다시 적어 주세요.");
-        el.body.focus(); return null;
-      }
+    if (badWordsHit(title + " " + body + " " + nick)) {
+      showErr(el.formErr, "욕설·비방 표현이 포함돼 있어요. 순화해서 다시 적어 주세요.");
+      el.body.focus(); return null;
     }
     if (/(.)\1{9,}/.test(body) || /(.)\1{9,}/.test(title)) {
-      showErr("같은 글자를 10번 이상 반복할 수 없어요. 내용을 적어 주세요.");
+      showErr(el.formErr, "같은 글자를 10번 이상 반복할 수 없어요. 내용을 적어 주세요.");
       el.body.focus(); return null;
     }
-    var until = getCooldownUntil();
+    var until = boardCd.getUntil();
     if (until > Date.now()) {
-      showErr("연속 도배 방지: " + Math.ceil((until - Date.now()) / 1000) + "초 후에 다시 올릴 수 있어요.");
+      showErr(el.formErr, "연속 도배 방지: " + Math.ceil((until - Date.now()) / 1000) + "초 후에 다시 올릴 수 있어요.");
       return null;
     }
     return { nick: nick, title: title, body: body, tab: state.tab };
+  }
+
+  /* ---------- 🍚 story form ---------- */
+  function updateStoryCounter(){
+    if (!hasStory) return;
+    story.bodyCount.textContent = story.body.value.length + " / " + STORY_MAX;
+    story.bodyCount.className = story.body.value.length >= STORY_MAX ? "over" : "";
+  }
+  if (hasStory) story.body.addEventListener("input", updateStoryCounter);
+
+  function validateStory(){
+    hideErr(story.err);
+    if (Date.now() < STORY_OPEN_AT) { showErr(story.err, STORY_OPEN_LABEL + "부터 접수할 수 있어요."); return null; }
+    var nick = story.nick.value.replace(/\s+/g, " ").trim();
+    var body = story.body.value.replace(/\s+/g, " ").trim();
+
+    if (nick.length < 2) { showErr(story.err, "닉네임을 2자 이상 적어 주세요."); story.nick.focus(); return null; }
+    if (nick.length > 16) { showErr(story.err, "닉네임은 16자 이내로 적어 주세요."); story.nick.focus(); return null; }
+    if (body.length < STORY_MIN) { showErr(story.err, "한 줄 사연을 " + STORY_MIN + "자 이상 적어 주세요."); story.body.focus(); return null; }
+    if (body.length > STORY_MAX) { showErr(story.err, "한 줄 사연은 " + STORY_MAX + "자 이내로 적어 주세요."); story.body.focus(); return null; }
+    if (!story.agree.checked) { showErr(story.err, "사연 공개 동의에 체크해 주세요."); story.agree.focus(); return null; }
+    if (!story.safe.checked) { showErr(story.err, "민감한 개인정보를 적지 않았는지 확인에 체크해 주세요."); story.safe.focus(); return null; }
+    if (privacyHit(body + " " + nick)) {
+      showErr(story.err, "전화번호·주민등록번호·계좌번호로 보이는 숫자가 있어요. 민감한 개인정보는 지우고 다시 적어 주세요.");
+      story.body.focus(); return null;
+    }
+    if (linkHit(body)) {
+      showErr(story.err, "주소(링크)는 스팸 방지를 위해 넣을 수 없어요. 링크 없이 사연만 적어 주세요.");
+      story.body.focus(); return null;
+    }
+    if (badWordsHit(body + " " + nick)) {
+      showErr(story.err, "욕설·비방 표현이 포함돼 있어요. 순화해서 다시 적어 주세요.");
+      story.body.focus(); return null;
+    }
+    if (/(.)\1{9,}/.test(body)) {
+      showErr(story.err, "같은 글자를 10번 이상 반복할 수 없어요. 사연을 적어 주세요.");
+      story.body.focus(); return null;
+    }
+    var until = storyCd.getUntil();
+    if (until > Date.now()) {
+      showErr(story.err, "연속 도배 방지: " + Math.ceil((until - Date.now()) / 1000) + "초 후에 다시 접수할 수 있어요.");
+      return null;
+    }
+    /* 저장 형식: 제목(title) = 사연 앞 40자, 내용(body) = 사연 전체 (Firestore 규칙: title 2~40자 · body 5~500자) */
+    return { nick: nick, title: body.slice(0, STORY_TITLE_MAX), body: body, tab: STORY_TAB };
   }
 
   function makeId(){
@@ -1381,7 +1790,7 @@
     if (state.sending) return;
     var v = validate();
     if (!v) return;
-    clearErr();
+    hideErr(el.formErr);
     state.sending = true;
     el.sendBtn.disabled = true;
     el.sendBtn.textContent = "📡 공개 등록 중…";
@@ -1390,8 +1799,8 @@
       state.sending = false;
       el.form.reset();
       updateCounters();
-      try { localStorage.setItem(CD_KEY, String(Date.now())); } catch(e){}
-      startCooldown(Date.now() + COOLDOWN_MS);
+      boardCd.mark();
+      boardCd.start(Date.now() + COOLDOWN_MS);
       el.resultTitle.textContent = "🎉 글이 공개됐어요!";
       el.resultMsg.textContent = "지금 바로 아래 [공개된 글] 맨 위에 올라갔어요. 다른 사람도 새로고침하면 같은 글을 볼 수 있어요.";
       el.result.classList.add("show");
@@ -1402,13 +1811,48 @@
       toast("등록 완료! 모두에게 공개됐어요");
     }).catch(function(err){
       state.sending = false;
-      var until = getCooldownUntil();
-      if (until > Date.now()) startCooldown(until);
-      else { el.sendBtn.disabled = false; el.sendBtn.textContent = BTN_TEXT; }
+      var until = boardCd.getUntil();
+      if (until > Date.now()) boardCd.start(until);
+      else boardCd.stop();
       var st = err && err.status;
-      if (st === 403) showErr("등록이 막혔어요. 주소(링크)·욕설·개인정보·글자 수를 확인하고 다시 시도해 주세요.");
-      else if (st === 429) showErr("잠시 요청이 많아요. 조금 뒤에 다시 시도해 주세요.");
-      else showErr("등록에 실패했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.");
+      if (st === 403) showErr(el.formErr, "등록이 막혔어요. 주소(링크)·욕설·개인정보·글자 수를 확인하고 다시 시도해 주세요.");
+      else if (st === 429) showErr(el.formErr, "잠시 요청이 많아요. 조금 뒤에 다시 시도해 주세요.");
+      else showErr(el.formErr, "등록에 실패했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.");
+    });
+  });
+
+  if (hasStory) story.form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    if (state.sendingStory) return;
+    var v = validateStory();
+    if (!v) return;
+    hideErr(story.err);
+    state.sendingStory = true;
+    story.sendBtn.disabled = true;
+    story.sendBtn.textContent = "📡 사연 접수 중…";
+
+    submitPost(v).then(function(post){
+      state.sendingStory = false;
+      story.form.reset();
+      updateStoryCounter();
+      storyCd.mark();
+      storyCd.start(Date.now() + COOLDOWN_MS);
+      story.resultTitle.textContent = "🍚 사연이 접수됐어요!";
+      story.resultMsg.textContent = "오른쪽 [접수된 한 줄 사연] 맨 위에 올라갔어요. 매달 10분 내외를 선정해 오픈채팅방 입장 후 1만 원 식사 쿠폰을 드려요.";
+      story.result.classList.add("show");
+      updateCounts();
+      renderStories();
+      try { story.list.scrollIntoView({ behavior: "smooth", block: "start" }); } catch(e){}
+      toast("사연 접수 완료! 게시판에 올라갔어요");
+    }).catch(function(err){
+      state.sendingStory = false;
+      var until = storyCd.getUntil();
+      if (until > Date.now()) storyCd.start(until);
+      else storyCd.stop();
+      var st = err && err.status;
+      if (st === 403) showErr(story.err, "접수가 막혔어요. 주소(링크)·욕설·개인정보·글자 수를 확인하고 다시 시도해 주세요.");
+      else if (st === 429) showErr(story.err, "잠시 요청이 많아요. 조금 뒤에 다시 시도해 주세요.");
+      else showErr(story.err, "접수에 실패했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.");
     });
   });
 
@@ -1420,14 +1864,19 @@
   } catch(e){}
   setTab(initial);
   updateCounters();
+  updateStoryCounter();
+  refreshStoryGate();
   setLive("idle");
+  setStoryLive("idle");
   renderPosts();
+  renderStories();
   fetchPosts(true).catch(function(){});
-  startCooldown(getCooldownUntil());
+  boardCd.start(boardCd.getUntil());
+  setInterval(refreshStoryGate, 15000);
 
   setInterval(function(){
     if (document.visibilityState === "hidden") return;
-    if (state.sending) return;
+    if (state.sending || state.sendingStory) return;
     if (Date.now() - state.lastFetch < POLL_MS - 500) return;
     fetchPosts(false).catch(function(){});
   }, POLL_MS);
@@ -1440,7 +1889,7 @@
   });
 })();
 </script>
-<!-- ── 첫 방문 새 소식 팝업 (업데이트 예정 · 신규 복지 / 하루 1회 · 다시 열기 가능) ── -->
+<!-- ── 첫 방문 새 소식 팝업 (🍚 만원의 행복 · 12/27 새 복지·장학 · 업데이트 예정 / 하루 1회 · 다시 열기 가능) ── -->
 <style>
   .awe-pop{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(31,35,41,.48);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);overflow-y:auto}
   .awe-pop.on{display:flex}
@@ -1455,12 +1904,15 @@
   .awe-pop-title{margin:0;font-size:20px;font-weight:800;letter-spacing:-.04em;line-height:1.28;color:#1F2329}
   .awe-pop-sub{margin:4px 0 0;font-size:13px;font-weight:600;color:#5E646C;line-height:1.5}
   .awe-pop-tabs{display:flex;gap:5px;margin-top:14px;padding:5px;background:rgba(255,255,255,.82);border:1px solid #F3EADB;border-radius:16px}
-  .awe-pop-tab{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;border:0;background:transparent;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.03em;color:#5E646C;padding:9px 6px;border-radius:12px;line-height:1.25;white-space:nowrap}
+  .awe-pop-tab{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;border:0;background:transparent;cursor:pointer;font-family:inherit;font-size:12px;font-weight:800;letter-spacing:-.03em;color:#5E646C;padding:9px 4px;border-radius:12px;line-height:1.25;white-space:nowrap}
   .awe-pop-tab:hover{color:#B5560E}
   .awe-pop-tab[aria-selected="true"]{background:linear-gradient(135deg,#FF9F1C,#FF8A2B);color:#fff;box-shadow:0 12px 24px -16px rgba(255,138,43,.9)}
   .awe-pop-panel{margin-top:10px}
   .awe-pop-panel[hidden]{display:none}
   .awe-pop-date{display:inline-flex;align-items:center;gap:5px;margin:0 2px 8px;font-size:11.5px;font-weight:800;color:#B5560E;letter-spacing:-.01em}
+  .awe-pop-h{margin:12px 2px 6px;font-size:12.5px;font-weight:800;letter-spacing:-.03em;color:#B5560E}
+  .awe-pop-banner{display:block;margin:0 0 10px;border-radius:16px;overflow:hidden;border:1px solid #FFE2C2;background:#FFF8EE}
+  .awe-pop-banner img{width:100%;height:auto;display:block}
   .awe-pop-item{display:flex;align-items:flex-start;gap:9px;background:#fff;border:1px solid #F3EADB;border-radius:16px;padding:11px 12px}
   .awe-pop-item + .awe-pop-item{margin-top:8px}
   .awe-pop-item .ico{flex:0 0 auto;font-size:17px;line-height:1.3}
@@ -1468,14 +1920,19 @@
   .awe-pop-item b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.02em;color:#1F2329;line-height:1.38}
   .awe-pop-item .desc{display:block;margin-top:3px;font-size:12px;color:#5E646C;line-height:1.5}
   .awe-pop-due{display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:3px 9px;border-radius:999px;background:#FFF3D6;color:#B5560E;font-size:11.5px;font-weight:800;letter-spacing:-.01em}
-  .awe-pop-state{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:3px 9px;border-radius:999px;background:#FFF3D6;color:#B5560E;font-size:11.5px;font-weight:800;letter-spacing:-.01em}
+  .awe-pop-state{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:#FFF3D6;color:#B5560E;font-size:11.5px;font-weight:800;letter-spacing:-.01em}
   .awe-pop-state::before{content:"";width:5px;height:5px;border-radius:50%;background:#F59A2E;flex:none}
   .awe-pop-state.now{background:#EAFBF1;color:#1B7A4B}
   .awe-pop-state.now::before{background:#22A568}
-  .awe-pop-go{display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:4px 10px;border-radius:999px;border:1px solid #FFD9B5;background:#FFF9EC;color:#B5560E;font-size:11.5px;font-weight:800;letter-spacing:-.01em}
+  .awe-pop-go{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;border:1px solid #FFD9B5;background:#FFF9EC;color:#B5560E;font-size:11.5px;font-weight:800;letter-spacing:-.01em}
   .awe-pop-go:hover{background:#FFF1E0}
   .awe-pop-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
   .awe-pop-row .awe-pop-state,.awe-pop-row .awe-pop-go{margin-top:0}
+  .awe-pop-qr{display:flex;align-items:center;gap:10px;margin-top:8px;padding:8px;border:1px dashed #EADFCB;border-radius:14px;background:#FFFDF8}
+  .awe-pop-qr img{flex:none;width:92px;height:92px;border-radius:10px;border:1px solid #F3EADB;background:#fff;display:block}
+  .awe-pop-qr > div{min-width:0;display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+  .awe-pop-qr-url{font-size:11.5px;font-weight:800;color:#B5560E;word-break:break-all}
+  .awe-pop-qr .awe-pop-go{margin-top:0}
   .awe-pop-note{margin:10px 2px 0;font-size:11.5px;color:#A2A6AD;line-height:1.55;letter-spacing:-.01em}
   .awe-pop-free{margin:12px 0 0;text-align:center;font-size:12.5px;font-weight:800;letter-spacing:-.01em;color:#C2553E}
   .awe-pop-btns{display:flex;gap:8px;margin-top:12px}
@@ -1489,11 +1946,12 @@
     .awe-pop-card{padding:18px 14px 12px;border-radius:22px}
     .awe-pop-title{font-size:18px}
     .awe-pop-sub{font-size:12.5px}
-    .awe-pop-tab{font-size:12px;padding:9px 4px;gap:4px}
+    .awe-pop-tab{font-size:11px;padding:9px 3px;gap:3px}
     .awe-pop-item{padding:10px 10px;gap:8px}
     .awe-pop-item b{font-size:13px}
     .awe-pop-item .desc{font-size:11.5px}
     .awe-pop-due,.awe-pop-state,.awe-pop-go{font-size:11px}
+    .awe-pop-qr img{width:82px;height:82px}
   }
   /* 닫은 뒤에도 다시 여는 '새 소식' 버튼 (하단 우측 고정) */
   .awe-news-fab{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:110;display:inline-flex;align-items:center;gap:5px;padding:10px 14px;border-radius:999px;border:1px solid #FFD9B5;background:#fff;color:#B5560E;font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.02em;line-height:1.2;box-shadow:0 14px 30px -14px rgba(226,112,26,.55);cursor:pointer}
@@ -1507,17 +1965,156 @@
       <img src="assets/app_icon_192.png" alt="세상의 모든 복지 앱 아이콘" width="54" height="54" />
       <div>
         <h2 class="awe-pop-title" id="awNewsPopTitle">🔔 세상의 모든 복지 새 소식</h2>
-        <p class="awe-pop-sub">업데이트 예정 공지와 새로 나온 복지·장학 소식</p>
+        <p class="awe-pop-sub">만원의 행복 · 새 복지·장학 소식 · 업데이트 예정</p>
       </div>
     </div>
 
     <div class="awe-pop-tabs" role="tablist" aria-label="새 소식 구분">
-      <button class="awe-pop-tab" id="awNewsTabUpdate" role="tab" type="button" aria-selected="true" aria-controls="awNewsPanelUpdate" tabindex="0">🛠️ 업데이트 예정</button>
-      <button class="awe-pop-tab" id="awNewsTabNew" role="tab" type="button" aria-selected="false" aria-controls="awNewsPanelNew" tabindex="-1">🆕 신규 복지·장학</button>
+      <button class="awe-pop-tab" id="awNewsTabManwon" role="tab" type="button" aria-selected="true" aria-controls="awNewsPanelManwon" tabindex="0">🍚 만원의 행복</button>
+      <button class="awe-pop-tab" id="awNewsTabNew" role="tab" type="button" aria-selected="false" aria-controls="awNewsPanelNew" tabindex="-1">🆕 새 복지·장학</button>
+      <button class="awe-pop-tab" id="awNewsTabUpdate" role="tab" type="button" aria-selected="false" aria-controls="awNewsPanelUpdate" tabindex="-1">🛠️ 업데이트 예정</button>
     </div>
 
-    <!-- TAB 1: 업데이트 예정 공지 -->
-    <div class="awe-pop-panel" id="awNewsPanelUpdate" role="tabpanel" aria-labelledby="awNewsTabUpdate">
+    <!-- TAB 1: 🍚 만원의 행복 -->
+    <div class="awe-pop-panel" id="awNewsPanelManwon" role="tabpanel" aria-labelledby="awNewsTabManwon">
+      <a class="awe-pop-banner" href="#story" data-awe-pop-go aria-label="만원의 행복 한 줄 사연 접수 게시판으로 이동">
+        <img src="assets/manwon_banner_v2.png" width="1493" height="640" alt="2027년 1월 1일 시작 · 자체 나눔 — 세상의 모든 복지 만원의 행복. 매달 10분께, 따뜻한 한 끼를 나눕니다." loading="lazy" />
+      </a>
+      <div class="awe-pop-item">
+        <span class="ico" aria-hidden="true">🍚</span>
+        <div class="txt">
+          <b>「만원의 행복」 2027년 1월 1일(금) 시작</b>
+          <span class="desc">매달 10분께 1만 원 상당 모바일 식사 쿠폰 · 한 줄 사연 접수 · 오픈채팅방 입장 후 지급 · 외부 모금 없음(운영자 자체 나눔)</span>
+          <div class="awe-pop-row">
+            <span class="awe-pop-state">2027.01.01 접수 시작</span>
+            <a class="awe-pop-go" href="#story" data-awe-pop-go>한 줄 사연 접수하러 가기 →</a>
+          </div>
+        </div>
+      </div>
+      <div class="awe-pop-item">
+        <span class="ico" aria-hidden="true">💬</span>
+        <div class="txt">
+          <b>지급은 카카오톡 오픈채팅방 입장 후</b>
+          <span class="desc">선정되신 분께 오픈채팅방에서 1만 원 식사 쿠폰을 드려요. 휴대폰은 아래 버튼, PC는 QR을 카카오톡으로 스캔하세요.</span>
+          <div class="awe-pop-qr">
+            <img src="assets/kakao_openchat_qr.jpg" width="92" height="92" alt="카카오톡 오픈채팅방 QR 코드" loading="lazy" />
+            <div>
+              <span class="awe-pop-qr-url">open.kakao.com/o/gw6xoe3i</span>
+              <a class="awe-pop-go" href="https://open.kakao.com/o/gw6xoe3i" target="_blank" rel="noopener noreferrer">카카오 오픈채팅 입장 →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="awe-pop-note">※ 외부 모금·후원 계좌는 받지 않아요. 전화번호·주민등록번호·계좌번호 등 개인정보는 절대 적지 마세요.</p>
+    </div>
+
+    <!-- TAB 2: 새 복지·장학 (2026-12-27 공식 공고 확인) -->
+    <div class="awe-pop-panel" id="awNewsPanelNew" role="tabpanel" aria-labelledby="awNewsTabNew" hidden>
+      <p class="awe-pop-date">✅ 2026.12.27 공식 공고 확인</p>
+      <p class="awe-pop-h">🎓 2027 신규 장학 공고 10건</p>
+      <div class="awe-pop-item">
+        <span class="ico" aria-hidden="true">🏦</span>
+        <div class="txt">
+          <b>교보생명 희망다솜 장학생 (25기)</b>
+          <span class="desc">학기 200만 원(최대 8학기·1,600만 원) · 대학 신입생 중 차상위·한부모·위탁가정 등</span>
+          <span class="awe-pop-due">~2027.01.03(일)</span>
+        </div>
+      </div>
+      <div class="awe-pop-item">
+        <span class="ico" aria-hidden="true">🎓</span>
+        <div class="txt">
+          <b>협성문화재단 협성장학생</b>
+          <span class="desc">등록금 + 매 학기 학습보조금 50만 원 · 부산·울산·경남 출신 4년제 등</span>
+          <span class="awe-pop-due">~2027.01.04(월) 등기우편 도착분</span>
+        </div>
+      </div>
+      <div class="awe-pop-item">
+        <span class="ico" aria-hidden="true">🌱</span>
+        <div class="txt">
+          <b>인슐레이션 드림재단 장학생 (14회)</b>
+          <span class="desc">1인 120만 원 · 고등학생·대학(원)생 60명</span>
+          <span class="awe-pop-due">12.28 접수 시작 ~ 2027.01.04(월) 15시</span>
+        </div>
+      </div>
+      <div class="awe-pop-item">
+        <span class="ico" aria-hidden="true">💡</span>
+        <div class="txt">
+          <b>KC미래장학재단 제10기 장학생</b>
+          <span class="desc">학기 400만 원(연 800만 원) · 반도체·첨단소재 이공계 2~3학년</span>
+          <span class="awe-pop-due">~2027.01.05(화)</span>
+        </div>
+      </div>
+      <div class="awe-pop-item">
+        <span class="ico" aria-hidden="true">✈️</span>
+        <div class="txt">
+          <b>인천공항 가치점프 7기 대학생 장학샘</b>
+          <span class="desc">장학금 300만 원 + 멘토링 · 인천·경기 활동 가능 대학(원)생</span>
+          <span class="awe-pop-due">~2027.01.07(목) 24시</span>
+        </div>
+      </div>
+      <div class="awe-pop-item">
+        <span class="ico" aria-hidden="true">🏢</span>
+        <div class="txt">
+          <b>에몬스 장학생 19기</b>
+          <span class="desc">20명 · 1인 500만 원(생활비성) · 대학 2~4학년</span>
+          <span class="awe-pop-due">~2027.01.08(금) 17시</span>
+        </div>
+      </div>
+      <div class="awe-pop-item">
+        <span class="ico" aria-hidden="true">🏠</span>
+        <div class="txt">
+          <b>DB김준기문화재단 DB드림빅 4기</b>
+          <span class="desc">아동보호시설 생활 중3 40명 · 중3 연 360만~고2·3 연 720만 원 + 멘토링</span>
+          <span class="awe-pop-due">~2027.01.08(금) 18시</span>
+        </div>
+      </div>
+      <div class="awe-pop-item">
+        <span class="ico" aria-hidden="true">🌿</span>
+        <div class="txt">
+          <b>우양재단 마루·나래·다솜 장학생</b>
+          <span class="desc">학기 150만 원 × 최대 4학기 · 수도권 4년제 3학년 1학기 진학 예정</span>
+          <span class="awe-pop-due">~2027.01.15(금) 23:59</span>
+        </div>
+      </div>
+      <div class="awe-pop-item">
+        <span class="ico" aria-hidden="true">🔬</span>
+        <div class="txt">
+          <b>혜안재단 제2기 미래장학생(Ⅱ)</b>
+          <span class="desc">생활비성 400만 원(2학년은 최대 800만 원) · 이공계 2~3학년</span>
+          <span class="awe-pop-due">~2027.01.20(수) 24시</span>
+        </div>
+      </div>
+      <div class="awe-pop-item">
+        <span class="ico" aria-hidden="true">📚</span>
+        <div class="txt">
+          <b>정수장학회 2027 국내 장학생</b>
+          <span class="desc">등록금 전액 + 연 200만 원 · 대학 추천(국민대 1/10·서강대 1/15) 후 재단 접수</span>
+          <span class="awe-pop-due">대학별 1/10~15 · 재단 이메일 ~2027.01.22(금)</span>
+        </div>
+      </div>
+
+      <p class="awe-pop-h">📈 2027년 1월 1일부터 달라져요</p>
+      <div class="awe-pop-item">
+        <span class="ico" aria-hidden="true">📈</span>
+        <div class="txt">
+          <b>기준 중위소득 6.70% 인상 (2027.01.01 시행)</b>
+          <span class="desc">중위소득 1인 2,736,042 · 4인 6,929,885원 / 생계급여 1인 875,533 · 4인 2,217,563원 / 주거급여 4인 3,326,345원 / 교육급여 4인 3,464,943원</span>
+          <span class="awe-pop-due">2027.01.01 시행</span>
+        </div>
+      </div>
+      <div class="awe-pop-item">
+        <span class="ico" aria-hidden="true">💍</span>
+        <div class="txt">
+          <b>대전 청년부부 결혼장려금 최대 300만 원 (개편)</b>
+          <span class="desc">가구당 최대 300만 원(부부 모두 충족 300만 / 1인만 충족 250만) · 온통대전 정책지원금 · 18~39세 초혼, 대전 6개월 이상 거주</span>
+          <span class="awe-pop-due">2027.01.01 시행 · 혼인신고 1년 이내 신청</span>
+        </div>
+      </div>
+      <p class="awe-pop-note">※ 그 밖에 삼성꿈장학재단 대학희망장학생(2026년 꿈장학생 중 고교 졸업·대학 진학 확정자 한정)도 ~2027.01.11 17시까지 접수해요.<br />※ 금액·마감은 기관 사정으로 바뀔 수 있어요. 신청 전 공식 공고를 꼭 확인해 주세요.</p>
+    </div>
+
+    <!-- TAB 3: 업데이트 예정 -->
+    <div class="awe-pop-panel" id="awNewsPanelUpdate" role="tabpanel" aria-labelledby="awNewsTabUpdate" hidden>
       <div class="awe-pop-item">
         <span class="ico" aria-hidden="true">🤖</span>
         <div class="txt">
@@ -1540,44 +2137,6 @@
       <p class="awe-pop-note">※ 새 복지 공고는 앱을 다시 설치하지 않아도 원격으로 순차 반영돼요.</p>
     </div>
 
-    <!-- TAB 2: 신규 복지·장학 소식 -->
-    <div class="awe-pop-panel" id="awNewsPanelNew" role="tabpanel" aria-labelledby="awNewsTabNew" hidden>
-      <p class="awe-pop-date">✅ 2026.12.26 공식 공고 확인</p>
-      <div class="awe-pop-item">
-        <span class="ico" aria-hidden="true">🎓</span>
-        <div class="txt">
-          <b>DB김준기문화재단 드림리더 장학생</b>
-          <span class="desc">생활비 장학금 학기당 400만 원(최대 2년·4회) · 전국 4년제 3학년, 학자금 8구간 이하 우대</span>
-          <span class="awe-pop-due">~2027.01.07(목) 오후 5시</span>
-        </div>
-      </div>
-      <div class="awe-pop-item">
-        <span class="ico" aria-hidden="true">🎶</span>
-        <div class="txt">
-          <b>우리금융다문화장학재단 합창단원</b>
-          <span class="desc">7~16세 다문화가족 자녀 · 교육비·단복·공연비 전액 지원(최대 50명 · 오디션 2027.01.23)</span>
-          <span class="awe-pop-due">~2027.01.17(일) 오후 11시</span>
-        </div>
-      </div>
-      <div class="awe-pop-item">
-        <span class="ico" aria-hidden="true">🌱</span>
-        <div class="txt">
-          <b>우양재단 마루·나래·다솜 장학생</b>
-          <span class="desc">생활비성 학기당 150만 원(최대 4학기) · 수도권 4년제 3학년 1학기 진학 예정 등</span>
-          <span class="awe-pop-due">~2027.01.15(금) 23:59</span>
-        </div>
-      </div>
-      <div class="awe-pop-item">
-        <span class="ico" aria-hidden="true">🏠</span>
-        <div class="txt">
-          <b>제49회 굿패밀리 대원 장학생</b>
-          <span class="desc">2027학년도 상반기 신규 모집 공고 등록 · 세부 일정·금액은 재단 공고문 확인</span>
-          <span class="awe-pop-due">2027학년도 상반기 공고</span>
-        </div>
-      </div>
-      <p class="awe-pop-note">※ 금액·마감은 기관 사정으로 바뀔 수 있어요. 신청 전 공식 공고를 꼭 확인해 주세요.</p>
-    </div>
-
     <p class="awe-pop-free">광고 0 · 회원가입 0 · 인앱결제 0 · 100% 무료</p>
     <div class="awe-pop-btns">
       <button class="awe-pop-hide" type="button" data-awe-pop-hide>오늘 하루 보지 않기</button>
@@ -1589,7 +2148,7 @@
 <script>
 (function(){
   "use strict";
-  var KEY = "aw_news_popup_hide_v2";
+  var KEY = "aw_news_popup_hide_v3";
   function kstToday(){
     return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
   }
@@ -1662,6 +2221,7 @@
       var t = ev.target;
       if (t && t.closest) {
         if (t.closest("[data-awe-pop-hide]")) { close(true); return; }
+        if (t.closest("[data-awe-pop-go]")) { close(false); return; } /* 페이지 안 해당 위치로 이동 */
         if (t.closest("[data-awe-pop-close]")) { close(false); return; }
       }
       if (t === ov) close(false); /* 바깥 배경 클릭 시 닫기 */
