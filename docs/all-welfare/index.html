@@ -471,55 +471,52 @@
     </div>
   </div>
 
-  <!-- 🍚 한 줄 사연 접수 게시판 (초심플 · 중복 문구 삭제) -->
-  <section class="anchor" id="story" aria-labelledby="storyTitle">
+  <!-- 🍚 한 줄 사연 접수 (초콤팩트 1화면) -->
+  <section class="anchor" id="story" aria-labelledby="storyTitle" style="padding:28px 0;">
     <div class="wrap bd-wrap">
-      <div class="sec-head">
-        <h2 id="storyTitle">한 줄 사연 접수</h2>
+      <div class="sec-head" style="margin-bottom:14px;">
+        <h2 id="storyTitle" style="font-size:22px;margin:0;">한 줄 사연 접수</h2>
       </div>
 
-      <div class="story-grid">
+      <div class="story-grid" style="gap:12px;">
         <!-- STORY WRITE -->
-        <section class="card" id="storyWrite" aria-labelledby="storyWriteTitle">
-          <div class="card-head">
-            <h2 id="storyWriteTitle">✍️ 사연 남기기</h2>
-            <span class="hint">🟢 실시간 공개</span>
+        <section class="card" id="storyWrite" aria-labelledby="storyWriteTitle" style="padding:14px 16px;">
+          <div class="card-head" style="margin-bottom:8px;">
+            <h2 id="storyWriteTitle" style="font-size:15px;">✍️ 사연 남기기</h2>
+            <span class="hint" style="font-size:11px;">실시간 공개</span>
           </div>
 
-          <div class="gate" id="storyGate" role="status"></div>
+          <div class="gate" id="storyGate" role="status" style="padding:8px 10px;font-size:12px;margin-bottom:10px;"></div>
 
-          <form id="storyForm" novalidate>
-            <div class="field">
-              <label for="s-nick">닉네임 <span class="req">필수</span></label>
-              <input id="s-nick" name="s-nick" type="text" maxlength="16" autocomplete="off" placeholder="예: 복지요정 (2~16자)" />
+          <form id="storyForm" novalidate style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:grid;grid-template-columns:104px 1fr;gap:8px;">
+              <input id="s-nick" name="s-nick" type="text" maxlength="16" autocomplete="off" placeholder="닉네임" aria-label="닉네임" style="padding:9px 10px;font-size:13px;" />
+              <input id="s-body" name="s-body" type="text" maxlength="120" autocomplete="off" placeholder="한 줄 사연 (5~120자)" aria-label="한 줄 사연" style="padding:9px 10px;font-size:13px;" />
             </div>
-            <div class="field">
-              <label for="s-body">한 줄 사연 <span class="req">필수</span></label>
-              <textarea id="s-body" name="s-body" rows="2" maxlength="120" placeholder="예: 이번 달 식비가 빠듯해서 가족과 따뜻한 한 끼가 간절해요."></textarea>
-              <div class="meta"><span>5~120자</span><span id="sBodyCount">0 / 120</span></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <div style="display:flex;gap:10px;font-size:11.5px;color:var(--ink-soft);">
+                <label class="check" style="margin:0;gap:4px;font-size:11.5px;"><input id="s-agree" type="checkbox" /><span>공개 동의</span></label>
+                <label class="check" style="margin:0;gap:4px;font-size:11.5px;"><input id="s-safe" type="checkbox" /><span>개인정보 미기재</span></label>
+              </div>
+              <span id="sBodyCount" style="font-size:11px;color:var(--ink-muted);">0 / 120</span>
             </div>
 
-            <label class="check"><input id="s-agree" type="checkbox" /><span><b>[필수]</b> 닉네임·사연 공개 동의</span></label>
-            <label class="check"><input id="s-safe" type="checkbox" /><span><b>[필수]</b> 전화번호·주민번호·계좌번호 미기재 확인</span></label>
+            <div class="form-err" id="storyErr" role="alert" style="font-size:12px;"></div>
 
-            <div class="form-err" id="storyErr" role="alert"></div>
-
-            <div class="actions">
-              <button class="btn btn-honey" type="submit" id="storySendBtn">📮 사연 접수하기</button>
-            </div>
+            <button class="btn btn-honey" type="submit" id="storySendBtn" style="width:100%;padding:10px 14px;font-size:14px;">📮 사연 접수하기</button>
           </form>
 
-          <div class="result" id="storyResult" aria-live="polite">
+          <div class="result" id="storyResult" aria-live="polite" style="padding:10px;margin-top:8px;">
             <b id="storyResultTitle">🍚 사연이 접수됐어요!</b>
-            <p id="storyResultMsg">아래 목록 맨 위에 올라갔어요.</p>
+            <p id="storyResultMsg" style="font-size:12px;">아래 목록에 올라갔어요.</p>
           </div>
         </section>
 
         <!-- STORY LIST -->
-        <section class="card posts-card" aria-labelledby="storyListTitle">
-          <div class="card-head">
-            <h2 id="storyListTitle">📋 접수된 사연 <span class="story-count" id="storyCount"></span></h2>
-            <span class="hint" id="storyUpdatedAt"></span>
+        <section class="card posts-card" aria-labelledby="storyListTitle" style="padding:14px 16px;">
+          <div class="card-head" style="margin-bottom:8px;">
+            <h2 id="storyListTitle" style="font-size:15px;">📋 접수된 사연 <span class="story-count" id="storyCount"></span></h2>
+            <span class="hint" id="storyUpdatedAt" style="font-size:11px;"></span>
           </div>
           <div class="posts" id="storyList" aria-live="polite"></div>
         </section>
