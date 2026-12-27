@@ -417,96 +417,36 @@
        🍚 「만원의 행복」 (2027-01-01 시작 · 자체 나눔 · 외부 모금 없음)
        화면 배치 순서: ① 만원의 행복 v2 배너 → ② 한 줄 사연 접수 게시판 → ③ 공식 채널 4종
        ============================================================ -->
+  <!-- HERO (가장 맨 위) -->
+  <section class="hero">
+    <div class="glow"></div>
+    <div class="wrap inner">
+      <div class="sig"><img src="assets/app_icon_256.png" width="88" height="88" alt="세상의 모든 복지 앱 아이콘" /></div>
+      <h1>몰라서 못 받는 돈,<br><span class="hl">3초 만에 한곳에.</span></h1>
+      <p class="lead">정부·지자체·민간 183건을 무료로 찾아요.</p>
+      <div class="cta">
+        <a class="btn btn-honey" href="https://m.onestore.co.kr/v2/ko-kr/app/0001015736" target="_blank" rel="noopener noreferrer">원스토어에서 다운로드 →</a>
+        <a class="btn btn-line btn-ios" href="app/">🍎 아이폰(iOS)은 웹앱으로 바로 쓰기</a>
+      </div>
+      <p class="cta-note"><b>Android 전용</b> 원스토어 · APK 설치 &nbsp;·&nbsp; <b>아이폰(iOS)</b> 홈 화면에 추가하는 무료 웹앱</p>
+      <div class="shot"><img src="assets/hero_main.jpg" alt="따뜻한 아침 햇살 아래 골목을 걸어가는 가족의 뒷모습 일러스트" /></div>
+    </div>
+  </section>
+
+  <!-- 🍚 만원의 행복 v2 배너 (중복 문구 없음) -->
   <section class="manwon anchor" id="blessing" aria-label="세상의 모든 복지 · 만원의 행복">
     <div class="wrap">
       <div class="mw-hero">
         <a class="mw-banner" href="#story" aria-label="만원의 행복 — 한 줄 사연 접수 게시판으로 이동">
-          <img src="assets/manwon_banner_v2.png" width="1493" height="640" fetchpriority="high" alt="2027년 1월 1일 시작 · 자체 나눔 — 세상의 모든 복지 만원의 행복. 매달 10분께, 따뜻한 한 끼를 나눕니다. 한 줄 사연 접수 · 오픈채팅방 입장 후 1만 원 쿠폰 지급 · 모금 없음" />
+          <img src="assets/manwon_banner_v2.png" width="1493" height="640" loading="lazy" alt="2027년 1월 1일 시작 · 자체 나눔 — 세상의 모든 복지 만원의 행복. 매달 10분께, 따뜻한 한 끼를 나눕니다. 한 줄 사연 접수 · 오픈채팅방 입장 후 1만 원 쿠폰 지급 · 모금 없음" />
         </a>
-        <p class="mw-line"><b>2027년 1월 1일 시작</b> · 매달 10분께 <b>1만 원 식사 쿠폰</b> · <b>외부 모금 없음</b></p>
-        <ul class="mw-facts">
-          <li>🍚 매달 10명 내외 · 1만 원 상당 모바일 식사 쿠폰</li>
-          <li>✍️ 한 줄 사연으로 접수</li>
-          <li>💬 오픈채팅방 입장 후 쿠폰 지급</li>
-          <li>🤝 외부 모금 없음 · 운영자 자체 나눔</li>
-        </ul>
       </div>
     </div>
   </section>
 
-  <!-- 🍚 한 줄 사연 접수 게시판 (만원의 행복 배너 바로 아래 · 기존 '건의' 탭은 삭제) -->
-  <section class="anchor" id="story" aria-labelledby="storyTitle">
-    <div class="wrap bd-wrap">
-      <div class="sec-head">
-        <span class="eyebrow">🍚 만원의 행복 · 한 줄 사연 접수</span>
-        <h2 id="storyTitle">한 줄 사연 접수 게시판</h2>
-        <p class="desc">닉네임과 <b>한 줄 사연</b>만 남겨 주세요. 매달 10분 내외를 선정해 <b>1만 원 상당 모바일 식사 쿠폰</b>을 드려요. 가족·생활 형편·하고 싶은 이야기 무엇이든 좋아요. (전화번호·주민등록번호·계좌번호는 절대 적지 마세요)</p>
-      </div>
-
-      <div class="story-grid">
-        <!-- STORY WRITE -->
-        <section class="card" id="storyWrite" aria-labelledby="storyWriteTitle">
-          <div class="card-head">
-            <h2 id="storyWriteTitle">✍️ 한 줄 사연 남기기</h2>
-            <span class="hint">🟢 실시간 · 접수 즉시 게시판에 공개</span>
-          </div>
-
-          <div class="gate" id="storyGate" role="status"></div>
-
-          <form id="storyForm" novalidate>
-            <div class="field">
-              <label for="s-nick">닉네임 <span class="req">필수</span></label>
-              <input id="s-nick" name="s-nick" type="text" maxlength="16" autocomplete="off" placeholder="예: 복지요정 (2~16자)" />
-            </div>
-            <div class="field">
-              <label for="s-body">한 줄 사연 <span class="req">필수</span></label>
-              <textarea id="s-body" name="s-body" rows="2" maxlength="120" placeholder="예: 이번 달 식비가 빠듯해서 가족과 따뜻한 한 끼가 간절해요."></textarea>
-              <div class="meta"><span>5~120자 · 게시판에 공개돼요</span><span id="sBodyCount">0 / 120</span></div>
-            </div>
-
-            <label class="check"><input id="s-agree" type="checkbox" /><span><b>[필수]</b> 닉네임·사연이 게시판에 공개되는 것에 동의해요.</span></label>
-            <label class="check"><input id="s-safe" type="checkbox" /><span><b>[필수]</b> 전화번호·주민등록번호·계좌번호 등 민감한 개인정보를 적지 않았어요.</span></label>
-
-            <div class="form-err" id="storyErr" role="alert"></div>
-
-            <div class="actions">
-              <button class="btn btn-honey" type="submit" id="storySendBtn">📮 사연 접수하기</button>
-            </div>
-          </form>
-
-          <div class="result" id="storyResult" aria-live="polite">
-            <b id="storyResultTitle">🍚 사연이 접수됐어요!</b>
-            <p id="storyResultMsg">아래 [접수된 한 줄 사연] 맨 위에 올라갔어요. 매달 10분 내외를 선정해 오픈채팅방 입장 후 1만 원 식사 쿠폰을 드려요.</p>
-          </div>
-
-          <div class="how" aria-label="만원의 행복 접수·지급 방식">
-            <div><b>① 접수</b>닉네임 + 한 줄 사연</div>
-            <div><b>② 선정</b>매달 10명 내외</div>
-            <div><b>③ 지급</b>오픈채팅 입장 후 1만 원 쿠폰</div>
-          </div>
-          <p class="list-note">※ 사연은 <b>접수 즉시 게시판에 공개</b>돼요. 모금·후원 계좌는 받지 않아요(외부 모금 없음 · 운영자 자체 나눔). 광고·비방·개인정보가 담긴 사연은 운영자가 내릴 수 있어요.</p>
-        </section>
-
-        <!-- STORY LIST -->
-        <section class="card posts-card" aria-labelledby="storyListTitle">
-          <div class="card-head">
-            <h2 id="storyListTitle">📋 접수된 한 줄 사연 <span class="story-count" id="storyCount"></span></h2>
-            <span class="hint" id="storyUpdatedAt"></span>
-          </div>
-          <div class="posts" id="storyList" aria-live="polite"></div>
-          <p class="list-note">💬 선정되신 분은 <b>오픈채팅방 입장 후 1만 원 식사 쿠폰</b>을 받아요. 아래 [카카오] 버튼 또는 PC용 QR을 이용해 주세요.</p>
-        </section>
-      </div>
-    </div>
-  </section>
-
-  <!-- OFFICIAL CHANNELS (4종: 유튜브 · 네이버 블로그 · 구글 블로그 · 카카오) -->
+  <!-- OFFICIAL CHANNELS (배너 4종: 유튜브 · 네이버 블로그 · 구글 블로그 · 카카오) -->
   <div class="social-band anchor" id="channels" aria-label="공식 채널 바로가기">
     <div class="wrap">
-      <div class="social-head">
-        <span class="pill pill-soft">📺 공식 채널 바로가기</span>
-        <b>유튜브 · 블로그 · 카카오톡에서 복지 소식을 이어서 받아보세요</b>
-      </div>
       <div class="social-links">
         <a class="social-btn yt" href="https://www.youtube.com/@allwelfare_kr" target="_blank" rel="noopener noreferrer" title="유튜브 · 세상의 모든 복지" aria-label="유튜브 세상의 모든 복지 채널 새 창으로 열기">
           <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="4.5" fill="#FF0000"/><path d="M10 8.6v6.8l5.8-3.4z" fill="#fff"/></svg></span>
@@ -531,19 +471,59 @@
     </div>
   </div>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="glow"></div>
-    <div class="wrap inner">
-      <div class="sig"><img src="assets/app_icon_256.png" width="88" height="88" alt="세상의 모든 복지 앱 아이콘" /></div>
-      <h1>몰라서 못 받는 돈,<br><span class="hl">3초 만에 한곳에.</span></h1>
-      <p class="lead">정부·지자체·민간 183건을 무료로 찾아요.</p>
-      <div class="cta">
-        <a class="btn btn-honey" href="https://m.onestore.co.kr/v2/ko-kr/app/0001015736" target="_blank" rel="noopener noreferrer">원스토어에서 다운로드 →</a>
-        <a class="btn btn-line btn-ios" href="app/">🍎 아이폰(iOS)은 웹앱으로 바로 쓰기</a>
+  <!-- 🍚 한 줄 사연 접수 게시판 (초심플 · 중복 문구 삭제) -->
+  <section class="anchor" id="story" aria-labelledby="storyTitle">
+    <div class="wrap bd-wrap">
+      <div class="sec-head">
+        <h2 id="storyTitle">한 줄 사연 접수</h2>
       </div>
-      <p class="cta-note"><b>Android 전용</b> 원스토어 · APK 설치 &nbsp;·&nbsp; <b>아이폰(iOS)</b> 홈 화면에 추가하는 무료 웹앱</p>
-      <div class="shot"><img src="assets/hero_main.jpg" alt="따뜻한 아침 햇살 아래 골목을 걸어가는 가족의 뒷모습 일러스트" /></div>
+
+      <div class="story-grid">
+        <!-- STORY WRITE -->
+        <section class="card" id="storyWrite" aria-labelledby="storyWriteTitle">
+          <div class="card-head">
+            <h2 id="storyWriteTitle">✍️ 사연 남기기</h2>
+            <span class="hint">🟢 실시간 공개</span>
+          </div>
+
+          <div class="gate" id="storyGate" role="status"></div>
+
+          <form id="storyForm" novalidate>
+            <div class="field">
+              <label for="s-nick">닉네임 <span class="req">필수</span></label>
+              <input id="s-nick" name="s-nick" type="text" maxlength="16" autocomplete="off" placeholder="예: 복지요정 (2~16자)" />
+            </div>
+            <div class="field">
+              <label for="s-body">한 줄 사연 <span class="req">필수</span></label>
+              <textarea id="s-body" name="s-body" rows="2" maxlength="120" placeholder="예: 이번 달 식비가 빠듯해서 가족과 따뜻한 한 끼가 간절해요."></textarea>
+              <div class="meta"><span>5~120자</span><span id="sBodyCount">0 / 120</span></div>
+            </div>
+
+            <label class="check"><input id="s-agree" type="checkbox" /><span><b>[필수]</b> 닉네임·사연 공개 동의</span></label>
+            <label class="check"><input id="s-safe" type="checkbox" /><span><b>[필수]</b> 전화번호·주민번호·계좌번호 미기재 확인</span></label>
+
+            <div class="form-err" id="storyErr" role="alert"></div>
+
+            <div class="actions">
+              <button class="btn btn-honey" type="submit" id="storySendBtn">📮 사연 접수하기</button>
+            </div>
+          </form>
+
+          <div class="result" id="storyResult" aria-live="polite">
+            <b id="storyResultTitle">🍚 사연이 접수됐어요!</b>
+            <p id="storyResultMsg">아래 목록 맨 위에 올라갔어요.</p>
+          </div>
+        </section>
+
+        <!-- STORY LIST -->
+        <section class="card posts-card" aria-labelledby="storyListTitle">
+          <div class="card-head">
+            <h2 id="storyListTitle">📋 접수된 사연 <span class="story-count" id="storyCount"></span></h2>
+            <span class="hint" id="storyUpdatedAt"></span>
+          </div>
+          <div class="posts" id="storyList" aria-live="polite"></div>
+        </section>
+      </div>
     </div>
   </section>
 
