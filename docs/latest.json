@@ -17,14 +17,14 @@
     "단위테스트 106/106 PASS · 고정 서명 73d288d4…0489fcc6 (v0.4.9와 동일 덮어쓰기) · versionCode 14 · 21 MB"
   ],
   "pc": {
-    "version": "1.2.0",
-    "zip": "https://jskjsk1018-wq.github.io/reversepod-home/pc/NaeKaDangAI-PC-v1.2.0.zip",
-    "sha256": "4a6d32ff99612fdacec981fb22388040c3a2091a6c313866efe821ad154a0dc4",
-    "size": 111776,
+    "version": "1.3.0",
+    "zip": "https://jskjsk1018-wq.github.io/reversepod-home/pc/NaeKaDangAI-PC-v1.3.0.zip",
+    "sha256": "8aa36dd6c81f14a639975aa67e144679b287c31281a1d98afc682df5bb571106",
+    "size": 136105,
     "highlights": [
-      "🎨 네카당 AI PC v1.2.0 — 노랑 히어로 배너 + 초록/주황 버튼 상태창 · 네카당AI_실행.bat",
-      "Webhook 알림 [네카당 AI PC] · 상태창 하단 비공식 안내 한 줄",
-      "v1.1.0 기능 전부 유지(사람 개입 즉시 정지 · 안전 게이트 · 고정 조회 릴레이 · 캡처 가속) · 테스트 298 OK"
+      "🎬 매크로 녹화·저장·재생 추가 (0.5x~2.0x · 1~10회 · 사람 개입 즉시 중단 · ESC 비상 정지)",
+      "🔧 구버전(ReversePod-PC → NaeKaDangAI-PC) config.json/토큰 자동 이관 버그 수정",
+      "🔧 터널 530 재시작 후 감시 스레드 중단 버그 수정 · 단위 테스트 348 OK"
     ]
   },
   "releaseAssets": true
