@@ -471,56 +471,12 @@
     </div>
   </div>
 
-  <!-- 🍚 한 줄 사연 접수 (초콤팩트 1화면) -->
-  <section class="anchor" id="story" aria-labelledby="storyTitle" style="padding:28px 0;">
-    <div class="wrap bd-wrap">
-      <div class="sec-head" style="margin-bottom:14px;">
-        <h2 id="storyTitle" style="font-size:22px;margin:0;">한 줄 사연 접수</h2>
-      </div>
-
-      <div class="story-grid" style="gap:12px;">
-        <!-- STORY WRITE -->
-        <section class="card" id="storyWrite" aria-labelledby="storyWriteTitle" style="padding:14px 16px;">
-          <div class="card-head" style="margin-bottom:8px;">
-            <h2 id="storyWriteTitle" style="font-size:15px;">✍️ 사연 남기기</h2>
-            <span class="hint" style="font-size:11px;">실시간 공개</span>
-          </div>
-
-          <div class="gate" id="storyGate" role="status" style="padding:8px 10px;font-size:12px;margin-bottom:10px;"></div>
-
-          <form id="storyForm" novalidate style="display:flex;flex-direction:column;gap:8px;">
-            <div style="display:grid;grid-template-columns:104px 1fr;gap:8px;">
-              <input id="s-nick" name="s-nick" type="text" maxlength="16" autocomplete="off" placeholder="닉네임" aria-label="닉네임" style="padding:9px 10px;font-size:13px;" />
-              <input id="s-body" name="s-body" type="text" maxlength="120" autocomplete="off" placeholder="한 줄 사연 (5~120자)" aria-label="한 줄 사연" style="padding:9px 10px;font-size:13px;" />
-            </div>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-              <div style="display:flex;gap:10px;font-size:11.5px;color:var(--ink-soft);">
-                <label class="check" style="margin:0;gap:4px;font-size:11.5px;"><input id="s-agree" type="checkbox" /><span>공개 동의</span></label>
-                <label class="check" style="margin:0;gap:4px;font-size:11.5px;"><input id="s-safe" type="checkbox" /><span>개인정보 미기재</span></label>
-              </div>
-              <span id="sBodyCount" style="font-size:11px;color:var(--ink-muted);">0 / 120</span>
-            </div>
-
-            <div class="form-err" id="storyErr" role="alert" style="font-size:12px;"></div>
-
-            <button class="btn btn-honey" type="submit" id="storySendBtn" style="width:100%;padding:10px 14px;font-size:14px;">📮 사연 접수하기</button>
-          </form>
-
-          <div class="result" id="storyResult" aria-live="polite" style="padding:10px;margin-top:8px;">
-            <b id="storyResultTitle">🍚 사연이 접수됐어요!</b>
-            <p id="storyResultMsg" style="font-size:12px;">아래 목록에 올라갔어요.</p>
-          </div>
-        </section>
-
-        <!-- STORY LIST -->
-        <section class="card posts-card" aria-labelledby="storyListTitle" style="padding:14px 16px;">
-          <div class="card-head" style="margin-bottom:8px;">
-            <h2 id="storyListTitle" style="font-size:15px;">📋 접수된 사연 <span class="story-count" id="storyCount"></span></h2>
-            <span class="hint" id="storyUpdatedAt" style="font-size:11px;"></span>
-          </div>
-          <div class="posts" id="storyList" aria-live="polite"></div>
-        </section>
-      </div>
+  <!-- 🍚 사연 게시판 바로가기 버튼 (중복 폼 없음 · 클릭 시 #board의 사연 탭 자동 선택) -->
+  <section class="anchor" id="story" style="padding:10px 0 28px;">
+    <div class="wrap" style="text-align:center;">
+      <a class="btn btn-honey" href="#board" onclick="var t=document.getElementById('tab-suggest');if(t)t.click();" style="width:100%;max-width:420px;padding:13px 18px;font-size:15px;">
+        🍚 사연 남기기 · 게시판으로 이동 →
+      </a>
     </div>
   </section>
 
@@ -854,8 +810,8 @@
     <div class="wrap bd-wrap">
       <div class="sec-head">
         <span class="eyebrow">💬 세상의 모든 복지 커뮤니티</span>
-        <h2>자유게시판 · 이용 후기</h2>
-        <p class="desc">복지 정보 나눔부터 이용 후기까지 한곳에서 이어 주세요. <b>🍚 만원의 행복 한 줄 사연</b>은 위 [한 줄 사연 접수 게시판]에서 받아요.</p>
+        <h2>자유 · 후기 · 사연</h2>
+        <p class="desc">복지 정보 나눔부터 이용 후기까지 한곳에서 이어 주세요. 탭을 눌러 간편하게 나누고 확인하세요.</p>
       </div>
 
       <!-- LAUNCH EVENT -->
@@ -883,12 +839,15 @@
       </div>
 
       <!-- TABS -->
-      <div class="tabs" role="tablist" aria-label="게시판 선택">
+      <div class="tabs" role="tablist" aria-label="게시판 선택" style="grid-template-columns:repeat(3,1fr);">
         <button class="tab" role="tab" id="tab-free" data-tab="free" aria-controls="panel-board" aria-selected="true" type="button">
-          <span class="t-label">💬 자유게시판</span><span class="t-count" data-count="free">0</span>
+          <span class="t-label">💬 자유</span><span class="t-count" data-count="free">0</span>
         </button>
         <button class="tab" role="tab" id="tab-review" data-tab="review" aria-controls="panel-board" aria-selected="false" type="button">
-          <span class="t-label">⭐ 이용 후기</span><span class="t-count" data-count="review">0</span>
+          <span class="t-label">⭐ 후기</span><span class="t-count" data-count="review">0</span>
+        </button>
+        <button class="tab" role="tab" id="tab-suggest" data-tab="suggest" aria-controls="panel-board" aria-selected="false" type="button">
+          <span class="t-label">🍚 사연</span><span class="t-count" data-count="suggest">0</span>
         </button>
       </div>
       <p class="tab-desc" id="tabDesc">복지 정보 나눔 · 응원 · 일상 이야기</p>
@@ -1084,10 +1043,11 @@
 
   /* 게시판 탭 — 기존 '건의' 탭은 삭제 (자유게시판 · 이용 후기 2개) */
   var TABS = {
-    free:   { emoji: "💬", desc: "복지 정보 나눔 · 응원 · 일상 이야기", titlePh: "예: 이번 주 복지 소식 같이 나눠요", bodyPh: "나누고 싶은 이야기를 편하게 적어 주세요. (5~500자)", empty: "아직 자유게시판에 공개된 글이 없어요. 첫 글을 남겨 보세요!" },
-    review: { emoji: "⭐", desc: "앱을 써 보고 어땠는지 들려주세요", titlePh: "예: 앱으로 신청서 PDF 만들어 제출했어요", bodyPh: "어떤 기능이 도움이 됐는지, 아쉬웠던 점은 무엇인지 적어 주세요. (5~500자)", empty: "아직 공개된 이용 후기가 없어요. 첫 후기를 남겨 주세요!" }
+    free:    { emoji: "💬", desc: "복지 정보 나눔 · 응원 · 일상 이야기", titlePh: "예: 이번 주 복지 소식 같이 나눠요", bodyPh: "나누고 싶은 이야기를 편하게 적어 주세요. (5~500자)", empty: "아직 자유게시판에 공개된 글이 없어요. 첫 글을 남겨 보세요!" },
+    review:  { emoji: "⭐", desc: "앱을 써 보고 어땠는지 들려주세요", titlePh: "예: 앱으로 신청서 PDF 만들어 제출했어요", bodyPh: "어떤 기능이 도움이 됐는지 적어 주세요. (5~500자)", empty: "아직 공개된 이용 후기가 없어요. 첫 후기를 남겨 주세요!" },
+    suggest: { emoji: "🍚", desc: "만원의 행복 한 줄 사연 (2027.01.01 시작 · 오픈채팅 입장 후 지급)", titlePh: "예: 따뜻한 한 끼가 간절해요", bodyPh: "사연을 편하게 남겨 주세요. (전화번호·주민번호·계좌번호 금지)", empty: "아직 접수된 사연이 없어요. 첫 사연을 남겨 보세요!" }
   };
-  var TAB_ORDER = ["free", "review"];
+  var TAB_ORDER = ["free", "review", "suggest"];
 
   /* 🍚 만원의 행복 · 한 줄 사연 접수 게시판
      · 저장 값(tab)은 "suggest" — Firestore 보안 규칙이 허용하는 값(free/review/suggest)을 그대로 쓴다.
@@ -1954,7 +1914,7 @@
 
     <!-- TAB 1: 🍚 만원의 행복 -->
     <div class="awe-pop-panel" id="awNewsPanelManwon" role="tabpanel" aria-labelledby="awNewsTabManwon">
-      <a class="awe-pop-banner" href="#story" data-awe-pop-go aria-label="만원의 행복 한 줄 사연 접수 게시판으로 이동">
+      <a class="awe-pop-banner" href="#board" onclick="var t=document.getElementById('tab-suggest');if(t)t.click();" data-awe-pop-go aria-label="만원의 행복 한 줄 사연 접수 게시판으로 이동">
         <img src="assets/manwon_banner_v2.png" width="1493" height="640" alt="2027년 1월 1일 시작 · 자체 나눔 — 세상의 모든 복지 만원의 행복. 매달 10분께, 따뜻한 한 끼를 나눕니다." loading="lazy" />
       </a>
       <div class="awe-pop-item">
@@ -1964,7 +1924,7 @@
           <span class="desc">매달 10분께 1만 원 상당 모바일 식사 쿠폰 · 한 줄 사연 접수 · 오픈채팅방 입장 후 지급 · 외부 모금 없음(운영자 자체 나눔)</span>
           <div class="awe-pop-row">
             <span class="awe-pop-state">2027.01.01 접수 시작</span>
-            <a class="awe-pop-go" href="#story" data-awe-pop-go>한 줄 사연 접수하러 가기 →</a>
+            <a class="awe-pop-go" href="#board" onclick="var t=document.getElementById('tab-suggest');if(t)t.click();" data-awe-pop-go>한 줄 사연 접수하러 가기 →</a>
           </div>
         </div>
       </div>
