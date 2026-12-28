@@ -2,6 +2,7 @@
  * Android 앱 홈·3초 찾기·지갑·체커·사용처·환급금·사유서·일정·FAQ 화면을 1:1 구조로 옮겼습니다.
  * v2.1: 헤더 🔔 알림함(미확인 배지·시트) · 의도 파악 복지 AI 답변 시트.
  * v2.2: 마감 지난 2026 회차(→2027 새 공고 대기·🔔 알림받기) · 민간·기업·사단법인 최상단 · 내 조건만 필터.
+ * v2.3: 🍚 만원의 행복 배너 · 복지 AI 붙여쓰기 질문·상황별 TOP 3 추천 · 원격 3탭 새 소식 팝업(popup_notice.json).
  */
 (function () {
   "use strict";
@@ -119,14 +120,28 @@
     /* CTA */
     h += '<button type="button" class="cta" data-act="push" data-arg="match">3초 내 지원금 찾기 <span class="arr">→</span></button>' +
       '<div class="cta-sub">나이 · 지역 · 가구 · 소득만 고르면 끝</div>';
+    /* v2.3: 🍚 만원의 행복 — 운영자 개인 사비 나눔 · 정부 지원 아님 · 외부 모금 0 */
+    var mwToday = AW.todayD(), mwStart = new Date(2027, 0, 1);
+    var mwD = Math.round((mwStart - mwToday) / 86400000);
+    var mwLabel = mwD > 0 ? "오픈까지 D-" + mwD : (mwD === 0 ? "오늘 오픈" : "나눔 진행 중");
+    h += '<div class="panel" id="awManwonBanner" style="background:linear-gradient(#FFEEDD,#FFF9F1);border-color:#FFD4B8">' +
+      '<div class="ph">' + pill("🍚 만원의 행복 — 따뜻한 밥 한 끼", "pill-honey") + '<small>' + mwLabel + '</small></div>' +
+      '<p style="font-size:12px;font-weight:800;color:#E04E3C;margin:8px 0 4px">운영자 개인 사비 나눔 · 정부 지원 아님 · 외부 모금 0</p>' +
+      '<p style="font-size:12.5px;line-height:1.62;color:#33383F">2027년 1월 1일 시작 · 매월 10명 내외 · 1만 원 모바일 식사 쿠폰 · 한 줄 사연 선정 · 오픈채팅 입장 후 지급</p>' +
+      '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">' +
+        '<a href="https://open.kakao.com/o/gw6xoe3i" target="_blank" rel="noopener noreferrer" style="text-decoration:none;background:#FF7A59;color:#fff;font-weight:800;font-size:12.5px;padding:10px 14px;border-radius:12px">한 줄 사연 남기기 →</a>' +
+        '<a href="../#blessing" target="_blank" rel="noopener noreferrer" style="text-decoration:none;background:#fff;color:#8A5A00;border:1px solid #FFD4B8;font-weight:800;font-size:12px;padding:10px 12px;border-radius:12px">홈페이지에서 보기 ↗</a>' +
+      '</div>' +
+      '<div class="note">사연에 전화번호·주민등록번호·계좌번호를 쓰지 마세요. 입금·수수료를 요구하는 연락은 사칭입니다.</div>' +
+    "</div>";
     /* 복지 AI 질문 */
     h += '<div class="panel">' +
-      '<div class="ph">' + pill("복지 AI", "pill-honey") + '<small>무료 · 질문 저장 안 함</small></div>' +
+      '<div class="ph">' + pill("복지 AI", "pill-honey") + '<small>2027 공식 기준·수시 공고 반영 · 무료 · 질문 저장 안 함</small></div>' +
       "<h3>어떤 지원금이 궁금하세요?</h3>" +
-      '<div class="ai-input"><input id="aiQ" type="text" enterkeyhint="search" autocomplete="off" placeholder="예: 한부모가족 지원금 뭐 있어?" value="' + esc(S.ai.query) + '" aria-label="복지 질문" />' +
+      '<div class="ai-input"><input id="aiQ" type="text" enterkeyhint="search" autocomplete="off" placeholder="예: 홍길동은행대상자" value="' + esc(S.ai.query) + '" aria-label="복지 질문" />' +
       '<button type="button" data-act="ai-ask">물어보기</button></div>' +
       '<div class="chips">' + AW.SUGGESTED_QUESTIONS.map(function (q) { return '<button type="button" class="chip sm" data-act="ai-chip" data-arg="' + esc(q) + '">' + esc(q) + "</button>"; }).join("") + "</div>" +
-      '<div class="note">AI 키 없이도 이 기기에서 앱 DB(' + S.programs.length + '건 + 복아힘 FAQ)로 바로 찾아요 · 질문 내용은 저장하지 않아요</div>' +
+      '<div class="note">무료 AI 키를 직접 넣은 경우에만 질문이 해당 AI로 전송되며, 주민번호·연락처·계좌는 가려서 보냅니다. 질문 내용은 저장하지 않아요.</div>' +
     "</div>";
     /* 받을 수 있는 지원금 */
     h += '<button type="button" class="countcard" data-act="open-count">' +
@@ -143,7 +158,7 @@
         '<div class="d">' + (function () { var ns = AW.notifNewSummary(); return ns.ended ? ("진행 " + ns.active + "건 · 지난 회차 " + ns.ended + "건 →") : "눌러서 새 혜택 보기 →"; })() + '</div></button>' +
       '<button type="button" class="softcard' + (favN > 0 ? " honey" : "") + '" data-act="tab" data-arg="fav">' +
         '<div class="k">찜한 지원금</div><div class="v"><b>' + favN + "</b><span>건</span></div>" +
-        '<div class="d">' + (favN > 0 ? "마감 D-7 · D-3 · D-day 표시" : "상세에서 ♡ 찜을 눌러 보세요") + "</div></button>" +
+        '<div class="d">' + (favN > 0 ? "마감 D-3 · D-1 · D-day 표시" : "상세에서 🔔 알림 받기를 눌러 보세요") + "</div></button>" +
     "</div>";
     /* 2027 일정 */
     h += '<button type="button" class="linkcard" data-act="push" data-arg="schedule">' +
@@ -929,7 +944,7 @@
         return '<span class="ai-intent">#' + esc(it.label) + "</span>";
       }).join("") + "</div>";
     }
-    if (ans.programs.length) {
+    if (ans.programs.length && !ans.recommendedFallback) {
       h += '<div class="sec"><h4>⚡ 핵심 요약</h4><div class="ai-kv">';
       h += '<div><small>💰 핵심 금액·지원 내용</small><p>' + esc(ans.amount) + "</p></div>";
       h += '<div><small>🎯 대상</small><p>' + esc(ans.target) + "</p></div>";
@@ -938,13 +953,13 @@
       h += "</div>";
       if (ans.note) h += '<div class="ai-note">⚠️ ' + esc(ans.note) + "</div>";
       h += "</div>";
-      h += '<div class="sec"><h4>📌 관련 지원금 ' + ans.programs.length + '건 <span style="color:var(--muted);font-weight:700">· 전체 ' + (ans.total || ans.programs.length) + '건 중 핵심</span></h4>' + ans.programs.map(function (p) {
+      h += '<div class="sec"><h4>' + (ans.recommendedFallback ? ('📌 이런 복지를 먼저 확인해 보세요 (상황별 TOP ' + ans.programs.length + ')') : ('📌 관련 지원금 ' + ans.programs.length + '건 <span style="color:var(--muted);font-weight:700">· 전체 ' + (ans.total || ans.programs.length) + '건 중 핵심</span>')) + '</h4>' + ans.programs.map(function (p) {
         return '<button type="button" class="ai-prog" data-act="sheet-prog" data-arg="' + esc(p.id) + '">' +
           '<div class="tx"><b>' + esc(p.title) + "</b><small>" + esc(p.org) + " · " + esc((CAT[p.category] || {}).label || "") + (p.deadlineLabel ? " · " + esc(p.deadlineLabel) : "") + "</small>" +
           "<em>" + esc(AW.aiBrief(p.benefit || p.summary, 66)) + "</em></div>" +
           '<span class="go">상세 →</span></button>';
       }).join("") + "</div>";
-      h += '<button type="button" class="big-go" data-act="ai-find-more" data-arg="' + esc(q) + '" style="margin-top:8px">찾기에서 ‘' + esc(q) + "’ 전체 결과 보기 →</button>";
+      if (!ans.recommendedFallback) h += '<button type="button" class="big-go" data-act="ai-find-more" data-arg="' + esc(q) + '" style="margin-top:8px">찾기에서 ‘' + esc(q) + "’ 전체 결과 보기 →</button>";
     } else {
       h += '<div class="sec"><h4>💡 이렇게 물어보세요</h4><div class="box"><p>예: “한부모가족 지원금 뭐 있어?”, “홍길동은행 긴급생계비 받을 수 있어?”, “청년 월세 지원 받을 수 있나요?”처럼 조건이나 지원금 이름을 넣어 물어보세요.</p></div></div>';
     }
@@ -1662,6 +1677,8 @@
     AW.onData = function () { render(true); };
     AW.onDataError = function () { if (S.tab === "find" || S.tab === "home") render(true); };
     AW.loadData().catch(function () {});
+    // v2.3: 원격 3탭 새 소식 팝업 (../data/popup_notice.json · 새 popupId 면 1회)
+    try { if (AW.startPopupNotice) AW.startPopupNotice(); } catch (e) {}
   }
 
   window.AW_UI = { render: render, goTab: goTab, push: push };

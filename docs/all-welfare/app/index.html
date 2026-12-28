@@ -630,6 +630,38 @@
   .waitbox .wr{margin-top:3px;font-size:10.5px;color:var(--muted);font-weight:600;line-height:1.45}
   .waitbox .wnote{margin-top:5px}
   .wnote{font-size:10px;color:var(--muted);font-weight:600;line-height:1.5;text-align:center}
+  /* ── v2.3: 원격 3탭 새 소식 팝업 (../data/popup_notice.json) ── */
+  #awPopup{position:fixed;inset:0;z-index:120}
+  .awpop-back{position:absolute;inset:0;background:rgba(31,28,22,.5)}
+  .awpop-card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(100% - 32px);max-width:480px;max-height:86dvh;overflow-y:auto;border-radius:24px;background:linear-gradient(#FFFEFA,#FFF6E8);border:1.5px solid #FFD9B5;box-shadow:0 18px 48px rgba(60,40,10,.28);padding:16px}
+  .awpop-head{display:flex;align-items:center;gap:9px}
+  .awpop-bell{width:38px;height:38px;border-radius:13px;background:#FFF1E0;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+  .awpop-tt{flex:1;min-width:0}
+  .awpop-tt h2{font-size:17px;font-weight:900;color:var(--ink);letter-spacing:-.3px}
+  .awpop-tt p{font-size:11px;font-weight:700;color:var(--sub);line-height:1.4;margin-top:2px}
+  .awpop-x{width:34px;height:34px;border-radius:50%;border:1px solid #FFD9B5;background:#fff;color:var(--sub);font-weight:800;font-size:13px;flex:none}
+  .awpop-tabs{display:flex;gap:4px;background:#fff;border:1px solid #FFD9B5;border-radius:16px;padding:4px;margin-top:10px}
+  .awpop-tab{flex:1;height:38px;border:none;border-radius:12px;background:transparent;color:var(--sub);font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+  .awpop-tab.on{background:#FF7A2F;color:#fff}
+  .awpop-body{padding-top:10px}
+  .awpop-body h3{font-size:16px;font-weight:900;line-height:1.42;color:var(--ink)}
+  .awpop-sub{font-size:11.5px;font-weight:800;color:#8A5A00;margin-top:4px}
+  .awpop-badge{display:inline-block;background:#FFF3D6;color:#9A5B00;font-size:10.5px;font-weight:800;border-radius:99px;padding:5px 10px;margin-top:7px}
+  .awpop-item{background:#fff;border:1px solid var(--line,#eee);border-radius:15px;padding:10px 11px;margin-top:6px}
+  .awpop-item b{display:block;font-size:13px;font-weight:800;line-height:1.4;color:var(--ink)}
+  .awpop-item p{font-size:11.5px;color:var(--sub);line-height:1.5;margin-top:2px}
+  .awpop-item span{display:inline-block;background:#FFF3D6;color:#9A5B00;font-size:10px;font-weight:800;border-radius:99px;padding:4px 9px;margin-top:5px}
+  .awpop-body ul{margin-top:8px}
+  .awpop-body li{position:relative;padding-left:12px;font-size:12px;line-height:1.58;color:#33383F;margin-top:3px}
+  .awpop-body li:before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:#FF7A2F}
+  .awpop-cta{display:block;width:100%;height:46px;border:none;border-radius:15px;background:linear-gradient(90deg,#FF7A2F,#E2701A);color:#fff;font-size:13.5px;font-weight:900;margin-top:10px}
+  .awpop-cta2{display:block;width:100%;height:42px;border:1px solid #FFD9B5;border-radius:14px;background:#fff;color:#8A5A00;font-size:12.5px;font-weight:800;margin-top:7px}
+  .awpop-foot p{font-size:10.5px;font-weight:700;color:var(--muted,#999);margin-top:10px}
+  .awpop-btns{display:flex;gap:8px;margin-top:8px}
+  .awpop-btns button{flex:1;height:42px;border-radius:13px;font-size:12px;font-weight:800}
+  .awpop-snooze{background:#fff;border:1px solid #FFD9B5;color:var(--sub)}
+  .awpop-close{background:linear-gradient(90deg,#FF7A2F,#E2701A);border:none;color:#fff}
+
 </style>
 </head>
 <body>

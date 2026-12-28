@@ -1,6 +1,7 @@
 /* 세상의 모든 복지 — 아이폰 웹앱(PWA) v2.1 코어 엔진
  * Android 앱(all-welfare v1.1.0)의 매칭·검색·지갑·사용처 판정·환급금·중복 체커·일정·FAQ·사유서 로직을
  * 브라우저(0원 · 서버 저장 0 · localStorage만)로 그대로 옮겼습니다.
+ * v2.3: 복지 AI 붙여쓰기 질문(의도 접미사 제거·복합어 분해) + 막다른 답 대신 상황별 TOP 3 추천 · 원격 3탭 새 소식 팝업(popup_notice.json).
  * v2.2: 알림함 정리(마감 지난 2026 회차 제외 · 민간·기업·사단법인 최상단 · 내 조건만 필터 · 2027 새 공고 대기/알림받기).
  */
 (function () {
@@ -971,7 +972,85 @@
 
   /* ═══════════════════════ AI 질문 (오프라인 DB 검색 이식 + v2.1 의도 파악 스마트 답변) ═══════════════════════ */
   var STOPWORDS = ["받을", "수", "있나요", "있어", "있어요", "있나", "있습니까", "어떻게", "뭐", "뭐가", "뭐있어", "알려줘", "알려주세요", "신청", "지원금", "지원", "궁금해요", "궁금", "해요", "하나요", "되나요", "좀", "저", "제가", "나는", "내가", "방법", "어떤", "받고", "싶어요", "가능", "무엇", "인가요", "있을까요", "될까요", "할까요", "대한", "관해", "관한", "그리고", "또는", "이나", "은", "는", "이", "가"];
-  var SYNONYM_GROUPS = [["월세", "임대", "주거", "청년월세"], ["애기", "아이", "아기", "출산", "육아", "아동", "부양"], ["병원비", "의료비", "진료비"], ["할인", "감면"], ["전기", "전기요금"], ["장학", "장학금"], ["대출", "융자"], ["광주광역시", "광주특별시", "전남광주", "광주"], ["전라남도", "전남"]];
+  var SYNONYM_GROUPS = [["월세", "임대", "주거", "청년월세"], ["애기", "아이", "아기", "출산", "육아", "아동", "부양"], ["병원비", "의료비", "진료비"], ["할인", "감면"], ["전기", "전기요금"], ["장학", "장학금"], ["대출", "융자"], ["광주광역시", "광주특별시", "전남광주", "광주"], ["전라남도", "전남"], ["한부모", "한부모가족", "미혼모", "미혼부", "조손", "싱글맘", "싱글대디"], ["기초수급", "기초수급자", "기초생활수급", "수급자", "생계급여"], ["긴급생활비", "긴급생계비", "긴급복지", "긴급지원", "긴급지원금"], ["실업급여", "구직급여", "실업수당"], ["근로장려금", "장려금"], ["기저귀", "분유", "조제분유"], ["문화누리", "문화누리카드"], ["기초연금", "노령연금"], ["아동수당", "아동기본수당"]];
+  /* ═══════════════════════ v2.3: 원격 3탭 새 소식 팝업 (../data/popup_notice.json · 0원) ═══════════════════════
+   * Android 앱과 같은 공개 JSON 을 읽어 새 popupId 면 1회 띄운다. 닫기=이 popupId 다시 안 띄움 · 오늘 그만 보기=내일 다시.
+   * 오프라인·실패 시 캐시 → 없으면 로컬 기본값(POPUP_DEFAULT, JSON 과 같은 내용). */
+  var POPUP_KEY_SEEN = "aw_popup_seen_id_v120", POPUP_KEY_SNOOZE = "aw_popup_snooze_v120", POPUP_KEY_CACHE = "aw_popup_cache_v120";
+  var POPUP_DEFAULT = {"schemaVersion": 1, "popupId": "2026-12-28-v120-3tab", "updatedAt": "2026-12-28", "title": "세상의 모든 복지 새 소식", "subtitle": "만원의 행복 · 새 복지·장학 소식 · 업데이트 예정", "footer": "광고 0 · 회원가입 0 · 인앱결제 0 · 100% 무료", "tabs": [{"key": "manwon", "emoji": "🍚", "label": "만원의 행복", "headline": "🍚 「만원의 행복」 2027년 1월 1일(금) 시작", "badge": "2027.01.01 접수 시작", "lines": ["운영자 개인 사비 나눔 · 정부 지원 아님 · 외부 모금 0 — 매달 10명 내외에게 1만 원 상당 모바일 식사 쿠폰 · 한 줄 사연 접수 · 오픈채팅방 입장 후 지급", "지급은 카카오톡 오픈채팅방 입장 후 선정되신 분께 1만 원 식사 쿠폰을 드려요. 휴대폰은 아래 버튼으로 입장해요.", "※ 외부 모금·후원 계좌는 받지 않아요. 전화번호·주민등록번호·계좌번호 등 개인정보는 절대 적지 마세요. 입금·수수료를 요구하는 연락은 사칭입니다."], "items": [], "ctaLabel": "카카오 오픈채팅 입장 →", "ctaUrl": "https://open.kakao.com/o/gw6xoe3i", "cta2Label": "앱에서 만원의 행복 보기 →", "cta2Url": "app://manwon"}, {"key": "new", "emoji": "🆕", "label": "새 복지·장학", "headline": "🎓 2027 신규 장학 공고 10건", "subhead": "✅ 2026.12.27 공식 공고 확인", "items": [{"emoji": "🏦", "title": "교보생명 희망다솜 장학생 (25기)", "desc": "학기 200만 원(최대 8학기·1,600만 원) · 대학 신입생 중 차상위·한부모·위탁가정 등", "due": "~2027.01.03(일)"}, {"emoji": "🎓", "title": "협성문화재단 협성장학생", "desc": "등록금 + 매 학기 학습보조금 50만 원 · 부산·울산·경남 출신 4년제 등", "due": "~2027.01.04(월) 등기우편 도착분"}, {"emoji": "🌱", "title": "인슐레이션 드림재단 장학생 (14회)", "desc": "1인 120만 원 · 고등학생·대학(원)생 60명", "due": "12.28 접수 시작 ~ 2027.01.04(월) 15시"}, {"emoji": "💡", "title": "KC미래장학재단 제10기 장학생", "desc": "학기 400만 원(연 800만 원) · 반도체·첨단소재 이공계 2~3학년", "due": "~2027.01.05(화)"}, {"emoji": "✈️", "title": "인천공항 가치점프 장학생 7기", "desc": "인천국제공항공사 장학 프로그램 · 세부 내용은 공식 공고 확인", "due": "~2027.01.07(목) 24시"}, {"emoji": "🏢", "title": "에몬스 장학생 19기", "desc": "20명 · 1인 500만 원(생활비성) · 대학 2~4학년", "due": "~2027.01.08(금) 17시"}, {"emoji": "📚", "title": "DB드림빅 장학생 4기", "desc": "DB김준기문화재단 · 세부 내용은 공식 공고 확인", "due": "~2027.01.08(금) 18시"}, {"emoji": "🤝", "title": "우양재단 마루·나래·다솜 신규 장학생", "desc": "학업장려금 학기 150만 원 × 최대 4학기 · 수도권 4년제 3학년 1학기 진학 예정", "due": "~2027.01.15(금) 23:59"}, {"emoji": "🌿", "title": "혜안재단 장학생 2기", "desc": "세부 내용은 공식 공고 확인", "due": "~2027.01.20(수) 24시"}, {"emoji": "🏛️", "title": "정수장학회 장학생", "desc": "세부 내용은 공식 공고 확인", "due": "~2027.01.22(금)"}], "lines": ["📈 2027년 1월 1일부터 달라져요 — 기준 중위소득 6.70% 인상(1인 2,736,042 · 4인 6,929,885원) · 생계급여 1인 875,533 · 4인 2,217,563원", "※ 금액·마감은 기관 사정으로 바뀔 수 있어요. 신청 전 공식 공고를 꼭 확인해 주세요."], "ctaLabel": "수시 공고 알림 보기 →", "ctaUrl": "app://urgent"}, {"key": "planned", "emoji": "🛠️", "label": "업데이트 예정", "headline": "🛠️ 업데이트 예정", "items": [{"emoji": "🎉", "title": "원스토어 정식 출시 완료", "desc": "2026.12.28 승인·배포 · 원스토어에서 '세상의 모든 복지' 검색", "due": "지금 다운로드 가능"}, {"emoji": "🍚", "title": "v1.2.0 업데이트", "desc": "만원의 행복 · 2027 복지 AI 지식베이스 · 수시 공고 알림 · 일정 내 조건/전체 보기", "due": "업데이트 적용"}, {"emoji": "📡", "title": "서버 실시간 푸시(FCM)", "desc": "새 공고 전체 실시간 서버 푸시는 백엔드 연동 전이라 업데이트 예정이에요", "due": "업데이트 예정"}], "lines": ["※ 새 복지 공고는 앱을 다시 설치하지 않아도 원격으로 순차 반영돼요."], "ctaLabel": "원스토어에서 보기 →", "ctaUrl": "https://m.onestore.co.kr/v2/ko-kr/app/0001015736"}]};
+  function popupValid(p) { return !!(p && p.popupId && Array.isArray(p.tabs) && p.tabs.length); }
+  function popupShouldShow(p) {
+    if (!popupValid(p)) return false;
+    if (readStr(POPUP_KEY_SEEN, "") === p.popupId) return false;
+    try { var sn = JSON.parse(readStr(POPUP_KEY_SNOOZE, "null")); if (sn && sn.id === p.popupId && Date.now() < sn.until) return false; } catch (e) {}
+    return true;
+  }
+  function popupEsc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function popupRemove() { var el = document.getElementById("awPopup"); if (el) el.remove(); }
+  function popupSeen(id) { writeStr(POPUP_KEY_SEEN, id); popupRemove(); }
+  function popupSnooze(id) {
+    var d = new Date(); var until = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1).getTime();
+    writeStr(POPUP_KEY_SNOOZE, JSON.stringify({ id: id, until: until })); popupRemove();
+  }
+  function popupCta(url, id) {
+    popupSeen(id);
+    if (url === "app://manwon") {
+      try {
+        if (window.AW_UI && AW_UI.goTab) AW_UI.goTab("home");
+        setTimeout(function () { var b = document.getElementById("awManwonBanner"); if (b) b.scrollIntoView({ behavior: "smooth", block: "center" }); }, 150);
+      } catch (e) {}
+    } else if (url === "app://urgent") {
+      try { window.open("../#board", "_blank", "noopener"); } catch (e) {}
+    } else if (/^https?:/.test(String(url || ""))) {
+      try { window.open(url, "_blank", "noopener"); } catch (e) {}
+    }
+  }
+  function popupRender(p) {
+    var el = document.getElementById("awPopup");
+    if (!el) { el = document.createElement("div"); el.id = "awPopup"; document.body.appendChild(el); }
+    var cur = 0;
+    function draw() {
+      var t = p.tabs[cur] || p.tabs[0];
+      var tabsHtml = p.tabs.map(function (x, i) { return '<button type="button" class="awpop-tab' + (i === cur ? " on" : "") + '" data-i="' + i + '">' + popupEsc((x.emoji ? x.emoji + " " : "") + x.label) + "</button>"; }).join("");
+      var items = (t.items || []).map(function (it) { return '<div class="awpop-item"><b>' + popupEsc((it.emoji ? it.emoji + " " : "") + it.title) + "</b>" + (it.desc ? "<p>" + popupEsc(it.desc) + "</p>" : "") + (it.due ? "<span>" + popupEsc(it.due) + "</span>" : "") + "</div>"; }).join("");
+      var lines = (t.lines || []).map(function (l) { return "<li>" + popupEsc(l) + "</li>"; }).join("");
+      var ctas = "";
+      if (t.ctaLabel && t.ctaUrl) ctas += '<button type="button" class="awpop-cta" data-cta="' + popupEsc(t.ctaUrl) + '">' + popupEsc(t.ctaLabel) + "</button>";
+      if (t.cta2Label && t.cta2Url) ctas += '<button type="button" class="awpop-cta2" data-cta="' + popupEsc(t.cta2Url) + '">' + popupEsc(t.cta2Label) + "</button>";
+      el.innerHTML = '<div class="awpop-back"></div><div class="awpop-card" role="dialog" aria-modal="true" aria-label="' + popupEsc(p.title) + '">' +
+        '<div class="awpop-head"><span class="awpop-bell">🔔</span><div class="awpop-tt"><h2>' + popupEsc(p.title) + "</h2><p>" + popupEsc(p.subtitle || "") + '</p></div><button type="button" class="awpop-x" aria-label="닫기">✕</button></div>' +
+        '<div class="awpop-tabs">' + tabsHtml + "</div>" +
+        '<div class="awpop-body">' + (t.headline ? "<h3>" + popupEsc(t.headline) + "</h3>" : "") + (t.subhead ? '<div class="awpop-sub">' + popupEsc(t.subhead) + "</div>" : "") + (t.badge ? '<span class="awpop-badge">' + popupEsc(t.badge) + "</span>" : "") + items + (lines ? "<ul>" + lines + "</ul>" : "") + ctas + "</div>" +
+        '<div class="awpop-foot"><p>' + popupEsc(p.footer || "") + '</p><div class="awpop-btns"><button type="button" class="awpop-snooze">오늘 하루 보지 않기</button><button type="button" class="awpop-close">닫기</button></div></div>' +
+      "</div>";
+      el.querySelectorAll(".awpop-tab").forEach(function (b) { b.addEventListener("click", function () { cur = Number(b.getAttribute("data-i")) || 0; draw(); }); });
+      var back = el.querySelector(".awpop-back"); if (back) back.addEventListener("click", function () { popupSeen(p.popupId); });
+      var x = el.querySelector(".awpop-x"); if (x) x.addEventListener("click", function () { popupSeen(p.popupId); });
+      var cl = el.querySelector(".awpop-close"); if (cl) cl.addEventListener("click", function () { popupSeen(p.popupId); });
+      var sn = el.querySelector(".awpop-snooze"); if (sn) sn.addEventListener("click", function () { popupSnooze(p.popupId); });
+      el.querySelectorAll("[data-cta]").forEach(function (b) { b.addEventListener("click", function () { popupCta(b.getAttribute("data-cta"), p.popupId); }); });
+    }
+    draw();
+  }
+  var popupShownId = "";
+  function popupShowIfNew(p) {
+    if (!popupShouldShow(p)) return;
+    if (popupShownId === p.popupId) return;
+    popupShownId = p.popupId;
+    popupRender(p);
+  }
+  function startPopupNotice() {
+    var cached = null; try { cached = JSON.parse(readStr(POPUP_KEY_CACHE, "null")); } catch (e) {}
+    popupShowIfNew(popupValid(cached) ? cached : POPUP_DEFAULT);
+    try {
+      fetch("../data/popup_notice.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (p) {
+        if (!popupValid(p)) return;
+        try { writeStr(POPUP_KEY_CACHE, JSON.stringify(p)); } catch (e) {}
+        popupShowIfNew(p);
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
   /* 질문 의도 사전 — 질문에 들어 있으면 의도를 인식해 관련 지원금을 우선 정렬하고 요약 문장을 만든다. */
   var AI_INTENTS = [
     { key: "single_parent", label: "한부모·조손", keys: ["한부모", "미혼모", "미혼부", "조손", "싱글맘", "싱글대디"] },
@@ -990,6 +1069,66 @@
     { key: "job", label: "취업·일자리", keys: ["취업", "일자리", "알바", "아르바이트", "창업"] },
     { key: "loan", label: "대출·이자", keys: ["대출", "융자", "이자"] }
   ];
+  /* v2.3: 띄어쓰기 없는 복합 질문("홍길동은행대상자"·"한부모월세조건"·"긴급생활비어디서신청") 대응 */
+  var AI_INTENT_WORDS = ["신청방법", "신청처", "신청기간", "신청자격", "지원대상", "지원금액", "지원내용", "지원조건", "자격조건", "구비서류", "받을수있", "받을수", "받는법", "알려줘", "알려주세요", "어떻게", "어디서", "어디로", "언제까지", "언제부터", "언제", "얼마나", "얼마", "금액", "기간", "마감일", "마감", "서류", "준비물", "자격", "조건", "대상자", "대상", "누가", "누구", "가능", "뭐있어", "뭐가있어", "뭐야", "조회", "방법", "혜택", "정리", "궁금", "지원금", "지원", "신청", "접수", "확인", "안내", "문의", "있나요", "있어요", "하나요", "되나요", "인가요", "받아", "받을", "줘", "알려", "뭐지", "뭔지", "몇", "어느", "어떤"];
+  var AI_FILLER = ["있는데", "있어서", "있는", "있습니다", "있을까", "합니다", "입니다", "해주세요", "주세요", "갑자기", "아무거나", "물어봐", "물어봐도", "물어보면", "궁금한", "돼", "되나", "할", "거", "것", "게", "좀", "뭐예요", "뭐에요", "알고싶어", "알고싶어요", "싶은데"];
+  function aiStripIntent(n) {
+    var s = String(n || "");
+    AI_INTENT_WORDS.forEach(function (w) { if (s.indexOf(w) !== -1) s = s.split(w).join(""); });
+    ["까지", "부터", "에서", "으로", "이나", "이랑"].forEach(function (x) { if (s.length - x.length >= 2 && s.slice(-x.length) === x) s = s.slice(0, -x.length); });
+    return s || n;
+  }
+  var AI_VOCAB = null;
+  function aiVocab() {
+    if (AI_VOCAB) return AI_VOCAB;
+    var set = {};
+    S.programs.forEach(function (p) { (p.keywords || []).forEach(function (k) { var nk = normalize(k); if (nk.length >= 2) set[nk] = 1; }); });
+    SYNONYM_GROUPS.forEach(function (g) { g.forEach(function (w) { var nw = normalize(w); if (nw.length >= 2) set[nw] = 1; }); });
+    ["한부모", "월세", "기초수급", "수급자", "긴급", "생활비", "생계비", "장학금", "아동수당", "양육비", "의료비", "전기요금", "통신비", "가스비", "난방비", "교육비", "실업급여", "근로장려금", "기초연금", "문화누리", "청년", "주거", "식비", "병원비", "보험료", "학자금", "적금", "지원금", "수당", "바우처", "할인", "감면", "홍길동은행", "만원의행복", "긴급생활비", "긴급생계비", "국가장학금", "청년월세", "차상위", "생계급여", "주거급여", "교육급여", "의료급여", "기저귀", "분유", "조제분유", "전세", "보증금", "난방", "냉방", "휴대폰", "급여", "연금", "대출"].forEach(function (w) { set[normalize(w)] = 1; });
+    AI_VOCAB = Object.keys(set).filter(function (w) { return w.length >= 2; }).sort(function (a, b) { return b.length - a.length; });
+    return AI_VOCAB;
+  }
+  function aiSegmentToken(token) {
+    if (token.length < 4) return [];
+    var vocab = aiVocab(), out = [], i = 0;
+    while (i < token.length) {
+      var rest = token.slice(i);
+      if (rest.length < 2) break;
+      var hit = null;
+      for (var v = 0; v < vocab.length; v++) { var w = vocab[v]; if (rest.indexOf(w) === 0 && rest.length - w.length !== 1) { hit = w; break; } }
+      if (hit) { out.push(hit); i += hit.length; continue; }
+      if (rest.length >= 3 && vocab.some(function (w) { return rest.slice(1).indexOf(w) === 0; })) { i += 1; continue; }
+      var later = -1;
+      for (var j = i + 2; j <= Math.min(token.length, i + 6); j++) {
+        var sub = token.slice(j);
+        if (vocab.some(function (w) { return sub.indexOf(w) === 0; })) { later = j; break; }
+      }
+      if (later !== -1) { out.push(token.slice(i, later)); i = later; } else { out.push(rest); break; }
+    }
+    return out.filter(function (x, k, arr) { return x.length >= 2 && arr.indexOf(x) === k; });
+  }
+  function aiFallbackPrograms(query) {
+    var q = normalize(query);
+    var rules = [
+      [["한부모", "미혼모", "미혼부", "조손", "싱글맘", "싱글대디"], ["single-parent-allowance", "child-allowance", "diaper-formula-support"]],
+      [["아이", "아기", "애기", "육아", "출산", "임신", "분유", "기저귀"], ["child-allowance", "parent-benefit", "diaper-formula-support"]],
+      [["월세", "주거", "전세", "임대", "집", "보증금", "난방", "냉방"], ["basic-housing", "youth-monthly-rent", "energy-voucher"]],
+      [["병원", "의료", "진료", "수술", "아픈", "질병"], ["basic-medical", "near-poor-medical", "catastrophic-medical"]],
+      [["취업", "실업", "직업", "일자리", "알바", "퇴사"], ["national-employment", "ilbaeum-card", "earned-income-credit"]],
+      [["대학", "장학", "등록금", "학비", "학교", "학생"], ["national-scholarship", "multi-child-scholarship", "kkumsujeo"]],
+      [["노인", "어르신", "65세", "노후"], ["basic-pension", "senior-jobs", "long-term-care"]],
+      [["전기", "가스", "난방비", "에너지"], ["energy-voucher", "kepco-welfare-discount", "basic-housing"]]
+    ];
+    for (var r = 0; r < rules.length; r++) {
+      if (rules[r][0].some(function (k) { return q.indexOf(normalize(k)) !== -1; })) {
+        var picked = rules[r][1].map(function (id) { return S.byId[id]; }).filter(Boolean);
+        if (picked.length) return picked.slice(0, 3);
+      }
+    }
+    var dflt = ["basic-livelihood", "emergency-welfare", "single-parent-allowance"].map(function (id) { return S.byId[id]; }).filter(Boolean);
+    if (dflt.length) return dflt;
+    return S.programs.filter(function (p) { return p.hot; }).slice(0, 3);
+  }
   function aiMaskPii(input) {
     var out = String(input || "");
     out = out.replace(/\d{6}-?\d{7}/g, "***").replace(/01[016789]-?\d{3,4}-?\d{4}/g, "***");
@@ -999,14 +1138,23 @@
   }
   function aiQueryTokens(query) {
     var raw = String(query || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
-    var kept = raw.map(function (t) { return t.replace(/^[?!.,~]+|[?!.,~]+$/g, ""); }).filter(function (t) { return t && STOPWORDS.indexOf(t) === -1; });
-    var base = kept.length ? kept : raw;
+    var kept = raw.map(function (t) { return t.replace(/^[?!.,~]+|[?!.,~]+$/g, ""); }).filter(function (t) { return t && STOPWORDS.indexOf(t) === -1 && AI_FILLER.indexOf(t) === -1; });
+    var base = kept.length ? kept : [];
     var out = [];
     base.forEach(function (token) {
       var t = normalize(token); if (!t) return;
-      out.push(t);
-      SYNONYM_GROUPS.forEach(function (g) {
-        if (g.some(function (x) { var nx = normalize(x); return nx === t || t.indexOf(nx) !== -1; })) g.forEach(function (x) { out.push(normalize(x)); });
+      var stripped = aiStripIntent(t);
+      var cands = [t];
+      if (stripped.length >= 2 && cands.indexOf(stripped) === -1) cands.push(stripped);
+      [t, stripped].forEach(function (c) { if (c.length >= 4) aiSegmentToken(c).forEach(function (x) { if (cands.indexOf(x) === -1) cands.push(x); }); });
+      cands.forEach(function (c) {
+        if (c.length < 2) return;
+        if (STOPWORDS.indexOf(c) !== -1 || AI_INTENT_WORDS.indexOf(c) !== -1 || AI_FILLER.indexOf(c) !== -1) return;
+        out.push(c);
+        SYNONYM_GROUPS.forEach(function (g) {
+          var ng = g.map(function (x) { return normalize(x); });
+          if (ng.some(function (nx) { return nx === c || c.indexOf(nx) !== -1 || nx.indexOf(c) !== -1; })) ng.forEach(function (x) { if (x.length >= 2) out.push(x); });
+        });
       });
     });
     return out.filter(function (v, i, a) { return v && a.indexOf(v) === i; });
@@ -1064,7 +1212,6 @@
     var masked = aiMaskPii(String(query || "").trim()).slice(0, 120);
     var toks = aiQueryTokens(masked);
     var intents = aiIntentOf(masked);
-    if (!toks.length && !intents.length) return { query: masked, programs: [], total: 0, faq: null, intents: [] };
     var scored = [];
     S.programs.forEach(function (p) {
       var s = aiScoreProgram(p, toks) + aiIntentBoost(p, intents);
@@ -1073,7 +1220,13 @@
     scored.sort(function (a, b) {
       return (b.s - a.s) || ((a.p.eventBased ? 1 : 0) - (b.p.eventBased ? 1 : 0)) || ((b.p.hot ? 1 : 0) - (a.p.hot ? 1 : 0)) || a.p.title.localeCompare(b.p.title, "ko");
     });
-    return { query: masked, programs: scored.slice(0, 3).map(function (x) { return x.p; }), total: scored.length, faq: aiBestFaq(toks), intents: intents };
+    // v2.3: 본문 한 곳과 우연히 겹친 약한 매칭은 버린다 + 정확 매칭이 없으면 상황별 TOP 3 추천(막다른 답 금지)
+    var strong = scored.filter(function (x) { return x.s >= 3; });
+    if (!strong.length) {
+      var fb = aiFallbackPrograms(masked);
+      return { query: masked, programs: fb, total: fb.length, faq: aiBestFaq(toks), intents: intents, recommendedFallback: true };
+    }
+    return { query: masked, programs: strong.slice(0, 3).map(function (x) { return x.p; }), total: strong.length, faq: aiBestFaq(toks), intents: intents, recommendedFallback: false };
   }
   function aiBrief(text, max) {
     var s = String(text || "").replace(/\s+/g, " ").trim();
@@ -1104,10 +1257,20 @@
   function aiAnswerOf(query) {
     var res = aiFind(query);
     var top = res.programs[0];
-    if (!top) {
-      return { query: res.query, conclusion: "앱 DB(" + S.programs.length + "건)에서 관련 지원금을 찾지 못했어요. 조건을 조금 넓혀 다시 물어보거나 129·복지로에서 확인해 보세요.",
+    if (res.recommendedFallback && res.programs.length) {
+      // v2.3: 딱 맞는 지원금이 없어도 따뜻하게 상황별 TOP 3 추천 + 추가 질문 버튼
+      return { query: res.query, recommendedFallback: true, total: res.total,
+        conclusion: "질문에 딱 맞는 지원금을 바로 찾긴 어려웠어요. 대신 상황이 비슷한 복지 TOP " + res.programs.length + "를 먼저 골라 드려요 — 아래 지원금을 눌러 조건을 확인해 보시고, 지역·나이·가구·소득을 한 가지만 더 알려 주시면 더 정확히 찾아 드릴게요. 공식 공고나 129·복지로에서도 확인할 수 있어요.",
         target: "", amount: "", applyWhere: "", applyPeriod: "", org: "", deadlineLabel: "", note: "",
-        programs: [], faq: res.faq, intents: [], sourceNote: res.faq ? ("복아힘 FAQ · " + res.faq.question) : "복지로 · 129" };
+        programs: res.programs, faq: res.faq, intents: res.intents,
+        sourceNote: res.faq ? ("복아힘 FAQ · " + res.faq.question) : "앱 DB · 복지로 129" };
+    }
+    if (!top) {
+      var fb = aiFallbackPrograms(res.query);
+      return { query: res.query, recommendedFallback: true, total: fb.length,
+        conclusion: "질문에 딱 맞는 지원금을 바로 찾긴 어려웠어요. 대신 상황이 비슷한 복지 TOP " + fb.length + "를 먼저 골라 드려요 — 아래 지원금을 눌러 조건을 확인해 보시고, 지역·나이·가구·소득을 한 가지만 더 알려 주시면 더 정확히 찾아 드릴게요. 공식 공고나 129·복지로에서도 확인할 수 있어요.",
+        target: "", amount: "", applyWhere: "", applyPeriod: "", org: "", deadlineLabel: "", note: "",
+        programs: fb, faq: res.faq, intents: [], sourceNote: res.faq ? ("복아힘 FAQ · " + res.faq.question) : "앱 DB · 복지로 129" };
     }
     var labels = res.intents.map(function (x) { return x.label; }).slice(0, 2);
     var lead = labels.length ? ("'" + labels.join("·") + "' 기준으로 관련 지원금 " + res.total + "건을 찾았어요.")
@@ -1782,7 +1945,8 @@
     VERDICT_LABEL: VERDICT_LABEL, MERCHANT_EXAMPLES: D.merchantExamples,
     SCHED: SCHED, SCHED_STATUS: SCHED_STATUS, scheduleByMonth: scheduleByMonth, scheduleForProfile: scheduleForProfile, scheduleMonthCounts: scheduleMonthCounts, MONTH_LABELS: D.monthLabels,
     FAQ_ITEMS: FAQ_ITEMS, FAQ_CATS: FAQ_CATS, FAQ_COMPARE: FAQ_COMPARE, FAQ_STEPS: FAQ_STEPS,
-    aiFind: aiFind, aiAnswerOf: aiAnswerOf, aiBrief: aiBrief, AI_INTENTS: AI_INTENTS, SUGGESTED_QUESTIONS: D.suggestedQuestions,
+    aiFind: aiFind, aiAnswerOf: aiAnswerOf, aiBrief: aiBrief, AI_INTENTS: AI_INTENTS, SUGGESTED_QUESTIONS: D.suggestedQuestions, aiQueryTokens: aiQueryTokens, aiStripIntent: aiStripIntent, aiSegmentToken: aiSegmentToken, aiFallbackPrograms: aiFallbackPrograms,
+    startPopupNotice: startPopupNotice, POPUP_DEFAULT: POPUP_DEFAULT, POPUP_KEY_SEEN: POPUP_KEY_SEEN, POPUP_KEY_SNOOZE: POPUP_KEY_SNOOZE, popupShouldShow: popupShouldShow,
     NOTIF_KEY: NOTIF_KEY, NOTIF_GROUPS: NOTIF_GROUPS, notifAll: notifAll, notifUnreadCount: notifUnreadCount, notifMarkRead: notifMarkRead,
     NOTIF_WAIT_KEY: "aw_watch_2027_v1", WAIT_2027: WAIT_2027, progPhase: progPhase, phaseOpenLabel: phaseOpenLabel,
     waitMonthText: waitMonthText, waitPeriodLabel: waitPeriodLabel, progRefText: progRefText,
