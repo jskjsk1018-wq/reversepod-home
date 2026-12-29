@@ -1,7 +1,33 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-30",
   "notices": [
+    {
+      "id": "urgent-2026-12-30-energy-voucher-dday",
+      "title": "⚡ 에너지바우처 내일(12/31) 마감! 복지로 오늘 19시 중단",
+      "org": "기후에너지환경부 · 복지로",
+      "summary": "2026년 에너지바우처 신청이 내일(12/31) 마감됩니다. 복지로 온라인은 오늘(12/30) 19:00~1/4 08:00 중단되니 내일은 행정복지센터 방문 신청하세요!",
+      "deadline": "2026-12-31",
+      "deadlineLabel": "12/31(목) D-1 · 온라인 오늘 19시",
+      "statusLabel": "마감 임박",
+      "topic": "energy",
+      "url": "https://www.bokjiro.go.kr/",
+      "programId": "",
+      "publishedAt": "2026-12-30"
+    },
+    {
+      "id": "urgent-2026-12-30-living-cost-2027",
+      "title": "📢 2027.1.1 생활비 지원 3가지 & 소상공인 바우처 D-1",
+      "org": "세상의 모든 복지",
+      "summary": "소상공인 경영안정 바우처 25만 원 내일(12/31) 18시 마감(소상공인24). 2027.1.1부터 월세 세액공제 1,000만→1,400만 · 전기 복지할인(신청 필수) · 대중교통 40% 공제 폐지+모두의카드 예산 8,720억!",
+      "deadline": "2026-12-31",
+      "deadlineLabel": "D-1 마감 · 2027.01.01 시행",
+      "statusLabel": "신규 · 마감 안내",
+      "topic": "new",
+      "url": "https://jskjsk1018-wq.github.io/reversepod-home/all-welfare/",
+      "programId": "",
+      "publishedAt": "2026-12-30"
+    },
     {
       "id": "urgent-2026-12-29-update-and-deadlines",
       "title": "업데이트 및 수시 복지 마감 공고를 확인하세요",
