@@ -1145,7 +1145,7 @@
   var STORY_BTN_TEXT = "📮 사연 접수하기";
   /* 피클 미니앱 안에서는 바깥 인터넷이 막혀 있어 같은 폴더 app.py(api/)를 거쳐 Firestore에 연결한다.
      GitHub Pages 홈페이지에서는 api/ 가 없으므로(404) Firestore REST로 바로 연결한다. */
-  var API_MODE = null; /* "proxy" | "direct" */
+  var API_MODE = /\.github\.io$/i.test(location.hostname) ? "direct" : null; /* GitHub Pages에는 api/ 프록시가 없어 404 콘솔 에러 없이 Firestore REST로 바로 연결 */
 
   /* 게시판 탭 — 기존 '건의' 탭은 삭제 (자유게시판 · 이용 후기 2개) */
   var TABS = {
