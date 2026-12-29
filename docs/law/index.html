@@ -4,11 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>모두의 법비서 — 법률 서류 참고 초안과 무료 법률 정보 AI 정리 | 100% 무료 Android 앱</title>
-<meta name="description" content="소장·고소장·내용증명·차용증·합의서·회생·파산 진술서 표준 서식 참고 초안을 PDF·한글(.hwpx)로, 무료 법률 정보 AI 정리(참고용)·실제 판례 검색·시효 계산·증거 편철까지. 로그인 없음·광고 없음·서버 저장 0·100% 무료 Android 앱." />
+<meta name="description" content="소장·고소장·내용증명·차용증·합의서·회생·파산 진술서 표준 서식 참고 초안을 PDF·한글(.hwpx)로, 무료 법률 정보 AI 정리(참고용)·실제 판례 검색·시효 계산·증거 편철까지. 로그인 없음·광고 없음·서버 저장 0·100% 무료 Android 앱. 원스토어 정식 출시 v1.1.0." />
 <meta name="theme-color" content="#0F1B2D" />
 <meta property="og:title" content="모두의 법비서 — 법률 서류, 3분이면 충분합니다" />
 <meta property="og:description" content="법률 서류 표준 서식 참고 초안과 무료 법률 정보 AI 정리(참고용)를 한 앱에서. 100% 무료 · 로그인 없음 · 광고 없음 · 기기 안에만 저장." />
-<meta property="og:image" content="assets/shot_01_home.jpg" />
+<meta property="og:image" content="https://jskjsk1018-wq.github.io/reversepod-home/law/assets/og_v110.jpg" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F1B2D'/%3E%3Cpath d='M31 44V18h2v26zM24 15h16v2H24zM17 20h6v7h-6zM41 20h6v7h-6zM13 27h14l-3 5h-8zM37 27h14l-3 5h-8zM24 44h16v2H24z' fill='%23C9A24D'/%3E%3C/svg%3E" />
 <style>
   :root{
@@ -26,6 +26,8 @@
   .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
   .pill{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:-.01em}
   .pill-gold{background:var(--gold-pale);color:#7A5E1E}
+  .hero .status{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:7px 15px;border-radius:999px;background:#E6F6EE;color:#146B45;font-size:12.5px;font-weight:800;letter-spacing:-.01em}
+  .hero .status .dot{width:7px;height:7px;border-radius:50%;background:#1E9E63}
 
   /* header */
   header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid rgba(230,224,210,.8)}
@@ -85,6 +87,13 @@
   h2{margin:12px 0 0;font-size:clamp(25px,3.6vw,38px);line-height:1.26;letter-spacing:-.04em;font-weight:800}
   .desc{color:var(--sub);font-size:15px;line-height:1.68;margin:10px auto 0;max-width:620px}
 
+  /* v1.1.0 업데이트 한눈에 보기 (짧은 카드 6개) */
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:760px;margin:22px auto 0}
+  .fact{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px 10px;text-align:center;box-shadow:0 18px 38px -30px rgba(15,27,45,.4)}
+  .fact b{display:block;font-size:clamp(17px,4.2vw,22px);color:var(--gold-deep);font-weight:800;letter-spacing:-.035em;line-height:1.25}
+  .fact span{display:block;margin-top:4px;font-size:12.5px;color:var(--sub);font-weight:700;line-height:1.4;word-break:keep-all}
+  @media (max-width:520px){.facts{grid-template-columns:1fr 1fr;gap:8px}.fact{padding:12px 8px;border-radius:15px}}
+
   /* screenshots: 모바일 1열 대형 카드 */
   #shots{background:var(--cream)}
   .shots{display:grid;grid-template-columns:1fr;gap:16px;margin-top:26px}
@@ -117,6 +126,7 @@
     <a class="brand" href="#top"><span class="mark">법</span>모두의 법비서</a>
     <nav class="navlinks">
       <a href="#shots">사진으로 보기</a>
+      <a href="#update">v1.1.0 업데이트</a>
       <a href="#download">다운로드</a>
     </nav>
     <a class="cta" href="#download">앱 다운로드</a>
@@ -158,20 +168,21 @@
           <path d="M27 59h42" stroke="#FAF8F4" stroke-opacity=".18" stroke-width="2" stroke-linecap="round"/>
         </svg>
       </div>
+      <p class="status"><span class="dot" aria-hidden="true"></span>🎉 원스토어 정식 출시 · v1.1.0 (2026-12-29 승인)</p>
       <h1>법률 서류,<br><span class="hl">3분이면 충분합니다.</span></h1>
       <p class="lead">무료 법률 정보 AI 정리부터 소장·고소장 참고 초안까지, 100% 무료</p>
       <div class="cta">
-        <a class="btn btn-gold" href="#download">Android 앱 다운로드 →</a>
+        <a class="btn btn-gold" href="https://m.onestore.co.kr/v2/ko-kr/app/0001015757" target="_blank" rel="noopener noreferrer">원스토어에서 다운로드 →</a>
         <a class="btn btn-line" href="#shots">사진으로 보기</a>
       </div>
-      <p class="note">100% 무료 · 로그인 없음 · 광고 없음 · 서버 저장 0 · v1.0.4</p>
+      <p class="note">100% 무료 · 로그인 없음 · 광고 없음 · 서버 저장 0 · v1.1.0</p>
 
-      <a class="shot-card hero-shot" href="assets/shot_01_home.jpg" target="_blank" rel="noopener">
-        <img src="assets/shot_01_home.jpg" alt="모두의 법비서 홈 화면 — 무료 법률 정보 AI 질문창과 추천 칩 3개" />
+      <a class="shot-card hero-shot" href="assets/v110_home.webp" target="_blank" rel="noopener">
+        <img src="assets/v110_home.webp" alt="모두의 법비서 v1.1.0 홈 화면 — 바로 찾기·AI 상담 2탭과 무료 안내, 오늘 쓸 서류가 있으신가요" />
         <span class="shade" aria-hidden="true"></span>
         <span class="cap">
-          <span class="badge">무료 법률 정보 AI · v1.0.4</span>
-          <strong>궁금한 상황을<br><em>한 줄</em>로 물어보세요</strong>
+          <span class="badge">초심플 2탭 홈 · v1.1.0</span>
+          <strong>복잡한 법률 고민,<br><em>1탭</em>으로 바로 찾기</strong>
         </span>
       </a>
     </div>
@@ -186,71 +197,53 @@
       </div>
       <div class="shots">
 
-        <a class="shot-card" href="assets/shot_01_home.jpg" target="_blank" rel="noopener">
-          <img src="assets/shot_01_home.jpg" alt="홈 첫 화면 — 무료 법률 정보 AI 질문창과 추천 칩 3개" loading="lazy" decoding="async" />
+        <a class="shot-card" href="assets/v110_character.webp" target="_blank" rel="noopener">
+          <img src="assets/v110_character.webp" alt="AI 상담 탭 — 판사 부엉이 법비서 캐릭터와 무료 법률 정보 AI 질문창" loading="lazy" decoding="async" />
           <span class="shade" aria-hidden="true"></span>
           <span class="cap">
-            <span class="badge">🤖 무료 법률 정보 AI</span>
-            <strong>궁금한 상황을<br><em>한 줄</em>로 물어보세요</strong>
+            <span class="badge">🦉 법비서 캐릭터</span>
+            <strong>판사 부엉이가<br><em>친절하게</em> 안내해요</strong>
           </span>
         </a>
 
-        <a class="shot-card" href="assets/shot_02_ai.jpg" target="_blank" rel="noopener">
-          <img src="assets/shot_02_ai.jpg" alt="무료 법률 정보 AI 답변 화면 — 핵심 결론과 단계별 행동 체크리스트" loading="lazy" decoding="async" />
+        <a class="shot-card" href="assets/v110_answer.webp" target="_blank" rel="noopener">
+          <img src="assets/v110_answer.webp" alt="법률 AI 답변 화면 — 질문 분석과 핵심 결론, 바로 할 절차" loading="lazy" decoding="async" />
           <span class="shade" aria-hidden="true"></span>
           <span class="cap">
-            <span class="badge">📋 핵심 결론 · 체크리스트</span>
-            <strong>결론부터 행동 순서까지<br><em>차례대로</em> 정리</strong>
+            <span class="badge">🤖 법률 AI 15문항 15/15</span>
+            <strong>직답 → 5단 요약<br><em>차례대로</em> 정리</strong>
           </span>
         </a>
 
-        <a class="shot-card" href="assets/shot_05_civil.jpg" target="_blank" rel="noopener">
-          <img src="assets/shot_05_civil.jpg" alt="서류 작성 화면 — 민사·형사·증명·회생·파산 서식 선택" loading="lazy" decoding="async" />
+        <a class="shot-card" href="assets/v110_situations.webp" target="_blank" rel="noopener">
+          <img src="assets/v110_situations.webp" alt="상황별 바로 찾기 — 전세·보증금, 임금체불, 중고거래 사기, 층간소음, 상속포기" loading="lazy" decoding="async" />
+          <span class="shade" aria-hidden="true"></span>
+          <span class="cap">
+            <span class="badge">🧭 상황별 바로 찾기</span>
+            <strong>전세·임금·층간소음<br><em>17주제</em> 바로 찾기</strong>
+          </span>
+        </a>
+
+        <a class="shot-card" href="assets/v110_source.webp" target="_blank" rel="noopener">
+          <img src="assets/v110_source.webp" alt="판례 검색과 주요 조문 원문 1탭 연결 화면 — 국가법령정보센터 law.go.kr" loading="lazy" decoding="async" />
+          <span class="shade" aria-hidden="true"></span>
+          <span class="cap">
+            <span class="badge">⚖️ 조문·판례 1탭 원문</span>
+            <strong>국가법령정보센터<br><em>공식 원문</em>까지</strong>
+          </span>
+        </a>
+
+        <a class="shot-card" href="assets/v110_doc.webp" target="_blank" rel="noopener">
+          <img src="assets/v110_doc.webp" alt="문서 작성 화면 — 소장·고소장·내용증명·회생 진술서를 PDF와 한글로" loading="lazy" decoding="async" />
           <span class="shade" aria-hidden="true"></span>
           <span class="cap">
             <span class="badge">📄 표준 서식 참고 초안</span>
-            <strong>소장 · 고소장 · 내용증명<br>골라서 <em>채우면 끝</em></strong>
+            <strong>소장 · 고소장 · 내용증명<br>PDF·한글 <em>3분 완성</em></strong>
           </span>
         </a>
 
-        <a class="shot-card" href="assets/shot_06_result.jpg" target="_blank" rel="noopener">
-          <img src="assets/shot_06_result.jpg" alt="문서 완성 결과 화면 — PDF·한글(.hwpx) 저장" loading="lazy" decoding="async" />
-          <span class="shade" aria-hidden="true"></span>
-          <span class="cap">
-            <span class="badge">⏱️ 3분 자동 초안</span>
-            <strong>PDF · 한글로 완성,<br><em>폰에 바로 저장</em></strong>
-          </span>
-        </a>
-
-        <a class="shot-card" href="assets/shot_03_solo.jpg" target="_blank" rel="noopener">
-          <img src="assets/shot_03_solo.jpg" alt="나홀로 소송 필수 서류 참고 초안 화면" loading="lazy" decoding="async" />
-          <span class="shade" aria-hidden="true"></span>
-          <span class="cap">
-            <span class="badge">🧭 나홀로 소송</span>
-            <strong>필수 서류 <em>5종</em><br>참고 초안까지</strong>
-          </span>
-        </a>
-
-        <a class="shot-card" href="assets/shot_07_precedent.jpg" target="_blank" rel="noopener">
-          <img src="assets/shot_07_precedent.jpg" alt="실제 공개 판례 검색과 소멸시효 D-day 화면" loading="lazy" decoding="async" />
-          <span class="shade" aria-hidden="true"></span>
-          <span class="cap">
-            <span class="badge">⚖️ 실제 공개 판례</span>
-            <strong>진짜 판례만 검색,<br><em>가짜 판례 0</em></strong>
-          </span>
-        </a>
-
-        <a class="shot-card" href="assets/shot_08_rehab.jpg" target="_blank" rel="noopener">
-          <img src="assets/shot_08_rehab.jpg" alt="개인회생·개인파산 진술서 작성 화면" loading="lazy" decoding="async" />
-          <span class="shade" aria-hidden="true"></span>
-          <span class="cap">
-            <span class="badge">🏠 개인회생 · 개인파산</span>
-            <strong>진술서 초안 +<br>체크리스트 <em>17종</em></strong>
-          </span>
-        </a>
-
-        <a class="shot-card" href="assets/shot_04_onboarding.jpg" target="_blank" rel="noopener">
-          <img src="assets/shot_04_onboarding.jpg" alt="온보딩 화면 — 서식 선택·내용 입력·PDF 완성 3단계 안내" loading="lazy" decoding="async" />
+        <a class="shot-card" href="assets/v110_home.webp" target="_blank" rel="noopener">
+          <img src="assets/v110_home.webp" alt="홈 첫 화면 — 바로 찾기·AI 상담 2탭과 무료·광고 0·회원가입 0 안내" loading="lazy" decoding="async" />
           <span class="shade" aria-hidden="true"></span>
           <span class="cap">
             <span class="badge">🔒 개인정보 안심</span>
@@ -262,20 +255,39 @@
     </div>
   </section>
 
+  <!-- v1.1.0 업데이트 -->
+  <section id="update" style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">🆕 v1.1.0 업데이트 · 2026-12-29 원스토어 정식 출시</span>
+        <h2>더 쉽고, 더 똑똑해졌어요</h2>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>15/15</b><span>법률 AI 실전 15문항</span></div>
+        <div class="fact"><b>🦉 판사 부엉이</b><span>법비서 캐릭터가 안내</span></div>
+        <div class="fact"><b>직답 + 5단</b><span>결론 → 절차 → 서류 → 기관 → 주의</span></div>
+        <div class="fact"><b>막다른 답변 0건</b><span>없으면 ☎132 무료 상담</span></div>
+        <div class="fact"><b>17주제</b><span>상황별 바로 찾기</span></div>
+        <div class="fact"><b>1탭 원문</b><span>조문·판례 law.go.kr</span></div>
+      </div>
+    </div>
+  </section>
+
   <!-- 다운로드 -->
   <section id="download">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow">Android · 100% 무료</span>
+        <span class="eyebrow">Android · 100% 무료 · 원스토어 정식 출시</span>
         <h2>지금 내려받으세요</h2>
       </div>
       <div class="dl-card">
-        <span class="pill pill-gold">v1.0.4 · 릴리스 APK · 45.4MB</span>
+        <span class="pill pill-gold">🎉 원스토어 정식 출시 · v1.1.0 · 2026-12-29 승인</span>
         <h3>모두의 법비서 Android 앱</h3>
-        <div class="meta">Android 8.0 이상 · com.jangseongguk.modulegal · versionCode 5 · R8 난독화 · v2 서명</div>
-        <a class="btn btn-ink" href="apk/ModuLegalSecretary-v1.0.4-release.apk" download>APK 다운로드 (45.4MB)</a>
-        <div class="hash">SHA-256 · acd85a5cf6acada601e84a3fb6d392072bdd91fcef09b1a6cb21713aced51ce0</div>
-        <div class="meta">설치 시 "알 수 없는 앱 설치 허용"을 묻으면 허용 후 설치하세요 · 원스토어·갤럭시 스토어 출시 준비 중</div>
+        <div class="meta">Android 8.0 이상 · versionCode 7 · 100% 무료 · 광고 0 · 회원가입 0</div>
+        <a class="btn btn-gold" href="https://m.onestore.co.kr/v2/ko-kr/app/0001015757" target="_blank" rel="noopener noreferrer">원스토어에서 다운로드 →</a>
+        <a class="btn btn-ink" href="apk/LegalAssistant-v1.1.0-store-arm.apk" download>APK 직접 다운로드 (21.3MB)</a>
+        <div class="hash">SHA-256 · 04644aa8a1cbe4b8ff424ac577c11a857ff17ec5a2cbc00bb7fd5f8fa4751c5e</div>
+        <div class="meta">원스토어 배포본과 같은 빌드(v1.1.0) · Android 8.0 이상 · arm64-v8a / armeabi-v7a<br>설치 시 "알 수 없는 앱 설치 허용"을 묻으면 허용 후 설치하세요</div>
         <div class="links"><a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a> · <a href="mailto:jskjsk1018@naver.com">문의</a></div>
       </div>
     </div>
@@ -290,7 +302,7 @@
 
 <footer>
   <div class="wrap foot">
-    <div>© 2026 장성국 (Seongguk Jang) · 모두의 법비서 v1.0.4 · 무단 복제·재배포 금지</div>
+    <div>© 2026 모두의 법비서 팀 · 모두의 법비서 v1.1.0 · 무단 복제·재배포 금지</div>
     <div><a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a> · <a href="mailto:jskjsk1018@naver.com">문의</a></div>
   </div>
 </footer>
