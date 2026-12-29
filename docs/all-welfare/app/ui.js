@@ -17,7 +17,8 @@
     checker: ["중복 수급 체커", "받고 있는 혜택만 고르면 돼요"],
     draft: ["AI 사유서 · 신청서 초안", "장학금·긴급지원 신청에 필요한 사유서를 10초면 · 무료"],
     schedule: ["2027 복지 접수 일정", "달력 대신 월별 칩으로 한눈에 · 내 조건에 맞는 것만"],
-    faq: ["복아힘 FAQ · 탈락 대응", "소득인정액·사적이전소득·이의신청·환수 예방"]
+    faq: ["복아힘 FAQ · 탈락 대응", "소득인정액·사적이전소득·이의신청·환수 예방"],
+    hidden: ["12대 숨은 내 돈 3분 찾기", "딱 3번이면 끝 · 수수료 0원 · 공식 조회만"]
   };
   var TAB_META = {
     find: ["지원금 찾기", "{N}건 검색 · 필터 · 맞춤 매칭"],
@@ -99,7 +100,18 @@
   function profileOrEmpty(p) { return AW.profileEmpty(p); }
   function matchedCount() { var p = AW.activeProfile(); return profileOrEmpty(p) ? 0 : AW.matchList(p).length; }
 
-  /* ═══════════════════════ 홈 화면 ═══════════════════════ */
+  /* ═══════════════════════ 홈 화면 (v2.3 · v1.3.0 B안 나비얌급 통일) ═══════════════════════ */
+  function svgIcon(name) {
+    var p = {
+      search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
+      heart: '<path d="M12 20.5S4 15.6 4 9.9A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 8 2.3c0 5.7-8 10.6-8 10.6Z"/>',
+      edit: '<path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="m13.5 7.5 3 3"/>',
+      check: '<circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.3 2.3 2.3 4.7-4.9"/>',
+      bell: '<path d="M6 17h12l-1.5-2.2V10a4.5 4.5 0 0 0-9 0v4.8Z"/><path d="M10 19.5a2 2 0 0 0 4 0"/>',
+      cart: '<circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3.5 4h2l2.2 11h10.6l1.8-7.5H6.6"/>'
+    }[name] || "";
+    return '<svg viewBox="0 0 24 24" aria-hidden="true">' + p + "</svg>";
+  }
   function homeHTML() {
     var all = S.programs, prof = AW.activeProfile();
     var hasProfile = !AW.profileEmpty(prof);
@@ -108,74 +120,94 @@
     all.forEach(function (p) { if (p.orgType === "GOV") gov++; else if (p.orgType === "LOCAL") loc++; else pri++; });
     var wt = AW.wTotals();
     var favN = Object.keys(S.favs).length;
+    var newN = S.newIds.length;
+    var mwD = AW.daysBetween(AW.todayD(), new Date(2027, 0, 1));
+    var mwLabel = mwD > 0 ? "오픈까지 D-" + mwD : (mwD === 0 ? "오늘 오픈" : "나눔 진행 중");
     var h = "";
-    h += '<div class="home">';
-    /* 배너 */
-    h += '<div class="banner">' +
+    h += '<div class="home v130">';
+    /* ① 1줄 히어로 — 몰라서 못 받는 돈 0원 + 3초 내 지원금 찾기 */
+    h += '<button type="button" class="hero1" data-act="push" data-arg="match" aria-label="3초 내 지원금 찾기">' +
       '<img src="img/hero_welfare.jpg" alt="따뜻한 아침 햇살 아래 골목을 걷는 가족의 뒷모습 일러스트" />' +
       '<div class="shade"></div>' +
-      '<span class="pill pill-white tag" style="font-size:11px">대한민국 유일 · 정부+민간+사단법인 통합</span>' +
-      '<div class="bt"><h1>몰라서 못 받는 돈이 없도록</h1><p>정부·지자체·민간 장학금·사단법인 긴급지원 한곳에</p></div>' +
+      '<span class="htag">대한민국 유일 · 정부+민간+사단법인 통합</span>' +
+      '<div class="hbot"><h1>몰라서 못 받는 돈 0원</h1><span class="hcta">3초 내 지원금 찾기 <i>→</i></span></div>' +
+    "</button>";
+    /* ② 2×4 아이콘 퀵메뉴 — 숨은 돈 노랑/골드 강조 */
+    h += '<div class="qgrid">' +
+      '<button type="button" class="qtile" data-act="push" data-arg="match"><span class="qi" style="background:#FFF1E0;color:#E2701A">' + svgIcon("search") + '</span><span class="ql">내 지원금</span></button>' +
+      '<button type="button" class="qtile q-gold" data-act="push" data-arg="hidden"><span class="qi">₩</span><span class="ql">숨은 돈</span></button>' +
+      '<button type="button" class="qtile" data-act="open-manwon"><span class="qi" style="background:#FFE8E5;color:#FF6B4A">' + svgIcon("heart") + '</span><span class="ql">만원의 행복</span></button>' +
+      '<button type="button" class="qtile" data-act="scroll-ai"><span class="qi" style="background:var(--peach-soft)"><img src="img/mascot_bok1.png" alt="" /></span><span class="ql">복지 AI</span></button>' +
+      '<button type="button" class="qtile" data-act="push" data-arg="draft"><span class="qi" style="background:var(--slate-pale);color:var(--slate)">' + svgIcon("edit") + '</span><span class="ql">사유서 PDF</span></button>' +
+      '<button type="button" class="qtile" data-act="push" data-arg="checker"><span class="qi" style="background:var(--green-pale);color:var(--green)">' + svgIcon("check") + '</span><span class="ql">자격 체커</span></button>' +
+      '<button type="button" class="qtile" data-act="notif-sheet"><span class="qi" style="background:var(--rose-pale);color:var(--rose)">' + svgIcon("bell") + '</span><span class="ql">수시 공고</span></button>' +
+      '<button type="button" class="qtile" data-act="tab" data-arg="wallet"><span class="qi" style="background:var(--amber-pale);color:var(--amber)">' + svgIcon("cart") + '</span><span class="ql">내 지갑</span></button>' +
     "</div>";
-    /* CTA */
-    h += '<button type="button" class="cta" data-act="push" data-arg="match">3초 내 지원금 찾기 <span class="arr">→</span></button>' +
-      '<div class="cta-sub">나이 · 지역 · 가구 · 소득만 고르면 끝</div>';
-    /* v2.3: 🍚 만원의 행복 — 운영자 개인 사비 나눔 · 정부 지원 아님 · 외부 모금 0 */
-    var mwToday = AW.todayD(), mwStart = new Date(2027, 0, 1);
-    var mwD = Math.round((mwStart - mwToday) / 86400000);
-    var mwLabel = mwD > 0 ? "오픈까지 D-" + mwD : (mwD === 0 ? "오늘 오픈" : "나눔 진행 중");
-    h += '<div class="panel" id="awManwonBanner" style="background:linear-gradient(#FFEEDD,#FFF9F1);border-color:#FFD4B8">' +
-      '<div class="ph">' + pill("🍚 만원의 행복 — 따뜻한 밥 한 끼", "pill-honey") + '<small>' + mwLabel + '</small></div>' +
-      '<p style="font-size:12px;font-weight:800;color:#E04E3C;margin:8px 0 4px">운영자 개인 사비 나눔 · 정부 지원 아님 · 외부 모금 0</p>' +
-      '<p style="font-size:12.5px;line-height:1.62;color:#33383F">2027년 1월 1일 시작 · 매월 10명 내외 · 1만 원 모바일 식사 쿠폰 · 한 줄 사연 선정 · 오픈채팅 입장 후 지급</p>' +
-      '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">' +
-        '<a href="https://open.kakao.com/o/gw6xoe3i" target="_blank" rel="noopener noreferrer" style="text-decoration:none;background:#FF7A59;color:#fff;font-weight:800;font-size:12.5px;padding:10px 14px;border-radius:12px">한 줄 사연 남기기 →</a>' +
-        '<a href="../#blessing" target="_blank" rel="noopener noreferrer" style="text-decoration:none;background:#fff;color:#8A5A00;border:1px solid #FFD4B8;font-weight:800;font-size:12px;padding:10px 12px;border-radius:12px">홈페이지에서 보기 ↗</a>' +
-      '</div>' +
-      '<div class="note">사연에 전화번호·주민등록번호·계좌번호를 쓰지 마세요. 입금·수수료를 요구하는 연락은 사칭입니다.</div>' +
-    "</div>";
-    /* 복지 AI 질문 */
-    h += '<div class="panel">' +
-      '<div class="ph">' + pill("복지 AI", "pill-honey") + '<small>2027 공식 기준·수시 공고 반영 · 무료 · 질문 저장 안 함</small></div>' +
-      "<h3>어떤 지원금이 궁금하세요?</h3>" +
-      '<div class="ai-input"><input id="aiQ" type="text" enterkeyhint="search" autocomplete="off" placeholder="예: 홍길동은행대상자" value="' + esc(S.ai.query) + '" aria-label="복지 질문" />' +
+    /* ③ 가로 스와이프 사진 스토리 카드 4장 */
+    h += '<div class="story-row" aria-label="복지 스토리 카드">';
+    h += '<button type="button" class="story-card sc-manwon" data-act="open-manwon">' +
+      '<img class="sc-bg" src="img/manwon_story.jpg" alt="만원의 행복 — 따뜻한 밥 한 끼 상차림" />' +
+      '<div class="sc-shade sc-shade-manwon"></div>' +
+      '<span class="sc-dday">' + esc(mwLabel) + '</span>' +
+      '<div class="sc-body"><b class="sc-title">만원의 행복</b><span class="sc-sub">따뜻한 밥 한 끼</span>' +
+      '<span class="sc-note">운영자 개인 사비 나눔 · 정부 지원 아님 · 외부 모금 0</span>' +
+      '<span class="sc-btn sc-btn-white">사연 남기기 →</span></div></button>';
+    h += '<button type="button" class="story-card sc-hidden" data-act="push" data-arg="hidden">' +
+      '<img class="sc-bg" src="img/hidden_money_story.jpg" alt="12대 숨은 내 돈 — 금빛 저금통과 동전" />' +
+      '<div class="sc-shade sc-shade-gold"></div>' +
+      '<span class="sc-badge sc-badge-bright">12대 숨은 돈</span>' +
+      '<div class="sc-body"><b class="sc-title">잠든 내 돈 3분 조회</b><span class="sc-btn sc-btn-gold">3분 조회 →</span></div></button>';
+    h += '<button type="button" class="story-card sc-ai" data-act="scroll-ai">' +
+      '<img class="sc-mascot" src="img/mascot_bok1.png" alt="복지 AI 복1 캐릭터" />' +
+      '<div class="sc-body"><span class="sc-badge">복지 AI · 복1</span><b class="sc-title">궁금한 지원금<br><em>1초 질문</em></b><span class="sc-btn sc-btn-honey">복1에게 묻기 →</span></div></button>';
+    h += '<button type="button" class="story-card sc-2027" data-act="ai-chip" data-arg="2027 기준 중위소득">' +
+      '<img class="sc-bg" src="img/story_2027.jpg" alt="2027 달라지는 복지 — 새싹을 든 두 손" />' +
+      '<div class="sc-shade sc-shade-2027"></div>' +
+      '<span class="sc-badge sc-badge-white">2027 달라지는 복지</span>' +
+      '<div class="sc-body"><b class="sc-title">기준중위소득 6.70%↑</b><span class="sc-sub">생계·의료·주거·교육 기준이 올라가요</span></div></button>';
+    h += "</div>";
+    /* ④ 복지 AI (복1) 질문 카드 */
+    h += '<div class="panel ai-v130" id="aiCard">' +
+      '<div class="ai-top"><div class="ai-tx">' +
+        '<div class="ph">' + pill("복1", "pill-peach") + '<span class="ai-mini">무료 · 질문 저장 안 함</span></div>' +
+        "<h3>어떤 지원금이 궁금하세요?</h3>" +
+        '<p class="ai-sub">2027 공식 기준·수시 공고 반영</p>' +
+      '</div><img class="ai-mascot" src="img/mascot_bok1.png" alt="복지 AI 복1 캐릭터 — 밥그릇을 든 따뜻한 복지 도우미" /></div>' +
+      '<div class="ai-input"><input id="aiQ" type="text" enterkeyhint="search" autocomplete="off" placeholder="예: 한부모 월세 지원 받을 수 있나요?" value="' + esc(S.ai.query) + '" aria-label="복지 질문" />' +
       '<button type="button" data-act="ai-ask">물어보기</button></div>' +
       '<div class="chips">' + AW.SUGGESTED_QUESTIONS.map(function (q) { return '<button type="button" class="chip sm" data-act="ai-chip" data-arg="' + esc(q) + '">' + esc(q) + "</button>"; }).join("") + "</div>" +
       '<div class="note">무료 AI 키를 직접 넣은 경우에만 질문이 해당 AI로 전송되며, 주민번호·연락처·계좌는 가려서 보냅니다. 질문 내용은 저장하지 않아요.</div>' +
     "</div>";
-    /* 받을 수 있는 지원금 */
-    h += '<button type="button" class="countcard" data-act="open-count">' +
-      '<div class="row"><div><div class="lbl">받을 수 있는 지원금</div>' +
-      '<div class="big"><b>' + count + "</b><span>건</span></div>" +
-      '<div class="cap">' + (hasProfile ? esc(prof.label) + " 조건 맞춤" : "전체 지원금 · 조건을 넣으면 내 것만") + "</div></div>" +
-      '<div class="circ">→</div></div>' +
-      '<div class="mpills"><span class="pill">정부 ' + gov + '</span><span class="pill cocoa">지자체 ' + loc + '</span><span class="pill peach">민간·사단법인 ' + pri + "</span></div>" +
-    "</button>";
-    /* 이번 주 새 지원금 + 찜 */
-    h += '<div class="duo">' +
-      '<button type="button" class="softcard' + (S.newIds.length > 0 ? " peach" : "") + '" data-act="open-new">' +
-        '<div class="k">이번 주 새 지원금</div><div class="v"><b>' + S.newIds.length + "</b><span>건</span></div>" +
-        '<div class="d">' + (function () { var ns = AW.notifNewSummary(); return ns.ended ? ("진행 " + ns.active + "건 · 지난 회차 " + ns.ended + "건 →") : "눌러서 새 혜택 보기 →"; })() + '</div></button>' +
-      '<button type="button" class="softcard' + (favN > 0 ? " honey" : "") + '" data-act="tab" data-arg="fav">' +
-        '<div class="k">찜한 지원금</div><div class="v"><b>' + favN + "</b><span>건</span></div>" +
-        '<div class="d">' + (favN > 0 ? "마감 D-3 · D-1 · D-day 표시" : "상세에서 🔔 알림 받기를 눌러 보세요") + "</div></button>" +
-    "</div>";
-    /* 2027 일정 */
-    h += '<button type="button" class="linkcard" data-act="push" data-arg="schedule">' +
-      '<div class="ic cocoa">2027</div>' +
-      '<div class="tx"><b>2027 복지 접수 일정</b><small>1월~12월 일정 · 알림 ' + (S_schedAlerts ? "켜짐" : "꺼짐") + "</small></div>" +
-      pill("일정 보기 →", "pill-white") + "</button>";
-    /* 지갑 */
-    h += '<button type="button" class="linkcard" data-act="tab" data-arg="wallet">' +
-      '<div class="ic honey">₩</div>' +
-      '<div class="tx"><b>내 복지 지갑 (바우처·급식카드)</b><small>' +
-        (wt.count > 0 ? esc("남은 복지 자금 " + AW.won(wt.remaining) + " · 바우처 " + wt.count + "개 사용 중") : "남은 자금 합계 · 소멸 D-day · 사용처 검색") +
-      "</small></div>" + pill("지갑 열기 →", "pill-white") + "</button>";
-    /* 빠른 검색 */
+    /* ⑤ 내 복지 현황 3타일 — 받을 수 있는 지원금 · 이번 주 새 지원금 · 찜한 지원금 */
+    h += '<div class="stat-row">' +
+      '<button type="button" class="stat-main" data-act="open-count">' +
+        '<div><div class="sm-lbl">받을 수 있는 지원금</div><div class="sm-big"><b>' + count + '</b><span>건</span></div></div>' +
+        '<div><div class="sm-cap">' + (hasProfile ? esc(prof.label) + " 조건 맞춤" : "전체 · 조건 넣으면 내 것") + "</div>" +
+        '<div class="sm-org">정부 ' + gov + " · 지자체 " + loc + " · 민간·사단법인 " + pri + "</div></div>" +
+      "</button>" +
+      '<div class="stat-side">' +
+        '<button type="button" class="stat-mini' + (newN > 0 ? " peach" : "") + '" data-act="open-new"><span>이번 주 새 지원금</span><b>' + newN + "<small>건</small></b></button>" +
+        '<button type="button" class="stat-mini' + (favN > 0 ? " honey" : "") + '" data-act="tab" data-arg="fav"><span>찜한 지원금</span><b>' + favN + "<small>건</small></b></button>" +
+      "</div></div>";
+    /* ⑥ 복지 도구 2×2 */
+    h += '<div class="sect"><div class="t">복지 도구</div><div class="r">한 번에 이동</div></div>' +
+      '<div class="tool-grid">' +
+      '<button type="button" class="ttile" data-act="push" data-arg="schedule"><div class="trow"><span class="tic" style="background:var(--cocoa-pale);color:var(--cocoa);font-size:10px">2027</span><span class="tgo">일정 보기 →</span></div><h4>2027 복지 접수 일정</h4><p>1월~12월 일정 · 알림 ' + (S_schedAlerts ? "켜짐" : "꺼짐") + "</p></button>" +
+      '<button type="button" class="ttile" data-act="tab" data-arg="wallet"><div class="trow"><span class="tic" style="background:var(--honey-pale);color:var(--orange-deep)">₩</span><span class="tgo">지갑 열기 →</span></div><h4>내 복지 지갑 (바우처·급식카드)</h4><p>' + (wt.count > 0 ? esc("남은 복지 자금 " + AW.won(wt.remaining) + " · 바우처 " + wt.count + "개 사용 중") : "남은 자금 합계 · 소멸 D-day · 사용처 검색") + "</p></button>" +
+      '<button type="button" class="ttile" data-act="push" data-arg="refund"><div class="trow"><span class="tic" style="background:var(--peach);color:var(--peach-text)">₩</span><span class="tgo">환급금 확인 →</span></div><h4>숨은 환급금 체커</h4><p>분위별 상한액 · 예상 환급액 · 3년 시효</p></button>' +
+      '<button type="button" class="ttile" data-act="push" data-arg="faq"><div class="trow"><span class="tic" style="background:var(--rose-pale);color:var(--rose)">Q</span><span class="tgo">가이드 보기 →</span></div><h4>복아힘 FAQ · 탈락 대응</h4><p>소득인정액 · 사적이전소득 · 이의신청 90일</p></button>' +
+      "</div>";
+    /* ⑦ 수시 공고 알림 (슬림) */
+    var nUnread = AW.notifUnreadCount ? AW.notifUnreadCount() : 0;
+    h += '<button type="button" class="alert-strip" data-act="notif-sheet">' +
+      '<span class="aic" aria-hidden="true">🔔</span>' +
+      '<span class="atx"><b>수시 공고 알림</b><small>새 공고가 뜨면 알림함 맨 위로 알려드려요</small></span>' +
+      '<span class="ago">' + (nUnread > 0 ? "안 읽음 " + nUnread + " · " : "") + "알림함 보기 →</span></button>";
+    /* ⑧ 빠른 검색 */
     h += '<div class="sect"><div class="t">빠른 검색</div><div class="r">눌러서 바로 찾기</div></div>' +
       '<div class="chips" style="margin-top:8px">' + AW.QUICK_SEARCH_TAGS.map(function (t) { return '<button type="button" class="chip" data-act="quick-tag" data-arg="' + esc(t) + '">#' + esc(t) + "</button>"; }).join("") + "</div>" +
-      '<div class="note" style="margin-top:4px;font-size:10.5px;color:var(--muted);font-weight:600;line-height:1.5">제목·기관명·태그·지원내용 전체에서 띄어쓰기 무시·초성 검색(예: ㅈㅇㄱ → 장학금)</div>';
-    /* 개인정보 안심 안내 (첫 실행 1회) */
+      '<div class="note" style="margin-top:4px;font-size:10.5px;color:var(--muted);font-weight:600;line-height:1.5">띄어쓰기 무시 · 초성 검색 (예: ㅎㄱㄷ → 홍길동은행)</div>';
+    /* ⑨ 개인정보 안심 안내 (첫 실행 1회) */
     if (!S.privacySeen) {
       h += '<div class="panel" style="margin-top:16px">' +
         '<div class="ph"><span style="width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center">🔒</span><div style="flex:1"><b style="font-size:14px;color:var(--orange-dark)">처음 오셨나요? 개인정보 안심 안내</b><div style="font-size:11px;color:var(--sub);font-weight:600">회원가입도, 서버 저장도 없어요</div></div>' + pill("1회 안내", "pill-white") + "</div>" +
@@ -184,25 +216,18 @@
         '<button type="button" class="btn-outline" style="margin-top:10px" data-act="dismiss-privacy">확인했어요</button>' +
       "</div>";
     }
-    /* 환급금 · FAQ */
-    h += '<button type="button" class="linkcard" data-act="push" data-arg="refund">' +
-      '<div class="ic peach">₩</div>' +
-      '<div class="tx"><b>숨은 환급금 체커</b><small>분위별 상한액 · 예상 환급액 · 3년 시효</small></div>' + pill("환급금 확인 →", "pill-white") + "</button>";
-    h += '<button type="button" class="linkcard" data-act="push" data-arg="faq">' +
-      '<div class="ic rose">Q</div>' +
-      '<div class="tx"><b>복아힘 FAQ · 탈락 대응</b><small>소득인정액 · 사적이전소득 · 이의신청 90일</small></div>' + pill("가이드 보기 →", "pill-white") + "</button>";
-    /* 한국에서 하나뿐인 이유 */
+    /* ⑩ 한국에서 하나뿐인 이유 */
     h += '<div class="why"><div class="wh"><b>한국에서 하나뿐인 이유</b>' + pill("유일", "pill-solid") + "</div>" +
       ['<div class="crow"><span>복지로 · 보조금24</span><em>정부 지원금만</em><i>✕</i></div>',
        '<div class="crow"><span>드림스폰 등 재단</span><em>장학금만</em><i>✕</i></div>',
        '<div class="crow"><span>개별 사단법인</span><em>각자 흩어짐</em><i>✕</i></div>'].join("") +
-      '<div class="hi"><div class="hh"><b>세상의 모든 복지</b><i>✓</i></div><p>정부 + 지자체 + 민간 장학금 + 사단법인 긴급지원 + 중복 체커 + AI 사유서 + 2027 일정 알림 + 신청서 자동 PDF + 숨은 환급금 체커 + 복아힘 FAQ</p></div>' +
+      '<div class="hi"><div class="hh"><b>세상의 모든 복지</b><i>✓</i></div><p>정부 + 지자체 + 민간 장학금 + 사단법인 + 중복 체커 + AI 사유서 + 2027 일정 + PDF + 환급금 + FAQ</p></div>' +
     "</div>";
-    /* 5개 카테고리 타일 */
+    /* ⑪ 분야별 5개 타일 */
     h += '<div class="catgrid">' + AW.CATS.map(function (c) {
       return '<button type="button" class="cattile" data-act="cat-tile" data-arg="' + esc(c.key) + '"><span class="ci" style="background:' + c.bg + ';color:' + c.fg + '">' + c.icon + "</span><span>" + esc(c.tile) + "</span></button>";
     }).join("") + "</div>";
-    /* 가족 조건 */
+    /* ⑫ 가족 조건 */
     h += '<div class="sect"><div class="t">가족 조건</div><div class="r">본인 · 부모님 · 자녀</div></div>' +
       '<div class="profrow">' + ["me", "mom", "child"].map(function (id) {
         var p = S.profiles.items[id], on = S.profiles.active === id;
@@ -210,19 +235,21 @@
           '<span class="pi">👤</span><b>' + esc(p.label) + "</b><small>" + (AW.profileEmpty(p) ? "미설정" : "설정됨") + "</small></button>";
       }).join("") + "</div>" +
       '<div class="prof-sum">' + esc(prof.label) + " 조건 : " + esc(AW.profileSummary(prof)) + "</div>";
-    /* 개인정보 무저장 안심 카드 */
+    /* ⑬ 개인정보 무저장 안심 카드 */
     h += '<div class="privacycard"><h4>🔒 내 정보는 내 기기 안에서만 PDF가 돼요</h4>' +
-      '<p>' + esc(AW.CONS.PRIVACY_NOTICE.replace(/휴대폰/g, "기기").replace(/본인 메일·팩스 앱으로 바로 보냅니다/g, "브라우저 인쇄·저장으로 바로 만들 수 있어요")) + "</p>" +
+      "<p>" + esc(AW.CONS.PRIVACY_NOTICE.replace(/휴대폰/g, "기기").replace(/본인 메일·팩스 앱으로 바로 보냅니다/g, "브라우저 인쇄·저장으로 바로 만들 수 있어요")) + "</p>" +
       '<div class="pk">' + pill("서버 저장 0", "pill-white") + pill("로그인 0", "pill-white") + pill("추가 비용 0원", "pill-white") + "</div></div>";
-    /* 공식 채널 */
+    /* ⑭ 공식 채널 2×2 (오픈채팅 포함) */
+    var CH = AW.CHANNELS || {};
     h += '<div class="sect"><div class="t">공식 채널에서 더 보기</div><div class="r">매주 새 복지 소식</div></div>' +
-      '<div class="chans">' +
-      '<a class="chan" href="' + esc(AW.CHANNELS.youtube) + '" target="_blank" rel="noopener noreferrer"><i style="background:#FF3B30">▶</i><b>유튜브</b><small>세상의 모든 복지</small></a>' +
-      '<a class="chan" href="' + esc(AW.CHANNELS.naver) + '" target="_blank" rel="noopener noreferrer"><i style="background:#03C75A">N</i><b>네이버 블로그</b><small>복지 소식</small></a>' +
-      '<a class="chan" href="' + esc(AW.CHANNELS.google) + '" target="_blank" rel="noopener noreferrer"><i style="background:#FF8A2B">B</i><b>생활혜택 노트</b><small>구글 블로그</small></a>' +
+      '<div class="chans2">' +
+      '<a class="chan2" href="' + esc(CH.youtube || "#") + '" target="_blank" rel="noopener noreferrer"><i style="background:#FF3B30">▶</i><span class="ct"><b>유튜브</b><small>매주 새 복지 소식</small></span></a>' +
+      '<a class="chan2" href="' + esc(CH.naver || "#") + '" target="_blank" rel="noopener noreferrer"><i style="background:#03C75A">N</i><span class="ct"><b>네이버 블로그</b><small>복지 정보 글</small></span></a>' +
+      '<a class="chan2" href="' + esc(CH.google || "#") + '" target="_blank" rel="noopener noreferrer"><i style="background:#FF8A2B">B</i><span class="ct"><b>생활혜택 노트</b><small>생활혜택 노트</small></span></a>' +
+      '<a class="chan2" href="' + esc(CH.openchat || "https://open.kakao.com/o/gw6xoe3i") + '" target="_blank" rel="noopener noreferrer"><i style="background:#FEE500;color:#3C1E1E">T</i><span class="ct"><b>오픈채팅</b><small>만원의 행복</small></span></a>' +
       "</div>";
-    /* 푸터 */
-    h += '<p class="foot-note">민간·공익 정보 큐레이션 앱 · 확인일 ' + esc(AW.CONS.checkedDate) + "<br>" + esc(AW.CONS.FINAL_DISCLAIMER) + "<br>" + esc(AW.CONS.COPYRIGHT) + "</p>";
+    /* ⑮ 푸터 — 확인일 2026-12-29 · © 2026 세상의 모든 복지 팀 (실명 0건) */
+    h += '<p class="foot-note">민간·공익 정보 큐레이션 앱 · 확인일 ' + esc(AW.CONS.checkedDate || D.checkedDate || "2026-12-29") + "<br>" + esc(AW.CONS.FINAL_DISCLAIMER) + "<br>" + esc(AW.CONS.COPYRIGHT) + "</p>";
     h += '<div class="foot-links"><a href="../">공식 홈페이지</a><a href="../privacy.html">개인정보처리방침</a><a href="../terms.html">이용약관</a><button type="button" data-act="tab" data-arg="fav">웹앱 안내</button></div>';
     h += "</div>";
     return h;
@@ -720,7 +747,7 @@
           '<div class="out" id="draftOut">' + esc(d.autoOut) + "</div>" + draftActionsHTML();
       }
     }
-    h += '<p class="disc">초안은 이 기기에서만 만들어지고 저장돼요 · 서버 전송 없음<br>© 2026 장성국 (세상의 모든 복지) · 무단 복제·재배포·역공학 금지</p>';
+    h += '<p class="disc">초안은 이 기기에서만 만들어지고 저장돼요 · 서버 전송 없음<br>© 2026 세상의 모든 복지 팀 · 무단 복제·재배포·역공학 금지</p>';
     h += "</div>";
     return h;
   }
@@ -801,7 +828,7 @@
     }).join("");
     h += '<button type="button" class="big-go" data-act="push" data-arg="match">3초 내 지원금 찾기 (내 조건 확인)</button>' +
       '<button type="button" class="btn-outline" style="margin-top:8px" data-act="push" data-arg="refund">숨은 환급금 체커 열기 →</button>';
-    h += '<p class="disc">※ 2026년 국민기초생활보장 사업안내·국민기초생활보장법·복지로·지자체 안내 기준(확인일 2026-12-20) · 참고용 정보예요. 최종 판단은 공식 기관 안내를 따르세요.<br>© 2026 장성국 (세상의 모든 복지) · 무단 복제·재배포·역공학 금지</p>';
+    h += '<p class="disc">※ 2026년 국민기초생활보장 사업안내·국민기초생활보장법·복지로·지자체 안내 기준(확인일 2026-12-20) · 참고용 정보예요. 최종 판단은 공식 기관 안내를 따르세요.<br>© 2026 세상의 모든 복지 팀 · 무단 복제·재배포·역공학 금지</p>';
     h += "</div>";
     return h;
   }
@@ -844,13 +871,61 @@
       "<li>웹앱에서는 백그라운드 푸시 알림(마감 D-day 알림)이 지원되지 않아요 — Android 앱(원스토어)에서 먼저 지원해요.</li>" +
       "</ul>" +
       '<div class="guide-links"><a href="../">공식 홈페이지</a><a href="../privacy.html">개인정보처리방침</a><a href="../terms.html">이용약관</a><a href="https://m.onestore.co.kr/v2/ko-kr/app/0001015736" target="_blank" rel="noopener noreferrer">Android 앱(원스토어)</a></div>' +
-      '<p class="copy">© 2026 장성국 (세상의 모든 복지) · 무단 복제·재배포·역공학 금지<br>본 웹앱의 소스 코드·디자인·문구·이미지는 저작권자의 사전 서면 허가 없이 복제, 수정, 배포, 역공학 또는 상업적으로 이용할 수 없습니다.</p></div>';
+      '<p class="copy">© 2026 세상의 모든 복지 팀 · 무단 복제·재배포·역공학 금지<br>본 웹앱의 소스 코드·디자인·문구·이미지는 저작권자의 사전 서면 허가 없이 복제, 수정, 배포, 역공학 또는 상업적으로 이용할 수 없습니다.</p></div>';
+    h += "</div>";
+    return h;
+  }
+
+  /* ═══════════════════════ 12대 숨은 내 돈 (v1.3.0 B안 · 노랑/골드 통일 · 파랑 0) ═══════════════════════ */
+  var HIDDEN_MONEY = {
+    quick: [
+      { emoji: "🏛️", title: "정부24 미환급금 찾기", sub: "국세·지방세·건보·연금·통신 통합 조회", url: "https://www.gov.kr" },
+      { emoji: "🏦", title: "어카운트인포", sub: "잠든 통장·카드포인트·휴면예금 현금 입금", url: "https://www.payinfo.or.kr" },
+      { emoji: "🩺", title: "내보험찾아줌 · The건강보험", sub: "숨은 보험금·병원비 상한 초과 환급", url: "https://cont.insure.or.kr" }
+    ],
+    items: [
+      { emoji: "💸", title: "국세 환급금", one: "홈택스에서 돌려받지 않은 세금 조회", exp: "소멸시효 5년", url: "https://www.hometax.go.kr" },
+      { emoji: "🏙️", title: "지방세 환급금", one: "위택스에서 지자체가 돌려줄 세금 조회", exp: "소멸시효 5년", url: "https://www.wetax.go.kr" },
+      { emoji: "🏥", title: "병원비 본인부담상한액", one: "1년 병원비가 상한 넘으면 초과금 환급", exp: "소멸시효 3년", url: "https://www.nhis.or.kr" },
+      { emoji: "🩺", title: "건강보험료 과오납", one: "더 낸 건보료·자격 변동 환급금 조회", exp: "소멸시효 3년", url: "https://www.nhis.or.kr" },
+      { emoji: "👵", title: "국민연금 과오납·미수령 급여", one: "더 낸 연금·받지 않은 연금 조회", exp: "소멸시효 5년", url: "https://www.nps.or.kr" },
+      { emoji: "🛠️", title: "고용·산재보험료 과오납", one: "사업장이 더 낸 고용·산재보험료 환급", exp: "소멸시효 3년", url: "https://total.comwel.or.kr" },
+      { emoji: "📱", title: "통신비 미환급액", one: "해지·요금제 변경 후 남은 통신비 찾기", exp: "사업자별 상이", url: "https://www.smartchoice.or.kr" },
+      { emoji: "📺", title: "유료방송 해지 미환급금", one: "IPTV·케이블 해지 후 남은 요금 찾기", exp: "사업자별 상이", url: "https://www.smartchoice.or.kr" },
+      { emoji: "💧", title: "공과금·상하수도·폐차 잔액", one: "지자체에 남은 공과금·폐차 보상금 조회", exp: "지자체별 상이", url: "https://www.wetax.go.kr" },
+      { emoji: "😴", title: "휴면예금·휴면보험금", one: "잊고 있던 예금·보험금 찾아 돌려받기", exp: "예금 소멸시효 없음 · 보험금 3년", url: "https://sleepmoney.kinfa.or.kr" },
+      { emoji: "💳", title: "카드포인트·장기 미거래 계좌", one: "카드 포인트 현금화·잠든 계좌 한번에", exp: "포인트 5년 · 계좌 12년", url: "https://www.cardpoint.or.kr" },
+      { emoji: "🏦", title: "숨은 퇴직연금·미청구 실손보험금", one: "IRP·퇴직연금 찾기 + 안 받은 실손보험금", exp: "소멸시효 3년", url: "https://fine.fss.or.kr" }
+    ]
+  };
+  function hiddenHTML() {
+    var h = '<div class="hm" style="padding-top:6px">';
+    h += '<div class="hm-hero"><span class="hm-won" aria-hidden="true">₩</span><div class="hm-tx">' +
+      "<b>딱 3번이면 끝!</b>" +
+      '<span class="hs">아래 큰 버튼 3개만 눌러 보세요</span>' +
+      '<div class="hm-chips"><i>수수료 0원</i><i>개인정보 저장 0</i><i>공식 창구만</i></div>' +
+      "</div></div>";
+    h += HIDDEN_MONEY.quick.map(function (q, i) {
+      return '<a class="hm-quick" href="' + esc(q.url) + '" target="_blank" rel="noopener noreferrer">' +
+        '<span class="hq-ic" aria-hidden="true">' + q.emoji + "</span>" +
+        '<span class="hq-tx"><b>' + (i + 1) + ". " + esc(q.title) + "</b><small>" + esc(q.sub) + "</small></span>" +
+        '<span class="hq-arr" aria-hidden="true">→</span></a>';
+    }).join("");
+    h += '<div class="hm-label"><b>12대 숨은 내 돈 목록</b><span>공식 조회 링크만</span></div>';
+    h += HIDDEN_MONEY.items.map(function (it) {
+      return '<div class="hm-item">' +
+        '<span class="hi-ic" aria-hidden="true">' + it.emoji + "</span>" +
+        '<div class="hi-tx"><b>' + esc(it.title) + "</b><small>" + esc(it.one) + "</small>" +
+        '<span class="hi-exp">' + esc(it.exp) + "</span></div>" +
+        '<a class="hi-go" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">바로 조회 →</a></div>';
+    }).join("");
+    h += '<p class="disc">수수료 0원 · 공식 공공·금융 링크만 연결합니다. 주민번호·계좌번호를 입력받아 저장하지 않아요. 소멸시효는 일반 기준이며 공식 안내를 확인하세요.<br>© 2026 세상의 모든 복지 팀 · 무단 복제·재배포·역공학 금지</p>';
     h += "</div>";
     return h;
   }
 
   var screens = { home: homeHTML, find: findHTML, match: matchHTML, wallet: walletHTML, tools: toolsHTML,
-    merchant: merchantHTML, refund: refundHTML, checker: checkerHTML, draft: draftHTML, schedule: scheduleHTML, faq: faqHTML, fav: favHTML };
+    merchant: merchantHTML, refund: refundHTML, checker: checkerHTML, draft: draftHTML, schedule: scheduleHTML, faq: faqHTML, fav: favHTML, hidden: hiddenHTML };
 
   /* ═══════════════════════ 상세 시트 ═══════════════════════ */
   function sheetHTML(p) {
@@ -1216,7 +1291,7 @@
     }
     if (S.tab === "home") {
       return '<div class="left"><div class="brand-ic">복</div><div class="brand-t"><b>세상의 모든 복지</b></div></div>' +
-        '<div class="right"><span class="pill pill-honey">무료 · 광고 0</span>' + bellHTML() + "</div>";
+        '<div class="right">' + bellHTML() + '<span class="pill pill-honey">무료 · 광고 0</span></div>';
     }
     var t = TAB_META[S.tab] || ["", ""];
     var tsub = String(t[1]).replace("{N}", S.programs.length);
@@ -1346,6 +1421,8 @@
 
   var ACT = {
     "tab": function (a) { goTab(a); },
+    "open-manwon": function () { try { window.open("../#blessing", "_blank", "noopener"); } catch (e) {} },
+    "scroll-ai": function () { var el = document.getElementById("aiCard"); if (el) { var y = el.getBoundingClientRect().top + window.scrollY - 62; window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); try { var inp = document.getElementById("aiQ"); if (inp) inp.focus({ preventScroll: true }); } catch (e) {} } },
     "push": function (a) { push(a); },
     "back": function () { back(); },
     "quick-tag": function (a) { runFindQuery(a); },

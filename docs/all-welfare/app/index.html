@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>세상의 모든 복지 — 지원금 3초 찾기 (아이폰 웹앱)</title>
-<meta name="description" content="정부·지자체·민간·사단법인 지원금 211건을 3초 만에 찾는 무료 복지 웹앱(PWA). 3초 맞춤 매칭, 내 복지 지갑(바우처 12종), 사용처 검색, 숨은 환급금 체커, 중복 수급 체커, 사유서·신청서 초안, 2027 접수 일정, 복아힘 FAQ, 인앱 알림함. 광고 0 · 서버 저장 0 · 100% 무료." />
+<meta name="description" content="정부·지자체·민간·사단법인 지원금 245건을 3초 만에 찾는 무료 복지 웹앱(PWA). 3초 맞춤 매칭, 내 복지 지갑(바우처 12종), 12대 숨은 내 돈(골드), 사용처 검색, 숨은 환급금 체커, 중복 수급 체커, 사유서·신청서 초안, 2027 접수 일정, 복아힘 FAQ, 인앱 알림함. 광고 0 · 서버 저장 0 · 100% 무료." />
 <meta name="theme-color" content="#FFF9F0" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -661,6 +661,158 @@
   .awpop-btns button{flex:1;height:42px;border-radius:13px;font-size:12px;font-weight:800}
   .awpop-snooze{background:#fff;border:1px solid #FFD9B5;color:var(--sub)}
   .awpop-close{background:linear-gradient(90deg,#FF7A2F,#E2701A);border:none;color:#fff}
+
+
+  /* ═══════════════════════════════════════════════════════════════
+     v2.3 (v1.3.0 B안 · 나비얌급) — 홈 1줄 히어로 · 2×4 아이콘 · 사진 스토리 4장 · 골드 숨은 돈
+     ═══════════════════════════════════════════════════════════════ */
+  :root{ --gold:#F5B800; --gold-bright:#FFC928; --gold-pale:#FFF8DC; --gold-ink:#3B2600; --gold-sub:#7A5A00; --gold-line:#F0DFA6;
+    --slate:#5B6472; --slate-pale:#EEF0F4; }
+  .top .right{gap:6px}
+
+  /* ── 1. 1줄 히어로 ── */
+  .home.v130{padding:12px 18px 0}
+  .hero1{position:relative;height:178px;border-radius:24px;overflow:hidden;background:#3a2a1a;cursor:pointer;display:block;width:100%;text-align:left;padding:0;border:0}
+  .hero1 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero1 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,35,41,.08) 0%,rgba(31,35,41,.18) 38%,rgba(31,35,41,.80) 100%)}
+  .hero1 .htag{position:absolute;left:12px;top:12px;background:rgba(255,243,214,.95);color:var(--orange-dark);font-size:10px;font-weight:800;padding:4px 10px;border-radius:999px;line-height:1.3}
+  .hero1 .hbot{position:absolute;left:16px;right:16px;bottom:14px;color:#fff}
+  .hero1 .hbot h1{font-size:25px;font-weight:800;letter-spacing:-.05em;line-height:1.2;text-shadow:0 2px 10px rgba(0,0,0,.25)}
+  .hero1 .hcta{display:inline-flex;align-items:center;gap:6px;margin-top:9px;background:linear-gradient(90deg,#FF9F1C,#E2701A);color:#fff;font-size:14px;font-weight:800;padding:9px 15px;border-radius:999px;box-shadow:0 10px 20px -10px rgba(226,112,26,.85)}
+  .hero1 .hcta i{font-style:normal;font-size:17px;line-height:1}
+
+  /* ── 2. 2×4 아이콘 퀵메뉴 ── */
+  .qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+  .qtile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 3px;border-radius:20px;background:#fff;border:1px solid var(--line);min-width:0;cursor:pointer;font-family:inherit}
+  .qtile .qi{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:none}
+  .qtile .qi svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .qtile .qi img{width:26px;height:36px;object-fit:contain}
+  .qtile .ql{font-size:11.5px;font-weight:800;color:var(--ink);letter-spacing:-.03em;line-height:1.2;white-space:nowrap}
+  .qtile.q-gold{background:linear-gradient(135deg,#FFF6CC,#FFFDF2);border:1.6px solid var(--gold);box-shadow:0 10px 20px -16px rgba(245,184,0,.85)}
+  .qtile.q-gold .qi{background:linear-gradient(135deg,#FFDD55,#F5B800);color:var(--gold-ink);font-weight:800;font-size:19px}
+  .qtile.q-gold .ql{color:var(--gold-ink)}
+  .qtile:active{transform:scale(.97)}
+
+  /* ── 3. 가로 스와이프 사진 스토리 카드 4장 ── */
+  .story-row{display:flex;gap:10px;overflow-x:auto;margin:14px -18px 0;padding:0 18px 4px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .story-row::-webkit-scrollbar{display:none}
+  .story-card{position:relative;flex:0 0 284px;width:284px;height:192px;border-radius:24px;overflow:hidden;scroll-snap-align:start;cursor:pointer;padding:0;border:0;text-align:left;font-family:inherit;background:#FFF3E2;display:block}
+  .story-card .sc-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .story-card .sc-shade{position:absolute;inset:0}
+  .story-card .sc-shade-manwon{background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.14) 42%,rgba(22,15,8,.90) 100%)}
+  .story-card .sc-shade-gold{background:linear-gradient(180deg,rgba(255,248,220,0) 0%,rgba(255,248,220,.22) 45%,rgba(255,248,220,.96) 100%)}
+  .story-card .sc-shade-2027{background:linear-gradient(180deg,rgba(15,42,31,.18) 0%,rgba(15,42,31,.55) 45%,rgba(11,32,23,.92) 100%)}
+  .story-card .sc-badge{position:absolute;left:12px;top:12px;font-size:10.5px;font-weight:800;padding:5px 10px;border-radius:999px;line-height:1.2;white-space:nowrap}
+  .story-card .sc-badge-gold{left:auto;right:12px;background:var(--gold);color:var(--gold-ink)}
+  .story-card .sc-badge-bright{background:var(--gold-bright);color:var(--gold-ink)}
+  .story-card .sc-badge-white{background:rgba(255,255,255,.95);color:#1B4332}
+  .story-card .sc-dday{position:absolute;right:10px;top:10px;background:#FF7A59;color:#fff;font-size:10.5px;font-weight:800;padding:5px 10px;border-radius:999px;line-height:1.2;white-space:nowrap}
+  .story-card .sc-body{position:absolute;left:14px;right:14px;bottom:13px;display:flex;flex-direction:column;align-items:flex-start}
+  .story-card .sc-title{display:block;font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:1.25;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+  .story-card .sc-sub{display:block;margin-top:2px;font-size:12px;font-weight:600;color:rgba(255,255,255,.93);text-shadow:0 1px 6px rgba(0,0,0,.4)}
+  .story-card .sc-note{display:block;margin-top:2px;font-size:9.5px;font-weight:700;color:rgba(255,255,255,.95);letter-spacing:-.02em;text-shadow:0 1px 6px rgba(0,0,0,.55);white-space:nowrap}
+  .story-card .sc-btn{display:inline-flex;align-items:center;justify-content:center;margin-top:7px;padding:7px 12px;border-radius:999px;font-size:11px;font-weight:800;line-height:1.2;white-space:nowrap}
+  .story-card .sc-btn-white{background:#fff;color:var(--peach-text)}
+  .story-card .sc-btn-gold{background:var(--gold);color:var(--gold-ink)}
+  .story-card .sc-btn-honey{background:var(--honey);color:#fff}
+  /* ② 숨은 돈 골드 */
+  .story-card.sc-hidden{background:var(--gold-pale);border:1px solid var(--gold-line)}
+  .story-card.sc-hidden .sc-title{color:var(--gold-ink);text-shadow:none}
+  /* ③ 복지 AI 복1 */
+  .story-card.sc-ai{background:linear-gradient(180deg,#FFF3E2,#FFE3C8);border:1px solid #FFDDB8}
+  .story-card.sc-ai .sc-mascot{position:absolute;right:8px;bottom:0;width:132px;height:190px;object-fit:contain}
+  .story-card.sc-ai .sc-body{left:16px;right:auto;top:50%;bottom:auto;transform:translateY(-50%);width:142px}
+  .story-card.sc-ai .sc-badge{position:static;background:#fff;color:var(--peach-text);padding:5px 10px;font-size:10px}
+  .story-card.sc-ai .sc-title{margin-top:7px;color:var(--ink);text-shadow:none}
+  .story-card.sc-ai .sc-title em{font-style:normal;color:var(--honey-deep)}
+  /* ④ 2027 */
+  .story-card.sc-2027 .sc-title{font-size:19px}
+
+  /* ── 4. 복지 AI 복1 카드 ── */
+  .ai-v130{margin-top:14px;border-radius:28px;padding:13px 16px;background:linear-gradient(180deg,var(--honey-soft),#FFFBF3 55%,var(--peach-soft));border:1.2px solid #FFE2C4}
+  .ai-v130 .ai-top{display:flex;align-items:center;gap:6px}
+  .ai-v130 .ai-tx{flex:1;min-width:0}
+  .ai-v130 .ai-mini{font-size:11.5px;font-weight:800;color:var(--orange-dark);margin-left:6px}
+  .ai-v130 h3{margin-top:4px;font-size:19.5px;font-weight:800;letter-spacing:-.03em;line-height:1.3;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ai-v130 .ai-sub{margin-top:2px;font-size:12px;font-weight:800;color:var(--orange-dark)}
+  .ai-v130 .ai-mascot{flex:none;width:62px;height:94px;object-fit:contain}
+  .ai-v130 .ai-input{margin-top:8px}
+  .ai-v130 .note{margin-top:8px;font-size:10.5px;color:var(--muted);line-height:1.5}
+
+  /* ── 5. 내 복지 현황 3타일 ── */
+  .stat-row{display:flex;gap:8px;margin-top:14px;height:132px}
+  .stat-main{flex:1.25;min-width:0;display:flex;flex-direction:column;justify-content:space-between;text-align:left;border-radius:24px;padding:10px 14px;border:1px solid #FFE6CC;background:linear-gradient(135deg,var(--honey-soft),var(--butter),var(--peach-soft))}
+  .stat-main .sm-lbl{font-size:11px;font-weight:700;color:var(--sub);line-height:1.25}
+  .stat-main .sm-big{display:flex;align-items:flex-end;color:var(--orange-deep);font-weight:800;letter-spacing:-.04em;line-height:1}
+  .stat-main .sm-big b{font-size:30px;line-height:1.05}
+  .stat-main .sm-big span{font-size:13px;font-weight:800;margin:0 0 4px 2px}
+  .stat-main .sm-cap{margin-top:2px;font-size:10px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stat-main .sm-org{margin-top:2px;font-size:9.5px;color:var(--sub);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stat-side{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}
+  .stat-mini{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;border-radius:20px;padding:5px 11px;background:#fff;border:1px solid var(--line)}
+  .stat-mini.peach{background:var(--peach);border-color:#FFD3C7}
+  .stat-mini.honey{background:var(--honey-soft);border-color:#FFE6CC}
+  .stat-mini span{font-size:10px;font-weight:700;color:var(--sub);line-height:1.3;white-space:nowrap}
+  .stat-mini b{font-size:20px;font-weight:800;letter-spacing:-.03em;line-height:1.15;color:var(--orange-deep)}
+  .stat-mini.peach b{color:var(--peach-text)}
+  .stat-mini b small{font-size:11px;font-weight:800;margin-left:2px}
+
+  /* ── 6. 복지 도구 2×2 ── */
+  .tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .ttile{display:block;width:100%;text-align:left;border-radius:22px;background:#fff;border:1px solid var(--line);padding:12px 13px}
+  .ttile .trow{display:flex;align-items:center}
+  .ttile .tic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:17px;font-weight:800;flex:none}
+  .ttile .tgo{margin-left:auto;font-size:10px;font-weight:800;color:var(--orange-deep);background:var(--honey-pale);border-radius:999px;padding:5px 9px;white-space:nowrap}
+  .ttile h4{margin-top:9px;font-size:14.5px;font-weight:800;letter-spacing:-.03em;line-height:1.32;color:var(--ink)}
+  .ttile p{margin-top:3px;font-size:10.5px;color:var(--muted);font-weight:600;line-height:1.45}
+
+  /* ── 7. 수시 공고 알림 스트립 ── */
+  .alert-strip{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px 12px}
+  .alert-strip .aic{flex:none;width:34px;height:34px;border-radius:12px;background:var(--honey-soft);display:grid;place-items:center;font-size:15px}
+  .alert-strip .atx{flex:1;min-width:0}
+  .alert-strip b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+  .alert-strip small{display:block;font-size:10.5px;color:var(--sub);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .alert-strip .ago{flex:none;font-size:10.5px;font-weight:800;color:var(--orange-deep);background:var(--honey-pale);border-radius:999px;padding:7px 10px;white-space:nowrap}
+
+  /* ── 8. 공식 채널 2×2 (오픈채팅 포함) ── */
+  .chans2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .chan2{display:flex;align-items:center;gap:10px;text-align:left;padding:12px 12px;border-radius:20px;border:1px solid var(--line);background:#fff;min-width:0}
+  .chan2 i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800;font-size:15px;flex:none}
+  .chan2 .ct{min-width:0}
+  .chan2 b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.3;white-space:nowrap}
+  .chan2 small{display:block;font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap}
+
+  /* ── 9. 12대 숨은 내 돈 (골드 통일 · 파랑 0) ── */
+  .hm{padding:6px 18px 0}
+  .hm-hero{position:relative;overflow:hidden;border-radius:28px;min-height:126px;padding:16px 18px;display:flex;align-items:center;background:linear-gradient(90deg,#FFE066,#FFC928 55%,#F5B800)}
+  .hm-hero .hm-won{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:104px;font-weight:900;color:rgba(255,255,255,.25);line-height:1}
+  .hm-hero .hm-tx{position:relative}
+  .hm-hero b{display:block;font-size:23px;font-weight:800;letter-spacing:-.04em;color:var(--gold-ink);line-height:1.25}
+  .hm-hero span.hs{display:block;margin-top:3px;font-size:12px;font-weight:700;color:var(--gold-sub)}
+  .hm-chips{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+  .hm-chips i{font-style:normal;background:rgba(255,255,255,.8);color:var(--gold-ink);font-size:10px;font-weight:800;padding:4px 9px;border-radius:999px;white-space:nowrap}
+  .hm-quick{display:flex;align-items:center;gap:11px;margin-top:10px;border-radius:22px;padding:14px;background:linear-gradient(90deg,#FFD84D,#FFC928 55%,#F5B800);text-decoration:none;color:inherit}
+  .hm-quick:first-of-type{margin-top:14px}
+  .hm-quick .hq-ic{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.35);display:grid;place-items:center;font-size:19px;flex:none}
+  .hm-quick .hq-tx{flex:1;min-width:0}
+  .hm-quick .hq-tx b{display:block;font-size:15px;font-weight:800;color:var(--gold-ink);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hm-quick .hq-tx small{display:block;font-size:11px;font-weight:700;color:var(--gold-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hm-quick .hq-arr{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;color:var(--gold-ink);font-weight:800;font-size:16px;flex:none}
+  .hm-label{display:flex;align-items:center;gap:8px;margin-top:22px}
+  .hm-label::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none}
+  .hm-label b{font-size:16px;font-weight:800;letter-spacing:-.02em;color:var(--gold-ink)}
+  .hm-label span{margin-left:auto;font-size:11px;font-weight:700;color:var(--gold-sub);opacity:.78}
+  .hm-item{display:flex;align-items:center;gap:10px;margin-top:8px;border-radius:22px;background:#fff;border:1px solid var(--gold-line);padding:12px}
+  .hm-item .hi-ic{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#FFF3C4,#FFE47A);display:grid;place-items:center;font-size:18px;flex:none}
+  .hm-item .hi-tx{flex:1;min-width:0}
+  .hm-item .hi-tx b{display:block;font-size:14px;font-weight:800;letter-spacing:-.02em;color:var(--gold-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hm-item .hi-tx small{display:block;font-size:11px;color:var(--sub);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hm-item .hi-exp{display:inline-block;margin-top:5px;padding:3px 8px;border-radius:999px;background:var(--gold-pale);color:var(--gold-sub);font-size:9px;font-weight:800;white-space:nowrap}
+  .hm-item .hi-go{flex:none;background:var(--gold-bright);color:var(--gold-ink);font-size:11px;font-weight:800;padding:9px 11px;border-radius:999px;text-decoration:none;white-space:nowrap;line-height:1.2}
+  .hm .disc{margin:16px 4px 0;font-size:10.5px;color:var(--muted);line-height:1.65;text-align:center}
+
+  /* ── 10. 푸터 ── */
+  .home.v130 .foot-note{margin-top:18px;font-size:10.5px;color:var(--muted);line-height:1.7;text-align:center}
 
 </style>
 </head>

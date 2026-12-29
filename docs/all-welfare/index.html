@@ -408,6 +408,100 @@
   footer b{color:var(--ink);font-size:14px}
   footer a:hover{color:var(--honey-deep)}
   .anchor{scroll-margin-top:82px}
+
+  /* ══════════════════════════════════════════════════════════════════
+     v1.3.0 B안 · 나비얌급 홈 웹 재현 (1줄 히어로 · 2×4 아이콘 · 사진 스토리 4장 · 골드 숨은 돈)
+     ══════════════════════════════════════════════════════════════════ */
+  .hero.hero-v130{padding:24px 0 6px}
+  .hero-v130 .hero-stage{max-width:1000px;margin-top:22px;text-align:left}
+  .v130-hero{position:relative;display:block;width:100%;height:200px;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#3a2a1a;padding:0;cursor:pointer;font-family:inherit}
+  .v130-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .v130-hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,35,41,.08) 0%,rgba(31,35,41,.18) 40%,rgba(31,35,41,.80) 100%)}
+  .v130-hero .htag{position:absolute;left:16px;top:14px;background:rgba(255,243,214,.95);color:var(--honey-dark);font-size:11.5px;font-weight:800;padding:6px 12px;border-radius:999px;line-height:1.2}
+  .v130-hero .hbot{position:absolute;left:20px;right:20px;bottom:16px;color:#fff}
+  .v130-hero .hbot h3{margin:0;font-size:clamp(23px,4.2vw,36px);font-weight:800;letter-spacing:-.05em;line-height:1.15;text-align:left}
+  .v130-hero .hcta{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:linear-gradient(90deg,#FF9F1C,#E2701A);color:#fff;font-size:14.5px;font-weight:800;padding:9px 17px;border-radius:999px;box-shadow:0 12px 24px -12px rgba(226,112,26,.9)}
+  @media (min-width:821px){.v130-hero{height:260px;border-radius:30px}.v130-hero .htag{left:20px;top:18px;font-size:12.5px}.v130-hero .hbot{left:26px;bottom:22px}.v130-hero .hcta{font-size:15px;padding:10px 18px}}
+
+  .v130-quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+  .v130-q{display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 4px 12px;border-radius:22px;background:#fff;border:1px solid var(--line);transition:transform .12s ease,box-shadow .12s ease;min-width:0}
+  .v130-q:hover{transform:translateY(-2px);box-shadow:0 16px 30px -22px rgba(226,112,26,.6)}
+  .v130-q .qi{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:22px;flex:none}
+  .v130-q .qi svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .v130-q .qi img{width:30px;height:40px;object-fit:contain}
+  .v130-q b{font-size:13px;font-weight:800;letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
+  .v130-q.gold{background:linear-gradient(135deg,#FFF6CC,#FFFDF2);border:1.6px solid #F5B800;box-shadow:0 14px 26px -20px rgba(245,184,0,.9)}
+  .v130-q.gold .qi{background:linear-gradient(135deg,#FFDD55,#F5B800);color:#3B2600;font-weight:900;font-size:21px}
+  .v130-q.gold b{color:#3B2600}
+  @media (max-width:520px){.v130-quick{gap:7px}.v130-q{padding:11px 2px 9px;border-radius:18px}.v130-q .qi{width:40px;height:40px;border-radius:13px;font-size:19px}.v130-q .qi svg{width:20px;height:20px}.v130-q .qi img{width:24px;height:34px}.v130-q b{font-size:11.5px}}
+
+  .v130-stories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+  @media (max-width:900px){.v130-stories{display:flex;overflow-x:auto;margin:12px -22px 0;padding:0 22px 8px;scroll-snap-type:x mandatory;gap:10px;scrollbar-width:none}.v130-stories::-webkit-scrollbar{display:none}}
+  .v130-s{position:relative;display:block;height:192px;border-radius:24px;overflow:hidden;scroll-snap-align:start;padding:0}
+  @media (max-width:900px){.v130-s{flex:0 0 284px;width:284px}}
+  .v130-s .sbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .v130-s .sshade{position:absolute;inset:0}
+  .v130-s .smanwon{background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.16) 40%,rgba(22,15,8,.92) 100%)}
+  .v130-s .shidden{background:linear-gradient(180deg,rgba(255,248,220,0) 0%,rgba(255,248,220,.22) 45%,rgba(255,248,220,.96) 100%)}
+  .v130-s .s2027{background:linear-gradient(180deg,rgba(15,42,31,.18) 0%,rgba(15,42,31,.55) 45%,rgba(11,32,23,.92) 100%)}
+  .v130-s .sbadge{position:absolute;left:12px;top:12px;font-size:10.5px;font-weight:800;padding:5px 10px;border-radius:999px;line-height:1.2;white-space:nowrap}
+  .v130-s .sbadge.bright{left:auto;right:12px;background:#FFC928;color:#3B2600}
+  .v130-s .sbadge.white{background:rgba(255,255,255,.95);color:#1B4332}
+  .v130-s .sdday{position:absolute;right:10px;top:10px;background:#FF7A59;color:#fff;font-size:10.5px;font-weight:800;padding:5px 10px;border-radius:999px;line-height:1.2}
+  .v130-s .sbody{position:absolute;left:14px;right:14px;bottom:13px;display:flex;flex-direction:column;align-items:flex-start}
+  .v130-s .stitle{display:block;font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:1.24;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+  .v130-s .ssub{display:block;margin-top:2px;font-size:12px;font-weight:600;color:rgba(255,255,255,.93);text-shadow:0 1px 6px rgba(0,0,0,.4)}
+  .v130-s .snote{display:block;margin-top:2px;font-size:9.5px;font-weight:700;color:rgba(255,255,255,.95);text-shadow:0 1px 6px rgba(0,0,0,.55);white-space:nowrap}
+  .v130-s .sbtn{display:inline-flex;align-items:center;margin-top:7px;padding:7px 12px;border-radius:999px;font-size:11px;font-weight:800;line-height:1.2;white-space:nowrap}
+  .v130-s .sbtn.white{background:#fff;color:var(--peach-text)}
+  .v130-s .sbtn.gold{background:#F5B800;color:#3B2600}
+  .v130-s .sbtn.honey{background:#FF8A2B;color:#fff}
+  .v130-s.hidden-card{background:#FFF8DC;border:1px solid #F0DFA6}
+  .v130-s.hidden-card .stitle{color:#3B2600;text-shadow:none}
+  .v130-s.ai-card{background:linear-gradient(180deg,#FFF3E2,#FFE3C8);border:1px solid #FFDDB8}
+  .v130-s.ai-card .smascot{position:absolute;right:8px;bottom:0;width:132px;height:190px;object-fit:contain}
+  .v130-s.ai-card .sbody{left:16px;right:auto;top:50%;bottom:auto;transform:translateY(-50%);width:142px}
+  .v130-s.ai-card .sbadge{position:static;background:#fff;color:#C2553E;font-size:10px}
+  .v130-s.ai-card .stitle{margin-top:7px;color:#1F2329;text-shadow:none}
+  .v130-s.ai-card .stitle em{font-style:normal;color:#E2701A}
+
+  /* 12대 숨은 내 돈 골드 프리뷰 */
+  .hmx-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:26px;align-items:center;margin-top:30px}
+  @media (max-width:880px){.hmx-wrap{grid-template-columns:1fr;gap:18px}}
+  .hmx-hero{position:relative;overflow:hidden;border-radius:26px;padding:20px 22px;background:linear-gradient(90deg,#FFE066,#FFC928 55%,#F5B800);box-shadow:0 24px 48px -30px rgba(245,184,0,.9)}
+  .hmx-hero .hmx-won{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:104px;font-weight:900;color:rgba(255,255,255,.25);line-height:1}
+  .hmx-hero b{position:relative;display:block;font-size:23px;font-weight:800;letter-spacing:-.04em;color:#3B2600;line-height:1.25}
+  .hmx-hero .hs{position:relative;display:block;margin-top:3px;font-size:12.5px;font-weight:700;color:#7A5A00}
+  .hmx-chips{position:relative;display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .hmx-chips i{font-style:normal;background:rgba(255,255,255,.8);color:#3B2600;font-size:10.5px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap}
+  .hmx-quick{display:flex;align-items:center;gap:12px;margin-top:10px;padding:14px 16px;border-radius:22px;background:linear-gradient(90deg,#FFD84D,#FFC928 55%,#F5B800);color:#3B2600;box-shadow:0 18px 34px -24px rgba(245,184,0,.9);transition:transform .12s ease}
+  .hmx-quick:hover{transform:translateY(-2px)}
+  .hmx-quick .hq-ic{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.36);display:grid;place-items:center;font-size:20px;flex:none}
+  .hmx-quick .hq-tx{flex:1;min-width:0}
+  .hmx-quick .hq-tx b{display:block;font-size:15.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hmx-quick .hq-tx small{display:block;font-size:11.5px;font-weight:700;color:#7A5A00;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hmx-quick .hq-arr{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.24);display:grid;place-items:center;font-weight:800;font-size:16px;flex:none}
+  .hmx-note{margin:14px 4px 0;font-size:12px;line-height:1.65;color:#7A5A00;font-weight:600}
+  .hmx-shot{margin:0;border-radius:26px;overflow:hidden;border:1px solid #F0DFA6;box-shadow:var(--shadow);background:#FFF8DC}
+  .hmx-shot a{display:block}
+  .hmx-shot img{width:100%;height:auto;display:block}
+  .hmx-shot figcaption{padding:9px 12px;font-size:11px;color:#7A5A00;font-weight:700;text-align:center;background:#FFF8DC}
+
+  /* 한 줄 핵심 기능 타일 (글 벽 0) */
+  .feat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:30px}
+  @media (max-width:900px){.feat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (max-width:620px){.feat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
+  .feat{background:var(--butter);border:1px solid #FFE6CC;border-radius:20px;padding:18px 16px}
+  .feat .fi{width:42px;height:42px;border-radius:14px;background:#fff;border:1px solid #FFE6CC;display:grid;place-items:center;font-size:20px}
+  .feat b{display:block;margin-top:11px;font-size:15px;letter-spacing:-.03em;line-height:1.35}
+  .feat p{margin:4px 0 0;font-size:12.5px;color:var(--sub);line-height:1.5;font-weight:600}
+
+  /* v1.3.0 캡처 미리보기 */
+  .v130-wide{margin:18px 0 0;border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#fff}
+  .v130-wide a{display:block}
+  .v130-wide img{width:100%;height:auto;display:block}
+  .v130-wide figcaption{padding:10px 14px;font-size:12px;color:var(--sub);font-weight:700;text-align:center;background:var(--soft)}
+  .v130-shots .frame{aspect-ratio:3/4}
 </style>
 </head>
 <body>
@@ -434,21 +528,60 @@
        🍚 「만원의 행복」 (2027-01-01 시작 · 자체 나눔 · 외부 모금 없음)
        화면 배치 순서: ① 만원의 행복 v2 배너 → ② 한 줄 사연 접수 게시판 → ③ 공식 채널 4종
        ============================================================ -->
-  <!-- HERO (가장 맨 위) -->
-  <section class="hero">
+  <!-- HERO (v1.3.0 B안 · 나비얌급 홈 웹 재현 — 1줄 히어로 + 2×4 아이콘 + 사진 스토리 4장) -->
+  <section class="hero hero-v130">
     <div class="glow"></div>
     <div class="wrap inner">
-      <div class="sig"><img src="assets/app_icon_256.png" width="88" height="88" alt="세상의 모든 복지 앱 아이콘" /></div>
-      <h1>몰라서 못 받는 돈,<br><span class="hl">3초 만에 한곳에.</span></h1>
-      <p class="lead">정부·지자체·민간 245건을 무료로 찾아요.</p>
       <p class="launch-pill"><span class="live-dot" aria-hidden="true"></span>🎉 원스토어 정식 출시! · v1.3.0 업데이트 심사 중 (현재 v1.2.0 배포)</p>
+      <h1>몰라서 못 받는 돈,<br><span class="hl">0원.</span></h1>
+      <p class="lead">정부·지자체·민간·사단법인 245건을 3초 만에.</p>
       <div class="cta">
         <a class="btn btn-honey" href="https://m.onestore.co.kr/v2/ko-kr/app/0001015736" target="_blank" rel="noopener noreferrer">원스토어에서 다운로드 →</a>
         <a class="btn btn-line btn-ios" href="app/">🍎 아이폰(iOS)은 웹앱으로 바로 쓰기</a>
       </div>
       <p class="cta-note"><b>Android 전용</b> 원스토어 · APK 설치 &nbsp;·&nbsp; <b>아이폰(iOS)</b> 홈 화면에 추가하는 무료 웹앱</p>
-      <p class="next-hint"><a href="#next">⏭️ v1.3.0 업데이트 내용 보기 (원스토어 심사 중) →</a></p>
-      <div class="shot"><img src="assets/hero_main.jpg" alt="따뜻한 아침 햇살 아래 골목을 걸어가는 가족의 뒷모습 일러스트" /></div>
+    </div>
+    <div class="wrap hero-stage">
+      <button type="button" class="v130-hero" onclick="location.href='app/'" aria-label="3초 내 지원금 찾기 — 아이폰 웹앱 열기">
+        <img src="assets/v130_hero_welfare.jpg" alt="따뜻한 아침 햇살 아래 골목을 걷는 가족의 뒷모습 일러스트" />
+        <div class="shade"></div>
+        <span class="htag">대한민국 유일 · 정부+민간+사단법인 통합</span>
+        <div class="hbot"><h3>몰라서 못 받는 돈 0원</h3><span class="hcta">3초 내 지원금 찾기 →</span></div>
+      </button>
+      <div class="v130-quick" aria-label="2×4 아이콘 퀵메뉴">
+        <a class="v130-q" href="app/" title="내 지원금 — 3초 내 지원금 찾기"><span class="qi" style="background:#FFF1E0;color:#E2701A"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span><b>내 지원금</b></a>
+        <a class="v130-q gold" href="#hidden-money" title="12대 숨은 내 돈"><span class="qi">₩</span><b>숨은 돈</b></a>
+        <a class="v130-q" href="#blessing" title="만원의 행복"><span class="qi" style="background:#FFE8E5;color:#FF6B4A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S4 15.6 4 9.9A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 8 2.3c0 5.7-8 10.6-8 10.6Z"/></svg></span><b>만원의 행복</b></a>
+        <a class="v130-q" href="app/" title="복지 AI 복1"><span class="qi" style="background:#FFF3F1"><img src="assets/v130_mascot_bok1.png" alt="" /></span><b>복지 AI</b></a>
+        <a class="v130-q" href="app/" title="사유서 PDF"><span class="qi" style="background:#EEF0F4;color:#5B6472"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="m13.5 7.5 3 3"/></svg></span><b>사유서 PDF</b></a>
+        <a class="v130-q" href="app/" title="자격 체커"><span class="qi" style="background:#E8F5EC;color:#3C8F62"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.3 2.3 2.3 4.7-4.9"/></svg></span><b>자격 체커</b></a>
+        <a class="v130-q" href="#next" title="수시 공고"><span class="qi" style="background:#FCE7EF;color:#B0517A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17h12l-1.5-2.2V10a4.5 4.5 0 0 0-9 0v4.8Z"/><path d="M10 19.5a2 2 0 0 0 4 0"/></svg></span><b>수시 공고</b></a>
+        <a class="v130-q" href="app/" title="내 지갑"><span class="qi" style="background:#FFF3D6;color:#B26B00"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3.5 4h2l2.2 11h10.6l1.8-7.5H6.6"/></svg></span><b>내 지갑</b></a>
+      </div>
+      <div class="v130-stories" aria-label="가로 스와이프 사진 스토리 카드 4장">
+        <a class="v130-s manwon-card" href="#blessing">
+          <img class="sbg" src="assets/v130_story_manwon.jpg" alt="만원의 행복 — 따뜻한 밥 한 끼 상차림" loading="lazy" />
+          <div class="sshade smanwon"></div>
+          <span class="sdday">오픈까지 D-3</span>
+          <div class="sbody"><b class="stitle">만원의 행복</b><span class="ssub">따뜻한 밥 한 끼</span><span class="snote">운영자 개인 사비 나눔 · 정부 지원 아님 · 외부 모금 0</span><span class="sbtn white">사연 남기기 →</span></div>
+        </a>
+        <a class="v130-s hidden-card" href="#hidden-money">
+          <img class="sbg" src="assets/v130_story_hidden.jpg" alt="12대 숨은 내 돈 — 금빛 저금통과 동전" loading="lazy" />
+          <div class="sshade shidden"></div>
+          <span class="sbadge bright">12대 숨은 돈</span>
+          <div class="sbody"><b class="stitle">잠든 내 돈 3분 조회</b><span class="sbtn gold">3분 조회 →</span></div>
+        </a>
+        <a class="v130-s ai-card" href="app/">
+          <img class="smascot" src="assets/v130_mascot_bok1.png" alt="복지 AI 복1 캐릭터" loading="lazy" />
+          <div class="sbody"><span class="sbadge">복지 AI · 복1</span><b class="stitle">궁금한 지원금<br><em>1초 질문</em></b><span class="sbtn honey">복1에게 묻기 →</span></div>
+        </a>
+        <a class="v130-s" href="#next">
+          <img class="sbg" src="assets/v130_story_2027.jpg" alt="2027 달라지는 복지 — 새싹을 든 두 손" loading="lazy" />
+          <div class="sshade s2027"></div>
+          <span class="sbadge white">2027 달라지는 복지</span>
+          <div class="sbody"><b class="stitle">기준중위소득 6.70%↑</b><span class="ssub">생계·의료·주거·교육 기준이 올라가요</span></div>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -459,6 +592,32 @@
         <a class="mw-banner" href="#story" aria-label="만원의 행복 — 한 줄 사연 접수 게시판으로 이동">
           <img src="assets/manwon_banner_v2.png" width="1493" height="640" loading="lazy" alt="2027년 1월 1일 시작 · 자체 나눔 — 세상의 모든 복지 만원의 행복. 매달 10분께, 따뜻한 한 끼를 나눕니다. 한 줄 사연 접수 · 오픈채팅방 입장 후 1만 원 쿠폰 지급 · 모금 없음" />
         </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 💰 12대 숨은 내 돈 — 노랑/골드 프리뷰 (파랑 0) -->
+  <section id="hidden-money" class="anchor" style="padding:54px 0 26px;">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow" style="background:#FFF3D6;color:#7A5A00">💰 12대 숨은 내 돈 · 노랑/골드</span>
+        <h2>딱 3번이면 끝! <span class="hl" style="color:#C99400">잠든 내 돈 찾기</span></h2>
+        <p class="desc">수수료 0원 · 공식 창구만 · 개인정보 저장 0</p>
+      </div>
+      <div class="hmx-wrap">
+        <div class="hmx-live">
+          <div class="hmx-hero"><span class="hmx-won" aria-hidden="true">₩</span><div><b>딱 3번이면 끝!</b><span class="hs">아래 큰 버튼 3개만 눌러 보세요</span><div class="hmx-chips"><i>수수료 0원</i><i>개인정보 저장 0</i><i>공식 창구만</i></div></div></div>
+          <a class="hmx-quick" href="https://www.gov.kr" target="_blank" rel="noopener noreferrer"><span class="hq-ic" aria-hidden="true">🏛️</span><span class="hq-tx"><b>1. 정부24 미환급금 찾기</b><small>국세·지방세·건보·연금·통신 통합 조회</small></span><span class="hq-arr" aria-hidden="true">→</span></a>
+          <a class="hmx-quick" href="https://www.payinfo.or.kr" target="_blank" rel="noopener noreferrer"><span class="hq-ic" aria-hidden="true">🏦</span><span class="hq-tx"><b>2. 어카운트인포</b><small>잠든 통장·카드포인트·휴면예금 현금 입금</small></span><span class="hq-arr" aria-hidden="true">→</span></a>
+          <a class="hmx-quick" href="https://cont.insure.or.kr" target="_blank" rel="noopener noreferrer"><span class="hq-ic" aria-hidden="true">🩺</span><span class="hq-tx"><b>3. 내보험찾아줌 · The건강보험</b><small>숨은 보험금·병원비 상한 초과 환급</small></span><span class="hq-arr" aria-hidden="true">→</span></a>
+          <p class="hmx-note">12대 숨은 내 돈 — 국세·지방세 환급금 · 병원비 본인부담상한액 · 건강보험료 과오납 · 국민연금 과오납 · 고용·산재보험료 · 통신비 · 유료방송 · 공과금·폐차 · 휴면예금·휴면보험금 · 카드포인트 · 숨은 퇴직연금</p>
+        </div>
+        <figure class="hmx-shot">
+          <a href="assets/preview_v130_hidden_money.jpg" target="_blank" rel="noopener" aria-label="12대 숨은 내 돈 화면 전체 크게 보기">
+            <img src="assets/preview_v130_hidden_top.jpg" alt="12대 숨은 내 돈 3분 찾기 — 노랑/골드 히어로, 정부24·어카운트인포·내보험찾아줌 3버튼, 12대 목록 카드" loading="lazy" />
+          </a>
+          <figcaption>실제 v1.3.0 앱 화면 · 사진을 누르면 전체 목록이 크게 열려요</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -533,119 +692,31 @@
       <div class="quote">
         <span class="eyebrow">「세상의 모든 복지」의 목표</span>
         <blockquote>“정부 복지부터 민간 장학금·사단법인 긴급지원까지,<br>몰라서 못 받는 돈이 없도록 한곳에서 찾아드립니다.”</blockquote>
-        <p>출처와 확인일(2026-12-24)을 함께 보여 드리고, 신청 전에 꼭 봐야 할 중복 수급 주의와 필요 서류, 탈락 후 이의신청·사유서 초안까지 무료로 돕습니다.</p>
+        <p>출처와 확인일(2026-12-29)을 함께 보여 드리고, 신청 전에 꼭 봐야 할 중복 수급 주의와 필요 서류, 탈락 후 이의신청·사유서 초안까지 무료로 돕습니다.</p>
       </div>
     </div>
   </section>
 
-  <!-- FEATURES -->
+  <!-- FEATURES (한 줄 핵심만 · 글 벽 0) -->
   <section id="features" class="anchor" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow">핵심 기능</span>
-        <h2>찾고 · 확인하고 · 쓸 수 있게, 한 번에</h2>
+        <span class="eyebrow">한 줄 핵심</span>
+        <h2>찾고 · 확인하고 · 쓸 수 있게,<br>한 번에.</h2>
       </div>
-      <div class="cards">
-        <div class="card">
-          <div class="ico">⚡</div>
-          <h3>3초 내 지원금 찾기</h3>
-          <p>나이·시·도→시·군·구→읍·면·동·가구·2027 중위소득 실금액·재산·부채·차량을 고르면 바로 추려 드려요.</p>
-        </div>
-        <div class="card">
-          <div class="ico">🏠</div>
-          <h3>245건 한곳에</h3>
-          <p>정부 86 · 지자체 116 · 민간·사단법인 43(홍길동은행·드림스폰·장발장은행·사회연대은행·열매나눔재단·롯데장학재단·한국백혈병어린이재단 등). 양육비 선지급제·기저귀·조제분유·영양플러스·본인부담상한제 환급금·2027 고용보험 미적용자 육아수당까지. 모든 카드에 공식 출처와 확인일을 표기했습니다.</p>
-        </div>
-        <div class="card">
-          <div class="ico">👛</div>
-          <h3>내 복지 지갑 (바우처·급식카드 9종)</h3>
-          <p>아동급식카드(17개 시·도 지역별 카드명·잔액조회·ARS 자동 변경)·문화누리·교육급여·에너지·과학문화·여성청소년 생리용품·스포츠강좌 + 기저귀(월 9만)·조제분유(월 11만) 9종을 ON/OFF 하고, 수동 가계부로 잔액을 차감해 남은 복지 자금 합계·소멸 D-day를 한눈에. <b>출생 60일 D-day 카운터</b>로 24개월 전액 신청 기한까지 알려 드려요.</p>
-        </div>
-        <div class="card">
-          <div class="ico">💸</div>
-          <h3>숨은 환급금 체커 (본인부담상한제)</h3>
-          <p>1년간 낸 건강보험 본인부담금이 소득분위별 상한액을 넘으면 초과분을 돌려받아요. 2026년 상한액 1분위 90만~10분위 843만 원(요양병원 120일 초과 143만~1,096만 원)을 분위별 표로 보고, 내 분위·병원비를 넣으면 예상 환급액을 계산. 제외 항목·지급동의계좌 자동 지급·3년 소멸시효·국민건강보험공단(1577-1000) 바로가기까지.</p>
-        </div>
-        <div class="card">
-          <div class="ico">💬</div>
-          <h3>복아힘 FAQ · 탈락 대응</h3>
-          <p>복지를 아는 힘(복아힘) 카페에서 반복되는 질문을 공식 자료 기준으로 정리 — 소득인정액·차량 계산 원리, 사적이전소득(양육비·후원금 15%·50%·12개월 분할), 차상위 vs 기초수급 vs 한부모(65%·통신비 52%) 비교표, 탈락 후 보완자료·이의신청(90일·구두 가능)·변동신고(환수 예방) 3단계.</p>
-        </div>
-        <div class="card">
-          <div class="ico">🛒</div>
-          <h3>이 가게 쓸 수 있나요? 사용처 검색</h3>
-          <p>GS25·CU·교보문고·올리브영·다이소·김밥천국·파리바게뜨·스타벅스·CGV·이마트·병원·약국·학원·배달의민족 등 90개 이상 규칙 DB로 내가 켠 바우처별 사용 가능/조건부 가능/사용 불가(이유)를 1초에 판정. 공식 가맹점 지도·검색으로 바로 연결.</p>
-        </div>
-        <div class="card">
-          <div class="ico">🏷️</div>
-          <h3>초성 · 띄어쓰기 무시 검색</h3>
-          <p>제목·기관명·요약·태그·지원내용·제외조건 전체에서 검색 — ㅎㄱㄷㅇㅎ → 홍길동은행, 장발 → 장발장은행. 홈·찾기에 추천 태그칩(드림스폰·무이자 대출·한부모 긴급·장학금)과 민간·사단법인 필터를 바로 누를 수 있어요.</p>
-        </div>
-        <div class="card">
-          <div class="ico">🛡️</div>
-          <h3>중복 수급 체커</h3>
-          <p>받고 있는 혜택을 고르면 새 지원금이 수급에 영향을 주는지 한눈에 보여 드려요.</p>
-        </div>
-        <div class="card">
-          <div class="ico">✍️</div>
-          <h3>AI 사유서 초안</h3>
-          <p>장학금·긴급지원에 필요한 사유서·자기소개서를 10초면 초안으로. 키가 없어도 무료 템플릿.</p>
-        </div>
-        <div class="card">
-          <div class="ico">🤖</div>
-          <h3>복지 AI 질문 (0원)</h3>
-          <p>홈 첫 화면에서 “어떤 지원금이 궁금하세요?”에 바로 물어보세요. 앱 DB 245건+FAQ로 먼저 찾고, 무료 Gemini·Groq 키를 넣으면 AI가 근거와 함께 답해 줘요. 키가 없어도 앱 DB 답변은 무료.</p>
-        </div>
-        <div class="card">
-          <div class="ico">🔎</div>
-          <h3>복지로 실시간 조회</h3>
-          <p>무료 공공데이터포털 인증키를 넣으면 중앙부처 복지서비스까지 실시간으로 불러와요.</p>
-        </div>
-        <div class="card">
-          <div class="ico">🔒</div>
-          <h3>기기에만 저장 · 광고 없음</h3>
-          <p>조건과 초안은 서버로 보내지 않고 기기에만 저장합니다. 키는 AES-256-GCM으로 암호화해요. <b>입력하신 개인정보는 외부 서버에 절대 저장·전송되지 않고, 내 휴대폰 안에서만 PDF로 만들어 본인 메일·팩스 앱으로 바로 보냅니다.</b></p>
-        </div>
-        <div class="card">
-          <div class="ico">🗺️</div>
-          <h3>시·도 → 시·군·구 → 읍·면·동</h3>
-          <p>전국 17개 시·도·239개 시·군·구 + 대전 5개구·세종 전역·인구감소지역 읍·면. 농어촌·인구감소지역 전용 지원까지 보여 드려요.</p>
-        </div>
-        <div class="card">
-          <div class="ico">💰</div>
-          <h3>2027 중위소득 실금액 칩</h3>
-          <p>1~4인+ 가구원수별 2027 기준 중위소득(1인 2,736,042 · 4인 6,929,885원)을 %와 월 금액으로 바로 보여줘요.</p>
-        </div>
-        <div class="card">
-          <div class="ico">⚖️</div>
-          <h3>재산·부채·차량 정밀 판정</h3>
-          <p>금융재산·부채·차량 칩으로 초과 시 탈락 위험, 부채 차감(생계·학자금 O / 전세·주택대출 X), 차량 예외를 설명해요.</p>
-        </div>
-        <div class="card">
-          <div class="ico">🧾</div>
-          <h3>신청 문서 자동 작성 · PDF</h3>
-          <p>내 조건이 자동으로 들어간 신청서·사유서를 만들고 PdfDocument로 Download/에 저장, TXT 저장·공유까지 지원해요. 만든 PDF는 <b>메일 앱·무료 모바일 팩스로 원터치 발송</b>까지 이어집니다.</p>
-        </div>
-        <div class="card">
-          <div class="ico">✉️</div>
-          <h3>원터치 메일 발송 (PDF 첨부)</h3>
-          <p>받는 곳 이메일·제목·본문·신청서 PDF를 채운 채로 <b>내 휴대폰의 기본 메일 앱</b>(ACTION_SEND / mailto:)이 바로 열려요. 서버 저장 0 · 대리 발송 0 · 추가 비용 0원. 공식 공고에 적힌 이메일은 자동 입력하고(2곳), 없는 곳은 직접 적어요 — 추측 주소 0건.</p>
-        </div>
-        <div class="card">
-          <div class="ico">📠</div>
-          <h3>무료 모바일 팩스 · PDF 공유</h3>
-          <p>같은 PDF를 <b>PDF 공유 시트</b>(application/pdf)로 열어 무료 모바일 팩스 앱에 넘기고, 기관 팩스 번호는 <b>원클릭 복사</b>. 팩스 번호도 공고에 적힌 곳만 자동 입력하고, 없으면 직접 적어요. 팩스 앱이 없어도 이메일·방문·우편 접수는 그대로 가능해요.</p>
-        </div>
-        <div class="card">
-          <div class="ico">📅</div>
-          <h3>2027 접수 일정 · 알림</h3>
-          <p>1월~12월·상시 칩으로 2027 일정을 한눈에. 6월 육아수당 공고(예상)·8월 본인부담상한제 환급까지 담았어요. 내 조건의 접수 시작 D-3·D-day·마감 임박을 로컬 알림으로 알려드려요.</p>
-        </div>
-        <div class="card">
-          <div class="ico">📌</div>
-          <h3>탈락 사유 · 보완 팁 · 심사기간</h3>
-          <p>복아힘 카페 실사용자 니즈를 반영 — 탈락 사유·보완 팁, 동사무소 방문 전 필수 서류 체크리스트, 심사기간·지급일 안내. 양육비 선지급은 자가점검 5문항 포함, 2027 육아수당은 ‘예상·공고 전’ 배지와 사기 주의 경고까지.</p>
-        </div>
+      <div class="feat-grid">
+        <div class="feat"><span class="fi">⚡</span><b>3초 내 지원금 찾기</b><p>나이·지역·소득만 고르면 끝</p></div>
+        <div class="feat"><span class="fi">🏠</span><b>245건 한곳에</b><p>정부 86 · 지자체 116 · 민간 43</p></div>
+        <div class="feat"><span class="fi">👛</span><b>내 복지 지갑</b><p>바우처 12종 · 잔액 · D-day</p></div>
+        <div class="feat"><span class="fi">💰</span><b>12대 숨은 내 돈</b><p>국세·지방세·병원비 환급 골드</p></div>
+        <div class="feat"><span class="fi">🍚</span><b>만원의 행복</b><p>매달 10명 · 따뜻한 밥 한 끼</p></div>
+        <div class="feat"><span class="fi">💸</span><b>숨은 환급금 체커</b><p>병원비 상한 초과분 · 3년 시효</p></div>
+        <div class="feat"><span class="fi">💬</span><b>복지 AI 복1</b><p>무료 0원 · 질문 저장 안 함</p></div>
+        <div class="feat"><span class="fi">🛒</span><b>사용처 검색</b><p>이 가게 쓸 수 있나요?</p></div>
+        <div class="feat"><span class="fi">🧾</span><b>사유서·신청서 PDF</b><p>10초 초안 → 메일·팩스</p></div>
+        <div class="feat"><span class="fi">🔒</span><b>기기에만 저장</b><p>로그인 0 · 광고 0 · 서버 0</p></div>
+        <div class="feat"><span class="fi">📅</span><b>2027 일정 · 알림</b><p>1~12월 · 내 조건만</p></div>
+        <div class="feat"><span class="fi">🗺️</span><b>전국 17개 시·도</b><p>시·군·구·읍·면까지</p></div>
       </div>
     </div>
   </section>
@@ -656,7 +727,7 @@
       <div class="sec-head">
         <span class="eyebrow">🆕 v1.3.0 업데이트</span>
         <h2>v1.3.0 업데이트 <span class="hl">원스토어 심사 중</span></h2>
-        <p class="desc">지금 원스토어에 배포된 버전은 <b>v1.2.0</b>(2026-12-29 승인·자동 배포)이고, <b>v1.3.0</b>은 2026-12-29 원스토어 검증을 요청했어요. 승인 전에도 아래 <a href="#download">APK 직접 다운로드</a>로 지금 바로 v1.3.0을 쓸 수 있어요.</p>
+        <p class="desc">지금 원스토어 배포본은 <b>v1.2.0</b> · <b>v1.3.0</b>은 2026-12-29 검증 요청 · 아래 <a href="#download">APK 직접 다운로드</a>로 지금 바로 쓸 수 있어요.</p>
       </div>
       <div class="next-grid">
         <div class="next-card">
@@ -664,7 +735,7 @@
           <div class="txt">
             <span class="state">v1.3.0 업데이트</span>
             <h3>나비얌풍 홈 화면 전면 개편</h3>
-            <p>2×4 아이콘 그리드(내 지원금·숨은 돈·만원의 행복·복지 AI·사유서 PDF·자격 체커·수시 공고·내 지갑)와 가로 스와이프 사진 스토리 카드 4장, 슬림 헤더·알림 벨로 홈을 새로 짰어요. 글자와 부연은 줄이고 사진+한 줄로 정리했어요.</p>
+            <p>2×4 아이콘 그리드 · 가로 스와이프 사진 스토리 카드 4장 · 슬림 헤더·알림 벨</p>
           </div>
         </div>
         <div class="next-card">
@@ -672,15 +743,15 @@
           <div class="txt">
             <span class="state">v1.3.0 업데이트</span>
             <h3>12대 숨은 내 돈 — 노랑/골드 테마 통일</h3>
-            <p>잠든 내 돈 3분 찾기(국세·지방세 환급금, 병원비 본인부담상한액 등 12종)를 홈 타일과 전용 화면까지 노랑·골드 테마로 통일하고, 상단 3대 통합 버튼으로 바로 조회할 수 있어요.</p>
+            <p>잠든 내 돈 3분 찾기 12종 · 골드 히어로·버튼·카드 (파랑 0)</p>
           </div>
         </div>
         <div class="next-card">
           <div class="ico" aria-hidden="true">🍚</div>
           <div class="txt">
             <span class="state">v1.3.0 업데이트</span>
-            <h3>만원의 행복 실물 밥상 배너 · 공식 채널 오픈채팅 추가</h3>
-            <p>홈 스토리 카드와 「만원의 행복」 전용 화면에 실물 밥상 배너를 크게 넣고, 공식 채널 2×2(유튜브·네이버 블로그·생활혜택 노트·오픈채팅)에 카카오 오픈채팅을 추가했어요.</p>
+            <h3>만원의 행복 실물 밥상 · 오픈채팅 추가</h3>
+            <p>홈 스토리 카드·전용 화면 배너 · 공식 채널 2×2에 카카오 오픈채팅</p>
           </div>
         </div>
         <div class="next-card">
@@ -688,116 +759,77 @@
           <div class="txt">
             <span class="state">v1.3.0 업데이트</span>
             <h3>관심 지역 전국(전체) 기본 · 대전 통합</h3>
-            <p>알림 관심 지역 기본값을 전국(전체)으로 두고, 대전은 여러 지역명 대신 「대전」 하나로 고를 수 있게 정리했어요.</p>
+            <p>알림 관심 지역 기본값 전국(전체) · 대전은 하나로</p>
           </div>
         </div>
         <div class="next-card">
           <div class="ico" aria-hidden="true">🔔</div>
           <div class="txt">
             <span class="state">v1.3.0 업데이트</span>
-            <h3>실시간 복지 알림(FCM) · 원격 자동 갱신 개선</h3>
-            <p>Firebase 무료 푸시(FCM)로 새 복지 공고를 실시간 알림받을 수 있고, 원격 공고·팝업·버전 안내를 캐시 없이 즉시 반영해요. 새 버전이 나오면 앱 안에서 업데이트 안내 팝업으로 알려드려요. (확인일 2026-12-29)</p>
+            <h3>실시간 복지 알림(FCM) · 원격 자동 갱신</h3>
+            <p>Firebase 무료 푸시 · 공고·팝업·버전 안내 즉시 반영 (확인일 2026-12-29)</p>
           </div>
         </div>
       </div>
-      <p class="next-note">※ v1.3.0은 2026-12-29 원스토어 검증(심사)을 요청한 버전이에요. 승인·자동 배포 전까지는 원스토어에 <b>v1.2.0</b>이 배포되며, v1.3.0은 위 <b>APK 직접 다운로드</b>로 바로 설치할 수 있어요. 승인 결과에 따라 반영 시점이 달라질 수 있어요. <a href="privacy.html">개인정보처리방침</a>·<a href="terms.html">이용약관</a>은 v1.2.0 기준입니다.</p>
+      <p class="next-note">※ v1.3.0은 2026-12-29 원스토어 검증(심사)을 요청한 버전이에요. 승인 전까지는 원스토어에 <b>v1.2.0</b>이 배포되며, v1.3.0은 위 <b>APK 직접 다운로드</b>로 바로 설치할 수 있어요. <a href="privacy.html">개인정보처리방침</a>·<a href="terms.html">이용약관</a>은 v1.2.0 기준입니다.</p>
     </div>
   </section>
 
-  <!-- SCREENSHOTS -->
-  <section id="shots" class="anchor" style="background:var(--soft);padding:88px 0">
+  <!-- SCREENSHOTS (v1.3.0 B안 캡처로 전면 리뉴얼) -->
+  <section id="shots" class="anchor" style="background:var(--soft);padding:80px 0">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow">미리보기</span>
-        <h2>따뜻한 크림 톤, 심플한 화면</h2>
-        <p class="desc">사진을 누르면 큰 화면으로 볼 수 있어요.</p>
+        <span class="eyebrow">v1.3.0 미리보기</span>
+        <h2>나비얌급으로 새로 그린 홈</h2>
+        <p class="desc">실제 v1.3.0 앱 화면이에요. 사진을 누르면 크게 볼 수 있어요.</p>
       </div>
-      <div class="shots">
+      <div class="shots v130-shots">
         <div class="shot-item">
-          <a class="frame" href="assets/preview_home_full.jpg" target="_blank" rel="noopener"><img src="assets/preview_home_full.jpg" alt="앱 홈 화면 — 3초 내 지원금 찾기, 받을 수 있는 지원금, 한국에서 하나뿐인 이유, 가족 조건" loading="lazy" /></a>
-          <b>① 홈</b><span>3초 내 지원금 찾기(배너 바로 아래) · 받을 수 있는 지원금 N건 · 개인정보 안심 카드</span>
+          <a class="frame" href="assets/preview_v130_home_top.jpg" target="_blank" rel="noopener"><img src="assets/preview_v130_home_top.jpg" alt="v1.3.0 홈 상단 — 슬림 헤더, 1줄 히어로, 2×4 아이콘 퀵메뉴, 가로 스와이프 사진 스토리 카드 4장" loading="lazy" /></a>
+          <b>① 홈 상단</b><span>슬림 헤더 · 1줄 히어로 · 2×4 아이콘 · 사진 스토리</span>
         </div>
         <div class="shot-item">
-          <a class="frame" href="assets/preview_match.jpg" target="_blank" rel="noopener"><img src="assets/preview_match.jpg" alt="3초 내 지원금 찾기 조건 선택 화면" loading="lazy" /></a>
-          <b>② 3초 내 지원금 찾기</b><span>시·도→시·군·구→읍·면·동 · 2027 중위소득 실금액 · 재산/부채/차량 칩</span>
+          <a class="frame" href="assets/preview_v130_hidden_money.jpg" target="_blank" rel="noopener"><img src="assets/preview_v130_hidden_money.jpg" alt="12대 숨은 내 돈 3분 찾기 — 노랑/골드 테마, 정부24·어카운트인포·내보험찾아줌 3버튼, 12대 목록" loading="lazy" /></a>
+          <b>② 12대 숨은 내 돈</b><span>노랑/골드 통일 · 딱 3번이면 끝 · 12대 목록</span>
         </div>
         <div class="shot-item">
-          <a class="frame" href="assets/preview_results.jpg" target="_blank" rel="noopener"><img src="assets/preview_results.jpg" alt="내 조건에 맞는 지원금 결과 화면" loading="lazy" /></a>
-          <b>③ 맞춤 결과</b><span>내 조건에 맞는 지원금만 이유와 함께</span>
+          <a class="frame" href="assets/preview_v130_manwon.jpg" target="_blank" rel="noopener"><img src="assets/preview_v130_manwon.jpg" alt="만원의 행복 전용 화면 — 실물 밥상 배너, 사비 나눔 고지, 오픈까지 D-3" loading="lazy" /></a>
+          <b>③ 만원의 행복</b><span>실물 밥상 배너 · 사비 나눔 고지 · 오픈 D-3</span>
         </div>
         <div class="shot-item">
-          <a class="frame" href="assets/preview_detail.jpg" target="_blank" rel="noopener"><img src="assets/preview_detail.jpg" alt="지원금 상세 화면 — 지원 내용, 자격 조건, 필요 서류, 공식 출처" loading="lazy" /></a>
-          <b>④ 지원금 상세</b><span>재산·부채·차량 정밀 판정 · 탈락 사유·보완 팁 · 방문 전 체크리스트 · 심사기간·지급일</span>
+          <a class="frame" href="assets/preview_v130_bottom.jpg" target="_blank" rel="noopener"><img src="assets/preview_v130_bottom.jpg" alt="v1.3.0 홈 하단 — 복지 도구 2×2, 가족 조건, 개인정보 안심 카드, 공식 채널 2×2, 팀 푸터" loading="lazy" /></a>
+          <b>④ 홈 하단</b><span>복지 도구 2×2 · 공식 채널 2×2 · 팀 푸터</span>
         </div>
         <div class="shot-item">
-          <a class="frame" href="assets/preview_checker.jpg" target="_blank" rel="noopener"><img src="assets/preview_checker.jpg" alt="중복 수급 체커 화면" loading="lazy" /></a>
-          <b>⑤ 중복 수급 체커</b><span>받고 있는 혜택만 고르면 끝</span>
+          <a class="frame" href="assets/preview_v130_home_mid.jpg" target="_blank" rel="noopener"><img src="assets/preview_v130_home_mid.jpg" alt="v1.3.0 홈 중단 — 사진 스토리 카드와 복지 AI 복1 질문 카드" loading="lazy" /></a>
+          <b>⑤ 스토리 · 복지 AI 복1</b><span>사진 스토리 카드 · 복1 질문 카드</span>
         </div>
         <div class="shot-item">
-          <a class="frame" href="assets/preview_draft.jpg" target="_blank" rel="noopener"><img src="assets/preview_draft.jpg" alt="AI 사유서 초안 화면" loading="lazy" /></a>
-          <b>⑥ AI 사유서 초안</b><span>사유서·자기소개서를 10초면</span>
-        </div>
-        <div class="shot-item">
-          <a class="frame" href="assets/preview_finder.jpg" target="_blank" rel="noopener"><img src="assets/preview_finder.jpg" alt="지원금 찾기 검색 및 분야 필터 화면" loading="lazy" /></a>
-          <b>⑦ 지원금 찾기</b><span>검색 · 분야 필터 · 내 조건만 보기</span>
-        </div>
-        <div class="shot-item">
-          <a class="frame" href="assets/preview_settings.jpg" target="_blank" rel="noopener"><img src="assets/preview_settings.jpg" alt="설정 화면 — 무료 AI 키, 무료 이용 안내(후원 계좌 없음), 정책 고지" loading="lazy" /></a>
-          <b>⑧ 설정 · 고지</b><span>무료 AI 키 · 무료 이용 안내 · 정책 고지</span>
-        </div>
-        <div class="shot-item">
-          <a class="frame" href="assets/preview_autodoc.jpg" target="_blank" rel="noopener"><img src="assets/preview_autodoc.jpg" alt="신청 문서 자동 작성 화면 — 내 조건 자동 삽입, PDF·TXT 저장" loading="lazy" /></a>
-          <b>⑨ 신청 문서 자동 작성</b><span>내 조건 자동 삽입 신청서 → PDF 저장·TXT → 메일·팩스 원터치 발송</span>
-        </div>
-        <div class="shot-item">
-          <a class="frame" href="assets/preview_schedule.jpg" target="_blank" rel="noopener"><img src="assets/preview_schedule.jpg" alt="2027 복지 접수 일정 화면 — 1월~12월·상시 월별 칩과 알림 스위치" loading="lazy" /></a>
-          <b>⑩ 2027 접수 일정 · 알림</b><span>월별 칩으로 한눈에 · D-3·D-day·마감 임박 로컬 알림</span>
-        </div>
-        <div class="shot-item">
-          <a class="frame" href="assets/preview_schedule_alerts.jpg" target="_blank" rel="noopener"><img src="assets/preview_schedule_alerts.jpg" alt="2027 복지 접수 일정 3월 — 근로장려금 반기 신청 확정 일정과 알림 켜짐" loading="lazy" /></a>
-          <b>⑪ 2027 일정 · 3월 확정</b><span>국세청 근로장려금 반기 신청 3/1~3/15 · 확정/예상 구분</span>
-        </div>
-        <div class="shot-item">
-          <a class="frame" href="assets/preview_wallet.jpg" target="_blank" rel="noopener"><img src="assets/preview_wallet.jpg" alt="내 복지 지갑 화면 — 바우처 9종 ON/OFF, 전체 남은 복지 자금 합계, 소멸 D-day, 사용 내역 추가" loading="lazy" /></a>
-          <b>⑫ 내 복지 지갑</b><span>바우처 9종 · 남은 복지 자금 합계 · 소멸 D-day · 수동 가계부 · 공식 잔액/ARS 버튼</span>
-        </div>
-        <div class="shot-item">
-          <a class="frame" href="assets/preview_merchant_search.jpg" target="_blank" rel="noopener"><img src="assets/preview_merchant_search.jpg" alt="이 가게 쓸 수 있나요? 상호 검색 — GS25를 내가 켠 바우처 5개로 판정" loading="lazy" /></a>
-          <b>⑬ 사용처 상호 검색</b><span>이 가게 쓸 수 있나요? — GS25를 바우처별 사용 가능/조건부/불가로 1초 판정</span>
-        </div>
-        <div class="shot-item">
-          <a class="frame" href="assets/preview_merchant_search_all.jpg" target="_blank" rel="noopener"><img src="assets/preview_merchant_search_all.jpg" alt="상호 검색 전체 바우처 9종 판정 — 교보문고" loading="lazy" /></a>
-          <b>⑭ 전체 바우처 9종 판정</b><span>교보문고 → 문화누리·교육급여 사용 가능 / 나머지 불가(이유 설명)</span>
-        </div>
-        <div class="shot-item">
-          <a class="frame" href="assets/preview_finder_tags.jpg" target="_blank" rel="noopener"><img src="assets/preview_finder_tags.jpg" alt="민간·사단법인 필터와 추천 태그칩으로 찾는 지원금 찾기 화면" loading="lazy" /></a>
-          <b>⑮ 민간·사단법인 · 초성 검색</b><span>민간·사단법인 필터 · #드림스폰 #무이자 대출 #한부모 긴급 태그칩</span>
-        </div>
-        <div class="shot-item">
-          <a class="frame" href="assets/preview_wallet_baby.jpg" target="_blank" rel="noopener"><img src="assets/preview_wallet_baby.jpg" alt="내 복지 지갑 — 출생 60일 D-day 카운터와 기저귀·조제분유 바우처 9종" loading="lazy" /></a>
-          <b>⑯ 출생 60일 D-day 카운터</b><span>기저귀·조제분유 바우처 추가(9종) · 생년월일을 넣으면 60일 마감 D-day 자동 계산</span>
-        </div>
-        <div class="shot-item">
-          <a class="frame" href="assets/preview_refund_checker.jpg" target="_blank" rel="noopener"><img src="assets/preview_refund_checker.jpg" alt="숨은 환급금 체커 — 본인부담상한제 분위별 상한액과 예상 환급액 계산" loading="lazy" /></a>
-          <b>⑰ 숨은 환급금 체커</b><span>본인부담상한제 2026 분위별 상한액 · 예상 환급액 계산 · 제외 항목 · 3년 시효</span>
-        </div>
-        <div class="shot-item">
-          <a class="frame" href="assets/preview_faq.jpg" target="_blank" rel="noopener"><img src="assets/preview_faq.jpg" alt="복아힘 FAQ · 탈락 대응 — 차상위·기초수급·한부모 비교표와 이의신청 3단계" loading="lazy" /></a>
-          <b>⑱ 복아힘 FAQ · 탈락 대응</b><span>소득인정액·사적이전소득 · 차상위/기초/한부모 비교 · 이의신청 90일·구두 가능</span>
-        </div>
-        <div class="shot-item">
-          <a class="frame" href="assets/preview_child_support_check.jpg" target="_blank" rel="noopener"><img src="assets/preview_child_support_check.jpg" alt="양육비 선지급제 상세 화면 — 자가점검 5문항과 2026.10.29 소득기준 폐지 안내" loading="lazy" /></a>
-          <b>⑲ 양육비 선지급 자가점검</b><span>양육비 선지급제 — 자가점검 5문항 · 2026.10.29 소득기준 폐지 · 1644-6621</span>
-        </div>
-        <div class="shot-item">
-          <a class="frame" href="assets/preview_privacy_intro.jpg" target="_blank" rel="noopener"><img src="assets/preview_privacy_intro.jpg" alt="첫 실행 개인정보 안심 안내 — 입력하신 개인정보는 외부 서버에 절대 저장·전송되지 않고 내 휴대폰 안에서만 PDF로 만들어 본인 메일·팩스 앱으로 보냅니다" loading="lazy" /></a>
-          <b>⑳ 첫 실행 개인정보 안심 안내</b><span>서버 저장 0 · 대리 발송 0 · 추가 비용 0원 — 확인하면 다시 안 뜨고 홈 하단에 상시 표시</span>
-        </div>
-        <div class="shot-item">
-          <a class="frame" href="assets/preview_send_mail_fax.jpg" target="_blank" rel="noopener"><img src="assets/preview_send_mail_fax.jpg" alt="신청 문서 화면 — 4. 메일로 바로 보내기, 5. 무료 모바일 팩스·PDF 공유, 개인정보 무저장 안내" loading="lazy" /></a>
-          <b>㉑ 원터치 메일 · 팩스 발송</b><span>받는 곳·제목·본문·PDF 자동 첨부 → 내 메일 앱 / PDF 공유 + 팩스 번호 원클릭 복사</span>
+          <a class="frame" href="assets/preview_v130_home_full.jpg" target="_blank" rel="noopener"><img src="assets/preview_v130_home_full.jpg" alt="v1.3.0 홈 전체 화면" loading="lazy" /></a>
+          <b>⑥ 홈 전체</b><span>위에서 아래까지 한 번에 보기</span>
         </div>
       </div>
+      <figure class="v130-wide">
+        <a href="assets/preview_v130_story4.jpg" target="_blank" rel="noopener"><img src="assets/preview_v130_story4.jpg" alt="가로 스와이프 사진 스토리 카드 4장 — 만원의 행복 · 12대 숨은 돈 · 복지 AI 복1 · 2027 달라지는 복지" loading="lazy" /></a>
+        <figcaption>가로 스와이프 사진 스토리 카드 4장 — 만원의 행복 · 12대 숨은 돈 · 복지 AI 복1 · 2027 달라지는 복지</figcaption>
+      </figure>
+      <figure class="v130-wide">
+        <a href="assets/preview_v130_before_after.jpg" target="_blank" rel="noopener"><img src="assets/preview_v130_before_after.jpg" alt="v1.3.0 1차 세로 카드 vs B안 아이콘 그리드 + 사진 스토리 비교" loading="lazy" /></a>
+        <figcaption>변경 전(1차) → 변경 후(B안) — 세로 카드 5장에서 아이콘 그리드 + 사진 스토리로</figcaption>
+      </figure>
+      <details class="apk-alt" style="margin-top:24px">
+        <summary>기능별 화면 더 보기 (3초 찾기 · 지갑 · 환급금 · 사유서 · 상세)</summary>
+        <div class="shots" style="margin-top:10px">
+          <div class="shot-item"><a class="frame" href="assets/preview_match.jpg" target="_blank" rel="noopener"><img src="assets/preview_match.jpg" alt="3초 내 지원금 찾기 조건 선택 화면" loading="lazy" /></a><b>3초 내 지원금 찾기</b><span>시·도→시·군·구→읍·면·동 · 중위소득 칩</span></div>
+          <div class="shot-item"><a class="frame" href="assets/preview_results.jpg" target="_blank" rel="noopener"><img src="assets/preview_results.jpg" alt="내 조건에 맞는 지원금 결과 화면" loading="lazy" /></a><b>맞춤 결과</b><span>내 조건에 맞는 지원금만</span></div>
+          <div class="shot-item"><a class="frame" href="assets/preview_detail.jpg" target="_blank" rel="noopener"><img src="assets/preview_detail.jpg" alt="지원금 상세 화면" loading="lazy" /></a><b>지원금 상세</b><span>필요 서류 · 팁 · 공식 출처</span></div>
+          <div class="shot-item"><a class="frame" href="assets/preview_wallet.jpg" target="_blank" rel="noopener"><img src="assets/preview_wallet.jpg" alt="내 복지 지갑 화면" loading="lazy" /></a><b>내 복지 지갑</b><span>바우처 12종 · D-day</span></div>
+          <div class="shot-item"><a class="frame" href="assets/preview_merchant_search.jpg" target="_blank" rel="noopener"><img src="assets/preview_merchant_search.jpg" alt="사용처 상호 검색 화면" loading="lazy" /></a><b>사용처 검색</b><span>이 가게 쓸 수 있나요?</span></div>
+          <div class="shot-item"><a class="frame" href="assets/preview_refund_checker.jpg" target="_blank" rel="noopener"><img src="assets/preview_refund_checker.jpg" alt="숨은 환급금 체커 화면" loading="lazy" /></a><b>숨은 환급금 체커</b><span>본인부담상한제 · 예상 환급액</span></div>
+          <div class="shot-item"><a class="frame" href="assets/preview_draft.jpg" target="_blank" rel="noopener"><img src="assets/preview_draft.jpg" alt="AI 사유서 초안 화면" loading="lazy" /></a><b>AI 사유서 초안</b><span>10초면 초안 완성</span></div>
+          <div class="shot-item"><a class="frame" href="assets/preview_schedule.jpg" target="_blank" rel="noopener"><img src="assets/preview_schedule.jpg" alt="2027 복지 접수 일정 화면" loading="lazy" /></a><b>2027 접수 일정</b><span>월별 칩 · D-day 알림</span></div>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -1043,7 +1075,7 @@
     </div>
     <div>© 2026 세상의 모든 복지 팀 · 무단 복제·재배포·리버스엔지니어링 금지<br />
     본 앱과 홈페이지의 소스 코드·디자인·문구·이미지는 저작권자의 사전 서면 허가 없이 복제, 수정, 배포, 역공학 또는 상업적으로 이용할 수 없습니다. 비공개 소스입니다.</div>
-    <div style="margin-top:8px">정부·공공기관 공식 앱 아닌 민간·공익 정보 큐레이션 앱 · 데이터 확인일 2026-12-24</div>
+    <div style="margin-top:8px">정부·공공기관 공식 앱 아닌 민간·공익 정보 큐레이션 앱 · 데이터 확인일 2026-12-29</div>
   </div>
 </footer>
 
@@ -2225,8 +2257,8 @@
       <div class="awe-pop-item">
         <span class="ico" aria-hidden="true">🍎</span>
         <div class="txt">
-          <b>아이폰(iOS) 웹앱 v2.2 — 지금 바로 이용 가능</b>
-          <span class="desc">211건 + 2027 새 공고 알림받기 · 민간 핵심 필터 · 내 조건만 보기</span>
+          <b>아이폰(iOS) 웹앱 v2.3 — 지금 바로 이용 가능</b>
+          <span class="desc">245건 · v1.3.0 B안 홈(2×4 아이콘·사진 스토리 4장) · 12대 숨은 내 돈 골드 · 공식 채널 오픈채팅</span>
           <div class="awe-pop-row">
             <span class="awe-pop-state now">지금 이용 가능</span>
             <a class="awe-pop-go" href="app/">아이폰 웹앱 열기 →</a>
