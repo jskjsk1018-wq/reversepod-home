@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "app": "parkgolf-allinone",
+  "updatedAt": "2026-12-29",
+  "channels": {
+    "youtube": "",
+    "blog": "https://parkgolfmate.blogspot.com/",
+    "store": "",
+    "homepage": "https://jskjsk1018-wq.github.io/reversepod-home/parkgolf/"
+  },
+  "notes": {
+    "youtube": "준비 중",
+    "blog": "파크골프메이트 공식 블로그",
+    "store": "업데이트 예정",
+    "homepage": "파크골프메이트 공개 안내 페이지"
+  }
+}

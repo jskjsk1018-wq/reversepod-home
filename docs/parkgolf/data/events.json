@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "app": "parkgolf-allinone",
+  "updatedAt": "2026-12-29",
+  "count": 1,
+  "events": [
+    { "id": "kpga-16th-2026", "type": "TOURNAMENT", "title": "제16회 대한파크골프협회장기 전국 파크골프대회", "org": "사단법인 대한파크골프협회", "venue": "군위 삼국유사파크골프장", "region": "대구 군위", "startDate": "2026-11-12", "endDate": "2026-11-13", "applyStart": "", "applyEnd": "", "fee": "", "contact": "02-2135-7811", "summary": "협회 공개 대회 일정에서 확인한 2026년 대회(이미 지난 일정)", "sourceName": "대한파크골프협회", "sourceUrl": "https://kpga7330.com/", "checkedDate": "2026-12-25" }
+  ]
+}
