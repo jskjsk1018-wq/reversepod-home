@@ -3,6 +3,19 @@
   "updatedAt": "2026-12-29",
   "notices": [
     {
+      "id": "urgent-2026-12-29-update-and-deadlines",
+      "title": "업데이트 및 수시 복지 마감 공고를 확인하세요",
+      "org": "세상의 모든 복지",
+      "summary": "v1.2.0 최신 버전 업데이트(원스토어·공식 홈페이지) · 만원의 행복 1월 1일 시작 · 에너지바우처/소상공인 바우처(12/31 마감) · 교보/협성/KC미래/국가장학금(1월 마감) 일정을 지금 확인하세요!",
+      "deadline": "2026-12-31",
+      "deadlineLabel": "12/31 D-2 · 1월 마감 총정리",
+      "statusLabel": "업데이트 · 마감 안내",
+      "topic": "update",
+      "url": "https://jskjsk1018-wq.github.io/reversepod-home/all-welfare/",
+      "programId": "",
+      "publishedAt": "2026-12-29"
+    },
+    {
       "id": "urgent-kra-yongsan-hall-2027",
       "title": "한국마사회 용산 장학관 2027년 입주생 138명 모집",
       "org": "한국마사회 사회공헌재단",
