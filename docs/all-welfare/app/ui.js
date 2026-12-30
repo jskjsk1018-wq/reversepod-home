@@ -880,7 +880,7 @@
   var HIDDEN_MONEY = {
     quick: [
       { emoji: "🏛️", title: "정부24 미환급금 찾기", sub: "국세·지방세·건보·연금·통신 통합 조회", url: "https://www.gov.kr" },
-      { emoji: "🏦", title: "어카운트인포", sub: "잠든 통장·카드포인트·휴면예금 현금 입금", url: "https://www.payinfo.or.kr" },
+      { emoji: "🏦", title: "어카운트인포", sub: "잠든 통장·카드포인트·휴면예금 현금 입금 (모바일 오류 시 공식 앱·PC 화면 이용)", url: "https://www.payinfo.or.kr/payinfo.html" },
       { emoji: "🩺", title: "내보험찾아줌 · The건강보험", sub: "숨은 보험금·병원비 상한 초과 환급", url: "https://cont.insure.or.kr" }
     ],
     items: [
