@@ -1302,7 +1302,8 @@
   /* ---------- counts ---------- */
   function isStoryPost(p){ return !!(p && p.tab === STORY_TAB && !p.operator); }
   function countByTab(){
-    var c = { free: 0, review: 0, story: 0 };
+    // v1.4.0: 사연(suggest) 탭 카운터가 0으로 고정되던 버그 수정 — data-count="suggest" 키를 포함해 집계
+    var c = { free: 0, review: 0, suggest: 0, story: 0 };
     state.posts.forEach(function(p){
       if (c[p.tab] !== undefined) c[p.tab]++;
       if (isStoryPost(p)) c.story++;

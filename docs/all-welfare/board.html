@@ -343,7 +343,7 @@
   var TABS = {
     free:    { emoji: "💬", desc: "복지 정보 나눔 · 응원 · 일상 이야기", titlePh: "예: 이번 주 복지 소식 같이 나눠요", bodyPh: "나누고 싶은 이야기를 편하게 적어 주세요. (5~500자)", empty: "아직 자유게시판에 공개된 글이 없어요. 첫 글을 남겨 보세요!" },
     review:  { emoji: "⭐", desc: "앱을 써 보고 어땠는지 들려주세요", titlePh: "예: 앱으로 신청서 PDF 만들어 제출했어요", bodyPh: "어떤 기능이 도움이 됐는지 적어 주세요. (5~500자)", empty: "아직 공개된 이용 후기가 없어요. 첫 후기를 남겨 주세요!" },
-    suggest: { emoji: "🍚", desc: "만원의 행복 한 줄 사연 (2027.01.01 시작 · 오픈채팅 입장 후 지급)", titlePh: "예: 따뜻한 한 끼가 간절해요", bodyPh: "사연을 편하게 남겨 주세요. (전화번호·주민번호·계좌번호 금지)", empty: "아직 접수된 사연이 없어요. 첫 사연을 남겨 보세요!" }
+    suggest: { emoji: "🍚", desc: "만원의 행복 한 줄 사연 (2027.01.01 시작 · 선정 안내·쿠폰은 오픈채팅 입장 후)", titlePh: "예: 따뜻한 한 끼가 간절해요", bodyPh: "사연을 편하게 남겨 주세요. (전화번호·주민번호·계좌번호 금지)", empty: "아직 접수된 사연이 없어요. 첫 사연을 남겨 보세요!" }
   };
   var TAB_ORDER = ["free", "review", "suggest"];
   var BAD_WORDS = ["씨발", "시발", "ㅅㅂ", "개새끼", "좆", "지랄", "병신", "ㅂㅅ", "미친년", "미친놈", "닥쳐", "꺼져", "죽어라", "김치녀", "한남충", "틀딱", "맘충", "보지", "자지", "창녀", "걸레", "장애인새끼", "뒤져", "엿먹어", "개같은", "썅"];
@@ -439,14 +439,17 @@
 
   /* ---------- posts render (all text via textContent → XSS safe) ---------- */
   function countByTab(){
-    var c = { free: 0, review: 0 };
+    // v1.4.0: 사연(suggest) 탭이 빠져 있어 카운터가 0/undefined 로 보이던 버그 수정 — TAB_ORDER 전체를 0으로 초기화
+    var c = {};
+    TAB_ORDER.forEach(function(k){ c[k] = 0; });
     state.posts.forEach(function(p){ if (c[p.tab] !== undefined) c[p.tab]++; });
     return c;
   }
   function updateCounts(){
     var c = countByTab();
     document.querySelectorAll(".tabs [data-count]").forEach(function(node){
-      node.textContent = c[node.getAttribute("data-count")] + "개";
+      var k = node.getAttribute("data-count");
+      node.textContent = (c[k] || 0) + "개";
     });
   }
   function makePost(p){
