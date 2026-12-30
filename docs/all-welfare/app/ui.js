@@ -880,7 +880,7 @@
   var HIDDEN_MONEY = {
     quick: [
       { emoji: "🏛️", title: "정부24 미환급금 찾기", sub: "국세·지방세·건보·연금·통신 통합 조회", url: "https://www.gov.kr" },
-      { emoji: "🏦", title: "어카운트인포", sub: "잠든 통장·카드포인트·휴면예금 현금 입금 (모바일 오류 시 공식 앱·PC 화면 이용)", url: "https://www.payinfo.or.kr/payinfo.html" },
+      { emoji: "🏦", title: "어카운트인포", sub: "잠든 통장·카드포인트·휴면예금 현금 입금 (모바일 오류 시 공식 앱·PC 화면 이용)", url: "https://www.payinfo.or.kr/payinfo.html", appUrl: "https://play.google.com/store/apps/details?id=com.kftc.payinfo.android&hl=ko", appUrlIos: "https://apps.apple.com/kr/app/id1225117985" },
       { emoji: "🩺", title: "내보험찾아줌 · The건강보험", sub: "숨은 보험금·병원비 상한 초과 환급", url: "https://cont.insure.or.kr" }
     ],
     items: [
@@ -906,10 +906,17 @@
       '<div class="hm-chips"><i>수수료 0원</i><i>개인정보 저장 0</i><i>공식 창구만</i></div>' +
       "</div></div>";
     h += HIDDEN_MONEY.quick.map(function (q, i) {
-      return '<a class="hm-quick" href="' + esc(q.url) + '" target="_blank" rel="noopener noreferrer">' +
+      var one = '<a class="hm-quick" href="' + esc(q.url) + '" target="_blank" rel="noopener noreferrer">' +
         '<span class="hq-ic" aria-hidden="true">' + q.emoji + "</span>" +
         '<span class="hq-tx"><b>' + (i + 1) + ". " + esc(q.title) + "</b><small>" + esc(q.sub) + "</small></span>" +
         '<span class="hq-arr" aria-hidden="true">→</span></a>';
+      if (q.appUrl) {
+        one += '<div class="hm-app"><span>📱 모바일 오류 시 공식 앱으로 열기</span>' +
+          '<a href="' + esc(q.appUrl) + '" target="_blank" rel="noopener noreferrer">Android 앱</a>' +
+          (q.appUrlIos ? '<a href="' + esc(q.appUrlIos) + '" target="_blank" rel="noopener noreferrer">iPhone 앱</a>' : "") +
+          "</div>";
+      }
+      return one;
     }).join("");
     h += '<div class="hm-label"><b>12대 숨은 내 돈 목록</b><span>공식 조회 링크만</span></div>';
     h += HIDDEN_MONEY.items.map(function (it) {
