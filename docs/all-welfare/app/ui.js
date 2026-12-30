@@ -100,7 +100,7 @@
   function profileOrEmpty(p) { return AW.profileEmpty(p); }
   function matchedCount() { var p = AW.activeProfile(); return profileOrEmpty(p) ? 0 : AW.matchList(p).length; }
 
-  /* ═══════════════════════ 홈 화면 (v2.3 · v1.3.0 B안 나비얌급 통일) ═══════════════════════ */
+  /* ═══════════════════════ 홈 화면 (v2.3 · v1.4.0 동기화 · 나비얌급 통일) ═══════════════════════ */
   function svgIcon(name) {
     var p = {
       search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
@@ -248,8 +248,8 @@
       '<a class="chan2" href="' + esc(CH.google || "#") + '" target="_blank" rel="noopener noreferrer"><i style="background:#FF8A2B">B</i><span class="ct"><b>생활혜택 노트</b><small>생활혜택 노트</small></span></a>' +
       '<a class="chan2" href="' + esc(CH.openchat || "https://open.kakao.com/o/gw6xoe3i") + '" target="_blank" rel="noopener noreferrer"><i style="background:#FEE500;color:#3C1E1E">T</i><span class="ct"><b>오픈채팅</b><small>만원의 행복</small></span></a>' +
       "</div>";
-    /* ⑮ 푸터 — 확인일 2026-12-29 · © 2026 세상의 모든 복지 팀 (실명 0건) */
-    h += '<p class="foot-note">민간·공익 정보 큐레이션 앱 · 확인일 ' + esc(AW.CONS.checkedDate || D.checkedDate || "2026-12-29") + "<br>" + esc(AW.CONS.FINAL_DISCLAIMER) + "<br>" + esc(AW.CONS.COPYRIGHT) + "</p>";
+    /* ⑮ 푸터 — 확인일 2026-12-31 · © 2026 세상의 모든 복지 팀 (실명 0건) */
+    h += '<p class="foot-note">민간·공익 정보 큐레이션 앱 · 확인일 ' + esc(AW.CONS.checkedDate || D.checkedDate || "2026-12-31") + "<br>" + esc(AW.CONS.FINAL_DISCLAIMER) + "<br>" + esc(AW.CONS.COPYRIGHT) + "</p>";
     h += '<div class="foot-links"><a href="../">공식 홈페이지</a><a href="../privacy.html">개인정보처리방침</a><a href="../terms.html">이용약관</a><button type="button" data-act="tab" data-arg="fav">웹앱 안내</button></div>';
     h += "</div>";
     return h;

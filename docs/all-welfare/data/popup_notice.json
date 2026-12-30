@@ -1,91 +1,103 @@
 {
-  "schemaVersion": 1,
-  "popupId": "2026-12-31-v140-celebrate",
-  "updatedAt": "2026-12-31",
-  "title": "🎉 v1.4.0 업데이트 완료!",
-  "subtitle": "세상의 모든 복지 · 원스토어 공식 승인!",
-  "footer": "광고 0 · 회원가입 0 · 100% 무료",
-  "tabs": [
+ "schemaVersion": 1,
+ "popupId": "2026-12-31-morning-dday-scholarship",
+ "updatedAt": "2026-12-31",
+ "title": "🎉 v1.4.0 업데이트 완료!",
+ "subtitle": "세상의 모든 복지 · 원스토어 공식 승인!",
+ "footer": "광고 0 · 회원가입 0 · 100% 무료",
+ "tabs": [
+  {
+   "key": "update",
+   "emoji": "🎉",
+   "label": "v1.4.0",
+   "headline": "🎉 세상의 모든 복지 v1.4.0 업데이트 완료!",
+   "items": [
     {
-      "key": "update",
-      "emoji": "🎉",
-      "label": "v1.4.0",
-      "headline": "🎉 세상의 모든 복지 v1.4.0 업데이트 완료!",
-      "items": [
-        {
-          "emoji": "🔔",
-          "title": "내 알림 · 1탭 키워드 알림",
-          "desc": "관심 키워드만 콕 집어 알림 받아요",
-          "due": "v1.4.0"
-        },
-        {
-          "emoji": "🔎",
-          "title": "슬림 찾기 · 어카운트인포 앱 직행",
-          "desc": "카드 2.6장 한눈에 · 버튼 한 번에 공식 앱",
-          "due": "v1.4.0"
-        },
-        {
-          "emoji": "📋",
-          "title": "통합 복지 289건",
-          "desc": "전국 17개 시·도 긴급복지까지 한곳에",
-          "due": "289건"
-        }
-      ],
-      "lines": [
-        "🍚 사연 게시판 카운터·10개씩 페이지 · 좁은 화면 한 줄 정렬",
-        "원스토어에서 최신 버전으로 업데이트하시면 더 편하게 쓰실 수 있어요!"
-      ],
-      "ctaLabel": "원스토어 업데이트 →",
-      "ctaUrl": "https://m.onestore.co.kr/v2/ko-kr/app/0001015736"
+     "emoji": "🔔",
+     "title": "내 알림 · 1탭 키워드 알림",
+     "desc": "관심 키워드만 콕 집어 알림 받아요",
+     "due": "v1.4.0"
     },
     {
-      "key": "new",
-      "emoji": "⚡",
-      "label": "오늘 꼭",
-      "headline": "오늘(12/31) 꼭 챙길 3가지",
-      "items": [
-        {
-          "emoji": "🦷",
-          "title": "어르신 임플란트 2개 건강보험",
-          "desc": "치아 없는 65세 이상 · 시술 전 사전등록 필수",
-          "due": "1/1(금) 시행"
-        },
-        {
-          "emoji": "⚡",
-          "title": "에너지바우처 오늘 마감",
-          "desc": "복지로 온라인 중단 · 오늘은 행정복지센터 방문 신청",
-          "due": "12/31(목) 오늘"
-        },
-        {
-          "emoji": "🏪",
-          "title": "소상공인 바우처 25만 원",
-          "desc": "소상공인24 신청",
-          "due": "12/31(목) 18시"
-        }
-      ],
-      "lines": [],
-      "ctaLabel": "수시 공고 보기 →",
-      "ctaUrl": "app://urgent"
+     "emoji": "🔎",
+     "title": "슬림 찾기 · 어카운트인포 앱 직행",
+     "desc": "카드 2.6장 한눈에 · 버튼 한 번에 공식 앱",
+     "due": "v1.4.0"
     },
     {
-      "key": "manwon",
-      "emoji": "🍚",
-      "label": "만원의 행복",
-      "headline": "「만원의 행복」 1월 1일 시작!",
-      "badge": "2027.01.01 시작",
-      "items": [],
-      "lines": [
-        "사연 접수: 공식 홈페이지 「🍚 사연」 게시판",
-        "선정 안내·1만 원 식사 쿠폰 지급: 카카오 오픈채팅 입장 후",
-        "2027년 1월 1일 시작 · 월 10명 따뜻한 식사 쿠폰 · 운영자 사비 나눔(정부 지원 아님)"
-      ],
-      "ctaLabel": "사연 게시판에 사연 남기기 →",
-      "ctaUrl": "https://jskjsk1018-wq.github.io/reversepod-home/all-welfare/board.html?tab=suggest",
-      "cta2Label": "만원의 행복 보기 →",
-      "cta2Url": "app://manwon",
-      "image": "manwon_banner_v2",
-      "cta3Label": "카카오 오픈채팅 (선정 안내·쿠폰 지급) →",
-      "cta3Url": "https://open.kakao.com/o/gw6xoe3i"
+     "emoji": "📋",
+     "title": "통합 복지 289건",
+     "desc": "전국 17개 시·도 긴급복지까지 한곳에",
+     "due": "289건"
     }
-  ]
+   ],
+   "lines": [
+    "🍚 사연 게시판 카운터·10개씩 페이지 · 좁은 화면 한 줄 정렬",
+    "원스토어에서 최신 버전으로 업데이트하시면 더 편하게 쓰실 수 있어요!"
+   ],
+   "ctaLabel": "원스토어 업데이트 →",
+   "ctaUrl": "https://m.onestore.co.kr/v2/ko-kr/app/0001015736"
+  },
+  {
+   "key": "new",
+   "emoji": "⚡",
+   "label": "오늘 꼭",
+   "headline": "오늘(12/31) 꼭 챙길 5가지",
+   "items": [
+    {
+     "emoji": "🎫",
+     "title": "문화누리카드 오늘 23:59 마감",
+     "desc": "남은 잔액 국고 반납 · 5만 원 이상 써야 내년 자동재충전",
+     "due": "12/31(목) 23:59"
+    },
+    {
+     "emoji": "🎓",
+     "title": "국가장학금 1차 1/7 18시 마감",
+     "desc": "재학생 1차 신청 원칙 · 지방 국립대 전액장학금도 신청 필수",
+     "due": "1/7(목) D-7"
+    },
+    {
+     "emoji": "🦷",
+     "title": "어르신 임플란트 2개 건강보험",
+     "desc": "치아 없는 65세 이상 · 시술 전 사전등록 필수",
+     "due": "1/1(금) 시행"
+    },
+    {
+     "emoji": "⚡",
+     "title": "에너지바우처 오늘 마감",
+     "desc": "복지로 온라인 중단 · 오늘은 행정복지센터 방문 신청",
+     "due": "12/31(목) 오늘"
+    },
+    {
+     "emoji": "🏪",
+     "title": "소상공인 바우처 25만 원",
+     "desc": "소상공인24 신청",
+     "due": "12/31(목) 18시"
+    }
+   ],
+   "lines": [],
+   "ctaLabel": "수시 공고 보기 →",
+   "ctaUrl": "app://urgent"
+  },
+  {
+   "key": "manwon",
+   "emoji": "🍚",
+   "label": "만원의 행복",
+   "headline": "「만원의 행복」 1월 1일 시작!",
+   "badge": "2027.01.01 시작",
+   "items": [],
+   "lines": [
+    "사연 접수: 공식 홈페이지 「🍚 사연」 게시판",
+    "선정 안내·1만 원 식사 쿠폰 지급: 카카오 오픈채팅 입장 후",
+    "2027년 1월 1일 시작 · 월 10명 따뜻한 식사 쿠폰 · 운영자 사비 나눔(정부 지원 아님)"
+   ],
+   "ctaLabel": "사연 게시판에 사연 남기기 →",
+   "ctaUrl": "https://jskjsk1018-wq.github.io/reversepod-home/all-welfare/board.html?tab=suggest",
+   "cta2Label": "만원의 행복 보기 →",
+   "cta2Url": "app://manwon",
+   "image": "manwon_banner_v2",
+   "cta3Label": "카카오 오픈채팅 (선정 안내·쿠폰 지급) →",
+   "cta3Url": "https://open.kakao.com/o/gw6xoe3i"
+  }
+ ]
 }
