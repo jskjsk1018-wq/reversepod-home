@@ -2213,8 +2213,8 @@
     if (getHidden() === kstToday()) { if (fab) fab.hidden = false; }
     else show();
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-  else init();
+  /* 이 스크립트는 팝업 마크업 바로 뒤에 있어 DOM 이 이미 준비됨 — 지연 스크립트 대기 없이 바로 표시 */
+  init();
 })();
 </script>
 
