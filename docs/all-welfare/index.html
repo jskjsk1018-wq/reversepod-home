@@ -349,6 +349,12 @@
   #board .empty span,#story .empty span{display:block;margin-top:4px;font-size:12.5px;color:var(--sub);line-height:1.6}
   #board .empty button,#story .empty button{margin-top:12px;padding:10px 16px;border-radius:12px;border:0;background:var(--ink);color:#fff;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
   #board .list-note,#story .list-note{margin-top:12px;font-size:11.5px;color:var(--muted);line-height:1.6;text-align:center}
+  #board .pager,#story .pager{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px;margin-top:16px}
+  #board .pager button,#story .pager button{min-width:36px;height:36px;padding:0 11px;border-radius:12px;border:1px solid var(--line-strong,#EADFCB);background:#fff;color:var(--sub,#5E646C);font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
+  #board .pager button,#story .pager button.on{background:linear-gradient(135deg,#FF9F1C,#FF8A2B);color:#fff;border-color:#FF8A2B}
+  #board .pager button,#story .pager button:disabled{opacity:.4;cursor:default}
+  #board .pager .pg-,#story .pager .pg-more{flex-basis:100%;max-width:280px;height:40px}
+  #board .pager .pg-,#story .pager .pg-dots{color:var(--muted,#A2A6AD);font-weight:800;padding:0 2px}
   .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:60;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 18px 34px -16px rgba(0,0,0,.5)}
   .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -1018,6 +1024,7 @@
             <span class="hint" id="updatedAt"></span>
           </div>
           <div class="posts" id="postList" aria-live="polite"></div>
+          <div class="pager" id="pager" role="navigation" aria-label="게시글 페이지"></div>
         </section>
       </div>
     </div>
@@ -1171,7 +1178,8 @@
 
   var BAD_WORDS = ["씨발", "시발", "ㅅㅂ", "개새끼", "좆", "지랄", "병신", "ㅂㅅ", "미친년", "미친놈", "닥쳐", "꺼져", "죽어라", "김치녀", "한남충", "틀딱", "맘충", "보지", "자지", "창녀", "걸레", "장애인새끼", "뒤져", "엿먹어", "개같은", "썅"];
 
-  var state = { tab: "free", posts: [], pending: {}, loaded: false, sending: false, sendingStory: false, lastFetch: 0, sig: "" };
+  var state = { tab: "free", page: 1, posts: [], pending: {}, loaded: false, sending: false, sendingStory: false, lastFetch: 0, sig: "" };
+  var PAGE_SIZE = 10; /* v1.4.0: 페이지당 10개 */
 
   var el = {
     tabs: Array.prototype.slice.call(document.querySelectorAll(".tabs .tab")),
@@ -1192,6 +1200,7 @@
     resultTitle: document.getElementById("resultTitle"),
     resultMsg: document.getElementById("resultMsg"),
     postList: document.getElementById("postList"),
+    pager: document.getElementById("pager"),
     updatedAt: document.getElementById("updatedAt"),
     toast: document.getElementById("toast")
   };
@@ -1274,6 +1283,7 @@
   function setTab(tab){
     if (!TABS[tab]) tab = "free";
     state.tab = tab;
+    state.page = 1; /* v1.4.0: 탭을 바꾸면 1페이지부터 */
     el.tabs.forEach(function(btn){
       var on = btn.getAttribute("data-tab") === tab;
       btn.setAttribute("aria-selected", on ? "true" : "false");
@@ -1371,6 +1381,7 @@
       loading.className = "empty";
       loading.textContent = "⏳ 공개 글 목록을 불러오는 중이에요…";
       list.appendChild(loading);
+      renderPager(0);
       return;
     }
 
@@ -1395,9 +1406,58 @@
       btn.addEventListener("click", function(){ document.getElementById("write").scrollIntoView({ behavior: "smooth", block: "start" }); el.nick.focus(); });
       empty.appendChild(btn);
       list.appendChild(empty);
+      renderPager(0);
       return;
     }
-    posts.forEach(function(p){ list.appendChild(makePost(p)); });
+    // v1.4.0: 페이지당 10개 + 하단 페이지 버튼 / 더 보기
+    var total = posts.length;
+    var pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    if (state.page > pages) state.page = pages;
+    if (state.page < 1) state.page = 1;
+    var start = (state.page - 1) * PAGE_SIZE;
+    posts.slice(start, start + PAGE_SIZE).forEach(function(p){ list.appendChild(makePost(p)); });
+    renderPager(total);
+  }
+
+  /* ---------- 페이지 나눔 (v1.4.0: 페이지당 10개 + [더 보기] / 페이지 버튼) ---------- */
+  function goPage(p){
+    state.page = p;
+    renderPosts();
+    try { el.postList.scrollIntoView({ behavior: "smooth", block: "start" }); } catch(e){}
+  }
+  function renderPager(total){
+    var pg = el.pager;
+    if (!pg) return;
+    while (pg.firstChild) pg.removeChild(pg.firstChild);
+    var pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    if (total <= PAGE_SIZE) return;
+    function mk(label, page, cls, disabled){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = label;
+      b.className = cls || "";
+      if (disabled) b.disabled = true;
+      else b.addEventListener("click", function(){ goPage(page); });
+      pg.appendChild(b);
+      return b;
+    }
+    mk("‹ 이전", Math.max(1, state.page - 1), "pg-nav", state.page <= 1);
+    for (var i = 1; i <= pages; i++) {
+      if (pages > 9 && i > 2 && i < pages - 1 && Math.abs(i - state.page) > 1) {
+        if (i === 3) { var d = document.createElement("span"); d.className = "pg-dots"; d.textContent = "…"; pg.appendChild(d); }
+        continue;
+      }
+      mk(String(i), i, i === state.page ? "on" : "", false);
+    }
+    mk("다음 ›", Math.min(pages, state.page + 1), "pg-nav", state.page >= pages);
+    if (state.page < pages) {
+      var rest = total - state.page * PAGE_SIZE;
+      var more = document.createElement("button");
+      more.type = "button"; more.className = "pg-more";
+      more.textContent = "더 보기 (" + rest + "개 남음) ↓";
+      more.addEventListener("click", function(){ goPage(state.page + 1); });
+      pg.appendChild(more);
+    }
   }
 
   /* ---------- 🍚 한 줄 사연 목록 ---------- */
@@ -1854,6 +1914,7 @@
       el.resultMsg.textContent = "지금 바로 아래 [공개된 글] 맨 위에 올라갔어요. 다른 사람도 새로고침하면 같은 글을 볼 수 있어요.";
       el.result.classList.add("show");
       if (state.tab !== post.tab) setTab(post.tab);
+      state.page = 1; /* v1.4.0: 새 글은 1페이지 맨 위 */
       updateCounts();
       renderPosts();
       try { el.postList.scrollIntoView({ behavior: "smooth", block: "start" }); } catch(e){}
