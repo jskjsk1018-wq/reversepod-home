@@ -101,6 +101,22 @@
   .band .mini span{display:block;font-size:12.5px;color:#B9D8C5}
   @media(min-width:820px){.band{flex-direction:row;align-items:center;justify-content:space-between;padding:30px 34px}.band .cta-row{margin-top:0}}
 
+  /* official channels */
+  .chbands{display:grid;grid-template-columns:1fr;gap:13px;margin-top:18px}
+  @media(min-width:780px){.chbands{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
+  .chband{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:12px;padding:15px 14px 15px 16px;border-radius:24px;background:#fff;border:1px solid var(--line);box-shadow:0 18px 36px -30px rgba(10,63,42,.55);transition:transform .16s ease,box-shadow .16s ease}
+  .chband:hover{transform:translateY(-2px);box-shadow:0 22px 40px -28px rgba(10,63,42,.6)}
+  .chico{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;flex:none;background:var(--mint)}
+  .chico svg{display:block}
+  .chtxt{min-width:0;display:flex;flex-direction:column;gap:2px}
+  .chname{font-size:15.5px;font-weight:800;letter-spacing:-.03em;color:var(--deep);line-height:1.3}
+  .chdesc{font-size:12.5px;color:var(--sub);line-height:1.5}
+  .chhandle{font-size:12px;font-weight:800;color:var(--green);letter-spacing:-.01em}
+  .chnote{font-size:11.5px;color:var(--muted);line-height:1.5}
+  .chgo{flex:none;padding:9px 12px;border-radius:12px;font-size:12.5px;font-weight:800;white-space:nowrap;background:var(--mint);color:var(--deep)}
+  .chband-yt .chgo{background:linear-gradient(135deg,#FBE08F,#E9AE3A);color:#352400}
+  @media(min-width:780px){.chband{padding:19px 20px}.chname{font-size:16.5px}.chdesc{font-size:13px}}
+
   /* legal list */
   .list{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden}
   .list a{display:flex;align-items:center;gap:12px;padding:16px 18px;border-top:1px solid var(--line)}
@@ -131,6 +147,7 @@
     <nav class="navlinks" aria-label="주요 메뉴">
       <a href="#features">주요 기능</a>
       <a href="#download">다운로드</a>
+      <a href="#channels">공식 채널</a>
       <a href="#legal">앱 안내</a>
     </nav>
     <a class="cta" href="https://m.onestore.co.kr/v2/ko-kr/app/0001016491" target="_blank" rel="noopener">원스토어에서 받기</a>
@@ -228,6 +245,38 @@
     </div>
   </section>
 
+  <!-- OFFICIAL CHANNELS -->
+  <section id="channels" aria-label="공식 채널">
+    <span class="kicker">공식 채널</span>
+    <h2>새 소식은 공식 채널에서 먼저</h2>
+    <p class="sec-sub">유튜브와 네이버 블로그에 구장 소식 · 스코어카드 사용법 · 업데이트 안내를 올립니다.</p>
+    <div class="chbands">
+      <a class="chband chband-yt" href="https://www.youtube.com/@parkgolfmate_tv" target="_blank" rel="noopener">
+        <span class="chico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" role="img" aria-label="YouTube"><rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="#FF0033"/><path d="M10 8.5v7l6-3.5-6-3.5z" fill="#fff"/></svg>
+        </span>
+        <span class="chtxt">
+          <span class="chname">파크골프메이트 공식 유튜브</span>
+          <span class="chhandle">@parkgolfmate_tv</span>
+          <span class="chdesc">구장 소개 · 스코어카드 · 규칙 영상</span>
+          <span class="chnote">※ 채널 핸들은 2027-01-10경 @parkgolfmate_kr로 변경될 예정입니다.</span>
+        </span>
+        <span class="chgo">구독하기 →</span>
+      </a>
+      <a class="chband chband-nv" href="https://blog.naver.com/kshee5858" target="_blank" rel="noopener">
+        <span class="chico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" role="img" aria-label="네이버 블로그"><rect x="1.5" y="1.5" width="21" height="21" rx="5" fill="#03C75A"/><path d="M6.8 7h3l4.4 6.2V7h3v10h-3l-4.4-6.2V17h-3V7z" fill="#fff"/></svg>
+        </span>
+        <span class="chtxt">
+          <span class="chname">파크골프메이트 네이버 블로그</span>
+          <span class="chhandle">blog.naver.com/kshee5858</span>
+          <span class="chdesc">구장 정보 · 파크골프 팁 · 앱 소식</span>
+        </span>
+        <span class="chgo">보러 가기 →</span>
+      </a>
+    </div>
+  </section>
+
   <!-- LEGAL / APP INFO -->
   <section id="legal" aria-label="앱 안내">
     <span class="kicker">앱 안내</span>
@@ -248,14 +297,24 @@
         <span class="t"><b>지역 업체 광고 입점 안내</b><span>하단 ‘광고’ 배너 · 입점 신청 · 문의처</span></span>
         <span class="arrow">›</span>
       </a>
+      <a href="https://www.youtube.com/@parkgolfmate_tv" target="_blank" rel="noopener">
+        <span class="ico"><img src="assets/icon.png" alt="" /></span>
+        <span class="t"><b>공식 유튜브</b><span>@parkgolfmate_tv · 2027-01-10경 @parkgolfmate_kr 변경 예정</span></span>
+        <span class="arrow">›</span>
+      </a>
+      <a href="https://blog.naver.com/kshee5858" target="_blank" rel="noopener">
+        <span class="ico"><img src="assets/icon.png" alt="" /></span>
+        <span class="t"><b>네이버 블로그</b><span>blog.naver.com/kshee5858 · 구장 정보 · 파크골프 팁 · 앱 소식</span></span>
+        <span class="arrow">›</span>
+      </a>
       <a href="https://parkgolfmate.blogspot.com/" target="_blank" rel="noopener">
         <span class="ico"><img src="assets/icon.png" alt="" /></span>
-        <span class="t"><b>공식 블로그</b><span>파크골프 소식 · 스코어카드 쓰는 법 · 앱 업데이트</span></span>
+        <span class="t"><b>공식 블로그</b><span>파크골프 소식 · 스코어카드 쓰는 법 · 앱 업데이트 (parkgolfmate.blogspot.com)</span></span>
         <span class="arrow">›</span>
       </a>
     </div>
     <div class="note">
-      <b>안내</b> — 파크골프메이트는 정부·협회·지자체의 공식 앱이 아니며 예약·결제를 대행하지 않습니다. 구장 정보는 공개 자료를 정리한 참고 정보이니 방문 전 운영기관 공식 안내를 확인해 주세요. 온라인 계정(이메일·구글 로그인)으로 동호회·실시간 채팅·게시판·사진을 쓸 수 있으며, 온라인 계정·동호회·채팅 정보는 Google Firebase에 저장됩니다. 스코어·메모·포인트는 이 기기에 저장됩니다. 카카오·네이버 로그인은 준비 중, 휴대폰 문자 인증은 업데이트 예정입니다. 공식 유튜브 채널은 준비 중입니다.
+      <b>안내</b> — 파크골프메이트는 정부·협회·지자체의 공식 앱이 아니며 예약·결제를 대행하지 않습니다. 구장 정보는 공개 자료를 정리한 참고 정보이니 방문 전 운영기관 공식 안내를 확인해 주세요. 온라인 계정(이메일·구글 로그인)으로 동호회·실시간 채팅·게시판·사진을 쓸 수 있으며, 온라인 계정·동호회·채팅 정보는 Google Firebase에 저장됩니다. 스코어·메모·포인트는 이 기기에 저장됩니다. 카카오·네이버 로그인은 준비 중, 휴대폰 문자 인증은 업데이트 예정입니다. 공식 유튜브는 @parkgolfmate_tv(2027-01-10경 @parkgolfmate_kr로 변경 예정), 공식 블로그는 네이버 블로그(blog.naver.com/kshee5858)와 구글 블로그(parkgolfmate.blogspot.com)에서 운영합니다.
     </div>
   </section>
 
