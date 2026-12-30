@@ -1,31 +1,31 @@
 {
   "app": "NaeKaDangAI",
   "name": "네카당 AI",
-  "version": "0.5.0",
-  "tag": "v0.5.0",
-  "apk": "https://jskjsk1018-wq.github.io/reversepod-home/apk/NaeKaDangAI-v0.5.0-debug.apk",
-  "apk_stable": "https://jskjsk1018-wq.github.io/reversepod-home/apk/NaeKaDangAI-v0.5.0-debug.apk",
+  "version": "0.6.0",
+  "tag": "v0.6.0",
+  "apk": "https://jskjsk1018-wq.github.io/reversepod-home/apk/NaeKaDangAI-v0.6.0-debug.apk",
+  "apk_stable": "https://jskjsk1018-wq.github.io/reversepod-home/apk/NaeKaDangAI-v0.6.0-debug.apk",
   "release_page": "https://jskjsk1018-wq.github.io/reversepod-home/",
-  "sha256": "9ec7553a1c283cb92b4efca91f840eb37474e667cf4410e459f552e13fd5148c",
-  "size": 21185881,
-  "versionCode": 14,
-  "builtAt": "2026-12-26T00:30:00Z",
+  "sha256": "5fe7ec7d9da333beb1236581c10e2f3138c218d45ef4564315b9280320f7c501",
+  "size": 21530715,
+  "versionCode": 15,
+  "builtAt": "2026-12-30T03:59:00Z",
   "highlights": [
-    "🎨 브랜드 리빌딩 — 「리버스팟 ReversePod」 → 「네카당 AI NAEKADANG AI」 (네이버·카카오·당근을 AI가 무료로 대신!)",
-    "노랑(#FFE066/#FFD43B) 바탕 + 네이버 초록(#03C75A) + 당근 주황(#FF6F0F) 배너형 UI · 맨 상단 로고+히어로 배너 · 원탭 타일 3개(🤖 AI 연결 · ⚡ 원클릭 터널 · 🧭 설치 마법사)",
-    "비공식 안내 한 줄 고정 표시 · 기존 기능 100% 유지(사람 개입 즉시 정지 · 안전 게이트 · ntfy 고정 조회 since=24h · 3단계 설치 마법사)",
-    "단위테스트 106/106 PASS · 고정 서명 73d288d4…0489fcc6 (v0.4.9와 동일 덮어쓰기) · versionCode 14 · 21 MB"
+    "🛰 터널·429·릴레이 최종 패치 — 5분마다 끊기던 공기계 터널 자동 복구(AutoHeal) 강화: 연속 실패 4회·좀비 3회에만 교체, 50분 선제 교체, 교체 간격 3→6→12→20분, 교체 전 로컬 /health 먼저 확인",
+    "🩺 공개 /health(3초×8회, 최대 30초)를 실제로 통과한 주소만 UP·등록 — 죽은 주소를 AI에게 보내지 않음",
+    "☁️ Cloudflare 429 쿨다운 저장(30→60→120→240분) — 쿨다운 중 cloudflared를 아예 띄우지 않고 pinggy로 동작 · heartbeat 6시간·남은 한도 20건 미만이면 생략 · 예비 릴레이 ntfy.envs.net · 재시도 보관(1→2→5→15→30분)",
+    "📶 터널 켜진 동안만 Wi-Fi 잠금(WIFI_MODE_FULL_HIGH_PERF) · 단위테스트 115/115 PASS · 고정 서명 73d288d4…0489fcc6 (v0.5.0과 동일 덮어쓰기) · versionCode 15 · 21 MB"
   ],
   "pc": {
-    "version": "1.3.3",
-    "zip": "https://jskjsk1018-wq.github.io/reversepod-home/pc/NaeKaDangAI-PC-v1.3.3.zip",
-    "sha256": "fee4588f32ce8a724574a89c0fef0f5b4b9dbc10d634d1069401453b41741d23",
-    "size": 139335,
+    "version": "1.4.0",
+    "zip": "https://jskjsk1018-wq.github.io/reversepod-home/pc/NaeKaDangAI-PC-v1.4.0.zip",
+    "sha256": "37ff5bd4cfd940c63c911f4f80325a2be233985d929ee53e543038cb17b3ff07",
+    "size": 145597,
     "highlights": [
-      "🪟 .bat 실행 파일 100% 순수 ASCII(영문) + CRLF + BOM 없음 — 한글·LF 때문에 Windows cmd(cp949)에서 명령이 잘리던(4.exe' · ersepod.py') 버그 수정",
-      "📄 실행 파일 이름 영문 통일 — NaeKaDangAI_Run.bat(상태창) · NaeKaDangAI_Run_Console.bat(콘솔) · NaeKaDangAI_Check.bat(점검)",
-      "🐍 py -3 우선 탐색 → 없으면 python 폴백 · 끝나거나 실패해도 pause로 창 유지",
-      "🌐 v1.3.2 DNS 전파 대기(3초×10회, 약 27초)·HTTP 530 즉시 거부 · 상태창 GUI · Cloudflare 429 백오프 · 매크로 · 안전 게이트 100% 유지 · 실명 노출 0건"
+      "🔒 Cloudflare 429 쿨다운을 config.json(tunnel.cf429)에 저장 — 재시작해도 이어지고, 같은 IP가 계속 429면 5회부터 600→1200→2400→3600초로 더 길게",
+      "📡 고정 조회 릴레이가 429·빈 응답에도 끊기지 않음 — heartbeat 15분→6시간, 남은 한도 20건 미만이면 생략, 예비 릴레이 서버 ntfy.envs.net, 재시도 보관(30초→1→2→5→10→20→30분)",
+      "🏠 0원 고정 주소 — Tailscale Funnel 자동 감지 · Cloudflare Named Tunnel 지원, 잠깐 응답이 없으면 임시 주소로 버티다 자동 복귀(30초 감시)",
+      "v1.3.3의 .bat 순수 ASCII+CRLF · 상태창 GUI · DNS 전파 대기(3초×10회) · 530 즉시 거부 · 매크로 · 안전 게이트 · 사람 개입 즉시 정지 · 실명 노출 0건 유지"
     ]
   },
   "releaseAssets": true
