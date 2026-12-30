@@ -1,16 +1,58 @@
 {
   "schemaVersion": 1,
-  "popupId": "2026-12-30-evening-implant-2027",
-  "updatedAt": "2026-12-30",
-  "title": "🦷 새해부터 어르신 임플란트 2개 건강보험 지원",
-  "subtitle": "치아 없는 65세 이상 · 1/1(금)부터 시술 전 사전등록 필수",
+  "popupId": "2026-12-31-v140-celebrate",
+  "updatedAt": "2026-12-31",
+  "title": "🎉 세상의 모든 복지 v1.4.0 업데이트 완료!",
+  "subtitle": "원스토어 공식 승인 · 지금 바로 업데이트하세요!",
   "footer": "광고 0 · 회원가입 0 · 100% 무료",
   "tabs": [
+    {
+      "key": "update",
+      "emoji": "🎉",
+      "label": "v1.4.0",
+      "headline": "🎉 세상의 모든 복지 v1.4.0 업데이트 완료!",
+      "badge": "원스토어 공식 승인",
+      "items": [
+        {
+          "emoji": "🎉",
+          "title": "원스토어 공식 승인·배포 완료",
+          "desc": "2026-12-30 17:48 승인 · 지금 바로 업데이트할 수 있어요",
+          "due": "v1.4.0"
+        },
+        {
+          "emoji": "🔔",
+          "title": "내 알림 · 1탭 키워드 알림",
+          "desc": "관심 키워드만 콕 집어 알림 받아요 (에너지바우처·장학금·한부모…)",
+          "due": "v1.4.0"
+        },
+        {
+          "emoji": "🔎",
+          "title": "슬림 찾기 · 어카운트인포 앱 직행",
+          "desc": "필터는 접어 두어 한 화면에 카드 2.6장 · 숨은 내 돈 버튼은 공식 앱으로 바로",
+          "due": "v1.4.0"
+        },
+        {
+          "emoji": "📋",
+          "title": "통합 복지 289건",
+          "desc": "전국 17개 시·도 긴급복지까지 한곳에 모았어요",
+          "due": "289건"
+        }
+      ],
+      "lines": [
+        "🍚 사연 게시판 카운터·10개씩 페이지 · 좁은 화면(360dp)에서도 한 줄 정렬",
+        "✨ 팝업도 더 깔끔하게 — 닫기·다시 보지 않기 구분, 홈 「🔔 새 소식 다시보기」",
+        "원스토어에서 최신 버전으로 업데이트하시면 더 편하게 쓰실 수 있어요!"
+      ],
+      "ctaLabel": "원스토어 업데이트 →",
+      "ctaUrl": "https://m.onestore.co.kr/v2/ko-kr/app/0001015736",
+      "cta2Label": "공식 홈페이지 →",
+      "cta2Url": "https://jskjsk1018-wq.github.io/reversepod-home/all-welfare/#download"
+    },
     {
       "key": "new",
       "emoji": "⚡",
       "label": "오늘 꼭",
-      "headline": "오늘 꼭 챙길 3가지 (12/30 저녁)",
+      "headline": "오늘(12/31) 꼭 챙길 3가지",
       "items": [
         {
           "emoji": "🦷",
@@ -20,9 +62,9 @@
         },
         {
           "emoji": "⚡",
-          "title": "에너지바우처",
-          "desc": "복지로 오늘 19시 중단 · 내일은 방문 신청",
-          "due": "12/31(목) 마감"
+          "title": "에너지바우처 오늘 마감",
+          "desc": "복지로 온라인 중단 · 오늘은 행정복지센터 방문 신청",
+          "due": "12/31(목) 오늘"
         },
         {
           "emoji": "🏪",
@@ -54,37 +96,6 @@
       "image": "manwon_banner_v2",
       "cta3Label": "카카오 오픈채팅 (선정 안내·쿠폰 지급) →",
       "cta3Url": "https://open.kakao.com/o/gw6xoe3i"
-    },
-    {
-      "key": "update",
-      "emoji": "🎉",
-      "label": "v1.3.0",
-      "headline": "원스토어 v1.3.0 공식 승인 완료!",
-      "items": [
-        {
-          "emoji": "🎉",
-          "title": "원스토어 공식 승인 완료!",
-          "desc": "2026-12-30 배포 · 즉시 업데이트 가능",
-          "due": "v1.3.0"
-        },
-        {
-          "emoji": "🏠",
-          "title": "새 홈 화면 · 숨은 돈 골드",
-          "desc": "나비얌풍 깔끔한 홈 · 12대 숨은 돈",
-          "due": "v1.3.0"
-        },
-        {
-          "emoji": "🔔",
-          "title": "실시간 푸시 알림 (FCM)",
-          "desc": "앱을 꺼 놔도 마감·신규 공고 알림",
-          "due": "v1.3.0"
-        }
-      ],
-      "lines": [],
-      "ctaLabel": "원스토어 업데이트 →",
-      "ctaUrl": "https://m.onestore.co.kr/v2/ko-kr/app/0001015736",
-      "cta2Label": "공식 홈페이지 →",
-      "cta2Url": "https://jskjsk1018-wq.github.io/reversepod-home/all-welfare/#download"
     }
   ]
 }

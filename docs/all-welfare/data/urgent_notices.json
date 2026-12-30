@@ -1,7 +1,20 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30",
+  "updatedAt": "2026-12-31",
   "notices": [
+    {
+      "id": "urgent-2026-12-31-v140-approved",
+      "title": "🎉 세상의 모든 복지 v1.4.0 업데이트 완료!",
+      "org": "세상의 모든 복지",
+      "summary": "원스토어 v1.4.0 공식 승인·배포(2026-12-30 17:48) — 1탭 키워드 알림 · 슬림 찾기 · 통합 복지 289건 · 어카운트인포 앱 직행 · 사연 카운터·10개씩 페이지. 원스토어에서 지금 업데이트하세요!",
+      "deadline": "2026-12-31",
+      "deadlineLabel": "12/31(목) · v1.4.0 승인",
+      "statusLabel": "업데이트 완료",
+      "topic": "update",
+      "url": "https://m.onestore.co.kr/v2/ko-kr/app/0001015736",
+      "programId": "",
+      "publishedAt": "2026-12-31"
+    },
     {
       "id": "urgent-2026-12-30-dental-implant-2027",
       "title": "🦷 2027년 1월 1일부터 치아 없는 65세 이상도 임플란트 2개 건강보험 지원",
