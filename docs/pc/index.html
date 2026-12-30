@@ -6,8 +6,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>네카당 AI PC v1.3.2 — 노트북을 AI의 손발로 (Windows 10/11)</title>
-<meta name="description" content="네카당 AI PC v1.3.2 — 네이버·카카오·당근을 AI가 무료로 대신! 노란 배너 상태창, 매크로 녹화·재생, 사람 개입 즉시 정지, 안전 게이트, Cloudflare 429 백오프·DNS 전파 대기(3초×10회). 비공식 개인 제작 무료 자동화 도구." />
+<title>네카당 AI PC v1.3.3 — 노트북을 AI의 손발로 (Windows 10/11)</title>
+<meta name="description" content="네카당 AI PC v1.3.3 — 네이버·카카오·당근을 AI가 무료로 대신! 노란 배너 상태창, 매크로 녹화·재생, 사람 개입 즉시 정지, 안전 게이트, .bat 영문(ASCII)+CRLF 수정, DNS 전파 대기(3초×10회), Cloudflare 429 백오프. 비공식 개인 제작 무료 자동화 도구." />
 <meta name="theme-color" content="#FFD43B" />
 <style>
   :root{--yellow:#FFE066;--yellow2:#FFD43B;--cream:#FFF4CC;--ink:#2B2200;--dim:#7C6B3A;--green:#03C75A;--orange:#FF6F0F;--line:#F1E0A4}
@@ -45,10 +45,10 @@
 <body>
 <div class="hero">
   <div class="wrap">
-    <div class="logo"><img src="../assets/naekadang/logo.png" alt="네카당 AI" /><div><b>네카당 AI PC</b><small>NAEKADANG AI PC · v1.3.2</small></div></div>
+    <div class="logo"><img src="../assets/naekadang/logo.png" alt="네카당 AI" /><div><b>네카당 AI PC</b><small>NAEKADANG AI PC · v1.3.3</small></div></div>
     <h1>네이버 · 카카오 · 당근을<br />AI가 무료로 대신!</h1>
     <p class="sub">노트북을 AI의 눈과 손으로 · Windows 10/11 · 0원</p>
-    <a class="btn btn-orange" href="NaeKaDangAI-PC-v1.3.2.zip">⬇️ PC 버전 내려받기 (v1.3.2)</a>
+    <a class="btn btn-orange" href="NaeKaDangAI-PC-v1.3.3.zip">⬇️ PC 버전 내려받기 (v1.3.3)</a>
   </div>
 </div>
 
@@ -57,21 +57,21 @@
 <section class="wrap">
   <h2>이렇게 쓰면 끝</h2>
   <ol>
-    <li>압축을 풀고 <code>네카당AI_실행.bat</code> 더블클릭</li>
+    <li>압축을 풀고 <code>NaeKaDangAI_Run.bat</code> 더블클릭 (콘솔 모드 <code>NaeKaDangAI_Run_Console.bat</code> · 점검 <code>NaeKaDangAI_Check.bat</code>)</li>
     <li>상태창의 <b>바깥 주소</b>와 <b>6자리 토큰</b>을 복사해 AI에게 전달</li>
     <li>AI가 움직이면 사람이 마우스·키보드를 만지는 순간 <b>즉시 정지</b>, 결제·삭제 전엔 <b>[허용]/[거부]</b> 창</li>
   </ol>
 </section>
 
 <section class="wrap">
-  <h2>v1.3.2 핵심 (긴급 핫픽스)</h2>
+  <h2>v1.3.3 핵심 (긴급 수정)</h2>
   <div class="cards">
-    <div class="card"><b>🌐 DNS 전파 대기</b><small>새 터널 주소는 3초 간격 × 10회(약 27초)까지 재확인 — 3초 만에 버리던 버그 수정</small></div>
-    <div class="card"><b>⛔ HTTP 530 즉시 거부</b><small>'This tunnel isn't connected' 확실히 죽은 주소만 첫 응답에 바로 버림</small></div>
-    <div class="card"><b>🪟 상태창 GUI 정상 표시</b><small>v1.3.1 의 ttk 오류 수정 그대로 유지</small></div>
-    <div class="card"><b>⛔ Cloudflare 429 백오프</b><small>120 → 240 → 300초 쉬고 pinggy / localhost.run 자동 전환</small></div>
-    <div class="card"><b>🔴 매크로 녹화·재생</b><small>0.5x~2.0x · 사람 개입 시 즉시 중단</small></div>
-    <div class="card"><b>🛡 안전 게이트</b><small>결제·송금·삭제·계정설정 전 로컬 확인 창</small></div>
+    <div class="card"><b>🪟 .bat 영문(ASCII) · CRLF</b><small>한글·LF 때문에 Windows cmd에서 명령이 잘리던(<code>4.exe'</code>) 버그 수정 — 비-ASCII 0개</small></div>
+    <div class="card"><b>📄 새 실행 파일 이름</b><small><code>NaeKaDangAI_Run.bat</code> · <code>NaeKaDangAI_Run_Console.bat</code> · <code>NaeKaDangAI_Check.bat</code></small></div>
+    <div class="card"><b>🐍 파이썬 찾기</b><small><code>py -3</code> 먼저 → 없으면 <code>python</code> 폴백 · 끝나거나 실패해도 <code>pause</code>로 창 유지</small></div>
+    <div class="card"><b>🌐 DNS 전파 대기</b><small>새 터널 주소 3초 간격 × 10회(약 27초) 재확인 · HTTP 530은 즉시 거부</small></div>
+    <div class="card"><b>🪟 상태창 GUI · 429 백오프</b><small>ttk 오류 수정 유지 · 120 → 240 → 300초 대기 후 pinggy / localhost.run 자동 전환</small></div>
+    <div class="card"><b>🔴 매크로 · 🛡 안전 게이트</b><small>0.5x~2.0x 재생 · 사람 개입 시 즉시 중단 · 결제 전 로컬 확인 창</small></div>
   </div>
 </section>
 
