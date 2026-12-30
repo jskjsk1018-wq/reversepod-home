@@ -43,13 +43,17 @@
       "badge": "2027.01.01 시작",
       "items": [],
       "lines": [
-        "2027년 1월 1일 시작 · 월 10명 따뜻한 식사 쿠폰",
-        "운영자 사비 나눔 · 정부 지원 아님"
+        "사연 접수: 공식 홈페이지 「🍚 사연」 게시판",
+        "선정 안내·1만 원 식사 쿠폰 지급: 카카오 오픈채팅 입장 후",
+        "2027년 1월 1일 시작 · 월 10명 따뜻한 식사 쿠폰 · 운영자 사비 나눔(정부 지원 아님)"
       ],
-      "ctaLabel": "카카오 오픈채팅 →",
-      "ctaUrl": "https://open.kakao.com/o/gw6xoe3i",
+      "ctaLabel": "사연 게시판에 사연 남기기 →",
+      "ctaUrl": "https://jskjsk1018-wq.github.io/reversepod-home/all-welfare/board.html?tab=suggest",
       "cta2Label": "만원의 행복 보기 →",
-      "cta2Url": "app://manwon"
+      "cta2Url": "app://manwon",
+      "image": "manwon_banner_v2",
+      "cta3Label": "카카오 오픈채팅 (선정 안내·쿠폰 지급) →",
+      "cta3Url": "https://open.kakao.com/o/gw6xoe3i"
     },
     {
       "key": "update",

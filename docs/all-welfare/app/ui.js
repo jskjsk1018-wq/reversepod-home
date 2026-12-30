@@ -145,13 +145,13 @@
     "</div>";
     /* ③ 가로 스와이프 사진 스토리 카드 4장 */
     h += '<div class="story-row" aria-label="복지 스토리 카드">';
-    h += '<button type="button" class="story-card sc-manwon" data-act="open-manwon">' +
+    h += '<div class="story-card sc-manwon" role="button" tabindex="0" data-act="open-manwon">' +
       '<img class="sc-bg" src="img/manwon_story.jpg" alt="만원의 행복 — 따뜻한 밥 한 끼 상차림" />' +
       '<div class="sc-shade sc-shade-manwon"></div>' +
       '<span class="sc-dday">' + esc(mwLabel) + '</span>' +
       '<div class="sc-body"><b class="sc-title">만원의 행복</b><span class="sc-sub">따뜻한 밥 한 끼</span>' +
       '<span class="sc-note">운영자 개인 사비 나눔 · 정부 지원 아님 · 외부 모금 0</span>' +
-      '<span class="sc-btn sc-btn-white">사연 남기기 →</span></div></button>';
+      '<a class="sc-btn sc-btn-white" href="../board.html?tab=suggest" data-act="story-suggest">사연 남기기 →</a></div></div>';
     h += '<button type="button" class="story-card sc-hidden" data-act="push" data-arg="hidden">' +
       '<img class="sc-bg" src="img/hidden_money_story.jpg" alt="12대 숨은 내 돈 — 금빛 저금통과 동전" />' +
       '<div class="sc-shade sc-shade-gold"></div>' +
@@ -1429,6 +1429,7 @@
   var ACT = {
     "tab": function (a) { goTab(a); },
     "open-manwon": function () { try { window.open("../#blessing", "_blank", "noopener"); } catch (e) {} },
+    "story-suggest": function () { /* <a href="../board.html?tab=suggest"> 기본 이동 */ },
     "scroll-ai": function () { var el = document.getElementById("aiCard"); if (el) { var y = el.getBoundingClientRect().top + window.scrollY - 62; window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); try { var inp = document.getElementById("aiQ"); if (inp) inp.focus({ preventScroll: true }); } catch (e) {} } },
     "push": function (a) { push(a); },
     "back": function () { back(); },
