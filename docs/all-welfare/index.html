@@ -1995,7 +1995,7 @@
   });
 })();
 </script>
-<!-- ── 첫 방문 새 소식 팝업 (초심플 3탭 · ⚡ 오늘 꼭 5가지 · 🍚 만원의 행복 · 🎉 v1.4.0 업데이트 완료 / 하루 1회 · 다시 열기 가능) ── -->
+<!-- ── 첫 방문 새 소식 팝업 (초심플 3탭 · 탭1 ⚡ 오늘 꼭 8가지(공고 먼저 · 신규 장학금 3건) → 탭2 🍚 만원의 행복 → 탭3 🎉 v1.4.0 298건 / 하루 1회 · 다시 열기 가능) ── -->
 <style>
   .awe-pop{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(31,35,41,.48);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);overflow-y:auto}
   .awe-pop.on{display:flex}
@@ -2081,7 +2081,7 @@
     <div class="awe-pop-head">
       <img src="assets/app_icon_192.png" alt="세상의 모든 복지 앱 아이콘" width="54" height="54" />
       <div>
-        <h2 class="awe-pop-title" id="awNewsPopTitle">🎉 세상의 모든 복지 v1.4.0 업데이트 완료!</h2>
+        <h2 class="awe-pop-title" id="awNewsPopTitle">⚡ 오늘 꼭 챙길 공고 8가지</h2>
         <p class="awe-pop-sub">세상의 모든 복지 · 원스토어 공식 승인!</p>
       </div>
     </div>
@@ -2092,23 +2092,42 @@
       <button class="awe-pop-tab" id="awNewsTabUpdate" role="tab" type="button" aria-selected="false" aria-controls="awNewsPanelUpdate" tabindex="-1">🎉 v1.4.0</button>
     </div>
 
-    <!-- TAB 1: ⚡ 오늘 꼭 -->
+    <!-- TAB 1: ⚡ 오늘 꼭 (첫 화면 · 공고 먼저!) -->
     <div class="awe-pop-panel" id="awNewsPanelNew" role="tabpanel" aria-labelledby="awNewsTabNew">
-      <p class="awe-pop-headline">오늘(12/31) 꼭 챙길 5가지</p>
+      <p class="awe-pop-headline">오늘(12/31) 꼭 챙길 8가지 · 신규 장학금 3건</p>
       <div class="awe-pop-item">
-        <span class="ico" aria-hidden="true">🎫</span>
         <div class="txt">
-          <b>문화누리카드 오늘 23:59 마감</b>
+          <b>[확정] 🎫 문화누리카드 오늘 23:59 마감</b>
           <span class="desc">남은 잔액 국고 반납 · 5만 원 이상 써야 내년 자동재충전</span>
           <span class="awe-pop-due">12/31(목) 23:59</span>
         </div>
       </div>
       <div class="awe-pop-item">
-        <span class="ico" aria-hidden="true">🎓</span>
         <div class="txt">
-          <b>국가장학금 1차 1/7 18시 마감</b>
+          <b>[확정] 🎓 2027-1학기 국가장학금 1차 1/7 마감</b>
           <span class="desc">재학생 1차 신청 원칙 · 지방 국립대 전액장학금도 신청 필수</span>
-          <span class="awe-pop-due">1/7(목) D-7</span>
+          <span class="awe-pop-due">1/7(목) 18:00 · D-7</span>
+        </div>
+      </div>
+      <div class="awe-pop-item">
+        <div class="txt">
+          <b>[확정] 🎓 인슐레이션코리아 드림재단 14회</b>
+          <span class="desc">국내 고·대·석사 대상 · 120만 원×60명 · 중복수혜 가능</span>
+          <span class="awe-pop-due">1/4(월) 15:00 · D-4</span>
+        </div>
+      </div>
+      <div class="awe-pop-item">
+        <div class="txt">
+          <b>[확정] 🎓 삼성꿈장학재단 2027 대학희망장학생</b>
+          <span class="desc">기존 꿈·SOS장학생 중 2027년 3월 대학진학(예정)자</span>
+          <span class="awe-pop-due">1/11(월) 17:00 · D-11</span>
+        </div>
+      </div>
+      <div class="awe-pop-item">
+        <div class="txt">
+          <b>[확정] 🎓 우양재단 2027 신규 장학생(마루·나래·다솜)</b>
+          <span class="desc">한 학기 150만 원 생활비성 학업장려금</span>
+          <span class="awe-pop-due">1/15(금) · D-15</span>
         </div>
       </div>
       <div class="awe-pop-item">
@@ -2207,7 +2226,7 @@
 <script>
 (function(){
   "use strict";
-  var KEY = "aw_news_popup_hide_v9";
+  var KEY = "aw_news_popup_hide_v10";
   function kstToday(){
     return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
   }

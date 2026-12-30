@@ -3,6 +3,45 @@
  "updatedAt": "2026-12-31",
  "notices": [
   {
+   "id": "urgent-2026-12-31-insulation-korea-14-d4",
+   "title": "[확정] 🎓 인슐레이션코리아 드림재단 14회 장학생 1/4(월) 15시 마감 — D-4",
+   "org": "인슐레이션코리아 드림재단",
+   "summary": "국내 고등·대학·대학원(석사) 재학·입학예정자(성적 우수 또는 저소득층, 외국인 유학생 포함) · 1인당 120만 원 × 60명 · 중복 수혜 가능 · 공식 서식 작성 후 이메일 접수(dream@insulationkorea.co.kr) · ikdream.kr",
+   "deadline": "2027-01-04",
+   "deadlineLabel": "1/4(월) 15:00 마감 · D-4",
+   "statusLabel": "기한 임박 · D-4",
+   "topic": "edu",
+   "url": "https://www.ikdream.kr/",
+   "programId": "",
+   "publishedAt": "2026-12-31"
+  },
+  {
+   "id": "urgent-2026-12-31-samsung-dream-2027",
+   "title": "[확정] 🎓 삼성꿈장학재단 2027 대학희망장학생 1/11(월) 17시 마감 — D-11",
+   "org": "삼성꿈장학재단",
+   "summary": "고교 졸업예정인 2026년 꿈장학생(SOS장학생 포함) 중 2027년 3월 대학진학 확정(예정)자 · 2026-12-10 14:00 ~ 2027-01-11 17:00 · sdream.or.kr",
+   "deadline": "2027-01-11",
+   "deadlineLabel": "1/11(월) 17:00 마감 · D-11",
+   "statusLabel": "기한 임박 · D-11",
+   "topic": "edu",
+   "url": "https://www.sdream.or.kr/",
+   "programId": "",
+   "publishedAt": "2026-12-31"
+  },
+  {
+   "id": "urgent-2026-12-31-wooyang-2027-d15",
+   "title": "[확정] 🎓 우양재단 2027 신규 장학생(마루·나래·다솜) 1/15(금) 마감 — D-15",
+   "org": "우양재단",
+   "summary": "한 학기 150만 원 생활비성 학업장려금 · 2027년 신규 장학생(마루·나래·다솜) · 우양재단 공고·한국교원대학교 공지 교차확인 · wooyang.org",
+   "deadline": "2027-01-15",
+   "deadlineLabel": "1/15(금) 마감 · D-15",
+   "statusLabel": "기한 임박 · D-15",
+   "topic": "edu",
+   "url": "https://www.wooyang.org/News/?bmode=view&idx=177168952",
+   "programId": "",
+   "publishedAt": "2026-12-31"
+  },
+  {
    "id": "urgent-2026-12-31-munuri-dday",
    "title": "[확정] 🎫 문화누리카드 오늘(12/31) 23:59 사용 마감 — 남은 잔액 국고 반납",
    "org": "한국문화예술위원회 · 문화체육관광부",
