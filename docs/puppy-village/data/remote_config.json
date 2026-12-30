@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "app": "puppy-village",
+  "updatedAt": "2026-12-31",
+  "enabled": true,
+  "minVersionCode": 0,
+  "latestVersionCode": 28,
+  "updateMessage": "v1.6.4 새 버전이 나왔어요! 원스토어에서 업데이트해 주세요.",
+  "updateUrl": "https://jskjsk1018-wq.github.io/reversepod-home/puppy-village/",
+  "bannerText": "v1.6.4 승인·배포 완료! 업데이트 예정 소식은 공지에서 확인",
+  "arcade": {
+    "banner": "",
+    "coinMultiplier": 1.0,
+    "rouletteCooldownMinutes": 60,
+    "rouletteMinCoin": 20,
+    "rouletteMaxCoin": 100,
+    "enabledGames": {
+      "catch": true,
+      "jump": true,
+      "match": true,
+      "pop": true,
+      "roulette": true
+    }
+  },
+  "latestNotice": {
+    "id": "v164-20261231",
+    "title": "강아지 빌리지 v1.6.4 업데이트 안내",
+    "lines": [
+      "🎉 v1.6.4 원스토어 승인·즉시 배포 완료! (12/30 17:12)",
+      "꾸미기 20종 정리 — 산 포인트는 100% 전액 환급했어요",
+      "애견샵·가방은 간식 14종·장난감 12종·산책 1종만 남겼어요",
+      "⏳ 업데이트 예정 — Google Play 출시 · 아이폰(iOS) 버전",
+      "⏳ 업데이트 예정 — 전국 애견놀이터 · 카드 교환 (아직 준비 중)"
+    ],
+    "ctaLabel": "자세히 보기",
+    "ctaUrl": "https://jskjsk1018-wq.github.io/reversepod-home/puppy-village/",
+    "enabled": true,
+    "publishedAt": "2026-12-31"
+  }
+}
