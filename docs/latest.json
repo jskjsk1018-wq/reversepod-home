@@ -17,14 +17,15 @@
     "단위테스트 106/106 PASS · 고정 서명 73d288d4…0489fcc6 (v0.4.9와 동일 덮어쓰기) · versionCode 14 · 21 MB"
   ],
   "pc": {
-    "version": "1.3.0",
-    "zip": "https://jskjsk1018-wq.github.io/reversepod-home/pc/NaeKaDangAI-PC-v1.3.0.zip",
-    "sha256": "8aa36dd6c81f14a639975aa67e144679b287c31281a1d98afc682df5bb571106",
-    "size": 136105,
+    "version": "1.3.1",
+    "zip": "https://jskjsk1018-wq.github.io/reversepod-home/pc/NaeKaDangAI-PC-v1.3.1.zip",
+    "sha256": "11c5b22fc1de14e1f53cea160c32603370559611a042b56cd53d146960d76f72",
+    "size": 138338,
     "highlights": [
-      "🎬 매크로 녹화·저장·재생 추가 (0.5x~2.0x · 1~10회 · 사람 개입 즉시 중단 · ESC 비상 정지)",
-      "🔧 구버전(ReversePod-PC → NaeKaDangAI-PC) config.json/토큰 자동 이관 버그 수정",
-      "🔧 터널 530 재시작 후 감시 스레드 중단 버그 수정 · 단위 테스트 348 OK"
+      "🪟 상태창 GUI 복구 — v1.3.0 에서 ttk 미정의(name 'ttk' is not defined)로 콘솔 모드로 떨어지던 버그 수정 · 노란 히어로 상태창 + 매크로 Combobox 정상 표시",
+      "⛔ Cloudflare 429 지수 백오프 — quick tunnel 429 를 보면 바로 정리하고 120초 → 240초 → 300초 쉬며 pinggy / localhost.run 자동 전환 (쿨다운 중 cloudflared 재시도 0)",
+      "🩺 터널 주소 /health 생존 확인 — 받은 주소를 실제 응답으로 검증, 'This tunnel isn't connected'(530) 죽은 주소는 즉시 거부하고 다른 터널로 전환",
+      "🔴 v1.3.0 매크로 녹화·저장·재생 · 사람 개입 즉시 정지 · 안전 게이트 100% 유지 · 단위 테스트 364 PASS (skipped 1)"
     ]
   },
   "releaseAssets": true
