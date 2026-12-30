@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "app": "parkgolf-allinone",
+  "popupId": "2026-12-30-v120-open",
+  "updatedAt": "2026-12-30",
+  "title": "⛳ 파크골프메이트 v1.2.0 오픈",
+  "subtitle": "동호회 채팅 · 게시판 · 사진 · 일정 한 방에",
+  "footer": "광고 0 · 무료 · 기록은 안전하게",
+  "tabs": [
+    {
+      "key": "chat",
+      "emoji": "💬",
+      "label": "동호회 채팅",
+      "headline": "우리 동호회만의 채팅방이 생겼어요",
+      "items": [
+        {
+          "emoji": "💬",
+          "title": "실시간 채팅",
+          "desc": "동호회끼리 바로 대화 · 사진 · 답장",
+          "due": "신규"
+        },
+        {
+          "emoji": "📅",
+          "title": "라운딩 일정 · 조 편성",
+          "desc": "참석 투표하고 3~4명 자동 조 편성",
+          "due": "신규"
+        }
+      ],
+      "lines": [],
+      "ctaLabel": "동호회 보러 가기 →",
+      "ctaUrl": "app://clubs"
+    },
+    {
+      "key": "update",
+      "emoji": "🎉",
+      "label": "v1.2.0",
+      "headline": "달라진 점 3가지",
+      "items": [
+        {
+          "emoji": "👤",
+          "title": "프로필 사진",
+          "desc": "내 아바타를 눌러 사진으로 바꿔요",
+          "due": "신규"
+        },
+        {
+          "emoji": "⛳",
+          "title": "모임(여러 조) 스코어",
+          "desc": "A조 4명 · B조 4명 통합 순위표",
+          "due": "신규"
+        },
+        {
+          "emoji": "🔐",
+          "title": "이메일 · 구글 로그인",
+          "desc": "기기 바꿔도 내 기록 그대로",
+          "due": "신규"
+        }
+      ],
+      "lines": [],
+      "ctaLabel": "원스토어에서 보기 →",
+      "ctaUrl": "https://m.onestore.co.kr/v2/ko-kr/app/0001016491",
+      "cta2Label": "공식 홈페이지 →",
+      "cta2Url": "https://jskjsk1018-wq.github.io/reversepod-home/parkgolf/"
+    }
+  ]
+}

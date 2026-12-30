@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "app": "parkgolf-allinone",
+  "updatedAt": "2026-12-30",
+  "notices": [
+    {
+      "id": "urgent-2027-01-01-haeundae-arboretum-closed",
+      "title": "❄ 해운대수목원 파크골프장 1월 1일 휴장",
+      "org": "해운대수목원 운영 안내",
+      "summary": "해운대수목원 파크골프장 휴관일 안내에 1월 1일이 들어 있어요. 평소처럼 매주 월요일과 설·추석 당일도 쉬고, 2~4월은 잔디 보호기간입니다.",
+      "deadline": "2027-01-01",
+      "deadlineLabel": "1.1(금) 휴장",
+      "statusLabel": "휴장 안내",
+      "topic": "closed",
+      "url": "https://reserve.busan.go.kr",
+      "courseId": "busan-haeundae-arboretum",
+      "publishedAt": "2026-12-30"
+    },
+    {
+      "id": "urgent-2027-01-04-daejeon-monday-closed",
+      "title": "📅 대전 갑천 1·2구장 · 유등천, 1월 4일(월) 정기 휴장",
+      "org": "대전광역시설관리공단",
+      "summary": "갑천 파크골프장 1·2구장과 유등천 파크골프장은 매주 월요일에 쉬어요. 우천(강설) 시에도 휴장하니 방문 전 확인해 주세요.",
+      "deadline": "2027-01-04",
+      "deadlineLabel": "1.4(월) 휴장",
+      "statusLabel": "정기 휴장",
+      "topic": "closed",
+      "url": "https://www.djsiseol.or.kr/res/www/245",
+      "courseId": "daejeon-gapcheon-1",
+      "publishedAt": "2026-12-30"
+    }
+  ]
+}
