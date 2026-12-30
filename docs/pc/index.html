@@ -6,8 +6,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>네카당 AI PC v1.3.1 — 노트북을 AI의 손발로 (Windows 10/11)</title>
-<meta name="description" content="네카당 AI PC v1.3.1 — 네이버·카카오·당근을 AI가 무료로 대신! 노란 배너 상태창, 매크로 녹화·재생, 사람 개입 즉시 정지, 안전 게이트, Cloudflare 429 백오프·터널 생존 확인. 비공식 개인 제작 무료 자동화 도구." />
+<title>네카당 AI PC v1.3.2 — 노트북을 AI의 손발로 (Windows 10/11)</title>
+<meta name="description" content="네카당 AI PC v1.3.2 — 네이버·카카오·당근을 AI가 무료로 대신! 노란 배너 상태창, 매크로 녹화·재생, 사람 개입 즉시 정지, 안전 게이트, Cloudflare 429 백오프·DNS 전파 대기(3초×10회). 비공식 개인 제작 무료 자동화 도구." />
 <meta name="theme-color" content="#FFD43B" />
 <style>
   :root{--yellow:#FFE066;--yellow2:#FFD43B;--cream:#FFF4CC;--ink:#2B2200;--dim:#7C6B3A;--green:#03C75A;--orange:#FF6F0F;--line:#F1E0A4}
@@ -45,10 +45,10 @@
 <body>
 <div class="hero">
   <div class="wrap">
-    <div class="logo"><img src="../assets/naekadang/logo.png" alt="네카당 AI" /><div><b>네카당 AI PC</b><small>NAEKADANG AI PC · v1.3.1</small></div></div>
+    <div class="logo"><img src="../assets/naekadang/logo.png" alt="네카당 AI" /><div><b>네카당 AI PC</b><small>NAEKADANG AI PC · v1.3.2</small></div></div>
     <h1>네이버 · 카카오 · 당근을<br />AI가 무료로 대신!</h1>
     <p class="sub">노트북을 AI의 눈과 손으로 · Windows 10/11 · 0원</p>
-    <a class="btn btn-orange" href="NaeKaDangAI-PC-v1.3.1.zip">⬇️ PC 버전 내려받기 (v1.3.1)</a>
+    <a class="btn btn-orange" href="NaeKaDangAI-PC-v1.3.2.zip">⬇️ PC 버전 내려받기 (v1.3.2)</a>
   </div>
 </div>
 
@@ -64,13 +64,13 @@
 </section>
 
 <section class="wrap">
-  <h2>v1.3.1 핵심</h2>
+  <h2>v1.3.2 핵심 (긴급 핫픽스)</h2>
   <div class="cards">
-    <div class="card"><b>🪟 상태창 GUI 정상 표시</b><small>v1.3.0 의 ttk 오류로 콘솔로만 뜨던 버그 수정</small></div>
+    <div class="card"><b>🌐 DNS 전파 대기</b><small>새 터널 주소는 3초 간격 × 10회(약 27초)까지 재확인 — 3초 만에 버리던 버그 수정</small></div>
+    <div class="card"><b>⛔ HTTP 530 즉시 거부</b><small>'This tunnel isn't connected' 확실히 죽은 주소만 첫 응답에 바로 버림</small></div>
+    <div class="card"><b>🪟 상태창 GUI 정상 표시</b><small>v1.3.1 의 ttk 오류 수정 그대로 유지</small></div>
     <div class="card"><b>⛔ Cloudflare 429 백오프</b><small>120 → 240 → 300초 쉬고 pinggy / localhost.run 자동 전환</small></div>
-    <div class="card"><b>🩺 터널 생존 확인</b><small>받은 주소를 /health 로 확인 — 죽은 주소는 바로 버림</small></div>
-    <div class="card"><b>🔴 매크로 녹화·재생</b><small>v1.3.0 기능 그대로 · 0.5x~2.0x · 사람 개입 시 즉시 중단</small></div>
-    <div class="card"><b>✋ 사람 개입 즉시 정지</b><small>사람이 마우스·키보드를 건드리면 AI 일시정지</small></div>
+    <div class="card"><b>🔴 매크로 녹화·재생</b><small>0.5x~2.0x · 사람 개입 시 즉시 중단</small></div>
     <div class="card"><b>🛡 안전 게이트</b><small>결제·송금·삭제·계정설정 전 로컬 확인 창</small></div>
   </div>
 </section>
