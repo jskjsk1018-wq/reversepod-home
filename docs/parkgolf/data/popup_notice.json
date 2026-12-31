@@ -1,12 +1,43 @@
 {
   "schemaVersion": 1,
   "app": "parkgolf-allinone",
-  "popupId": "2026-12-30-v120-open",
-  "updatedAt": "2026-12-30",
-  "title": "⛳ 파크골프메이트 v1.2.0 오픈",
-  "subtitle": "동호회 채팅 · 게시판 · 사진 · 일정 한 방에",
+  "popupId": "2026-12-31-v130-update",
+  "updatedAt": "2026-12-31",
+  "title": "⛳ 파크골프메이트 v1.3.0 업데이트",
+  "subtitle": "지난 대회 판정 수정 · 2027년 1~3월 대회 6건 · 대회일 알림",
   "footer": "광고 0 · 무료 · 기록은 안전하게",
   "tabs": [
+    {
+      "key": "update13",
+      "emoji": "⛳",
+      "label": "v1.3.0",
+      "headline": "대회 일정이 더 정확해졌어요",
+      "items": [
+        {
+          "emoji": "📅",
+          "title": "지난 대회 판정 수정",
+          "desc": "접수 마감이 아니라 대회 종료일 기준으로 판정해요",
+          "due": "수정"
+        },
+        {
+          "emoji": "🏆",
+          "title": "2027년 1~3월 대회 6건",
+          "desc": "접수 기간과 참가비까지 함께 보여 드려요",
+          "due": "신규"
+        },
+        {
+          "emoji": "🔔",
+          "title": "대회일 알림",
+          "desc": "대회 시작일 D-7 · D-3 · 당일 알림 (접수 마감 D-3 · D-1)",
+          "due": "신규"
+        }
+      ],
+      "lines": [],
+      "ctaLabel": "대회 일정 보러 가기 →",
+      "ctaUrl": "app://schedule",
+      "cta2Label": "원스토어에서 보기 →",
+      "cta2Url": "https://m.onestore.co.kr/v2/ko-kr/app/0001016491"
+    },
     {
       "key": "chat",
       "emoji": "💬",
