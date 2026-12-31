@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "app": "parkgolf-allinone",
-  "latestVersionCode": 4,
-  "latestVersionName": "1.1.0",
+  "latestVersionCode": 5,
+  "latestVersionName": "1.2.0",
   "minVersionCode": 4,
   "storeUrl": "https://m.onestore.co.kr/v2/ko-kr/app/0001016491",
   "homepageUrl": "https://jskjsk1018-wq.github.io/reversepod-home/parkgolf/",
@@ -11,5 +11,5 @@
     "fcmPush": false,
     "serverClubs": true
   },
-  "updatedAt": "2026-12-30"
+  "updatedAt": "2026-12-31"
 }
