@@ -1995,7 +1995,7 @@
   });
 })();
 </script>
-<!-- ── 첫 방문 새 소식 팝업 (초심플 3탭 · 탭1 🚨 2027 핵심 혜택 7가지 속보 + ⚡ 오늘 꼭 8가지 → 탭2 🍚 만원의 행복 → 탭3 🎉 v1.4.0 306건 / 하루 1회 · 다시 열기 가능) ── -->
+<!-- ── 첫 방문 새 소식 팝업 (2탭 · 탭1 🎊 2027 새해 인사 + 오늘 시행 핵심 복지 → 탭2 🎉 v1.4.0 306건 / 하루 1회 · 다시 열기 가능) ── -->
 <style>
   .awe-pop{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(31,35,41,.48);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);overflow-y:auto}
   .awe-pop.on{display:flex}
@@ -2081,85 +2081,81 @@
     <div class="awe-pop-head">
       <img src="assets/app_icon_192.png" alt="세상의 모든 복지 앱 아이콘" width="54" height="54" />
       <div>
-        <h2 class="awe-pop-title" id="awNewsPopTitle">🚨 2027 새해 달라지는 핵심 혜택 7가지 속보!</h2>
-        <p class="awe-pop-sub">세상의 모든 복지 · 원스토어 공식 승인!</p>
+        <h2 class="awe-pop-title" id="awNewsPopTitle">🎊 2027년 새해 복 많이 받으세요!</h2>
+        <p class="awe-pop-sub">오늘(1/1) 시행 신규 복지 총정리 · 원스토어 v1.4.0</p>
       </div>
     </div>
 
     <div class="awe-pop-tabs" role="tablist" aria-label="새 소식 구분">
-      <button class="awe-pop-tab" id="awNewsTabNew" role="tab" type="button" aria-selected="true" aria-controls="awNewsPanelNew" tabindex="0">⚡ 오늘 꼭</button>
-      <button class="awe-pop-tab" id="awNewsTabManwon" role="tab" type="button" aria-selected="false" aria-controls="awNewsPanelManwon" tabindex="-1">🍚 만원의 행복</button>
+      <button class="awe-pop-tab" id="awNewsTabNew" role="tab" type="button" aria-selected="true" aria-controls="awNewsPanelNew" tabindex="0">⚡ 새해 핵심</button>
       <button class="awe-pop-tab" id="awNewsTabUpdate" role="tab" type="button" aria-selected="false" aria-controls="awNewsPanelUpdate" tabindex="-1">🎉 v1.4.0</button>
     </div>
 
-    <!-- TAB 1: ⚡ 오늘 꼭 (첫 화면 · 공고 먼저!) -->
+    <!-- TAB 1: ⚡ 새해 핵심 (첫 화면 · 공고 먼저!) -->
     <div class="awe-pop-panel" id="awNewsPanelNew" role="tabpanel" aria-labelledby="awNewsTabNew">
-      <p class="awe-pop-headline">🚨 2027 핵심 혜택 7가지 속보 + 오늘(12/31) 꼭 챙길 8가지</p>
+      <p class="awe-pop-headline">🎊 2027년 1월 1일 오늘 시행 핵심 복지 · 1월 주요 마감</p>
       <div class="awe-pop-item">
-        <span class="ico" aria-hidden="true">🚨</span>
+        <span class="ico" aria-hidden="true">💼</span>
         <div class="txt">
-          <b>[확정] 🚨 2027 새해 달라지는 핵심 혜택 7가지 속보!</b>
-          <span class="desc">혼인지원금 100만·청년문화패스 19~34세·월세 세액공제 1,400만·국립대 무상·육아수당 150만·유아 무상 3~5세·반일 연차</span>
+          <b>[확정] 최저시급 10,700원 · 고용보험 월 80만 원 개편</b>
+          <span class="desc">오늘(1/1) 시행 · N잡러·초단시간 합산 가입 가능 · 국민연금 10% · 고용 2% · 건보 7.19% 동결</span>
           <span class="awe-pop-due">2027.1.1 시행</span>
-        </div>
-      </div>
-      <div class="awe-pop-item">
-        <div class="txt">
-          <b>[확정] 🎫 문화누리카드 오늘 23:59 마감</b>
-          <span class="desc">남은 잔액 국고 반납 · 5만 원 이상 써야 내년 자동재충전</span>
-          <span class="awe-pop-due">12/31(목) 23:59</span>
-        </div>
-      </div>
-      <div class="awe-pop-item">
-        <div class="txt">
-          <b>[확정] 🎓 2027-1학기 국가장학금 1차 1/7 마감</b>
-          <span class="desc">재학생 1차 신청 원칙 · 지방 국립대 전액장학금도 신청 필수</span>
-          <span class="awe-pop-due">1/7(목) 18:00 · D-7</span>
-        </div>
-      </div>
-      <div class="awe-pop-item">
-        <div class="txt">
-          <b>[확정] 🎓 인슐레이션코리아 드림재단 14회</b>
-          <span class="desc">국내 고·대·석사 대상 · 120만 원×60명 · 중복수혜 가능</span>
-          <span class="awe-pop-due">1/4(월) 15:00 · D-4</span>
-        </div>
-      </div>
-      <div class="awe-pop-item">
-        <div class="txt">
-          <b>[확정] 🎓 삼성꿈장학재단 2027 대학희망장학생</b>
-          <span class="desc">기존 꿈·SOS장학생 중 2027년 3월 대학진학(예정)자</span>
-          <span class="awe-pop-due">1/11(월) 17:00 · D-11</span>
-        </div>
-      </div>
-      <div class="awe-pop-item">
-        <div class="txt">
-          <b>[확정] 🎓 우양재단 2027 신규 장학생(마루·나래·다솜)</b>
-          <span class="desc">한 학기 150만 원 생활비성 학업장려금</span>
-          <span class="awe-pop-due">1/15(금) · D-15</span>
         </div>
       </div>
       <div class="awe-pop-item">
         <span class="ico" aria-hidden="true">🦷</span>
         <div class="txt">
-          <b>어르신 임플란트 2개 건강보험</b>
+          <b>[확정] 어르신 임플란트 2개 건강보험 확대</b>
           <span class="desc">치아 없는 65세 이상 · 시술 전 사전등록 필수</span>
-          <span class="awe-pop-due">1/1(금) 시행</span>
+          <span class="awe-pop-due">2027.1.1 시행</span>
         </div>
       </div>
       <div class="awe-pop-item">
-        <span class="ico" aria-hidden="true">⚡</span>
+        <span class="ico" aria-hidden="true">🎫</span>
         <div class="txt">
-          <b>에너지바우처 오늘 마감</b>
-          <span class="desc">복지로 온라인 중단 · 오늘은 행정복지센터 방문 신청</span>
-          <span class="awe-pop-due">12/31(목) 오늘</span>
+          <b>[확정] 2027 문화누리카드 연 15만~21만 원 재충전</b>
+          <span class="desc">1/5~7 자격검증 → 1/15~19 자동재충전 → 1/26 문자 → 1/28 사용·직접 신청</span>
+          <span class="awe-pop-due">1/15~19 충전 · 1/28 신청</span>
         </div>
       </div>
       <div class="awe-pop-item">
-        <span class="ico" aria-hidden="true">🏪</span>
+        <span class="ico" aria-hidden="true">📌</span>
         <div class="txt">
-          <b>소상공인 바우처 25만 원</b>
-          <span class="desc">소상공인24 신청</span>
-          <span class="awe-pop-due">12/31(목) 18시</span>
+          <b>[추진] 2027 하반기 예정 핵심 복지 미리보기</b>
+          <span class="desc">혼인지원금 100만(하반기)·아이맞이지원금 1,000~2,000만(7월 추진)·반일 연차(6/10 시행) · 국회·고시 확인 필수</span>
+          <span class="awe-pop-due">하반기 · 추진중</span>
+        </div>
+      </div>
+      <div class="awe-pop-item">
+        <span class="ico" aria-hidden="true">🎓</span>
+        <div class="txt">
+          <b>[확정] 인슐레이션코리아 드림재단 14회</b>
+          <span class="desc">국내 고·대·석사 대상 · 120만 원×60명 · 중복수혜 가능</span>
+          <span class="awe-pop-due">1/4(월) 15:00 · D-3</span>
+        </div>
+      </div>
+      <div class="awe-pop-item">
+        <span class="ico" aria-hidden="true">🎓</span>
+        <div class="txt">
+          <b>[확정] 2027-1학기 국가장학금 1차 1/7 마감</b>
+          <span class="desc">재학생 1차 신청 원칙 · 지방 국립대 전액장학금도 신청 필수</span>
+          <span class="awe-pop-due">1/7(목) 18:00 · D-6</span>
+        </div>
+      </div>
+      <div class="awe-pop-item">
+        <span class="ico" aria-hidden="true">🎓</span>
+        <div class="txt">
+          <b>[확정] 삼성꿈장학재단 2027 대학희망장학생</b>
+          <span class="desc">기존 꿈·SOS장학생 중 2027년 3월 대학진학(예정)자</span>
+          <span class="awe-pop-due">1/11(월) 17:00 · D-10</span>
+        </div>
+      </div>
+      <div class="awe-pop-item">
+        <span class="ico" aria-hidden="true">🎓</span>
+        <div class="txt">
+          <b>[확정] 우양재단 2027 신규 장학생(마루·나래·다솜)</b>
+          <span class="desc">한 학기 150만 원 생활비성 학업장려금</span>
+          <span class="awe-pop-due">1/15(금) · D-14</span>
         </div>
       </div>
       <div class="awe-pop-ctas">
@@ -2167,26 +2163,7 @@
       </div>
     </div>
 
-    <!-- TAB 2: 🍚 만원의 행복 -->
-    <div class="awe-pop-panel" id="awNewsPanelManwon" role="tabpanel" aria-labelledby="awNewsTabManwon" hidden>
-      <p class="awe-pop-headline">「만원의 행복」 1월 1일 시작!</p>
-      <span class="awe-pop-badge">2027.01.01 시작</span>
-      <a class="awe-pop-banner" href="#board" onclick="var t=document.getElementById('tab-suggest');if(t)t.click();" data-awe-pop-go aria-label="만원의 행복 한 줄 사연 접수 게시판으로 이동">
-        <img src="assets/manwon_banner_v2.png" width="1493" height="640" alt="2027년 1월 1일 시작 · 자체 나눔 — 세상의 모든 복지 만원의 행복. 매달 10분께, 따뜻한 한 끼를 나눕니다." decoding="async" />
-      </a>
-      <ul class="awe-pop-lines">
-        <li>사연 접수: 공식 홈페이지 「🍚 사연」 게시판</li>
-        <li>선정 안내·1만 원 식사 쿠폰 지급: 카카오 오픈채팅 입장 후</li>
-        <li>2027년 1월 1일 시작 · 월 10명 따뜻한 식사 쿠폰 · 운영자 사비 나눔(정부 지원 아님)</li>
-      </ul>
-      <div class="awe-pop-ctas">
-        <a class="awe-pop-cta" href="board.html?tab=suggest" data-awe-pop-go>사연 게시판에 사연 남기기 →</a>
-        <a class="awe-pop-cta sub" href="#blessing" data-awe-pop-go>만원의 행복 보기 →</a>
-        <a class="awe-pop-cta sub" href="https://open.kakao.com/o/gw6xoe3i" target="_blank" rel="noopener noreferrer" data-awe-pop-go>카카오 오픈채팅 (선정 안내·쿠폰 지급) →</a>
-      </div>
-    </div>
-
-    <!-- TAB 3: 🎉 v1.4.0 -->
+    <!-- TAB 2: 🎉 v1.4.0 -->
     <div class="awe-pop-panel" id="awNewsPanelUpdate" role="tabpanel" aria-labelledby="awNewsTabUpdate" hidden>
       <p class="awe-pop-headline">🎉 세상의 모든 복지 v1.4.0 업데이트 완료!</p>
       <div class="awe-pop-item">
