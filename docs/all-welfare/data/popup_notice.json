@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "popupId": "2027-01-01-morning-newyear-welfare",
-  "updatedAt": "2027-01-01T08:01:00+09:00",
+  "popupId": "2027-01-01-morning-newyear-manwon",
+  "updatedAt": "2027-01-01T10:40:00+09:00",
   "title": "🎊 2027년 새해 복 많이 받으세요!",
   "subtitle": "오늘(1/1) 시행 신규 복지 총정리 · 원스토어 v1.4.0",
   "footer": "광고 0 · 회원가입 0 · 100% 무료",
@@ -65,6 +65,26 @@
       "lines": [],
       "ctaLabel": "수시 공고 보기 →",
       "ctaUrl": "app://urgent"
+    },
+    {
+      "key": "manwon",
+      "emoji": "🍚",
+      "label": "만원의 행복",
+      "headline": "「만원의 행복」 1월 1일 시작!",
+      "badge": "2027.01.01 시작",
+      "items": [],
+      "lines": [
+        "사연 접수: 공식 홈페이지 「🍚 사연」 게시판",
+        "선정 안내·1만 원 식사 쿠폰 지급: 카카오 오픈채팅 입장 후",
+        "2027년 1월 1일 시작 · 월 10명 따뜻한 식사 쿠폰 · 운영자 사비 나눔(정부 지원 아님)"
+      ],
+      "ctaLabel": "사연 게시판에 사연 남기기 →",
+      "ctaUrl": "https://jskjsk1018-wq.github.io/reversepod-home/all-welfare/board.html?tab=suggest",
+      "cta2Label": "만원의 행복 보기 →",
+      "cta2Url": "app://manwon",
+      "image": "manwon_banner_v2",
+      "cta3Label": "카카오 오픈채팅 (선정 안내·쿠폰 지급) →",
+      "cta3Url": "https://open.kakao.com/o/gw6xoe3i"
     },
     {
       "key": "update",
