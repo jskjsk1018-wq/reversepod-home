@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>온필드케어 — 행사 의료지원 준비와 법정 이송요금 계산기</title>
+<meta name="description" content="행사·스포츠 의료지원에 필요한 의무·권고 자동 판정, 맞춤 견적 요청서, 법정 이송처치료 계산기까지 한곳에서. 공공 응급 정보와 계산기는 무료.">
+<meta name="theme-color" content="#0B1B30">
+<meta property="og:type" content="website">
+<meta property="og:title" content="온필드케어 — 행사 의료지원 준비와 법정 이송요금 계산기">
+<meta property="og:description" content="무료 법정 이송요금 계산기 · 행사 의무·권고 판정 · 맞춤 견적 요청서">
+<meta property="og:image" content="assets/hero-2000.jpg">
+<meta property="og:locale" content="ko_KR">
+<meta name="robots" content="noindex, nofollow"><!-- v1.1.0 공개 페이지: 검색 색인은 정식 오픈(사업자 정보 게시) 후 허용 -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C8203A'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-size='24' font-weight='800' fill='%23fff' text-anchor='middle'%3EOF%3C/text%3E%3C/svg%3E">
+<style>
+/* ═══════════════════════════════════════════════════════════
+   온필드케어 홈페이지 v1.1.0 — Design System
+   응급 레드 · 신뢰 네이비 · 민트 · 실사 사진 중심
+   ═══════════════════════════════════════════════════════════ */
+:root{
+  --navy:#10233A; --navy-800:#0B1A2D; --navy-700:#173154; --navy-pale:#E9EEF6;
+  --red:#C8203A; --red-bar:#D7263D; --red-pale:#FDECEF;
+  --mint:#0E9F8A; --mint-dark:#0B7F6E; --mint-bright:#2DD4BF; --mint-pale:#E3F5F1;
+  --amber:#B26A00; --amber-pale:#FDF3E1;
+  --ink:#16202C; --muted:#5D6B7E; --muted-2:#8B97A8;
+  --line:#E4E9EF; --line-soft:#EFF2F6; --bg:#F4F6FA; --card:#FFFFFF;
+  --shadow:0 1px 2px rgba(9,25,48,.04), 0 18px 48px rgba(9,25,48,.10);
+  --shadow-sm:0 1px 2px rgba(9,25,48,.05), 0 8px 22px rgba(9,25,48,.07);
+  --shadow-lg:0 30px 70px rgba(9,25,48,.16), 0 4px 12px rgba(9,25,48,.06);
+  --font:"Pretendard Variable", Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:86px; -webkit-text-size-adjust:100%}
+body{margin:0; font-family:var(--font); color:var(--ink); background:var(--bg); font-size:16px; line-height:1.55; letter-spacing:-.01em; -webkit-font-smoothing:antialiased; word-break:keep-all}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0; list-style:none}
+a{color:inherit}
+button,input,select{font-family:inherit}
+img,svg{display:block}
+:focus-visible{outline:3px solid #4C8DF6; outline-offset:2px; border-radius:6px}
+.sr-only{position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+.wrap{width:100%; max-width:1160px; margin:0 auto; padding:0 22px}
+.ic{width:24px; height:24px; flex:none}
+.ic-sm{width:18px; height:18px}
+
+/* ───────── 버튼 ───────── */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; height:52px; padding:0 22px; border-radius:14px; border:1.5px solid transparent; font-size:16px; font-weight:700; letter-spacing:-.02em; text-decoration:none; cursor:pointer; white-space:nowrap; transition:background .16s ease, box-shadow .16s ease, border-color .16s ease, color .16s ease, transform .1s ease}
+.btn:active{transform:translateY(1px)}
+.btn-lg{height:56px; padding:0 26px; font-size:16.5px; border-radius:16px}
+.btn-xl{height:58px; width:100%; font-size:17px; border-radius:16px}
+.btn-sm{height:42px; padding:0 16px; font-size:14px; border-radius:12px}
+.btn-block{width:100%}
+.btn-primary{background:#fff; color:var(--navy); box-shadow:0 10px 28px rgba(0,0,0,.22)}
+.btn-primary:hover{box-shadow:0 16px 36px rgba(0,0,0,.3); transform:translateY(-1px)}
+.btn-ghost-light{background:rgba(255,255,255,.08); color:#fff; border-color:rgba(255,255,255,.34); backdrop-filter:blur(8px)}
+.btn-ghost-light:hover{background:rgba(255,255,255,.16)}
+.btn-navy{background:linear-gradient(180deg,#1A3759 0%, #10233A 100%); color:#fff; box-shadow:0 10px 24px rgba(16,35,58,.22)}
+.btn-navy:hover{box-shadow:0 16px 32px rgba(16,35,58,.3); transform:translateY(-1px)}
+.btn-mint{background:linear-gradient(180deg,#14AD96 0%, #0C8D7A 100%); color:#fff; box-shadow:0 10px 24px rgba(14,159,138,.28)}
+.btn-mint:hover{box-shadow:0 16px 32px rgba(14,159,138,.36); transform:translateY(-1px)}
+.btn-red{background:var(--red-bar); color:#fff}
+.btn-red:hover{background:var(--red)}
+.btn-outline{background:#fff; color:var(--navy); border-color:var(--line); box-shadow:var(--shadow-sm)}
+.btn-outline:hover{border-color:var(--navy); transform:translateY(-1px)}
+.btn-ghost{background:transparent; color:var(--ink); border-color:var(--line)}
+.btn-ghost:hover{background:#F1F4F8}
+
+/* ───────── S1 · 119 상시 바 ───────── */
+.sos-bar{position:sticky; top:0; z-index:60; background:linear-gradient(90deg,#D7263D 0%, #C8203A 100%); color:#fff; box-shadow:0 8px 22px rgba(200,32,58,.32)}
+.sos-inner{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:7px 22px}
+.sos-left{display:flex; flex-direction:column; gap:1px; min-width:0}
+.sos-msg{font-size:12.5px; font-weight:800; line-height:1.3; letter-spacing:-.02em}
+.sos-note{font-size:10.5px; font-weight:500; line-height:1.3; opacity:.9; letter-spacing:-.01em}
+.sos-btn{position:relative; flex:none; display:inline-flex; align-items:center; justify-content:center; gap:5px; height:44px; padding:0 16px; border:0; border-radius:999px; background:#fff; color:var(--red); font-size:13.5px; font-weight:800; letter-spacing:-.01em; cursor:pointer; box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.sos-btn .ic{width:15px; height:15px}
+.sos-btn::after{content:""; position:absolute; inset:-4px; border-radius:999px; border:2px solid rgba(255,255,255,.55); animation:sosPulse 2.2s ease-out infinite; pointer-events:none}
+@keyframes sosPulse{0%{transform:scale(.92); opacity:.9} 70%{transform:scale(1.18); opacity:0} 100%{transform:scale(1.18); opacity:0}}
+.sos-btn:hover{background:#FFF4F5}
+@media (min-width:760px){
+  .sos-inner{padding:8px 24px}
+  .sos-left{flex-direction:row; align-items:center; gap:14px}
+  .sos-msg{font-size:14.5px}
+  .sos-note{font-size:12px; padding-left:14px; border-left:1px solid rgba(255,255,255,.35)}
+  .sos-btn{height:36px; font-size:13px}
+}
+
+/* 119 확인 대화상자 */
+.sos-dialog{border:0; border-radius:26px; padding:28px 24px 24px; width:min(340px, calc(100vw - 40px)); text-align:center; box-shadow:0 40px 90px rgba(0,0,0,.45); color:var(--ink)}
+.sos-dialog::backdrop{background:rgba(7,16,28,.62); backdrop-filter:blur(3px)}
+.sos-dialog-icon{width:58px; height:58px; margin:0 auto 14px; border-radius:50%; background:var(--red-pale); display:flex; align-items:center; justify-content:center; font-size:27px}
+.sos-dialog h2{font-size:20px; font-weight:800; letter-spacing:-.03em; color:var(--navy); margin-bottom:6px}
+.sos-dialog p{font-size:15px; color:var(--muted); margin-bottom:22px}
+.sos-dialog-actions{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.sos-dialog-actions .btn{height:52px; padding:0 12px}
+
+/* ───────── 헤더 ───────── */
+.site-header{position:relative; z-index:40; background:#fff; border-bottom:1px solid var(--line)}
+.header-inner{display:flex; align-items:center; justify-content:space-between; height:64px; gap:16px}
+.brand{display:inline-flex; align-items:center; gap:10px; text-decoration:none}
+.brand-mark{width:38px; height:38px; border-radius:12px; background:linear-gradient(160deg,#DD2C47 0%, #BF1E37 100%); color:#fff; font-size:14px; font-weight:800; letter-spacing:.02em; display:inline-flex; align-items:center; justify-content:center; flex:none; box-shadow:0 6px 14px rgba(200,32,58,.28)}
+.brand-name{font-size:20.5px; font-weight:800; letter-spacing:-.045em; color:var(--navy)}
+.nav{display:none; gap:32px}
+.nav a{position:relative; font-size:15px; font-weight:600; color:#3C4A5C; text-decoration:none; letter-spacing:-.02em; padding:6px 0}
+.nav a:hover{color:var(--navy)}
+.nav a::after{content:""; position:absolute; left:0; right:0; bottom:0; height:2px; border-radius:2px; background:var(--mint); transform:scaleX(0); transition:transform .18s ease}
+.nav a:hover::after{transform:scaleX(1)}
+.header-cta{display:inline-flex}
+@media (min-width:760px){
+  .nav{display:flex}
+  .header-cta{display:none}
+}
+
+/* ───────── S2 · 히어로 (실사 배경 + 다크 그라데이션) ───────── */
+.hero{position:relative; isolation:isolate; overflow:hidden; color:#fff; background:#0B1B30}
+.hero-bg{position:absolute; inset:0; z-index:-2; width:100%; height:100%; object-fit:cover; object-position:58% 50%}
+.hero-shade{position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg, rgba(6,17,31,.86) 0%, rgba(6,17,31,.62) 32%, rgba(6,17,31,.72) 62%, rgba(6,17,31,.9) 100%)}
+.hero-grid{position:relative; display:grid; grid-template-columns:1fr; gap:30px; padding-top:36px; padding-bottom:92px}
+.hero-eyebrow{display:inline-flex; align-items:center; gap:8px; padding:7px 14px 7px 10px; border-radius:999px; background:rgba(10,24,42,.55); border:1px solid rgba(255,255,255,.2); backdrop-filter:blur(8px); font-size:12.5px; font-weight:700; color:#E3EEFA; margin-bottom:18px; letter-spacing:-.01em}
+.hero-eyebrow .dot{width:7px; height:7px; border-radius:50%; background:var(--mint-bright); box-shadow:0 0 0 4px rgba(45,212,191,.22); margin-left:4px}
+.hero h1{font-size:clamp(34px, 5.2vw, 62px); line-height:1.13; font-weight:800; letter-spacing:-.05em; color:#fff; margin-bottom:18px; text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.hero h1 .hl{color:#5EEAD4}
+.hero-sub{font-size:15.5px; line-height:1.66; color:rgba(226,236,248,.9); max-width:500px; letter-spacing:-.015em}
+.hero-ctas{display:flex; flex-direction:column; gap:10px; margin-top:26px}
+.hero-ctas .btn{width:100%}
+.hero-micro{display:flex; align-items:center; gap:8px; margin-top:18px; font-size:13px; color:rgba(214,228,243,.82); letter-spacing:-.01em}
+.hero-micro .ic{width:17px; height:17px; color:#5EEAD4}
+.trust-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
+.trust-chip{display:inline-flex; align-items:center; gap:6px; padding:6px 11px; border-radius:999px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); backdrop-filter:blur(8px); font-size:12px; font-weight:600; color:#DCE8F5; letter-spacing:-.01em}
+.trust-chip .ic{width:13px; height:13px; color:#5EEAD4}
+
+.hero-card{position:relative; justify-self:start; width:100%; max-width:424px; background:rgba(255,255,255,.97); color:var(--ink); border-radius:26px; padding:24px 24px 20px; box-shadow:0 40px 100px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.14); backdrop-filter:blur(14px)}
+.hc-float{position:absolute; top:-14px; right:18px; display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:999px; background:linear-gradient(180deg,#16B49C 0%, #0C8D7A 100%); color:#fff; font-size:12px; font-weight:800; letter-spacing:-.01em; box-shadow:0 10px 24px rgba(14,159,138,.45)}
+.hc-head{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.hc-tag{display:inline-flex; padding:4px 10px; border-radius:999px; background:var(--mint-pale); color:var(--mint-dark); font-size:11.5px; font-weight:800}
+.hc-meta{font-size:12.5px; font-weight:600; color:var(--muted)}
+.hc-label{margin-top:18px; font-size:13px; font-weight:700; color:var(--muted)}
+.hc-amount{margin-top:2px; font-size:48px; line-height:1.06; font-weight:800; letter-spacing:-.05em; color:var(--navy); font-variant-numeric:tabular-nums}
+.hc-amount span{font-size:22px; font-weight:700; margin-left:2px; letter-spacing:-.02em}
+.hc-lines{margin-top:16px; padding-top:14px; border-top:1px solid var(--line-soft); display:flex; flex-direction:column; gap:10px}
+.hc-lines li{display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-size:14px}
+.hc-lines em{font-style:normal; font-size:12px; color:var(--muted); margin-left:6px}
+.hc-lines b{font-weight:800; color:var(--ink); white-space:nowrap; font-variant-numeric:tabular-nums}
+.hc-foot{margin-top:14px; font-size:11.5px; color:var(--muted); letter-spacing:-.01em}
+
+@media (min-width:720px){
+  .hero-ctas{flex-direction:row; flex-wrap:wrap}
+  .hero-ctas .btn{width:auto}
+}
+@media (min-width:980px){
+  .hero-bg{object-position:50% 36%}
+  .hero-shade{background:linear-gradient(90deg, rgba(6,17,31,.97) 0%, rgba(6,17,31,.9) 28%, rgba(7,20,36,.66) 56%, rgba(7,20,36,.42) 100%), linear-gradient(180deg, rgba(6,17,31,.5) 0%, rgba(6,17,31,0) 26%, rgba(6,17,31,.62) 100%)}
+  .hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); gap:52px; align-items:center; min-height:640px; padding-top:58px; padding-bottom:110px}
+  .hero-sub{font-size:17px}
+  .hero-card{justify-self:end}
+}
+
+/* ───────── S3 · 원클릭 카드 3장 (실사 썸네일) ───────── */
+.cards-section{position:relative; z-index:5; margin-top:-54px; padding-bottom:6px}
+.card-grid{display:grid; grid-template-columns:1fr; gap:16px}
+.go-card{position:relative; display:flex; flex-direction:column; background:#fff; border-radius:24px; overflow:hidden; border:1px solid rgba(228,233,239,.9); box-shadow:0 22px 54px rgba(6,18,36,.18), 0 2px 6px rgba(6,18,36,.06); text-decoration:none; color:inherit; transition:transform .28s cubic-bezier(.2,.7,.2,1), box-shadow .28s ease}
+.go-card[href]:hover{transform:translateY(-6px); box-shadow:0 34px 76px rgba(6,18,36,.26)}
+.go-media{position:relative; aspect-ratio:16/10; overflow:hidden; background:#0F2540}
+.go-media img{width:100%; height:100%; object-fit:cover; transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.go-card[href]:hover .go-media img{transform:scale(1.07)}
+.go-media::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,17,31,.32) 0%, rgba(6,17,31,0) 42%, rgba(6,17,31,.34) 100%); pointer-events:none}
+.go-media .badge{position:absolute; top:14px; left:14px; z-index:2; box-shadow:0 8px 18px rgba(0,0,0,.22); font-size:12px; padding:6px 12px; border:1px solid rgba(255,255,255,.35)}
+.go-media .badge-mint{background:#E3F5F1; color:#0B7F6E}
+.go-media .badge-amber{background:#FDF3E1; color:#8A5200}
+.go-media .badge-navy{background:#10233A; color:#fff; border-color:rgba(255,255,255,.12)}
+.go-body{display:flex; flex-direction:column; flex:1; padding:20px 20px 18px}
+.go-title{font-size:20px; font-weight:800; letter-spacing:-.04em; color:var(--navy); margin-bottom:6px}
+.go-desc{font-size:14px; line-height:1.6; color:var(--muted); margin-bottom:16px; flex:1; letter-spacing:-.01em}
+.go-cta{display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; min-height:48px; padding:0 7px 0 16px; border:0; border-radius:14px; background:#F1F4F9; color:var(--navy); font-size:14.5px; font-weight:800; letter-spacing:-.02em; text-decoration:none; cursor:pointer; transition:background .18s ease, color .18s ease}
+.go-arrow{width:34px; height:34px; border-radius:11px; background:#fff; display:inline-flex; align-items:center; justify-content:center; box-shadow:0 2px 6px rgba(16,35,58,.1); transition:all .18s ease; flex:none}
+.go-arrow .ic{width:17px; height:17px}
+.go-card[href]:hover .go-cta, .go-cta:hover{background:var(--navy); color:#fff}
+.go-card[href]:hover .go-arrow, .go-cta:hover .go-arrow{background:var(--mint); box-shadow:none}
+.go-note{margin-top:12px; padding:12px 14px; border-radius:13px; background:var(--amber-pale); border:1px solid #F2DDB9; font-size:13px; line-height:1.55; color:#6B4200}
+.go-note a{display:inline-block; margin-top:4px; color:var(--navy); font-weight:800; text-decoration:underline; text-underline-offset:2px}
+@media (min-width:980px){
+  .cards-section{margin-top:-62px}
+  .card-grid{grid-template-columns:repeat(3,1fr); gap:22px}
+  .go-body{padding:22px 22px 20px}
+}
+
+/* ───────── 공통 섹션 헤더 ───────── */
+.section{padding:60px 0}
+.section-head{max-width:720px; margin:0 auto 34px; text-align:center}
+.eyebrow{display:inline-flex; align-items:center; gap:8px; margin-bottom:12px; font-size:13px; font-weight:800; color:var(--mint-dark); letter-spacing:-.01em}
+.section-head h2{font-size:clamp(26px, 3.2vw, 40px); line-height:1.26; font-weight:800; letter-spacing:-.045em; color:var(--navy); margin-bottom:14px}
+.section-sub{font-size:15.5px; line-height:1.68; color:var(--muted); letter-spacing:-.015em}
+.only-wide{display:none}
+@media (min-width:720px){ .only-wide{display:inline} }
+
+/* ───────── S4 · 계산기 ───────── */
+.calc-section{background:var(--bg); padding-top:56px}
+.calc-shell{display:grid; grid-template-columns:1fr; background:#fff; border:1px solid rgba(228,233,239,.9); border-radius:30px; box-shadow:var(--shadow-lg); overflow:hidden}
+.calc-form{padding:24px 20px 22px; display:flex; flex-direction:column; gap:18px}
+.calc-panel{position:relative; overflow:hidden; background:radial-gradient(520px 280px at 100% 0%, rgba(14,159,138,.3), transparent 62%), radial-gradient(420px 260px at 0% 100%, rgba(200,32,58,.2), transparent 60%), linear-gradient(160deg,#0C2037 0%, #122C4C 100%); color:#fff; border-top:1px solid var(--line); padding:26px 20px 24px; display:flex; flex-direction:column}
+.field-grid{display:grid; grid-template-columns:1fr; grid-template-areas:"kind" "op" "km" "time" "wait"; gap:18px}
+.f-kind{grid-area:kind} .f-op{grid-area:op} .f-km{grid-area:km} .f-time{grid-area:time} .f-wait{grid-area:wait}
+.field{border:0; padding:0; margin:0; min-width:0}
+.field-label{display:block; padding:0; margin-bottom:8px; font-size:14px; font-weight:800; color:var(--ink); letter-spacing:-.02em}
+.seg{display:flex; gap:4px; padding:4px; border-radius:14px; background:#EDF1F6}
+.seg-opt{position:relative; flex:1; display:flex; cursor:pointer; min-width:0}
+.seg-opt input{position:absolute; opacity:0; width:1px; height:1px; pointer-events:none}
+.seg-opt > span{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:48px; padding:5px 6px; border-radius:11px; text-align:center; font-size:14px; font-weight:700; line-height:1.25; color:#4E5D70; letter-spacing:-.02em; transition:background .15s ease, color .15s ease, box-shadow .15s ease}
+.seg-opt > span small{display:block; margin-top:1px; font-size:11px; font-weight:600; opacity:.78}
+.seg-opt:hover > span{color:var(--navy)}
+.seg-opt input:checked + span{background:var(--navy); color:#fff; font-weight:800; box-shadow:0 6px 16px rgba(16,35,58,.24)}
+.seg-opt input:checked + span small{opacity:.85}
+.seg-opt input:focus-visible + span{outline:3px solid #4C8DF6; outline-offset:2px}
+.input-box{position:relative; display:flex; align-items:center}
+.input-box input{width:100%; height:54px; padding:0 48px 0 16px; border:1.5px solid var(--line); border-radius:14px; background:#fff; color:var(--ink); font-size:17px; font-weight:700; letter-spacing:-.01em; transition:border-color .15s ease, box-shadow .15s ease; font-variant-numeric:tabular-nums}
+.input-box input::placeholder{color:#9AA6B5; font-weight:500; font-size:15px}
+.input-box input:focus{outline:none; border-color:var(--navy); box-shadow:0 0 0 4px rgba(16,35,58,.1)}
+.input-box .unit{position:absolute; right:16px; font-size:14px; font-weight:700; color:var(--muted); pointer-events:none}
+.input-box.is-error input{border-color:var(--red); box-shadow:0 0 0 4px rgba(200,32,58,.1)}
+.field-help{margin-top:7px; font-size:12.5px; line-height:1.45; color:var(--muted); letter-spacing:-.01em}
+.field-error{display:none; margin-top:7px; font-size:12.5px; font-weight:700; line-height:1.45; color:var(--red)}
+.field-error.show{display:block}
+.calc-submit{margin-top:2px}
+.calc-privacy{display:flex; align-items:center; gap:7px; margin-top:2px; font-size:12px; color:var(--muted-2); justify-content:center; text-align:center}
+.tariff-box{margin-top:4px; padding:14px 16px; border-radius:16px; background:#F7F9FC; border:1px solid var(--line-soft)}
+.tb-title{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; font-size:12.5px; font-weight:800; color:var(--navy); letter-spacing:-.01em}
+.tb-title span{font-weight:600; color:var(--muted); font-size:11.5px}
+.tb-list{display:flex; flex-direction:column; gap:6px}
+.tb-list li{display:flex; justify-content:space-between; gap:10px; font-size:12.5px; line-height:1.45}
+.tb-name{color:var(--muted); font-weight:600}
+.tb-val{color:var(--ink); font-weight:800; white-space:nowrap; font-variant-numeric:tabular-nums}
+
+.panel-empty{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; min-height:300px; padding:20px 8px; text-align:center}
+.pe-icon{width:64px; height:64px; border-radius:20px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); display:flex; align-items:center; justify-content:center; color:#fff}
+.pe-icon .ic{width:30px; height:30px}
+.panel-empty p{max-width:270px; font-size:14.5px; line-height:1.62; color:rgba(212,227,244,.8)}
+.panel-empty p b{color:#fff}
+.pe-chip{display:inline-flex; padding:5px 12px; border-radius:999px; background:rgba(45,212,191,.16); border:1px solid rgba(45,212,191,.28); color:#7DEBDC; font-size:12px; font-weight:800}
+
+.result-card{display:none; flex-direction:column; height:100%}
+.calc-panel.has-result .panel-empty{display:none}
+.calc-panel.has-result .result-card{display:flex; animation:pop .3s cubic-bezier(.2,.7,.2,1) both}
+@keyframes pop{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+.rc-head{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.rc-title{font-size:14px; font-weight:700; color:#A9C0D9; letter-spacing:-.01em}
+.rc-pill{display:inline-flex; padding:5px 12px; border-radius:999px; background:rgba(45,212,191,.16); border:1px solid rgba(45,212,191,.3); color:#7DEBDC; font-size:12px; font-weight:800; white-space:nowrap}
+.rc-pill.is-surcharge{background:rgba(245,180,80,.16); border-color:rgba(245,180,80,.32); color:#FBD08A}
+.rc-amount{margin-top:8px; font-size:clamp(44px, 10vw, 56px); line-height:1.04; font-weight:800; letter-spacing:-.05em; color:#fff; font-variant-numeric:tabular-nums}
+.rc-amount small{font-size:24px; font-weight:700; margin-left:3px; letter-spacing:-.02em; color:#DCE8F5}
+.rc-lines{margin-top:18px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); display:flex; flex-direction:column; gap:12px}
+.rc-lines li{display:flex; justify-content:space-between; align-items:flex-start; gap:12px}
+.rc-lines .l-name{display:block; font-size:14.5px; font-weight:800; color:#fff; letter-spacing:-.02em}
+.rc-lines .l-detail{display:block; margin-top:2px; font-size:12px; line-height:1.45; color:rgba(169,192,217,.9); font-weight:500}
+.rc-lines .l-amt{font-size:15.5px; font-weight:800; color:#fff; white-space:nowrap; font-variant-numeric:tabular-nums}
+.rc-lines li.is-zero .l-amt{color:rgba(169,192,217,.55); font-weight:700}
+.rc-total{display:flex; justify-content:space-between; align-items:center; margin-top:14px; padding-top:14px; border-top:1.5px solid rgba(255,255,255,.32); font-size:15px; font-weight:800; color:#fff}
+.rc-total b{font-size:24px; letter-spacing:-.04em; font-variant-numeric:tabular-nums}
+.rc-basis{margin-top:10px; font-size:12px; line-height:1.5; color:rgba(169,192,217,.78)}
+.rc-notice{margin-top:12px; font-size:12px; line-height:1.58; color:rgba(190,208,228,.72)}
+.rc-warn{margin-top:12px; padding:10px 12px; border-radius:11px; background:rgba(245,180,80,.14); border:1px solid rgba(245,180,80,.26); color:#FBD08A; font-size:12.5px; line-height:1.5; font-weight:700}
+.rc-sos{display:flex; align-items:center; gap:8px; margin-top:14px; padding:12px 14px; border-radius:12px; background:rgba(215,38,61,.22); border:1px solid rgba(215,38,61,.36); color:#FFD9DF; font-size:13.5px; font-weight:800; letter-spacing:-.015em}
+.rc-cta{margin-top:16px}
+
+@media (min-width:640px){
+  .field-grid{grid-template-columns:1fr 1fr; grid-template-areas:"kind op" "km wait" "time time"; gap:16px 14px}
+}
+@media (min-width:980px){
+  .section{padding:92px 0}
+  .calc-section{padding-top:64px}
+  .calc-shell{grid-template-columns:1.04fr .96fr}
+  .calc-form{padding:34px 32px 28px; gap:20px}
+  .calc-panel{border-top:0; padding:34px 32px 30px}
+}
+
+/* ───────── S5 · 요금제 ───────── */
+.pricing-section{background:#fff}
+.free-banner{display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; max-width:780px; margin:0 auto 24px; padding:14px 18px; border-radius:16px; background:linear-gradient(180deg,#EAF8F5 0%, #DDF3EE 100%); border:1px solid #BFE7DD; color:#0B5E52; font-size:15px; font-weight:600; text-align:center; letter-spacing:-.015em}
+.free-banner b{font-weight:800; color:#084C43}
+.fb-check{width:26px; height:26px; border-radius:50%; background:var(--mint); color:#fff; display:inline-flex; align-items:center; justify-content:center; flex:none}
+.fb-check .ic{width:15px; height:15px}
+
+.plan-strip{display:grid; grid-template-columns:1fr 1fr; gap:10px; max-width:960px; margin:0 auto 12px}
+.ps-card{border-radius:18px; padding:14px 14px 12px; border:1px solid var(--line); background:#F8FAFC; box-shadow:var(--shadow-sm)}
+.ps-card small{display:block; font-size:12px; font-weight:700; color:var(--muted)}
+.ps-card strong{display:block; margin-top:2px; font-size:20px; font-weight:800; letter-spacing:-.04em; color:var(--navy)}
+.ps-card--pro{background:linear-gradient(160deg,#122C4C 0%, #0C1E35 100%); border-color:#122C4C; color:#fff}
+.ps-card--pro small{color:#A9BDD4}
+.ps-card--pro strong{color:#fff}
+.ps-card--pro em{display:block; margin-top:4px; font-style:normal; font-size:10.5px; font-weight:700; line-height:1.35; color:#F5D9A8}
+
+.compare-wrap{max-width:960px; margin:0 auto}
+.compare{display:block; width:100%; border-collapse:collapse; table-layout:fixed}
+.compare col.c1{width:44%} .compare col.c2{width:24%} .compare col.c3{width:32%}
+.compare thead{display:none}
+.compare thead th{padding:24px 20px 20px; text-align:left; vertical-align:bottom; border-bottom:1px solid var(--line)}
+.compare thead .th-free{background:#F8FAFC}
+.compare thead .th-pro{background:radial-gradient(420px 200px at 100% 0%, rgba(14,159,138,.35), transparent 60%), linear-gradient(160deg,#122C4C 0%, #0C1E35 100%); color:#fff}
+.plan-name{display:block; font-size:14px; font-weight:700; color:var(--muted)}
+.plan-price{display:block; margin-top:2px; font-size:30px; font-weight:800; letter-spacing:-.045em; color:var(--navy); font-variant-numeric:tabular-nums}
+.th-pro .plan-name{color:#B8C9DC}
+.th-pro .plan-price{color:#fff}
+.pro-badge{display:inline-block; margin-top:9px; padding:5px 10px; border-radius:9px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2); font-size:11.5px; font-weight:700; line-height:1.4; color:#F3E2BE}
+.free-badge{display:inline-block; margin-top:9px; padding:5px 10px; border-radius:9px; background:var(--mint-pale); border:1px solid #BFE7DD; font-size:11.5px; font-weight:700; line-height:1.4; color:#0B5E52}
+.compare tbody, .compare tbody tr, .compare tbody th, .compare tbody td{display:block}
+.compare tbody tr{background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px 16px 10px; margin-bottom:10px; box-shadow:0 2px 8px rgba(16,35,58,.04)}
+.compare tbody th{padding:0 0 8px; text-align:left; font-size:15px; font-weight:800; color:var(--navy); letter-spacing:-.025em; line-height:1.45}
+.compare tbody td{display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:5px 0; text-align:right; font-size:13.5px; line-height:1.5; color:#41506A; letter-spacing:-.01em}
+.compare tbody td::before{content:attr(data-label); flex:none; font-weight:700; color:var(--muted)}
+.compare tbody td.c-pro{color:var(--navy); font-weight:800}
+.compare tbody tr.row-strong{background:linear-gradient(180deg,#EAF8F5 0%, #DDF3EE 100%); border-color:#BCE5DB}
+.compare tbody tr.row-strong td.c-pro{color:#084C43}
+.pill-free{display:inline-flex; margin-left:6px; padding:2px 8px; border-radius:999px; background:var(--mint); color:#fff; font-size:10.5px; font-weight:800; vertical-align:2px; white-space:nowrap}
+.plan-actions{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; max-width:960px; margin:26px auto 0}
+.plan-actions .btn{flex:1 1 200px; height:auto; min-height:56px; padding:10px 18px; border-radius:16px; white-space:normal; line-height:1.25; text-align:center}
+.plan-fineprint{max-width:600px; margin:14px auto 0; text-align:center; font-size:12.5px; line-height:1.6; color:var(--muted)}
+
+@media (min-width:900px){
+  .plan-strip{display:none}
+  .compare-wrap{background:#fff; border:1px solid var(--line); border-radius:28px; overflow:hidden; box-shadow:var(--shadow-lg)}
+  .compare{display:table}
+  .compare thead{display:table-header-group}
+  .compare tbody{display:table-row-group}
+  .compare tbody tr{display:table-row}
+  .compare tbody th, .compare tbody td{display:table-cell}
+  .compare tbody tr{background:transparent; border:0; border-radius:0; padding:0; margin:0; box-shadow:none}
+  .compare tbody th{padding:16px 20px; border-bottom:1px solid var(--line-soft); font-size:14.5px; vertical-align:middle}
+  .compare tbody td{padding:16px 20px; text-align:left; font-size:14px; vertical-align:middle; border-bottom:1px solid var(--line-soft)}
+  .compare tbody td::before{display:none}
+  .compare tbody td.c-free{background:#F8FAFC}
+  .compare tbody td.c-pro{background:#F2F6FA}
+  .compare tbody tr.row-strong th, .compare tbody tr.row-strong td{background:#E3F5F1}
+  .compare tbody tr.row-strong td.c-pro{background:#D3EEE8}
+  .compare tbody tr:last-child th, .compare tbody tr:last-child td{border-bottom:0}
+  .compare tbody tr:hover td:not(.c-pro){background:#F5F8FC}
+  .compare tbody tr.row-strong:hover td, .compare tbody tr.row-strong:hover th{background:#E3F5F1}
+  .compare tbody tr.row-strong:hover td.c-pro{background:#D3EEE8}
+  .plan-actions .btn{flex:0 0 auto; min-width:220px}
+}
+
+/* ───────── 신청 폼 ───────── */
+.apply-section{background:var(--bg)}
+.apply-grid{display:grid; grid-template-columns:1fr; gap:28px; align-items:start}
+.apply-copy .section-head{text-align:left; margin:0 0 20px; max-width:none}
+.apply-copy .section-head h2{font-size:clamp(25px, 2.9vw, 36px)}
+.apply-points{display:flex; flex-direction:column; gap:14px}
+.apply-points li{display:flex; align-items:flex-start; gap:12px; font-size:14.5px; line-height:1.55; color:#33445A; letter-spacing:-.015em}
+.apply-points b{display:block; font-weight:800; color:var(--navy); font-size:15px}
+.ap-ic{width:40px; height:40px; border-radius:13px; background:#fff; border:1px solid var(--line); display:inline-flex; align-items:center; justify-content:center; flex:none; color:var(--mint-dark); box-shadow:var(--shadow-sm)}
+.ap-ic .ic{width:20px; height:20px}
+
+.apply-form, .apply-success{background:#fff; border:1px solid var(--line); border-radius:26px; padding:22px 18px 20px; box-shadow:var(--shadow-lg); display:flex; flex-direction:column; gap:16px}
+.apply-success{display:none}
+.apply-success.show{display:flex}
+.apply-form.hide{display:none}
+.af-title{font-size:20px; font-weight:800; letter-spacing:-.035em; color:var(--navy)}
+.af-sub{font-size:13.5px; color:var(--muted); margin-top:-10px}
+.chips{display:flex; flex-wrap:wrap; gap:8px}
+.chip{position:relative; cursor:pointer}
+.chip input{position:absolute; opacity:0; width:1px; height:1px; pointer-events:none}
+.chip span{display:inline-flex; align-items:center; min-height:44px; padding:0 15px; border-radius:999px; border:1.5px solid var(--line); background:#fff; font-size:14px; font-weight:700; color:#41506A; letter-spacing:-.02em; transition:all .15s ease}
+.chip input:checked + span{background:var(--navy); border-color:var(--navy); color:#fff; box-shadow:0 6px 14px rgba(16,35,58,.2)}
+.chip input:focus-visible + span{outline:3px solid #4C8DF6; outline-offset:2px}
+.form-row{display:grid; grid-template-columns:1fr; gap:14px}
+.form-field{min-width:0}
+.form-field label.fl, .form-field .fl{display:block; margin-bottom:7px; font-size:13.5px; font-weight:800; color:var(--ink); letter-spacing:-.02em}
+.req{color:var(--red); margin-left:2px}
+.opt{color:var(--muted-2); font-weight:600; margin-left:3px; font-size:12px}
+.tf, .sel{width:100%; height:50px; padding:0 14px; border:1.5px solid var(--line); border-radius:13px; background:#fff; color:var(--ink); font-size:15px; font-weight:600; letter-spacing:-.01em; transition:border-color .15s ease, box-shadow .15s ease}
+.tf::placeholder{color:#9AA6B5; font-weight:500}
+.tf:focus, .sel:focus{outline:none; border-color:var(--navy); box-shadow:0 0 0 4px rgba(16,35,58,.1)}
+.tf.is-error, .sel.is-error{border-color:var(--red); box-shadow:0 0 0 4px rgba(200,32,58,.1)}
+.sel{appearance:none; -webkit-appearance:none; padding-right:40px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%235D6B7E' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center}
+.check{position:relative; display:flex; align-items:flex-start; gap:10px; padding:4px 0; cursor:pointer; font-size:12.5px; line-height:1.6; color:#41506A; letter-spacing:-.01em}
+.check input{position:absolute; opacity:0; width:1px; height:1px; pointer-events:none}
+.check-box{width:22px; height:22px; margin-top:1px; border-radius:7px; border:1.5px solid #C3CEDC; background:#fff; flex:none; display:inline-flex; align-items:center; justify-content:center; transition:all .15s ease}
+.check input:checked + .check-box{background:var(--navy); border-color:var(--navy)}
+.check input:checked + .check-box::after{content:""; width:11px; height:6px; border-left:2.4px solid #fff; border-bottom:2.4px solid #fff; transform:rotate(-45deg) translate(1px,-2px)}
+.check input:focus-visible + .check-box{outline:3px solid #4C8DF6; outline-offset:2px}
+.check a{color:var(--navy); font-weight:800; text-decoration:underline; text-underline-offset:2px}
+.consent-box{padding:12px 14px; border-radius:14px; background:#F8FAFC; border:1px solid var(--line-soft)}
+.hp-field{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden}
+.af-submit{margin-top:2px}
+.af-foot{font-size:11.5px; line-height:1.55; color:var(--muted-2); text-align:center}
+
+/* 신청 성공(미리보기) 패널 */
+.as-icon{width:52px; height:52px; border-radius:50%; background:var(--mint-pale); color:var(--mint-dark); display:flex; align-items:center; justify-content:center}
+.as-icon .ic{width:26px; height:26px}
+.as-title{font-size:20px; font-weight:800; letter-spacing:-.03em; color:var(--navy)}
+.as-lead{font-size:13.5px; line-height:1.6; color:var(--muted)}
+.as-lead b{color:var(--ink); font-weight:800}
+.as-preview{padding:13px 14px; border-radius:13px; background:var(--mint-pale); border:1px solid #BFE6DC; font-size:13px; line-height:1.55; color:#0B5E52}
+.as-preview b{display:block; font-weight:800; color:#084C43}
+.as-summary{margin:0; display:grid; grid-template-columns:auto 1fr; gap:7px 14px; font-size:13px; padding:14px; border-radius:13px; background:#F8FAFC; border:1px solid var(--line-soft)}
+.as-summary dt{color:var(--muted); font-weight:700; white-space:nowrap}
+.as-summary dd{color:var(--ink); font-weight:700; word-break:break-all}
+@media (min-width:640px){
+  .form-row{grid-template-columns:1fr 1fr; gap:14px 14px}
+  .form-field.span-2{grid-column:1 / -1}
+  .chip span{min-height:42px}
+}
+@media (min-width:980px){
+  .apply-grid{grid-template-columns:0.92fr 1.08fr; gap:44px; align-items:center}
+  .apply-form, .apply-success{padding:30px 30px 26px}
+}
+
+/* ───────── S12 · 푸터 ───────── */
+.site-footer{background:radial-gradient(700px 320px at 85% 0%, rgba(14,159,138,.14), transparent 60%), #0A1727; color:#B6C5D7; padding:44px 0 34px; font-size:12.5px; line-height:1.65}
+.foot-top{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; padding-bottom:22px; border-bottom:1px solid rgba(255,255,255,.1)}
+.foot-brand{display:flex; align-items:center; gap:11px}
+.foot-name{font-size:16px; font-weight:800; color:#fff; letter-spacing:-.03em}
+.foot-tag{font-size:12px; color:#8FA3BA; margin-top:1px}
+.foot-links{display:flex; flex-wrap:wrap; gap:8px 20px}
+.foot-links a{color:#D6E1EE; font-weight:700; font-size:13px; text-decoration:none}
+.foot-links a:hover{color:#fff; text-decoration:underline; text-underline-offset:3px}
+.foot-notices{display:flex; flex-direction:column; gap:6px; margin-top:20px; color:#93A6BC}
+.foot-notices p{max-width:780px}
+.foot-pending{margin-top:18px; padding:12px 14px; border-radius:12px; background:rgba(178,106,0,.14); border:1px solid rgba(242,221,185,.22); color:#E9D3AE; font-size:12px; line-height:1.6}
+.foot-pending b{color:#F6DFB4; font-weight:800}
+.foot-bottom{display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 20px; margin-top:20px; padding-top:18px; border-top:1px solid rgba(255,255,255,.1); font-size:11.5px; color:#7F93AB}
+.foot-bottom p:last-child{font-weight:700; color:#A9BCD1}
+
+/* ───────── v1.1.0 추가 섹션 (판정 미리보기 · D-day · 차별점 · 전자책 · 현장 사진 · 원칙 · FAQ) ───────── */
+.judge-section{background:radial-gradient(620px 300px at 85% 0%, rgba(14,159,138,.28), transparent 62%), linear-gradient(170deg,#0B1B30 0%, #10233A 100%); color:#fff; padding:64px 0}
+.judge-section .section-head h2{color:#fff}
+.judge-section .section-sub{color:rgba(214,228,243,.84)}
+.judge-section .eyebrow{color:#5EEAD4}
+.judge-chips{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:0 auto 22px}
+.jch{display:inline-flex; align-items:center; min-height:40px; padding:0 15px; border-radius:999px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.22); font-size:13.5px; font-weight:700; color:#E3EEFA; letter-spacing:-.02em}
+.jch-key{background:#5EEAD4; border-color:#5EEAD4; color:#062E2A}
+.judge-grid{display:grid; grid-template-columns:1fr; gap:14px}
+.vcard{border-radius:20px; padding:18px 18px 16px; background:#fff; color:var(--ink); box-shadow:0 22px 54px rgba(3,12,24,.35); border-top:5px solid var(--muted-2)}
+.vcard.is-duty{border-top-color:var(--red)}
+.vcard.is-assoc{border-top-color:var(--navy)}
+.vcard.is-rec{border-top-color:var(--mint)}
+.vcard.is-tbd{border-top-color:#B8C2CF}
+.vc-head{display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px}
+.vtag{display:inline-flex; align-items:center; padding:4px 11px; border-radius:999px; font-size:11.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap}
+.is-duty .vtag{background:var(--red-pale); color:var(--red)}
+.is-assoc .vtag{background:var(--navy-pale); color:var(--navy)}
+.is-rec .vtag{background:var(--mint-pale); color:var(--mint-dark)}
+.is-tbd .vtag{background:#F1F4F8; color:var(--muted)}
+.vc-title{font-size:17px; font-weight:800; letter-spacing:-.035em; color:var(--navy)}
+.vc-list{display:flex; flex-direction:column; gap:6px; margin-top:8px}
+.vc-list li{position:relative; padding-left:15px; font-size:14px; line-height:1.55; color:#33445A}
+.vc-list li::before{content:""; position:absolute; left:2px; top:9px; width:6px; height:6px; border-radius:50%; background:currentColor; opacity:.35}
+.vc-src{margin-top:11px; padding-top:9px; border-top:1px dashed var(--line); font-size:12px; line-height:1.5; color:var(--muted)}
+.judge-note{max-width:820px; margin:18px auto 0; text-align:center; font-size:12px; line-height:1.65; color:rgba(169,192,217,.86)}
+.judge-cta{display:flex; flex-direction:column; align-items:center; gap:8px; margin-top:20px}
+.judge-cta .btn{width:100%; max-width:420px}
+.judge-cta small{font-size:12px; color:rgba(169,192,217,.86); text-align:center}
+@media (min-width:900px){ .judge-grid{grid-template-columns:repeat(2,1fr)} }
+
+/* S7 · D-day 밴드 */
+.dday-band{background:#fff; border-bottom:1px solid var(--line)}
+.dday-in{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:16px 0}
+.dday-left{display:flex; align-items:center; gap:12px; min-width:0}
+.dday-ic{width:42px; height:42px; border-radius:13px; background:var(--red-pale); color:var(--red); display:inline-flex; align-items:center; justify-content:center; flex:none}
+.dday-ic .ic{width:21px; height:21px}
+.dday-t{font-size:15px; font-weight:800; color:var(--navy); letter-spacing:-.03em}
+.dday-s{font-size:12.5px; color:var(--muted); line-height:1.5}
+.dday-num{display:inline-flex; align-items:baseline; gap:6px; padding:8px 16px; border-radius:14px; background:linear-gradient(180deg,#1A3759 0%, #10233A 100%); color:#fff; font-weight:800; font-size:14px; white-space:nowrap}
+.dday-num b{font-size:24px; letter-spacing:-.04em; font-variant-numeric:tabular-nums}
+
+/* S6 · 차별점 */
+.feat-grid{display:grid; grid-template-columns:1fr; gap:16px}
+.feat-card{display:flex; flex-direction:column; background:#fff; border:1px solid var(--line); border-radius:22px; padding:22px 20px 20px; box-shadow:var(--shadow-sm)}
+.feat-top{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px}
+.feat-no{width:36px; height:36px; border-radius:12px; background:var(--navy-pale); color:var(--navy); font-weight:800; font-size:14px; display:inline-flex; align-items:center; justify-content:center; flex:none}
+.feat-badge{display:inline-flex; padding:4px 10px; border-radius:999px; background:var(--amber-pale); color:#8A5200; font-size:11px; font-weight:800; letter-spacing:-.01em; white-space:nowrap}
+.feat-badge.mint{background:var(--mint-pale); color:var(--mint-dark)}
+.lg{display:inline-flex; align-items:center; margin:1px 3px 1px 0; padding:1px 8px; border-radius:999px; font-size:11px; font-weight:800; vertical-align:1px}
+.lg-duty{background:var(--red-pale); color:var(--red)}
+.lg-rec{background:var(--mint-pale); color:var(--mint-dark)}
+.lg-tbd{background:#F1F4F8; color:var(--muted)}
+.feat-title{font-size:18px; font-weight:800; letter-spacing:-.035em; color:var(--navy); margin-bottom:6px}
+.feat-desc{font-size:14px; line-height:1.62; color:var(--muted); flex:1}
+.feat-src{margin-top:12px; padding-top:9px; border-top:1px dashed var(--line); font-size:12px; line-height:1.5; color:var(--muted-2)}
+@media (min-width:760px){ .feat-grid{grid-template-columns:repeat(2,1fr)} }
+@media (min-width:1040px){ .feat-grid{grid-template-columns:repeat(3,1fr)} }
+
+/* S8 · 전자책 2종 */
+.ebook-section{background:#fff}
+.ebook-grid{display:grid; grid-template-columns:1fr; gap:16px; max-width:920px; margin:0 auto}
+.ebook-card{display:flex; flex-direction:column; padding:24px 22px 22px; border-radius:22px; border:1px solid var(--line); background:#F8FAFC; box-shadow:var(--shadow-sm)}
+.ebook-card.a{background:#fff; border-style:dashed; border-color:#C9D3DF}
+.ebook-top{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px}
+.ebook-tag{display:inline-flex; padding:4px 10px; border-radius:999px; background:var(--mint-pale); color:var(--mint-dark); font-size:11.5px; font-weight:800}
+.ebook-tag.dim{background:#F1F4F8; color:var(--muted)}
+.ebook-title{font-size:19px; font-weight:800; letter-spacing:-.035em; color:var(--navy); line-height:1.35; margin-bottom:6px}
+.ebook-desc{font-size:14px; line-height:1.62; color:var(--muted); flex:1}
+.ebook-foot{margin-top:14px; font-size:12px; color:var(--muted-2)}
+.ebook-cta{margin-top:16px; display:inline-flex; align-items:center; justify-content:center; height:48px; padding:0 18px; border-radius:14px; background:var(--navy); color:#fff; font-size:14.5px; font-weight:800; text-decoration:none}
+.ebook-cta.dim{background:#E9EEF6; color:var(--muted)}
+@media (min-width:760px){ .ebook-grid{grid-template-columns:repeat(2,1fr)} }
+
+/* S9 · 현장 사진 */
+.photo-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px}
+.photo-grid figure{position:relative; margin:0; border-radius:16px; overflow:hidden; background:#0F2540; aspect-ratio:4/3}
+.photo-grid img{width:100%; height:100%; object-fit:cover}
+.photo-grid figcaption{position:absolute; left:0; right:0; bottom:0; padding:22px 11px 9px; background:linear-gradient(180deg, rgba(6,17,31,0) 0%, rgba(6,17,31,.82) 100%); color:#E3EEFA; font-size:11.5px; font-weight:700; line-height:1.4}
+.photo-credit{margin-top:12px; font-size:11.5px; line-height:1.6; color:var(--muted-2); text-align:center}
+.pilot-note{max-width:820px; margin:16px auto 0; padding:14px 16px; border-radius:16px; background:var(--mint-pale); border:1px solid #BFE7DD; font-size:13.5px; line-height:1.6; color:#0B5E52; text-align:center}
+.pilot-note b{color:#084C43; font-weight:800}
+@media (min-width:760px){ .photo-grid{grid-template-columns:repeat(4,1fr)} }
+
+/* S10 · 하지 않는 것 */
+.nodo-grid{display:grid; grid-template-columns:1fr; gap:14px; max-width:920px; margin:0 auto}
+.nodo{display:flex; gap:14px; align-items:flex-start; padding:18px; border-radius:20px; background:#fff; border:1px solid var(--line); box-shadow:var(--shadow-sm)}
+.nodo-x{width:36px; height:36px; border-radius:12px; background:var(--red-pale); color:var(--red); display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:16px; flex:none}
+.nodo b{display:block; font-size:16px; font-weight:800; color:var(--navy); letter-spacing:-.03em; margin-bottom:3px}
+.nodo p{font-size:13.5px; line-height:1.6; color:var(--muted)}
+@media (min-width:760px){ .nodo-grid{grid-template-columns:repeat(2,1fr)} }
+
+/* S11 · FAQ */
+.faq-section{background:var(--bg)}
+.faq-list{max-width:860px; margin:0 auto; display:flex; flex-direction:column; gap:10px}
+.faq-list details{background:#fff; border:1px solid var(--line); border-radius:16px; box-shadow:0 2px 8px rgba(16,35,58,.04); overflow:hidden}
+.faq-list summary{display:flex; align-items:center; gap:10px; min-height:56px; padding:14px 18px; cursor:pointer; font-size:15px; font-weight:800; color:var(--navy); letter-spacing:-.025em; list-style:none}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-q{flex:none; display:inline-flex; width:28px; height:28px; border-radius:9px; background:var(--navy-pale); color:var(--navy); font-size:12px; font-weight:800; align-items:center; justify-content:center}
+.faq-list summary::after{content:"+"; margin-left:auto; padding-left:8px; font-size:20px; font-weight:700; color:var(--muted-2); line-height:1}
+.faq-list details[open] summary::after{content:"−"}
+.faq-a{padding:0 18px 18px 56px; font-size:14px; line-height:1.68; color:#41506A}
+@media (max-width:520px){ .faq-a{padding-left:18px} }
+
+/* 모션 최소화 설정 존중 */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important; transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+
+<!-- 아이콘 심볼 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2.6"/><path d="M8.6 7.6h6.8M8.6 12h.01M12 12h.01M15.4 12h.01M8.6 16h.01M12 16h.01M15.4 16h.01"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.4-3 7.9-7 9.5-4-1.6-7-5.1-7-9.5V6l7-3z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z"/><path d="M14 3.5V8h4M9 12.2h6M9 15.6h6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.5 2h-15l1.5-2z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5A2.5 2.5 0 0 1 7 4h10a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 17 16h-5.5L7 20v-4H7a2.5 2.5 0 0 1-2.5-2.5v-7z"/><path d="M8.5 8.8h7M8.5 12h4.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.8h3l1.5 4-2 1.5a11.5 11.5 0 0 0 5.7 5.7l1.5-2 4 1.5v3a1.6 1.6 0 0 1-1.8 1.6C10.6 18.6 5.4 13.4 4.9 5.6A1.6 1.6 0 0 1 6.5 3.8z"/></symbol>
+</svg>
+
+<!-- S1 · 119 상시 바 (상단 고정) -->
+<div class="sos-bar" role="region" aria-label="119 응급 안내">
+  <div class="wrap sos-inner">
+    <div class="sos-left">
+      <p class="sos-msg"><span aria-hidden="true">🚨</span> 지금 위급하시면 119에 먼저 전화하세요.</p>
+      <p class="sos-note">응급상황 시 119 신고 · 129는 민간 이송업체 브랜드</p>
+    </div>
+    <button class="sos-btn" type="button" id="sosOpen" aria-label="119에 전화" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>119 전화</button>
+  </div>
+</div>
+
+<!-- 헤더 -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="온필드케어 처음으로">
+      <span class="brand-mark" aria-hidden="true">OF</span>
+      <span class="brand-name" data-app>온필드케어</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#judge">행사 판정</a>
+      <a href="#calculator">무료 계산기</a>
+      <a href="#features">주요 기능</a>
+      <a href="#pricing">요금제</a>
+      <a href="#apply">알림 신청</a>
+    </nav>
+    <a class="btn btn-sm btn-navy header-cta" href="#calculator">무료 계산기</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- S2 · 히어로 -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <img class="hero-bg" src="assets/hero-1000.jpg" srcset="assets/hero-1000.jpg 1000w, assets/hero-2000.jpg 2000w" sizes="100vw" alt="밤에 조명이 켜진 서울올림픽주경기장 개막식 무대와 관중석 원경" fetchpriority="high" decoding="async" width="2000" height="1125">
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="hero-eyebrow"><span class="dot" aria-hidden="true"></span> 행사·스포츠 의료지원 준비 도구</p>
+        <h1 id="heroTitle">행사 의료지원,<br>처음부터 끝까지<br><span class="hl">한 화면에.</span></h1>
+        <p class="hero-sub">행사 의무·권고 자동 판정부터 맞춤 견적 요청, 면세·과세 서류, 법정 이송요금 계산기까지. <span data-app>온필드케어</span>가 현장 준비를 정리합니다.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary btn-lg" href="#calculator">무료 이송요금 계산 <svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost-light btn-lg" href="#pricing">행사 준비 시작하기</a>
+        </div>
+        <p class="hero-micro"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg> 공공 응급 정보와 법정 요금 계산기는 평생 무료입니다.</p>
+        <div class="trust-row" aria-label="핵심 안내">
+          <span class="trust-chip"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> 2026-08-14 현행 기준</span>
+          <span class="trust-chip"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> 계산기는 로그인 없음</span>
+          <span class="trust-chip"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> 입력값 서버 전송 없음</span>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="법정 이송요금 계산 예시">
+        <span class="hc-float">무료 · 로그인 없음</span>
+        <div class="hc-head">
+          <span class="hc-tag">계산 예시</span>
+          <span class="hc-meta">일반 차량 · 평일 낮 · 25km</span>
+        </div>
+        <p class="hc-label">예상 법정 요금</p>
+        <p class="hc-amount">62,500<span>원</span></p>
+        <ul class="hc-lines">
+          <li><span>기본요금 <em>10km 이내</em></span><b>40,000원</b></li>
+          <li><span>거리 추가요금 <em>15km × 1,500원</em></span><b>22,500원</b></li>
+        </ul>
+        <p class="hc-foot">기준일 2026-08-14 · 응급의료법 시행규칙 별표 3</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- S3 · 원클릭 카드 3장 -->
+  <section class="cards-section" aria-labelledby="cardsTitle">
+    <div class="wrap">
+      <h2 class="sr-only" id="cardsTitle">바로 할 수 있는 일 3가지</h2>
+      <div class="card-grid">
+
+        <a class="go-card" href="#calculator">
+          <div class="go-media">
+            <img src="assets/card-fare.jpg" alt="해 질 무렵 서울 도심 도로를 달리는 119 이송 차량" width="900" height="600" decoding="async">
+            <span class="badge badge-mint">무료</span>
+          </div>
+          <div class="go-body">
+            <h3 class="go-title">법정 이송요금 계산기</h3>
+            <p class="go-desc">거리와 시간만 넣으면 법정 기준 금액이 바로 나옵니다.</p>
+            <span class="go-cta">30초 만에 계산하기 <span class="go-arrow" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></span></span>
+          </div>
+        </a>
+
+        <a class="go-card" href="#judge">
+          <div class="go-media">
+            <img src="assets/card-team.jpg" alt="서울 거리에서 차량 흐름을 살피는 안전요원의 뒷모습" width="900" height="600" decoding="async">
+            <span class="badge badge-amber">v1.1.0 미리보기</span>
+          </div>
+          <div class="go-body">
+            <h3 class="go-title">내 행사 의무 판정</h3>
+            <p class="go-desc">인원·종목만 고르면 의무·권고와 신고 D-day를 한눈에 보여 드립니다.</p>
+            <span class="go-cta">판정 미리보기 보기 <span class="go-arrow" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></span></span>
+          </div>
+        </a>
+
+        <a class="go-card" href="#apply" data-apply-type="무료 파일럿 상담">
+          <div class="go-media">
+            <img src="assets/card-event.jpg" alt="서울 도심 도로를 가득 메운 마라토너들의 뒷모습" width="900" height="600" decoding="async">
+            <span class="badge badge-navy">행사·대회 주최 측</span>
+          </div>
+          <div class="go-body">
+            <h3 class="go-title">맞춤 견적 요청서</h3>
+            <p class="go-desc">규모를 넣으면 필요한 인력·차량 구성을 안내해 드립니다. 금액은 맞춤 견적으로 안내합니다.</p>
+            <span class="go-cta">요청서 만들기 <span class="go-arrow" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></span></span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 판정 미리보기 (v1.1.0) · 정적 예시 1건 -->
+  <section class="judge-section" id="judge" aria-labelledby="judgeTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow"><span class="badge badge-mint">미리보기</span> 로그인 없이</span>
+        <h2 id="judgeTitle">우리 행사, 의료지원이 필요한가요?</h2>
+        <p class="section-sub">예상 인원과 종목만 고르면 적용되는 법령과 종목 규정을 의무·권고로 나눠 보여 드립니다. 아래는 예시 1건입니다.</p>
+      </div>
+
+      <div class="judge-chips" aria-label="예시 입력">
+        <span class="jch">체육 행사</span>
+        <span class="jch jch-key">순간 최대 1,000명 이상</span>
+        <span class="jch">축구</span>
+      </div>
+
+      <div class="judge-grid">
+        <article class="vcard is-duty">
+          <div class="vc-head"><span class="vtag">의무</span><h3 class="vc-title">안전관리계획에 의료요원 확보·배치 방안 포함</h3></div>
+          <ul class="vc-list">
+            <li>1,000명 이상 체육 행사는 안전관리계획을 세우고 안전교육·안전점검을 시행해야 합니다.</li>
+            <li>계획 8개 항목 중 ‘안전요원 및 의료요원의 확보 및 배치 방안’이 포함됩니다.</li>
+          </ul>
+          <p class="vc-src">근거: 국민체육진흥법 제13조의2 · 시행령 제11조의9 (본조신설 2024-03-12) · 시행규칙 제23조의2</p>
+        </article>
+
+        <article class="vcard is-duty">
+          <div class="vc-head"><span class="vtag">의무</span><h3 class="vc-title">응급의료 인력 1명 + 이송 수단 1대</h3></div>
+          <ul class="vc-list">
+            <li>순간 최대 관람객 1,000명 이상이 예상되는 행사는 의사·간호사 등 응급의료 인력 1명과 이송 수단 1대를 확보해야 합니다.</li>
+            <li>공연법에 따라 재해대처계획 신고가 수리된 행사는 이 의무에서 제외됩니다.</li>
+          </ul>
+          <p class="vc-src">근거: 응급의료법 제54조의3 · 시행령 제27조의3 · 시행규칙 제44조의2 (시행 2021-12-30)</p>
+        </article>
+
+        <article class="vcard is-assoc">
+          <div class="vc-head"><span class="vtag">협회 규정</span><h3 class="vc-title">축구: 이송 차량 경기장별 1대 이상 + 예비 차량</h3></div>
+          <ul class="vc-list">
+            <li>이송 차량은 경기장별 1대 이상, 예비용 일반 차량을 추가로 배치합니다.</li>
+            <li>국가공인자격 응급처치 가능자는 경기장별 1인 이상, 들것조는 4명 이상입니다.</li>
+            <li>응급구조 물품·산소흡기기는 의무, AED 배치는 권장입니다.</li>
+          </ul>
+          <p class="vc-src">근거: KFA 「국내대회 승인 및 운영 규정」 제39조 (2020-12-07 개정판) — 법정 의무가 아닌 종목 규정</p>
+        </article>
+
+        <article class="vcard is-rec">
+          <div class="vc-head"><span class="vtag">권고</span><h3 class="vc-title">규모와 상관없이 최소 1명 의료요원 확보</h3></div>
+          <ul class="vc-list">
+            <li>1,000명 미만 행사는 법 적용 대상은 아니지만 안전관리 조치를 권고합니다.</li>
+            <li>노약자·유소년은 참여자 100명당 안전요원 1명을 권고합니다.</li>
+          </ul>
+          <p class="vc-src">근거: 스포츠안전재단 「체육 행사 안전관리 종합 매뉴얼」 3판 (2026-08-31, 권고 문서)</p>
+        </article>
+
+        <article class="vcard is-tbd">
+          <div class="vc-head"><span class="vtag">확인 필요</span><h3 class="vc-title">시설·다른 종목 기준</h3></div>
+          <ul class="vc-list">
+            <li>스키장·자동차경주장·실외 수영장 세부 기준은 별표 6 원문 확인 전이라 확정해 안내하지 않습니다.</li>
+            <li>야구·근대5종·복싱·학교 스포츠 기준은 원문 재확인 후 반영합니다.</li>
+          </ul>
+          <p class="vc-src">근거: 체육시설법 시행규칙 별표 6 (제23조 관련, 시행 2026-01-01) — 세부 미확인</p>
+        </article>
+      </div>
+
+      <p class="judge-note">표시된 의무·권고는 2027-01-01 확인 법령 원문 기준 참고 정보이며, 최종 확인·신고 책임은 행사 주최자에게 있습니다. 법정 기준은 ‘총 인원’이 아니라 순간 최대 관람객 1,000명 이상입니다.</p>
+      <div class="judge-cta">
+        <a class="btn btn-primary btn-lg" href="#apply" data-apply-type="앱 출시 알림">앱에서 내 행사로 판정하기</a>
+        <small>앱 v1.1.0 준비 중 · 2인 탑승 준비 체크도 판정 결과에 함께 표시됩니다 · 결과 저장은 회원가입 후</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- S4 · 무료 법정 이송요금 계산기 -->
+  <section class="section calc-section" id="calculator" aria-labelledby="calcTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow"><span class="badge badge-mint">무료</span> 로그인 없이 바로</span>
+        <h2 id="calcTitle">법정 이송요금, 30초 만에 확인하세요.</h2>
+        <p class="section-sub">본인이나 가족이 이송 차량을 이용할 때, 법으로 정한 요금이 얼마인지 바로 계산해 보세요. 회원가입 없이 무료입니다.</p>
+      </div>
+
+      <div class="calc-shell">
+        <form class="calc-form" id="fareForm" novalidate>
+          <div class="field-grid">
+
+            <fieldset class="field f-kind">
+              <legend class="field-label">차량 종류</legend>
+              <div class="seg">
+                <label class="seg-opt"><input type="radio" name="kind" value="general" checked><span>일반 차량</span></label>
+                <label class="seg-opt"><input type="radio" name="kind" value="special"><span>특수 차량</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="field f-op">
+              <legend class="field-label">운영 주체</legend>
+              <div class="seg">
+                <label class="seg-opt"><input type="radio" name="operator" value="business" checked><span>의료기관·이송 업체</span></label>
+                <label class="seg-opt"><input type="radio" name="operator" value="nonprofit"><span>비영리법인</span></label>
+              </div>
+            </fieldset>
+
+            <div class="field f-km">
+              <label class="field-label" for="kmInput">실제 탑승 거리 (km)</label>
+              <div class="input-box" id="kmBox">
+                <input id="kmInput" name="km" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 25" value="25" aria-describedby="kmHelp kmError">
+                <span class="unit" aria-hidden="true">km</span>
+              </div>
+              <p class="field-help" id="kmHelp">환자가 차에 실제로 탄 거리입니다.</p>
+              <p class="field-error" id="kmError" role="alert">탑승 거리를 숫자로 입력해 주세요. (예: 25)</p>
+            </div>
+
+            <fieldset class="field f-time">
+              <legend class="field-label">출발 일시</legend>
+              <div class="seg">
+                <label class="seg-opt"><input type="radio" name="time" value="day" checked><span>평일 낮<small>09:00~18:00</small></span></label>
+                <label class="seg-opt"><input type="radio" name="time" value="surcharge"><span>평일 야간·주말·공휴일<small>20% 할증</small></span></label>
+              </div>
+            </fieldset>
+
+            <div class="field f-wait">
+              <label class="field-label" for="waitInput">병원 도착 후 대기 시간 (분)</label>
+              <div class="input-box" id="waitBox">
+                <input id="waitInput" name="wait" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 0" value="0" aria-describedby="waitHelp">
+                <span class="unit" aria-hidden="true">분</span>
+              </div>
+              <p class="field-help" id="waitHelp">30분이 지난 뒤부터 10분 단위로 6,000원이 붙습니다.</p>
+            </div>
+
+          </div>
+
+          <button class="btn btn-navy btn-xl calc-submit" type="submit">계산하기 <svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <p class="calc-privacy"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-lock"/></svg> 입력값은 이 브라우저 안에서만 계산되며 서버로 보내지 않습니다.</p>
+
+          <div class="tariff-box" aria-label="현행 법정 이송처치료 요금표 요약">
+            <p class="tb-title">현행 요금표 <span>2026-08-14 시행 · 별표 3</span></p>
+            <ul class="tb-list">
+              <li><span class="tb-name">일반 · 의료기관·이송 업체</span><span class="tb-val">40,000원 + 1,500원/km</span></li>
+              <li><span class="tb-name">특수 · 의료기관·이송 업체</span><span class="tb-val">95,500원 + 2,300원/km</span></li>
+              <li><span class="tb-name">일반 · 비영리법인</span><span class="tb-val">26,600원 + 1,000원/km</span></li>
+              <li><span class="tb-name">특수 · 비영리법인</span><span class="tb-val">63,600원 + 1,500원/km</span></li>
+            </ul>
+          </div>
+        </form>
+
+        <div class="calc-panel" id="calcPanel">
+          <!-- 결과 전 자리 -->
+          <div class="panel-empty" id="panelEmpty">
+            <span class="pe-icon" aria-hidden="true"><svg class="ic"><use href="#i-calc"/></svg></span>
+            <span class="pe-chip">기준일 2026-08-14 시행</span>
+            <p>차량 종류와 거리를 고른 뒤 <b>계산하기</b>를 누르면 법정 요금이 여기에 표시됩니다.</p>
+          </div>
+
+          <!-- 결과 카드 -->
+          <div class="result-card" id="resultCard" aria-live="polite">
+            <div class="rc-head">
+              <p class="rc-title">예상 법정 요금</p>
+              <span class="rc-pill" id="rcPill">할증 없음</span>
+            </div>
+            <p class="rc-amount"><span id="rcTotal">0</span><small>원</small></p>
+            <ul class="rc-lines" id="rcLines"></ul>
+            <div class="rc-total"><span>합계</span><b id="rcTotal2">0원</b></div>
+            <p class="rc-basis" id="rcBasis">기준일 2026-08-14 · 응급의료법 시행규칙 별표 3 (개정 2026-07-13)</p>
+            <p class="rc-notice">출발 시각이 평일 18:00~다음 날 09:00, 토요일, 일요일, 공휴일이면 기본요금과 추가요금에 각각 20%가 붙습니다. 야간·휴일이 겹쳐도 한 번만 붙습니다.</p>
+            <p class="rc-notice">2026년 8월 14일 시행 기준(응급의료법 시행규칙 별표 3)으로 계산한 참고 금액입니다. 실제 금액은 이송 후 받는 영수증으로 확인하세요. 법정 요금이 아닌 별도 비용을 요구받았다면 영수증을 받아 관할 시·도(보건소)에 문의하세요.</p>
+            <p class="rc-warn" id="rcWarn" hidden>탑승 거리가 100km를 넘습니다. 실제 탑승 거리와 출발 시각을 영수증으로 꼭 확인하세요.</p>
+            <p class="rc-sos"><span aria-hidden="true">🚨</span> 응급 상황이라면 계산보다 119가 먼저입니다.</p>
+            <a class="btn btn-mint btn-block rc-cta" href="#apply" data-apply-type="앱 출시 알림">앱에서 이어서 쓰기 — 출시 알림 받기</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S7 · 2인 탑승 의무 시행 D-day (날짜는 스크립트가 계산) -->
+  <section class="dday-band" aria-label="이송 차량 2인 탑승 의무 시행 카운트다운">
+    <div class="wrap dday-in">
+      <div class="dday-left">
+        <span class="dday-ic" aria-hidden="true"><svg class="ic"><use href="#i-bell"/></svg></span>
+        <div>
+          <p class="dday-t">이송 차량 2명 이상 탑승 의무 시행</p>
+          <p class="dday-s">응급의료법 시행규칙 제39조 · 2027년 5월 26일부터 · 공연은 14일 전, 지역축제는 3주 전 신고</p>
+        </div>
+      </div>
+      <p class="dday-num"><span>2인 탑승 시행</span><b id="ddayCount">—</b></p>
+    </div>
+  </section>
+
+  <!-- S6 · v1.1.0 핵심 차별점 5 -->
+  <section class="section feature-section" id="features" aria-labelledby="featTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">v1.1.0 핵심 기능</span>
+        <h2 id="featTitle">법령 판정부터 서류까지,<br class="only-wide"> 현장에서 쓰는 다섯 가지.</h2>
+        <p class="section-sub">기준은 2027-01-01 국가법령정보센터·공식 문서 원문 확인 기준입니다. 앱 v1.1.0 출시와 함께 열리며, 지금은 출시 알림을 받아 두실 수 있습니다.</p>
+      </div>
+      <div class="feat-grid">
+        <article class="feat-card">
+          <div class="feat-top"><span class="feat-no" aria-hidden="true">01</span><span class="feat-badge">앱 v1.1.0 준비 중</span></div>
+          <h3 class="feat-title">의무·권고 자동 판정 체크리스트</h3>
+          <p class="feat-desc">예상 인원·종목·장소만 넣으면 적용 법령과 종목 규정을 <span class="lg lg-duty">의무</span><span class="lg lg-rec">권고</span><span class="lg lg-tbd">확인 필요</span>로 나눠 보여 드립니다. 공연 14일 전·지역축제 3주 전 같은 신고 D-day도 함께 계산합니다.</p>
+          <p class="feat-src">근거: 응급의료법 제54조의3 · 국민체육진흥법 제13조의2 · 공연법 시행령 제9조③ · 재난안전법 시행령 제73조의9 (기준: 순간 최대 1,000명)</p>
+        </article>
+
+        <article class="feat-card">
+          <div class="feat-top"><span class="feat-no" aria-hidden="true">02</span><span class="feat-badge">출시 준비 중 · 업데이트 예정</span></div>
+          <h3 class="feat-title">0원 연결 게시판</h3>
+          <p class="feat-desc">행사 요청서와 현장 의료인력·이송 업체 제공 등록을 잇는 게시판입니다. 이용료·수수료 0원, 플랫폼은 알선·배정·계약·정산을 하지 않습니다. 직업정보제공사업 신고와 법률 검토 후 엽니다.</p>
+          <p class="feat-src">근거: 직업안정법 제23조(직업정보제공사업 신고) · 출시 준비 중</p>
+        </article>
+
+        <article class="feat-card">
+          <div class="feat-top"><span class="feat-no" aria-hidden="true">03</span><span class="feat-badge">앱 v1.1.0 준비 중</span></div>
+          <h3 class="feat-title">Pre-KTAS 이수 확인 배지</h3>
+          <p class="feat-desc">이수증을 올리면 운영팀이 수동으로 확인해 유효기간(만 3년)과 함께 배지로 표시합니다. 법정 의무 이수로 단정하지 않고, 현장에서 요구하는지 확인해 주는 배지입니다.</p>
+          <p class="feat-src">근거: 응급의료법 제31조의4 · 시행규칙 제18조의4 · 보건복지부 고시(2025-01-01 시행)</p>
+        </article>
+
+        <article class="feat-card">
+          <div class="feat-top"><span class="feat-no" aria-hidden="true">04</span><span class="feat-badge">앱 v1.1.0 준비 중</span></div>
+          <h3 class="feat-title">실무 AI 3종 — 서류·행정 보조</h3>
+          <p class="feat-desc">AI 안전관리계획 초안, AI 법정 전자기록 정리(출동·처치 기록지·운행기록대장), AI 견적·면세/과세 분리·결과보고서. 진단·처치 AI가 아니며 결과물은 초안이라 제출 전 담당자 확인이 필요합니다.</p>
+          <p class="feat-src">근거: 응급의료법 시행규칙 제40조(2026-07-13 개정) · 중증도 등급은 자격자가 직접 입력</p>
+        </article>
+
+        <article class="feat-card">
+          <div class="feat-top"><span class="feat-no" aria-hidden="true">05</span><span class="feat-badge">앱 v1.1.0 준비 중</span></div>
+          <h3 class="feat-title">면세·과세 분리 견적</h3>
+          <p class="feat-desc">업체마다 다른 견적을 인력·이송 차량·장비·대기시간·세금계산서로 나눠 같은 기준으로 비교합니다. 고정 단가는 없고 입력한 값만 계산하며, 면세·과세 적용은 공급자 세무 확인이 필요합니다.</p>
+          <p class="feat-src">근거: 부가가치세법 시행령 제35조 제9호(응급환자이송업자가 제공하는 응급환자이송용역)</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- S5 · 무료 vs Pro 요금제 -->
+  <section class="section pricing-section" id="pricing" aria-labelledby="pricingTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">요금제</span>
+        <h2 id="pricingTitle">무료로 충분히 쓸 수 있습니다.<br class="only-wide"> 더 필요할 때만 Pro.</h2>
+        <p class="section-sub">공공 응급 정보와 법정 이송요금 계산기는 <b>회원가입·로그인 없이</b> 앞으로도 무료입니다. <span data-app>온필드케어</span> Pro는 행사·현장 업무를 위한 문서·기록 도구이며, <b>간편 회원가입·로그인 후 구독 결제</b>로 이용합니다(회원·정기결제 기능 업데이트 예정).</p>
+      </div>
+
+      <div class="free-banner">
+        <span class="fb-check" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span>
+        <span>공공 응급 정보 · 법정 이송요금 계산기 = <b>평생 무료</b> · 회원가입·로그인 없음</span>
+      </div>
+
+      <!-- 모바일 전용 요금 헤더 스트립 -->
+      <div class="plan-strip" aria-hidden="true">
+        <div class="ps-card">
+          <small>무료</small>
+          <strong>0원</strong>
+        </div>
+        <div class="ps-card ps-card--pro">
+          <small><span data-app>온필드케어</span> Pro</small>
+          <strong>월 9,900원</strong>
+          <em>간편 회원가입·로그인 후 구독 결제 (회원·정기결제 기능 업데이트 예정) · 지금은 결제하지 않습니다</em>
+        </div>
+      </div>
+
+      <div class="compare-wrap">
+        <table class="compare">
+          <caption class="sr-only">무료와 온필드케어 Pro 월 9,900원 요금제 기능 비교</caption>
+          <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
+          <thead>
+            <tr>
+              <th scope="col" class="th-feature">기능</th>
+              <th scope="col" class="th-free">
+                <span class="plan-name">무료</span>
+                <span class="plan-price">0원</span>
+                <span class="free-badge">회원가입·로그인 없이 바로</span>
+              </th>
+              <th scope="col" class="th-pro">
+                <span class="plan-name"><span data-app>온필드케어</span> Pro</span>
+                <span class="plan-price">월 9,900원</span>
+                <span class="pro-badge">간편 회원가입·로그인 후 구독 결제 가능 (회원·정기결제 기능 업데이트 예정 · 정기결제 연동 업데이트 예정) · 지금은 결제하지 않습니다</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">이용 방법</th>
+              <td class="c-free" data-label="무료">회원가입·로그인 없이 바로</td>
+              <td class="c-pro" data-label="Pro">간편 회원가입·로그인 후 구독 결제(업데이트 예정)</td>
+            </tr>
+            <tr class="row-strong">
+              <th scope="row">법정 이송요금 계산기<span class="pill-free">평생 무료</span></th>
+              <td class="c-free" data-label="무료">무제한</td>
+              <td class="c-pro" data-label="Pro">무제한</td>
+            </tr>
+            <tr>
+              <th scope="row">119 응급 안내·주의사항</th>
+              <td class="c-free" data-label="무료">포함</td>
+              <td class="c-pro" data-label="Pro">포함</td>
+            </tr>
+            <tr>
+              <th scope="row">행사 의무·권고 자동 판정</th>
+              <td class="c-free" data-label="무료">미리보기 1건</td>
+              <td class="c-pro" data-label="Pro">무제한 판정·행사별 관리 (앱 v1.1.0 준비 중)</td>
+            </tr>
+            <tr>
+              <th scope="row">0원 연결 게시판<span class="pill-free">수수료 0원</span></th>
+              <td class="c-free" data-label="무료">열람·게시 (출시 준비 중)</td>
+              <td class="c-pro" data-label="Pro">자격 요건 필터 (출시 준비 중)</td>
+            </tr>
+            <tr>
+              <th scope="row">Pre-KTAS 이수 확인 배지</th>
+              <td class="c-free" data-label="무료">등록·이수증 업로드</td>
+              <td class="c-pro" data-label="Pro">필터·내보내기 (앱 v1.1.0 준비 중)</td>
+            </tr>
+            <tr>
+              <th scope="row">AI 3종 — 안전관리계획 초안 · 법정 전자기록 정리 · 견적·면세/과세 분리·결과보고서</th>
+              <td class="c-free" data-label="무료">—</td>
+              <td class="c-pro" data-label="Pro">포함 (앱 v1.1.0 준비 중)</td>
+            </tr>
+            <tr>
+              <th scope="row">행사 맞춤 견적 요청서</th>
+              <td class="c-free" data-label="무료">1건 체험</td>
+              <td class="c-pro" data-label="Pro">무제한 저장·관리·공유</td>
+            </tr>
+            <tr>
+              <th scope="row">자격 증빙·2인 탑승 체크리스트</th>
+              <td class="c-free" data-label="무료">기본 조회</td>
+              <td class="c-pro" data-label="Pro">무제한 기록·이력 보관</td>
+            </tr>
+            <tr>
+              <th scope="row">면세·과세 분리 견적서, 근무일지, 결과보고서</th>
+              <td class="c-free" data-label="무료">미리보기</td>
+              <td class="c-pro" data-label="Pro">PDF 내보내기(워터마크 없음)</td>
+            </tr>
+            <tr>
+              <th scope="row">노쇼·대체인력·원천징수 정산표</th>
+              <td class="c-free" data-label="무료">—</td>
+              <td class="c-pro" data-label="Pro">포함</td>
+            </tr>
+            <tr>
+              <th scope="row">전자책 풀버전(주최자용 A)</th>
+              <td class="c-free" data-label="무료">—</td>
+              <td class="c-pro" data-label="Pro">준비 중</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="plan-actions">
+        <a class="btn btn-outline" href="#calculator">무료 계산기 써 보기</a>
+        <a class="btn btn-navy" href="#apply" data-apply-type="앱 출시 알림">회원가입 후 Pro 시작 (업데이트 예정) <svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <p class="plan-fineprint">Pro(월 9,900원)는 앱 출시와 함께 간편 회원가입·로그인 후 구독 결제로 열립니다(회원·정기결제 기능 업데이트 예정). 위 Pro 버튼은 지금은 출시 알림 신청으로 연결되며, 어떤 결제도 일어나지 않습니다. 무료 계산기는 회원가입·로그인 없이 바로 쓸 수 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- S8 · 전자책 2종 -->
+  <section class="section ebook-section" id="ebook" aria-labelledby="ebookTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">무료 가이드</span>
+        <h2 id="ebookTitle">이송 요금과 행사 준비,<br class="only-wide"> 읽을거리로도 정리했습니다.</h2>
+      </div>
+      <div class="ebook-grid">
+        <article class="ebook-card b">
+          <div class="ebook-top"><span class="ebook-tag">무료 · 23쪽</span><span class="ebook-tag">보호자·일반인용</span></div>
+          <h3 class="ebook-title">전자책 B — 병원 이송, 바가지 안 쓰는 체크리스트</h3>
+          <p class="ebook-desc">이송 차량을 이용하기 전 확인할 것, 법정 이송처치료(2026-08-14 시행 별표 3), 영수증 확인, 병원 찾기, 응급카드까지 23쪽으로 정리했습니다.</p>
+          <p class="ebook-foot">v0.1 · PDF · 현직 간호사 자문 반영 예정</p>
+          <a class="ebook-cta" href="#apply" data-apply-type="전자책 받기">무료로 받기 — 신청 폼에서 ‘전자책 받기’ 선택</a>
+        </article>
+        <article class="ebook-card a">
+          <div class="ebook-top"><span class="ebook-tag dim">준비 중</span><span class="ebook-tag dim">주최자·담당자용</span></div>
+          <h3 class="ebook-title">전자책 A — 행사 주최자를 위한 의료지원 준비</h3>
+          <p class="ebook-desc">법정 최소선과 종목별 기준, 안전관리계획 8개 항목, 신고 일정, 견적 비교법을 담을 예정입니다. Pro 포함 여부와 함께 확정합니다.</p>
+          <p class="ebook-foot">제작 준비 중 · 확정 후 안내</p>
+          <span class="ebook-cta dim" aria-disabled="true">준비 중</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- S9 · 현장 사진 -->
+  <section class="section photo-section" id="field" aria-labelledby="photoTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">현장 사진</span>
+        <h2 id="photoTitle">모두 한국에서 촬영한 실사 사진입니다.</h2>
+        <p class="section-sub">AI 생성·합성 이미지는 쓰지 않습니다. 사진은 Wikimedia Commons의 CC BY-SA 라이선스 실사이며 출처는 아래와 같습니다.</p>
+      </div>
+      <div class="photo-grid">
+        <figure><img src="assets/hero-1000.jpg" alt="제100회 전국체육대회 개막식이 열린 서울올림픽주경기장" width="1000" height="563" decoding="async"><figcaption>제100회 전국체육대회 개막식 · Trainholic (CC BY-SA 4.0)</figcaption></figure>
+        <figure><img src="assets/card-fare.jpg" alt="서울 도심 도로를 달리는 이송 차량" width="900" height="600" decoding="async"><figcaption>서울 도심 이송 차량 · Kevin.B (CC BY-SA 4.0)</figcaption></figure>
+        <figure><img src="assets/card-team.jpg" alt="서울 거리에서 차량 흐름을 살피는 안전요원의 뒷모습" width="900" height="600" decoding="async"><figcaption>서울 거리 안전요원 · Kevin.B (CC BY-SA 4.0)</figcaption></figure>
+        <figure><img src="assets/card-event.jpg" alt="서울국제마라톤 도심 코스의 참가자들" width="900" height="600" decoding="async"><figcaption>서울국제마라톤 · hojusaram (CC BY-SA 2.0)</figcaption></figure>
+      </div>
+      <div class="pilot-note"><b>파크골프 대회 파일럿</b> — 시니어 참가자가 많은 야외 대회를 첫 적용 대상으로 준비합니다. 온열·한랭·낙상·심혈관 응급 대비 기준(폭염 시 이송 차량과 이송 동선 확보 권고 포함)부터 점검합니다.</div>
+      <p class="photo-credit">사진: Wikimedia Commons · Trainholic, Kevin.B (CC BY-SA 4.0), hojusaram (CC BY-SA 2.0) — 자세한 출처는 assets/CREDITS.md</p>
+    </div>
+  </section>
+
+  <!-- S10 · 하지 않는 것 -->
+  <section class="section nodo-section" id="notdoing" aria-labelledby="nodoTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">원칙</span>
+        <h2 id="nodoTitle">하지 않는 것을 먼저 약속합니다.</h2>
+      </div>
+      <div class="nodo-grid">
+        <div class="nodo"><span class="nodo-x" aria-hidden="true">✕</span><div><b>진단·처치하지 않습니다</b><p>의료기기가 아니며 질병을 진단·치료·예방하지 않습니다. 현장 판단은 의료인의 몫입니다.</p></div></div>
+        <div class="nodo"><span class="nodo-x" aria-hidden="true">✕</span><div><b>유료 추천·우선 노출이 없습니다</b><p>돈을 받고 특정 병원이나 업체를 위에 올리지 않습니다. 광고 순위도 없습니다.</p></div></div>
+        <div class="nodo"><span class="nodo-x" aria-hidden="true">✕</span><div><b>배차·알선·계약·정산을 하지 않습니다</b><p>0원 연결 게시판은 연결만 돕습니다. 수수료 0원이며 계약·보수 지급·자격 확인은 당사자가 직접 합니다. 게시판은 출시 준비 중입니다.</p></div></div>
+        <div class="nodo"><span class="nodo-x" aria-hidden="true">✕</span><div><b>공공 응급 정보는 계속 무료</b><p>법정 이송요금 계산기와 응급 안내는 회원가입·로그인 없이 평생 무료입니다.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S11 · FAQ 10 -->
+  <section class="section faq-section" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">자주 묻는 질문</span>
+        <h2 id="faqTitle">궁금한 점 10가지</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary><span class="faq-q">Q1</span>지금 위급한 상황이면 어떻게 하나요?</summary>
+          <p class="faq-a">지금 위급하시면 119에 먼저 전화하세요. 이 페이지는 행사 준비를 돕는 도구이며 응급 신고를 대신하지 않습니다.</p>
+        </details>
+        <details>
+          <summary><span class="faq-q">Q2</span>무료와 Pro의 차이는 무엇인가요?</summary>
+          <p class="faq-a">무료는 법정 이송요금 계산기와 공공 응급 안내가 평생 무료이고, 행사 의무 판정은 미리보기 1건까지 체험할 수 있습니다. Pro(월 9,900원 예정)는 무제한 판정·행사별 관리, AI 3종 서류 초안, PDF 내보내기, 자격 필터를 담습니다. 정기결제는 아직 연동 전이라 지금은 어떤 결제도 일어나지 않습니다.</p>
+        </details>
+        <details>
+          <summary><span class="faq-q">Q3</span>연결 수수료가 있나요?</summary>
+          <p class="faq-a">0원입니다. 주최 측·업체·인력 누구에게도 소개·연결 대가를 받지 않습니다. 플랫폼은 배정·알선·계약·정산을 하지 않으며, 게시판은 직업정보제공사업 신고와 법률 검토 후 여는 ‘출시 준비 중’ 기능입니다.</p>
+        </details>
+        <details>
+          <summary><span class="faq-q">Q4</span>Pre-KTAS 이수 확인 배지는 무엇인가요?</summary>
+          <p class="faq-a">병원 전 중증도 분류 교육을 이수한 분이 이수증을 올리면 운영팀이 수동으로 확인해 표시하는 ‘현장 요구 확인 배지’입니다. 응급의료법 시행규칙 제18조의4에 따른 주기적 교육과 관련이 있으며, 이수증 유효기간은 만 3년입니다. 이 배지는 법정 의무 이수를 뜻하지 않습니다.</p>
+        </details>
+        <details>
+          <summary><span class="faq-q">Q5</span>AI가 진단하거나 처치를 대신하나요?</summary>
+          <p class="faq-a">아니요. AI는 안전관리계획, 법정 전자기록(출동·처치 기록지·운행기록대장), 견적·면세/과세 분리·결과보고서의 초안만 정리합니다. 진단·처치·중증도 등급 결정은 하지 않으며, 최종 확인 책임은 작성자에게 있습니다.</p>
+        </details>
+        <details>
+          <summary><span class="faq-q">Q6</span>행사 인원이 몇 명부터 의무인가요?</summary>
+          <p class="faq-a">국가 법령 기준은 순간 최대 관람객 1,000명 이상입니다(응급의료법 제54조의3, 국민체육진흥법 제13조의2, 공연법 시행령 제9조, 재난안전법 시행령 제73조의9). 1,000명 미만이라도 종목별 협회 규정이 적용될 수 있고, 스포츠안전재단 매뉴얼은 규모와 상관없이 최소 1명 의료요원 확보를 권고합니다. 그 밖의 인원 기준은 국가 법령에서 확인되지 않았습니다.</p>
+        </details>
+        <details>
+          <summary><span class="faq-q">Q7</span>스키장·자동차경주장·실외 수영장 기준은 있나요?</summary>
+          <p class="faq-a">체육시설법 시행규칙 별표 6이 이 시설들을 다루고 있으나, 세부 인력 기준은 원문 별표 확인 전이라 확정해 안내하지 않습니다. 원문을 확인한 뒤 반영합니다.</p>
+        </details>
+        <details>
+          <summary><span class="faq-q">Q8</span>배구·축구 같은 종목 규정도 있나요?</summary>
+          <p class="faq-a">축구는 KFA 「국내대회 승인 및 운영 규정」 제39조(2020-12-07 개정판)에서 이송 차량 경기장별 1대 이상과 예비 차량, 국가공인자격 응급처치 가능자 경기장별 1인 이상, 들것조 4명 이상을 정하고 있습니다. 배구는 KOVO 운영요강 제11조 관련 보도 내용만 확인되어 요강 원문을 확보한 뒤 반영합니다. 야구·근대5종·복싱·학교 스포츠는 현장 확인이 필요한 항목으로 표시합니다.</p>
+        </details>
+        <details>
+          <summary><span class="faq-q">Q9</span>환불·해지는 어떻게 하나요?</summary>
+          <p class="faq-a">아직 정기결제가 연동되지 않아 결제가 이루어지지 않습니다. 유료 구독이 열리면 <a href="terms.html">이용약관</a>에 환불·해지 기준을 안내드리고, 언제든 해지하실 수 있습니다.</p>
+        </details>
+        <details>
+          <summary><span class="faq-q">Q10</span>문의는 어디로 하나요?</summary>
+          <p class="faq-a">신청 폼에서 ‘제휴·문의’를 골라 남겨 주시면 온필드케어 팀이 이메일로 답변드립니다. <a href="#apply" data-apply-type="제휴·문의">문의 남기기 →</a></p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 알림·파일럿 신청 -->
+  <section class="section apply-section" id="apply" aria-labelledby="applyTitle">
+    <div class="wrap apply-grid">
+      <div class="apply-copy">
+        <div class="section-head">
+          <span class="eyebrow">알림·파일럿 신청</span>
+          <h2 id="applyTitle">출시 알림과 무료 파일럿 상담</h2>
+        </div>
+        <ul class="apply-points">
+          <li><span class="ap-ic" aria-hidden="true"><svg class="ic"><use href="#i-bell"/></svg></span><span><b>앱 출시 알림</b>Pro(간편 회원가입·로그인 후 구독 결제)가 열리면 가장 먼저 이메일로 안내합니다.</span></li>
+          <li><span class="ap-ic" aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg></span><span><b>무료 파일럿 상담</b>행사 규모에 맞는 인력·차량 구성을 무료로 안내합니다. 금액은 맞춤 견적입니다.</span></li>
+          <li><span class="ap-ic" aria-hidden="true"><svg class="ic"><use href="#i-chat"/></svg></span><span><b>제휴·문의</b>그 밖의 질문은 신청 유형에서 ‘제휴·문의’를 골라 주세요.</span></li>
+        </ul>
+      </div>
+
+      <form class="apply-form" id="applyForm" novalidate>
+        <h3 class="af-title">알림·파일럿 신청</h3>
+        <p class="af-sub">필요한 것만 골라 주세요. 이메일 하나로도 충분합니다. Pro 구독 결제는 간편 회원가입·로그인 후에만 가능하며(회원·정기결제 기능 업데이트 예정), 지금은 알림·상담 신청만 받습니다.</p>
+
+        <fieldset class="field">
+          <legend class="field-label">신청 유형<span class="req" aria-hidden="true">*</span></legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="applyType" value="앱 출시 알림" checked><span>앱 출시 알림</span></label>
+            <label class="chip"><input type="radio" name="applyType" value="무료 파일럿 상담"><span>무료 파일럿 상담</span></label>
+            <label class="chip"><input type="radio" name="applyType" value="전자책 받기"><span>전자책 받기</span></label>
+            <label class="chip"><input type="radio" name="applyType" value="제휴·문의"><span>제휴·문의</span></label>
+          </div>
+        </fieldset>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label class="fl" for="afName">이름(담당자명)<span class="req" aria-hidden="true">*</span></label>
+            <input class="tf" id="afName" name="name" type="text" autocomplete="name" maxlength="20" placeholder="예: 홍길동" aria-describedby="afNameError">
+            <p class="field-error" id="afNameError" role="alert">이름을 2자 이상 적어 주세요.</p>
+          </div>
+          <div class="form-field">
+            <label class="fl" for="afEmail">연락 이메일<span class="req" aria-hidden="true">*</span></label>
+            <input class="tf" id="afEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com" aria-describedby="afEmailError">
+            <p class="field-error" id="afEmailError" role="alert">이메일 주소를 확인해 주세요.</p>
+          </div>
+          <div class="form-field">
+            <label class="fl" for="afOrg">기관·단체명<span class="opt">선택</span></label>
+            <input class="tf" id="afOrg" name="org" type="text" autocomplete="organization" maxlength="50" placeholder="선택 — 없으면 비워 두세요">
+          </div>
+          <div class="form-field">
+            <label class="fl" for="afRole">역할<span class="req" aria-hidden="true">*</span></label>
+            <select class="sel" id="afRole" name="role" aria-describedby="afRoleError">
+              <option value="" selected>선택해 주세요</option>
+              <option value="행사·대회 주최 측">행사·대회 주최 측</option>
+              <option value="이송 업체">이송 업체</option>
+              <option value="현장 의료 인력(간호사 등)">현장 의료 인력(간호사 등)</option>
+              <option value="보호자·일반인">보호자·일반인</option>
+              <option value="기타">기타</option>
+            </select>
+            <p class="field-error" id="afRoleError" role="alert">역할을 선택해 주세요.</p>
+          </div>
+          <div class="form-field" id="eventSizeField" hidden>
+            <label class="fl" for="afEventSize">행사 규모<span class="opt">선택</span></label>
+            <select class="sel" id="afEventSize" name="eventSize">
+              <option value="" selected>선택해 주세요</option>
+              <option value="1,000명 미만">1,000명 미만</option>
+              <option value="1,000명 이상">1,000명 이상</option>
+              <option value="행사 예정 없음">행사 예정 없음</option>
+            </select>
+          </div>
+          <div class="form-field" id="eventSportField" hidden>
+            <label class="fl" for="afSport">행사 종목<span class="opt">선택</span></label>
+            <select class="sel" id="afSport" name="sport">
+              <option value="" selected>선택해 주세요</option>
+              <option value="배구">배구</option>
+              <option value="축구">축구</option>
+              <option value="야구">야구</option>
+              <option value="복싱">복싱</option>
+              <option value="근대5종">근대5종</option>
+              <option value="학교 스포츠">학교 스포츠</option>
+              <option value="파크골프">파크골프</option>
+              <option value="기타">기타</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="fl" for="afPhone">연락처<span class="opt">선택</span></label>
+            <input class="tf" id="afPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="예: 010-0000-0000" aria-describedby="afPhoneError">
+            <p class="field-error" id="afPhoneError" role="alert">연락처는 숫자와 하이픈만 입력해 주세요.</p>
+          </div>
+        </div>
+
+        <div class="consent-box">
+          <label class="check">
+            <input type="checkbox" id="afConsent" name="consent">
+            <span class="check-box" aria-hidden="true"></span>
+            <span>수집 항목: 이름(담당자명), 이메일, (선택) 기관명·역할·연락처·행사 규모·행사 종목·Pre-KTAS 이수 여부. 이용 목적: 앱 출시 알림, 파일럿 상담, 전자책 발송. 보관 기간: 1년. 동의를 거부하실 수 있으며, 거부하시면 신청이 어렵습니다. <a href="privacy.html">개인정보처리방침</a></span>
+          </label>
+          <p class="field-error" id="afConsentError" role="alert">개인정보 수집·이용에 동의해 주세요.</p>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="afPreKtas" name="preKtas">
+          <span class="check-box" aria-hidden="true"></span>
+          <span>Pre-KTAS 이수자입니다 <span class="opt">선택 — 현장 요구 확인용. 이수증 등록은 앱 출시 후</span></span>
+        </label>
+
+        <label class="check">
+          <input type="checkbox" id="afNews" name="news">
+          <span class="check-box" aria-hidden="true"></span>
+          <span>출시 소식과 무료 자료 안내를 이메일로 받겠습니다. 언제든 수신을 거부할 수 있습니다.</span>
+        </label>
+
+        <div class="hp-field" aria-hidden="true">
+          <label for="afWebsite">웹사이트</label>
+          <input id="afWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <button class="btn btn-navy btn-xl af-submit" type="submit">신청하기</button>
+        <p class="af-foot">이 미리보기 페이지에서는 실제로 전송되지 않습니다. 정식 오픈 후 신청 내용은 온필드케어 팀만 확인합니다.</p>
+      </form>
+
+      <!-- 신청 후(미리보기) 확인 패널 -->
+      <div class="apply-success" id="applySuccess" tabindex="-1" aria-live="polite">
+        <span class="as-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span>
+        <h3 class="as-title">신청 내용을 확인했습니다.</h3>
+        <p class="as-lead"><b>미리보기 모드</b>입니다. 실제 전송 서버가 아직 연결되지 않아 입력하신 내용은 이 브라우저 밖으로 보내지지 않았습니다.</p>
+        <div class="as-preview"><b>정식 오픈 시 표시되는 안내</b>신청되었습니다. 입력하신 이메일로 <span data-app>온필드케어</span> 팀이 안내드립니다.</div>
+        <dl class="as-summary" id="applySummary"></dl>
+        <button class="btn btn-outline" type="button" id="applyReset">다시 작성하기</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- S12 · 푸터 -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <span class="brand-mark" aria-hidden="true">OF</span>
+        <div>
+          <p class="foot-name"><span data-app>온필드케어</span> 팀</p>
+          <p class="foot-tag">현장 위에서, 안전하게</p>
+        </div>
+      </div>
+      <nav class="foot-links" aria-label="약관 및 정책">
+        <a href="terms.html">이용약관</a>
+        <a href="privacy.html">개인정보처리방침</a>
+        <a href="#apply" data-apply-type="제휴·문의">문의하기</a>
+      </nav>
+    </div>
+
+    <div class="foot-notices">
+      <p><span data-app>온필드케어</span>는 의료기기가 아니며 질병을 진단·치료·예방하지 않습니다. 위급 상황이면 즉시 119에 전화하세요.</p>
+      <p><span data-app>온필드케어</span>는 이송 차량의 배차·중개를 하지 않으며, 특정 병원·업체를 유료로 추천하지 않습니다.</p>
+      <p>병원·약국·이송 업체 정보는 공공데이터포털 공공데이터를 조회 시점 기준으로 표시하며, 실제 운영과 다를 수 있습니다.</p>
+      <p>법정 이송처치료 기준: 응급의료법 시행규칙 별표 3 (2026-08-14 시행)</p>
+      <p>AI 결과물은 초안이며 최종 확인 책임은 사용자에게 있습니다.</p>
+      <p>0원 연결은 알선·계약·정산을 대신하지 않습니다.</p>
+    </div>
+
+    <div class="foot-pending">
+      <b>[간호사 자문 반영 예정]</b> 2인 탑승 체크 세부 항목·현장 용어, 할증·대기 요금의 현장 설명 표현, FAQ·전자책 문구는 현직 간호사 자문 회신 후 확정합니다.
+    </div>
+
+    <div class="foot-bottom">
+      <p>사업자 정보(상호·대표·사업자등록번호·주소·문의 이메일)는 정식 오픈 전에 게시합니다. · 사진: Wikimedia Commons · Trainholic, Kevin.B (CC BY-SA 4.0), hojusaram (CC BY-SA 2.0) — 출처 assets/CREDITS.md</p>
+      <p>© 2026 <span data-app>온필드케어</span> 팀</p>
+    </div>
+  </div>
+</footer>
+
+<!-- 119 확인 대화상자 -->
+<dialog class="sos-dialog" id="sosDialog" aria-labelledby="sosDialogTitle">
+  <div class="sos-dialog-icon" aria-hidden="true">🚨</div>
+  <h2 id="sosDialogTitle">119로 연결합니다.</h2>
+  <p>지금 위급한 상황이 맞나요?</p>
+  <div class="sos-dialog-actions">
+    <a class="btn btn-red" href="tel:119" id="sosConfirm">119 연결</a>
+    <button class="btn btn-ghost" type="button" id="sosCancel">취소</button>
+  </div>
+</dialog>
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   온필드케어 홈페이지 v0.1 — © 2026 온필드케어 팀
+   · 앱(kr.onfieldcare.app)과 100% 같은 법정 이송요금 계산 규칙
+     (응급의료법 시행규칙 별표 3, 개정 2026-07-13 · 2026-08-14 시행)
+   · 외부 요청 0건(폰트·추적·광고 없음). 계산은 이 브라우저 안에서만.
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 단일 상수 ─────────────────────────────────────────────── */
+// 최종 앱 이름이 결정되면 이 한 줄만 바꾸면 됩니다(화면·제목·메타 전체 교체).
+const APP_NAME = '온필드케어';
+// 정식 신청 폼 백엔드(예: Google Forms·서버리스 프록시)를 연결할 때 주소를 넣습니다. 비어 있으면 미리보기 모드.
+const FORM_ENDPOINT = '';
+
+/* ── 법정 이송요금 규칙 (rules.transport_fare.v2026_08_14.json 과 같은 내용) ── */
+const DEFAULT_RULES = {
+  id: "rules.transport_fare.v2026_08_14",
+  version: "2026-08-14",
+  effectiveDate: "2026-08-14",
+  amendedDate: "2026-07-13",
+  source: "응급의료법 시행규칙 별표 3",
+  sourceLine: "응급의료법 시행규칙 별표 3 (개정 2026-07-13)",
+  effectiveLine: "2026-08-14 시행 · 응급의료법 시행규칙 별표 3 (개정 2026-07-13)",
+  currency: "KRW",
+  freeKm: 10,
+  vehicles: {
+    general: { label: "일반 차량", base: 40000, perKm: 1500, nonprofitBase: 26600, nonprofitPerKm: 1000 },
+    special: { label: "특수 차량", base: 95500, perKm: 2300, nonprofitBase: 63600, nonprofitPerKm: 1500 }
+  },
+  operators: {
+    business: { label: "의료기관·이송 업체" },
+    nonprofit: { label: "비영리법인" }
+  },
+  surcharge: {
+    percent: 20,
+    nightStartHour: 18,
+    nightEndHour: 9,
+    weekendDays: ["SATURDAY", "SUNDAY"],
+    holidays: {
+      "2026": ["01-01","02-16","02-17","02-18","03-01","03-02","05-01","05-05","05-24","05-25","06-03","06-06","07-17","08-15","08-17","09-24","09-25","09-26","10-03","10-05","10-09","12-25"],
+      "2027": ["01-01","02-06","02-07","02-08","02-09","03-01","05-01","05-03","05-05","05-13","06-06","07-17","07-19","08-15","08-16","09-14","09-15","09-16","10-03","10-04","10-09","10-11","12-25","12-27"]
+    }
+  },
+  wait: { freeMinutes: 30, unitMinutes: 10, unitAmount: 6000 },
+  officialExamples: [
+    { id: 1, label: "일반 · 평일 낮 · 25km", kind: "general", operator: "business", km: 25, surcharge: false, waitMinutes: 0, expected: 62500 },
+    { id: 2, label: "일반 · 토요일 · 25km", kind: "general", operator: "business", km: 25, surcharge: true, waitMinutes: 0, expected: 75000 },
+    { id: 3, label: "특수 · 평일 낮 · 25km", kind: "special", operator: "business", km: 25, surcharge: false, waitMinutes: 0, expected: 130000 },
+    { id: 4, label: "특수 · 토요일 · 25km", kind: "special", operator: "business", km: 25, surcharge: true, waitMinutes: 0, expected: 156000 },
+    { id: 5, label: "일반 · 평일 낮 · 25km · 대기 45분", kind: "general", operator: "business", km: 25, surcharge: false, waitMinutes: 45, expected: 74500 }
+  ]
+};
+
+/* ── 계산 엔진 (앱 FareCalculator.kt 와 동일) ─────────────── */
+let liveRules = DEFAULT_RULES;
+
+function isHoliday(date, rules) {
+  const R = rules || liveRules;
+  const y = String(date.getFullYear());
+  const md = String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0');
+  const list = (R.surcharge.holidays && R.surcharge.holidays[y]) || [];
+  return list.indexOf(md) !== -1;
+}
+function isSurchargeDate(date, rules) {
+  const R = rules || liveRules;
+  const d = date.getDay(); // 0=일, 6=토
+  return d === 0 || d === 6 || isHoliday(date, R);
+}
+function surchargeReason(date, rules) {
+  const R = rules || liveRules;
+  const d = date.getDay();
+  if (d === 6) return '토요일';
+  if (d === 0) return '일요일';
+  if (isHoliday(date, R)) return '공휴일';
+  const h = date.getHours();
+  if (h >= R.surcharge.nightStartHour || h < R.surcharge.nightEndHour) return '평일 야간(18:00~09:00)';
+  return '';
+}
+function isSurchargeTime(date, rules) {
+  const R = rules || liveRules;
+  if (isSurchargeDate(date, R)) return true;
+  const h = date.getHours();
+  return h >= R.surcharge.nightStartHour || h < R.surcharge.nightEndHour;
+}
+
+/**
+ * input: { kind:'general'|'special', operator:'business'|'nonprofit', km:number,
+ *          departure?: Date (있으면 시각으로 할증 판정) | surcharge?: boolean (선택값),
+ *          waitMinutes?: number }
+ */
+function calculate(input, rules) {
+  const R = rules || liveRules;
+  const km = Math.max(0, Number(input.km) || 0);
+  const nonprofit = input.operator === 'nonprofit';
+  const v = R.vehicles[input.kind] || R.vehicles.general;
+  const base = nonprofit ? v.nonprofitBase : v.base;
+  const perKm = nonprofit ? v.nonprofitPerKm : v.perKm;
+
+  const extraKm = Math.max(0, km - R.freeKm);
+  const extra = Math.round(extraKm * perKm);
+  const subtotal = base + extra;
+
+  let surchargeOn, reason;
+  if (input.departure instanceof Date && !isNaN(input.departure.getTime())) {
+    surchargeOn = isSurchargeTime(input.departure, R);
+    reason = surchargeReason(input.departure, R);
+  } else {
+    surchargeOn = !!input.surcharge;
+    reason = surchargeOn ? (input.reason || '평일 야간·토요일·일요일·공휴일') : '';
+  }
+  const surcharge = surchargeOn ? Math.round(subtotal * R.surcharge.percent / 100) : 0;
+
+  const waitMin = Math.max(0, Math.round(Number(input.waitMinutes) || 0));
+  const waitBlocks = waitMin > R.wait.freeMinutes
+    ? Math.ceil((waitMin - R.wait.freeMinutes) / R.wait.unitMinutes) : 0;
+  const waitAmount = waitBlocks * R.wait.unitAmount;
+
+  const total = subtotal + surcharge + waitAmount;
+  return {
+    kind: input.kind, operator: input.operator, km, nonprofit,
+    base, perKm, extraKm, extra, subtotal,
+    surchargeOn, reason, surcharge,
+    waitMin, waitBlocks, waitAmount,
+    total
+  };
+}
+
+function fmtKm(km) {
+  return Number.isInteger(km) ? String(km) : km.toFixed(1).replace(/\.0$/, '');
+}
+function fmtNum(n) { return Number(n).toLocaleString('ko-KR'); }
+function fmtWon(n) { return fmtNum(n) + '원'; }
+
+/* ── 화면 도우미 ────────────────────────────────────────────── */
+const $ = (sel, root) => (root || document).querySelector(sel);
+const $$ = (sel, root) => Array.prototype.slice.call((root || document).querySelectorAll(sel));
+
+/* 앱 이름 단일 상수 반영 */
+function applyAppName() {
+  $$('[data-app]').forEach(function (el) { el.textContent = APP_NAME; });
+  document.title = APP_NAME + ' — 행사 의료지원 준비와 법정 이송요금 계산기';
+  const og = document.querySelector('meta[property="og:title"]');
+  if (og) og.setAttribute('content', APP_NAME + ' — 행사 의료지원 준비와 법정 이송요금 계산기');
+}
+
+/* ── S1 · 119 확인 대화상자 ───────────────────────────────── */
+(function initSos() {
+  const dlg = $('#sosDialog');
+  const openBtn = $('#sosOpen');
+  const cancelBtn = $('#sosCancel');
+  if (!dlg || !openBtn) return;
+  openBtn.addEventListener('click', function () {
+    if (typeof dlg.showModal === 'function') dlg.showModal();
+    else window.location.href = 'tel:119';
+  });
+  if (cancelBtn) cancelBtn.addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+})();
+
+/* ── S3 · 2인 탑승 체크 안내 펼치기 ────────────────────────── */
+(function initChecklistNote() {
+  const btn = $('#checklistBtn'), note = $('#checklistNote');
+  if (!btn || !note) return;
+  btn.addEventListener('click', function () {
+    const open = note.hidden;
+    note.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+})();
+
+/* ── S4 · 계산기 화면 ─────────────────────────────────────── */
+const CalcUI = (function () {
+  const form = $('#fareForm');
+  if (!form) return null;
+  const panel = $('#calcPanel');
+  const kmInput = $('#kmInput');
+  const waitInput = $('#waitInput');
+  const kmBox = $('#kmBox');
+  const kmError = $('#kmError');
+  const resultCard = $('#resultCard');
+  const rcPill = $('#rcPill');
+  const rcTotal = $('#rcTotal');
+  const rcTotal2 = $('#rcTotal2');
+  const rcLines = $('#rcLines');
+  const rcBasis = $('#rcBasis');
+  const rcWarn = $('#rcWarn');
+  let hasResult = false;
+
+  function selected(name) {
+    const el = form.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+
+  function readInputs() {
+    const kmRaw = kmInput.value.trim();
+    const waitRaw = waitInput.value.trim();
+    const km = kmRaw === '' ? NaN : Number(kmRaw);
+    const wait = waitRaw === '' ? 0 : Number(waitRaw);
+    return {
+      kind: selected('kind'),
+      operator: selected('operator'),
+      time: selected('time'),
+      kmRaw: kmRaw,
+      km: km,
+      wait: wait === wait ? wait : 0
+    };
+  }
+
+  function showKmError(msg) {
+    kmBox.classList.add('is-error');
+    kmInput.setAttribute('aria-invalid', 'true');
+    kmError.textContent = msg;
+    kmError.classList.add('show');
+  }
+  function clearKmError() {
+    kmBox.classList.remove('is-error');
+    kmInput.removeAttribute('aria-invalid');
+    kmError.classList.remove('show');
+  }
+
+  function validate(v) {
+    if (v.kmRaw === '' || isNaN(v.km)) { showKmError('탑승 거리를 숫자로 입력해 주세요. (예: 25)'); kmInput.focus(); return false; }
+    if (v.km < 0) { showKmError('탑승 거리는 0 이상이어야 합니다.'); kmInput.focus(); return false; }
+    clearKmError();
+    return true;
+  }
+
+  function render(v, r) {
+    const nonprofitLabel = r.nonprofit ? '비영리법인' : '의료기관·이송 업체';
+    rcPill.textContent = r.surchargeOn ? '할증 20% 적용' : '할증 없음';
+    rcPill.classList.toggle('is-surcharge', r.surchargeOn);
+    rcTotal.textContent = fmtNum(r.total);
+    rcTotal2.textContent = fmtWon(r.total);
+
+    const lines = [];
+    lines.push({
+      name: '기본요금',
+      detail: '10km 이내 · ' + nonprofitLabel,
+      amount: r.base,
+      zero: false
+    });
+    lines.push({
+      name: '거리 추가요금',
+      detail: r.extra > 0
+        ? fmtKm(r.km) + 'km 중 ' + fmtKm(r.extraKm) + 'km × ' + fmtWon(r.perKm)
+        : '10km 이내로 추가 없음',
+      amount: r.extra,
+      zero: r.extra === 0
+    });
+    let surDetail;
+    if (r.surchargeOn) {
+      surDetail = (v.time === 'surcharge') ? '평일 야간·토요일·일요일·공휴일' : r.reason;
+    } else {
+      surDetail = '할증 시간대 아님 (평일 09:00~18:00)';
+    }
+    lines.push({
+      name: '할증 20%',
+      detail: surDetail,
+      amount: r.surcharge,
+      zero: r.surcharge === 0
+    });
+    lines.push({
+      name: '대기요금',
+      detail: r.waitBlocks > 0
+        ? '30분 초과 ' + r.waitBlocks + '회(10분 단위) × ' + fmtWon(6000)
+        : '30분 이내로 없음',
+      amount: r.waitAmount,
+      zero: r.waitAmount === 0
+    });
+
+    rcLines.innerHTML = '';
+    lines.forEach(function (l) {
+      const li = document.createElement('li');
+      if (l.zero) li.className = 'is-zero';
+      const left = document.createElement('div');
+      const n = document.createElement('span'); n.className = 'l-name'; n.textContent = l.name;
+      const d = document.createElement('span'); d.className = 'l-detail'; d.textContent = l.detail;
+      left.appendChild(n); left.appendChild(d);
+      const amt = document.createElement('span'); amt.className = 'l-amt'; amt.textContent = fmtWon(l.amount);
+      li.appendChild(left); li.appendChild(amt);
+      rcLines.appendChild(li);
+    });
+
+    rcBasis.textContent = '기준일 ' + liveRules.effectiveDate + ' · ' + liveRules.sourceLine;
+    rcWarn.hidden = !(r.km > 100);
+
+    panel.classList.add('has-result');
+    resultCard.setAttribute('data-total', String(r.total));
+    hasResult = true;
+  }
+
+  function run(opts) {
+    const v = readInputs();
+    if (!validate(v)) return null;
+    const input = {
+      kind: v.kind,
+      operator: v.operator,
+      km: v.km,
+      surcharge: v.time === 'surcharge',
+      waitMinutes: v.wait
+    };
+    const r = calculate(input, liveRules);
+    render(v, r);
+    if (opts && opts.scroll) {
+      const rect = panel.getBoundingClientRect();
+      if (rect.top > window.innerHeight - 120 || rect.top < 0) {
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+    return r;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    run({ scroll: true });
+  });
+
+  // 숫자만 입력되게 정리
+  kmInput.addEventListener('input', function () {
+    let s = kmInput.value.replace(/[^0-9.]/g, '');
+    const firstDot = s.indexOf('.');
+    if (firstDot !== -1) s = s.slice(0, firstDot + 1) + s.slice(firstDot + 1).replace(/\./g, '');
+    if (s !== kmInput.value) kmInput.value = s;
+    if (hasResult) run();
+    if (kmInput.value.trim() !== '') clearKmError();
+  });
+  waitInput.addEventListener('input', function () {
+    const s = waitInput.value.replace(/[^0-9]/g, '');
+    if (s !== waitInput.value) waitInput.value = s;
+    if (hasResult) run();
+  });
+  $$('input[name="kind"], input[name="operator"], input[name="time"]', form).forEach(function (el) {
+    el.addEventListener('change', function () { if (hasResult) run(); });
+  });
+
+  return { run: run, readInputs: readInputs };
+})();
+
+/* ── S5·신청 폼 ─────────────────────────────────────────────── */
+(function initApply() {
+  const form = $('#applyForm');
+  const success = $('#applySuccess');
+  if (!form || !success) return;
+  const typeRadios = $$('input[name="applyType"]', form);
+
+  // CTA(카드·요금표·문의하기 등)에서 신청 유형 미리 선택
+  $$('[data-apply-type]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      const t = el.getAttribute('data-apply-type');
+      typeRadios.forEach(function (r) { r.checked = (r.value === t); });
+    });
+  });
+
+  // 역할 = 주최 측일 때만 행사 규모·종목 표시
+  const roleSel = $('#afRole'), sizeField = $('#eventSizeField'), sizeSel = $('#afEventSize');
+  const sportField = $('#eventSportField'), sportSel = $('#afSport');
+  function syncEventSize() {
+    const show = roleSel.value === '행사·대회 주최 측';
+    sizeField.hidden = !show;
+    sizeSel.disabled = !show;
+    sportField.hidden = !show;
+    sportSel.disabled = !show;
+    if (!show) { sizeSel.value = ''; sportSel.value = ''; }
+  }
+  roleSel.addEventListener('change', function () { syncEventSize(); clearErr(roleSel, $('#afRoleError')); });
+  syncEventSize();
+
+  function err(input, errEl, msg) {
+    if (msg) errEl.textContent = msg;
+    errEl.classList.add('show');
+    if (input && input.classList) input.classList.add('is-error');
+    if (input && input.setAttribute) input.setAttribute('aria-invalid', 'true');
+  }
+  function clearErr(input, errEl) {
+    errEl.classList.remove('show');
+    if (input && input.classList) input.classList.remove('is-error');
+    if (input && input.removeAttribute) input.removeAttribute('aria-invalid');
+  }
+
+  const nameEl = $('#afName'), emailEl = $('#afEmail'), phoneEl = $('#afPhone'), consentEl = $('#afConsent');
+  nameEl.addEventListener('input', function () { clearErr(nameEl, $('#afNameError')); });
+  emailEl.addEventListener('input', function () { clearErr(emailEl, $('#afEmailError')); });
+  phoneEl.addEventListener('input', function () { clearErr(phoneEl, $('#afPhoneError')); });
+  consentEl.addEventListener('change', function () { clearErr(null, $('#afConsentError')); });
+
+  function validate() {
+    let firstBad = null;
+    const name = nameEl.value.trim();
+    if (name.length < 2 || name.length > 20) {
+      err(nameEl, $('#afNameError'), '이름을 2자 이상 적어 주세요.');
+      firstBad = firstBad || nameEl;
+    }
+    const email = emailEl.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      err(emailEl, $('#afEmailError'), '이메일 주소를 확인해 주세요.');
+      firstBad = firstBad || emailEl;
+    }
+    if (!roleSel.value) {
+      err(roleSel, $('#afRoleError'), '역할을 선택해 주세요.');
+      firstBad = firstBad || roleSel;
+    }
+    const phone = phoneEl.value.trim();
+    if (phone && !/^[0-9-]{9,15}$/.test(phone)) {
+      err(phoneEl, $('#afPhoneError'), '연락처는 숫자와 하이픈만 입력해 주세요.');
+      firstBad = firstBad || phoneEl;
+    }
+    if (!consentEl.checked) {
+      err(null, $('#afConsentError'), '개인정보 수집·이용에 동의해 주세요.');
+      firstBad = firstBad || consentEl;
+    }
+    return firstBad;
+  }
+
+  function summaryRows() {
+    const type = (form.querySelector('input[name="applyType"]:checked') || {}).value || '';
+    return [
+      ['신청 유형', type],
+      ['이름', nameEl.value.trim()],
+      ['연락 이메일', emailEl.value.trim()],
+      ['기관·단체명', $('#afOrg').value.trim() || '—'],
+      ['역할', roleSel.value],
+      ['행사 규모', roleSel.value === '행사·대회 주최 측' ? (sizeSel.value || '—') : '—'],
+      ['행사 종목', roleSel.value === '행사·대회 주최 측' ? (sportSel.value || '—') : '—'],
+      ['Pre-KTAS 이수', $('#afPreKtas').checked ? '이수자' : '—'],
+      ['연락처', phoneEl.value.trim() || '—'],
+      ['소식 수신 동의', $('#afNews').checked ? '동의' : '동의 안 함']
+    ];
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    // 허니팟(자동 스팸 봇) 채워졌으면 조용히 종료
+    if ($('#afWebsite').value) return;
+    const bad = validate();
+    if (bad) { if (bad.focus) bad.focus(); return; }
+
+    const rows = summaryRows();
+    const dl = $('#applySummary');
+    dl.innerHTML = '';
+    rows.forEach(function (row) {
+      const dt = document.createElement('dt'); dt.textContent = row[0];
+      const dd = document.createElement('dd'); dd.textContent = row[1] || '—';
+      dl.appendChild(dt); dl.appendChild(dd);
+    });
+
+    if (FORM_ENDPOINT) {
+      // 정식 백엔드가 연결된 경우: JSON POST
+      const payload = {};
+      rows.forEach(function (r) { payload[r[0]] = r[1]; });
+      fetch(FORM_ENDPOINT, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+      }).catch(function () {});
+    }
+
+    form.classList.add('hide');
+    success.classList.add('show');
+    success.focus();
+    success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  $('#applyReset').addEventListener('click', function () {
+    success.classList.remove('show');
+    form.classList.remove('hide');
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
+
+/* ── 규칙 JSON 동기화(HTTP로 열렸을 때만). 실패해도 내장 규칙으로 동작 ── */
+(function syncRulesJson() {
+  if (!/^https?:$/.test(window.location.protocol) || typeof fetch !== 'function') return;
+  fetch('rules.transport_fare.v2026_08_14.json', { cache: 'no-store' })
+    .then(function (res) { return res.ok ? res.json() : null; })
+    .then(function (json) {
+      if (json && json.id === DEFAULT_RULES.id && json.vehicles && json.surcharge && json.wait) {
+        liveRules = json;
+      }
+    })
+    .catch(function () { /* 내장 규칙 유지 */ });
+})();
+
+/* ── S7 · 2인 탑승 시행 D-day (날짜 하드코딩 없이 오늘 날짜로 계산) ── */
+function calcDday(now) {
+  const base = now instanceof Date ? now : new Date();
+  const today = new Date(base.getFullYear(), base.getMonth(), base.getDate());
+  const target = new Date(2027, 4, 26); // 응급의료법 시행규칙 제39조 시행일 2027-05-26
+  const days = Math.round((target - today) / 86400000);
+  if (days > 0) return 'D-' + days;
+  if (days === 0) return '오늘 시행';
+  return '시행 중';
+}
+(function initDday() {
+  const el = $('#ddayCount');
+  if (!el) return;
+  el.textContent = calcDday(new Date());
+})();
+
+/* ── 시작 ──────────────────────────────────────────────────── */
+applyAppName();
+
+/* 자동 테스트·검증용 인터페이스 */
+window.OnFieldCare = {
+  APP_NAME: APP_NAME,
+  DEFAULT_RULES: DEFAULT_RULES,
+  get rules() { return liveRules; },
+  calculate: calculate,
+  isHoliday: isHoliday,
+  isSurchargeDate: isSurchargeDate,
+  isSurchargeTime: isSurchargeTime,
+  surchargeReason: surchargeReason,
+  calcDday: calcDday,
+  fmtWon: fmtWon
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+{
+  "id": "rules.transport_fare.v2026_08_14",
+  "version": "2026-08-14",
+  "effectiveDate": "2026-08-14",
+  "amendedDate": "2026-07-13",
+  "source": "응급의료법 시행규칙 별표 3",
+  "sourceLine": "응급의료법 시행규칙 별표 3 (개정 2026-07-13)",
+  "effectiveLine": "2026-08-14 시행 · 응급의료법 시행규칙 별표 3 (개정 2026-07-13)",
+  "currency": "KRW",
+  "freeKm": 10,
+  "vehicles": {
+    "general": {
+      "label": "일반 차량",
+      "base": 40000,
+      "perKm": 1500,
+      "nonprofitBase": 26600,
+      "nonprofitPerKm": 1000
+    },
+    "special": {
+      "label": "특수 차량",
+      "base": 95500,
+      "perKm": 2300,
+      "nonprofitBase": 63600,
+      "nonprofitPerKm": 1500
+    }
+  },
+  "operators": {
+    "business": { "label": "의료기관·이송 업체" },
+    "nonprofit": { "label": "비영리법인" }
+  },
+  "surcharge": {
+    "percent": 20,
+    "nightStartHour": 18,
+    "nightEndHour": 9,
+    "weekendDays": ["SATURDAY", "SUNDAY"],
+    "holidays": {
+      "2026": [
+        "01-01",
+        "02-16", "02-17", "02-18",
+        "03-01", "03-02",
+        "05-01", "05-05", "05-24", "05-25",
+        "06-03", "06-06", "07-17",
+        "08-15", "08-17",
+        "09-24", "09-25", "09-26",
+        "10-03", "10-05", "10-09",
+        "12-25"
+      ],
+      "2027": [
+        "01-01",
+        "02-06", "02-07", "02-08", "02-09",
+        "03-01",
+        "05-01", "05-03", "05-05", "05-13",
+        "06-06", "07-17", "07-19",
+        "08-15", "08-16",
+        "09-14", "09-15", "09-16",
+        "10-03", "10-04", "10-09", "10-11",
+        "12-25", "12-27"
+      ]
+    }
+  },
+  "wait": {
+    "freeMinutes": 30,
+    "unitMinutes": 10,
+    "unitAmount": 6000
+  },
+  "officialExamples": [
+    { "id": 1, "label": "일반 · 평일 낮 · 25km", "kind": "general", "operator": "business", "km": 25, "surcharge": false, "waitMinutes": 0, "expected": 62500 },
+    { "id": 2, "label": "일반 · 토요일 · 25km", "kind": "general", "operator": "business", "km": 25, "surcharge": true, "waitMinutes": 0, "expected": 75000 },
+    { "id": 3, "label": "특수 · 평일 낮 · 25km", "kind": "special", "operator": "business", "km": 25, "surcharge": false, "waitMinutes": 0, "expected": 130000 },
+    { "id": 4, "label": "특수 · 토요일 · 25km", "kind": "special", "operator": "business", "km": 25, "surcharge": true, "waitMinutes": 0, "expected": 156000 },
+    { "id": 5, "label": "일반 · 평일 낮 · 25km · 대기 45분", "kind": "general", "operator": "business", "km": 25, "surcharge": false, "waitMinutes": 45, "expected": 74500 }
+  ]
+}
