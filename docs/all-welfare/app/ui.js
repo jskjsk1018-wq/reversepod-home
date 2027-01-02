@@ -164,7 +164,7 @@
         '<a class="hc-btn hc-btn-white" href="../board.html?tab=suggest" data-act="story-suggest">사연 남기기 →</a></div>' +
       "</div>" +
       '<button type="button" class="half-card hc-hidden" data-act="push" data-arg="hidden">' +
-        '<img class="hc-bg" src="img/hidden_money_real.jpg" alt="잠든 돈 — 따뜻한 햇살 아래 대한민국 동전들" />' +
+        '<img class="hc-bg" src="img/hidden_money_real.jpg" alt="잠든 돈 — 노을 햇살 아래 나무 보물상자에서 지폐 뭉치를 찾은 여성" />' +
         '<div class="hc-shade"></div>' +
         '<div class="hc-top"><span class="hc-badge gold">12대 숨은 돈</span><span class="hc-won" aria-hidden="true">₩</span></div>' +
         '<div class="hc-body"><b class="hc-title">잠든 돈</b><span class="hc-note">숨은 내 돈 3분 조회</span><span class="hc-btn hc-btn-gold">조회 →</span></div>' +
