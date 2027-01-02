@@ -3,7 +3,7 @@
  * v2.1: 헤더 🔔 알림함(미확인 배지·시트) · 의도 파악 복지 AI 답변 시트.
  * v2.2: 마감 지난 2026 회차(→2027 새 공고 대기·🔔 알림받기) · 민간·기업·사단법인 최상단 · 내 조건만 필터.
  * v2.3: 🍚 만원의 행복 배너 · 복지 AI 붙여쓰기 질문·상황별 TOP 3 추천 · 원격 3탭 새 소식 팝업(popup_notice.json).
- * v2.5 (2027-01-02): v1.6.0 최신 소식·안내 동기화 — 상단 업데이트 배너 · 복지 도구 4칸 초심플 · v1.6.0 팝업 탭 · iOS 홈 화면 추가 안내 보강.
+ * v2.5 (2027-01-02): v1.6.1 최신 소식·안내 동기화 — 상단 업데이트 배너 · 복지 도구 4칸 초심플 · v1.6.1 팝업 탭 · iOS 홈 화면 추가 안내 보강.
  * v2.6 (2027-01-02): 하단 4탭(홈·찾기·달력·내 수첩) · 만원의 행복/잠든 돈 2열 반반 · 생긴 일로 찾기 6칸 · 달력·내 수첩(관심→수령완료) · 초록 톤 0(따뜻한 아이보리·오렌지·골드) · 기존 찜(aw_favs_v1) 보존.
  */
 (function () {
@@ -137,10 +137,10 @@
       '<span class="htag">대한민국 유일 · 정부+민간+사단법인 통합</span>' +
       '<div class="hbot"><h1>몰라서 못 받는 돈 0원</h1><span class="hcta">3초 내 지원금 찾기 <i>→</i></span></div>' +
     "</button>";
-    /* 🆕 v1.6.0 최신 업데이트 안내 (따뜻한 오렌지·골드 톤) */
-    h += '<a class="v160-upd" href="../#next" aria-label="v1.6.0 최신 업데이트 안내 보기">' +
+    /* 🆕 v1.6.1 최신 업데이트 안내 (따뜻한 오렌지·골드 톤) */
+    h += '<a class="v160-upd" href="../#next" aria-label="v1.6.1 최신 업데이트 안내 보기">' +
       '<span class="u-ic" aria-hidden="true">🆕</span>' +
-      '<span class="u-tx"><b>v1.6.0 최신 업데이트!</b><small>보조금24 10,857건 매칭 · 4탭 · 달력 · 내 수첩</small></span>' +
+      '<span class="u-tx"><b>v1.6.1 최신 업데이트!</b><small>보조금24 10,857건 매칭 · 4탭 · 달력 · 내 수첩</small></span>' +
       '<span class="u-go">안내 →</span></a>';
     /* ② 2×4 아이콘 퀵메뉴 — 숨은 돈 노랑/골드 강조 */
     h += '<div class="qgrid">' +
@@ -248,7 +248,7 @@
       '<a class="chan2" href="' + esc(CH.openchat || "https://open.kakao.com/o/gw6xoe3i") + '" target="_blank" rel="noopener noreferrer"><i style="background:#FEE500;color:#3C1E1E">T</i><span class="ct"><b>오픈채팅</b><small>만원의 행복</small></span></a>' +
       "</div>";
     /* ⑭ 푸터 — 확인일 · © 2026 세상의 모든 복지 팀 (실명 0건) */
-    h += '<p class="foot-note">민간·공익 정보 큐레이션 앱 · 웹앱 v2.6.0 (v1.6.0 최신 소식 반영) · 확인일 ' + esc(AW.CONS.checkedDate || "2026-12-31") + "<br>" + esc(AW.CONS.FINAL_DISCLAIMER) + "<br>" + esc(AW.CONS.COPYRIGHT) + "</p>";
+    h += '<p class="foot-note">민간·공익 정보 큐레이션 앱 · 웹앱 v2.6.0 (v1.6.1 최신 소식 반영) · 확인일 ' + esc(AW.CONS.checkedDate || "2026-12-31") + "<br>" + esc(AW.CONS.FINAL_DISCLAIMER) + "<br>" + esc(AW.CONS.COPYRIGHT) + "</p>";
     h += '<div class="foot-links"><a href="../">공식 홈페이지</a><a href="../privacy.html">개인정보처리방침</a><a href="../terms.html">이용약관</a><button type="button" data-act="push" data-arg="fav">웹앱 안내</button></div>';
     h += "</div>";
     return h;
@@ -859,22 +859,22 @@
       "<li><b>AI 사유서 · 신청서 초안</b> — 무료 템플릿 자동 작성 + 복사 · 공유 · 인쇄(PDF 저장) · TXT 저장</li>" +
       "<li><b>2027 접수 일정</b>(확정/예상 구분) · <b>복아힘 FAQ · 탈락 대응</b></li>" +
       "<li><b>♥ 찜</b> · 가족 조건 3개(본인·부모님·자녀) — 이 기기에만 저장</li>" +
-      "<li>🆕 <b>v1.6.0 최신 소식·안내</b> — 보조금24 10,857건 3중 엄격 매칭 · 4탭 개편 · 2027 달라지는 복지 갤러리는 Android 앱 v1.6.0에서! (아래 v1.6.0 APK 다운로드)</li>" +
+      "<li>🆕 <b>v1.6.1 최신 소식·안내</b> — 보조금24 10,857건 3중 엄격 매칭 · 4탭 개편 · 2027 달라지는 복지 갤러리는 Android 앱 v1.6.1에서! (아래 v1.6.1 APK 다운로드)</li>" +
       "</ul></div>";
     h += '<div class="guide-card"><h3>📲 아이폰 홈 화면에 추가하는 방법</h3><ol class="howto">' +
       '<li><b class="n">1</b><span>Safari로 이 페이지를 엽니다.</span></li>' +
       '<li><b class="n">2</b><span>아래(또는 위) <b>공유</b> 버튼을 누릅니다.</span></li>' +
       '<li><b class="n">3</b><span><b>홈 화면에 추가</b> → 오른쪽 위 <b>추가</b>를 누르면 끝! 오프라인에서도 열려요.</span></li>' +
       "</ol>" +
-      '<p style="margin-top:8px">💡 홈 화면에 추가하면 주소창 없이 앱처럼 열리고, 찜·지갑·조건은 이 기기에만 저장돼요. (Android는 Chrome <b>⋮ → 홈 화면에 추가</b> 또는 아래 v1.6.0 APK)</p></div>';
+      '<p style="margin-top:8px">💡 홈 화면에 추가하면 주소창 없이 앱처럼 열리고, 찜·지갑·조건은 이 기기에만 저장돼요. (Android는 Chrome <b>⋮ → 홈 화면에 추가</b> 또는 아래 v1.6.1 APK)</p></div>';
     h += '<div class="guide-card"><h3>🔒 개인정보 · 저장</h3><p>찜 목록 · 가족 조건 · 지갑 · 사유서 설정은 <b>이 기기의 브라우저(localStorage)에만</b> 저장돼요. 로그인·회원가입·광고·서버 저장이 없어요. 지원금 데이터는 공개 JSON을 받아오는 것뿐이라 개인정보를 보내지 않아요.</p></div>';
     h += '<div class="guide-card"><h3>ℹ️ 꼭 알아 두세요</h3><ul class="dot-list">' +
       "<li>정부·공공기관 <b>공식 앱이 아닌</b> 민간·공익 정보 큐레이션 웹앱이에요. 정부24·복지로·보조금24와 무관해요.</li>" +
       "<li>모든 정보는 <b>참고용</b>이며, 최종 자격·금액은 복지로·129·주민센터·담당 기관의 공식 심사로 결정돼요.</li>" +
       "<li><b>업데이트 예정</b> 표시가 붙은 지원금은 아직 공고 전·시행 예정인 제도예요.</li>" +
-      "<li>웹앱에서는 백그라운드 푸시 알림(마감 D-day 알림)이 지원되지 않아요 — Android 앱 v1.6.0은 FCM 실시간 푸시(매일 08:00·18:00)를 지원해요.</li>" +
+      "<li>웹앱에서는 백그라운드 푸시 알림(마감 D-day 알림)이 지원되지 않아요 — Android 앱 v1.6.1은 FCM 실시간 푸시(매일 08:00·18:00)를 지원해요.</li>" +
       "</ul>" +
-      '<div class="guide-links"><a href="../">공식 홈페이지</a><a href="../apk/AllWelfare-v1.6.0-release.apk" download>v1.6.0 APK 다운로드</a><a href="https://m.onestore.co.kr/v2/ko-kr/app/0001015736" target="_blank" rel="noopener noreferrer">Android 앱(원스토어)</a><a href="../privacy.html">개인정보처리방침</a><a href="../terms.html">이용약관</a></div>' +
+      '<div class="guide-links"><a href="../">공식 홈페이지</a><a href="../apk/AllWelfare-v1.6.1-release.apk" download>v1.6.1 APK 다운로드</a><a href="https://m.onestore.co.kr/v2/ko-kr/app/0001015736" target="_blank" rel="noopener noreferrer">Android 앱(원스토어)</a><a href="../privacy.html">개인정보처리방침</a><a href="../terms.html">이용약관</a></div>' +
       '<p class="copy">© 2026 세상의 모든 복지 팀 · 무단 복제·재배포·역공학 금지<br>본 웹앱의 소스 코드·디자인·문구·이미지는 저작권자의 사전 서면 허가 없이 복제, 수정, 배포, 역공학 또는 상업적으로 이용할 수 없습니다.</p></div>';
     h += "</div>";
     return h;

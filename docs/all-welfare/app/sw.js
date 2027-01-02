@@ -3,7 +3,7 @@
  * 개인정보·계정·서버 저장 없음. 지원금 데이터는 웹앱 전용 ./data/benefits_pwa.json(306건 · 2026-12-31)을 읽는다.
  * (공용 all-welfare/data/benefits.json 195건은 Android·홈페이지용으로 그대로 둔다)
  */
-var CACHE = 'allwelfare-pwa-v14';
+var CACHE = 'allwelfare-pwa-v15';
 var SHELL = [
   './',
   './index.html',
