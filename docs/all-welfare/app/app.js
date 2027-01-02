@@ -15,7 +15,7 @@
   var K = {
     fav: "aw_favs_v1", tip: "aw_ios_tip_v1", prof: "aw_profiles_v1", wallet: "aw_wallet_v1",
     tools: "aw_tools_v1", seen: "aw_privacy_intro_v1", newprog: "aw_newprog_v1", sched: "aw_sched_alert_v1", watch2027: "aw_watch_2027_v1",
-    draft: "aw_draft_v1"
+    draft: "aw_draft_v1", notebook: "aw_notebook_v1"
   };
 
   /* ═══════════════════════ 기본 유틸 ═══════════════════════ */
@@ -436,13 +436,59 @@
     return out;
   }
 
+  /* ═══════════════════════ 생긴 일로 찾기 (v2.6 · 홈 6칸 · v1.6.0 Incidents 이식) ═══════════════════════ */
+  var INCIDENTS = [
+    { key: "birth", title: "출산·육아", emoji: "🍼", tint: "#FFE9E2", keywords: ["출산", "육아", "영유아", "신생아", "산모", "보육", "양육", "임신", "아동수당", "부모급여"] },
+    { key: "job", title: "취업·퇴직", emoji: "💼", tint: "#FFF1E0", keywords: ["취업", "구직", "실업", "고용", "퇴직", "일자리", "직업훈련", "재취업", "내일배움", "구직자"] },
+    { key: "move", title: "이사·주거", emoji: "🏠", tint: "#FFEEDD", keywords: ["주거", "월세", "전세", "임대", "이사", "주택", "보증금", "전입", "주거급여", "공공주택"] },
+    { key: "care", title: "질병·돌봄", emoji: "💊", tint: "#FDEAF1", keywords: ["질병", "의료", "치료", "요양", "돌봄", "간병", "재활", "건강", "병원", "상담", "의료비"] },
+    { key: "study", title: "학업·청년", emoji: "🎓", tint: "#FFF4D9", keywords: ["학업", "장학", "학자금", "교육", "청소년", "대학생", "청년", "학생", "등록금", "학습"] },
+    { key: "startup", title: "창업·사업", emoji: "🏪", tint: "#F6EDDF", keywords: ["창업", "사업", "소상공인", "자영업", "전통시장", "기업", "스타트업", "예비창업", "점포"] }
+  ];
+  function incidentOf(key) { for (var i = 0; i < INCIDENTS.length; i++) if (INCIDENTS[i].key === key) return INCIDENTS[i]; return null; }
+  function incidentMatches(p, inc) {
+    if (!inc) return true;
+    var norm = haystack(p).map(normalize);
+    return inc.keywords.some(function (k) { var n = normalize(k); return !!n && norm.some(function (h) { return h.indexOf(n) !== -1; }); });
+  }
+
+  /* ═══════════════════════ 내 수첩 (v2.6 · localStorage only · 찜 aw_favs_v1 과 동기화) ═══════════════════════ */
+  var NOTE_STAGES = [
+    { key: "interest", label: "관심", emoji: "⭐" },
+    { key: "preparing", label: "준비중", emoji: "📝" },
+    { key: "applied", label: "신청완료", emoji: "📮" },
+    { key: "received", label: "수령완료", emoji: "🎉" }
+  ];
+  function noteStageIdx(key) { for (var i = 0; i < NOTE_STAGES.length; i++) if (NOTE_STAGES[i].key === key) return i; return 0; }
+  function noteMap() { var m = readJSON(K.notebook, {}); return (m && typeof m === "object" && !Array.isArray(m)) ? m : {}; }
+  function noteSave(m) { writeJSON(K.notebook, m); }
+  function noteStageOf(id) { var m = noteMap(); return m[id] ? (m[id].stage || "interest") : null; }
+  function noteHas(id) { return !!noteMap()[id]; }
+  function noteAdd(id, stage) {
+    var m = noteMap();
+    if (!m[id]) m[id] = { stage: stage || "interest", addedAt: Date.now() };
+    else if (stage) m[id].stage = stage;
+    if (!S.favs[id]) { S.favs[id] = 1; writeJSON(K.fav, Object.keys(S.favs)); }
+    noteSave(m);
+  }
+  function noteSetStage(id, stage) { var m = noteMap(); if (!m[id]) m[id] = { addedAt: Date.now() }; m[id].stage = stage; noteSave(m); }
+  function noteRemove(id) {
+    var m = noteMap(); delete m[id]; noteSave(m);
+    if (S.favs[id]) { delete S.favs[id]; writeJSON(K.fav, Object.keys(S.favs)); }
+  }
+  function noteCounts() {
+    var m = noteMap(), c = { interest: 0, preparing: 0, applied: 0, received: 0 };
+    Object.keys(m).forEach(function (id) { if (!S.byId[id]) return; var st = m[id].stage || "interest"; c[st] = (c[st] || 0) + 1; });
+    return c;
+  }
+
   /* ═══════════════════════ 찾기 필터 (v1 규칙 유지) ═══════════════════════ */
   var SIDO_OPTIONS = [["", "전국 (전체)"], ["서울", "서울"], ["부산", "부산"], ["대구", "대구"], ["인천", "인천"], ["대전", "대전"], ["울산", "울산"], ["세종", "세종"], ["경기", "경기"], ["강원", "강원"], ["충북", "충북"], ["충남", "충남"], ["전북", "전북"], ["전남광주", "전남광주통합특별시"], ["경북", "경북"], ["경남", "경남"], ["제주", "제주"]];
   var AGE_OPTIONS = [["", "전체 나이"], ["INFANT", "영유아 (0~6세)"], ["CHILD", "아동·청소년 (7~18세)"], ["YOUTH", "청년 (19~39세)"], ["MID", "중장년 (40~64세)"], ["SENIOR", "노인 (65세 이상)"]];
   var HOUSE_OPTIONS = [["", "전체"], ["SINGLE", "1인 가구"], ["SINGLE_PARENT", "한부모·조손"], ["WITH_CHILD", "자녀 있는 가구"], ["MULTI_CHILD", "다자녀"], ["DISABLED", "장애인 가구"]];
   var INCOME_OPTIONS = [["0", "전체 소득"], ["1", "기초생활수급"], ["2", "차상위계층"], ["3", "중위 100% 이하"], ["4", "중위 150% 이하"], ["5", "중위 200% 이하"], ["6", "제한 없음·일반"]];
   var CAT_OPTIONS = [["", "전체"]].concat(CATS.map(function (c) { return [c.key, c.label]; }));
-  function freshFindFilters() { return { sido: "", age: "", household: "", income: 0, cat: "", org: "" }; }
+  function freshFindFilters() { return { sido: "", age: "", household: "", income: 0, cat: "", org: "", incident: "" }; }
 
   function sidoMatches(pSido, sido) {
     if (!sido) return true;
@@ -1821,6 +1867,7 @@
     profiles: defaultProfiles(),
     wallet: defaultWallet(),
     find: { query: "", filters: freshFindFilters(), shown: PAGE, results: [], onlyNew: false, onlyMatched: false },
+    cal: { month: 1, day: 1 },
     match: { profileId: "me" },
     merchant: { query: "", scope: "mine", searched: false },
     refund: { tier: 4, longTerm: false, copay: 500 },
@@ -1837,6 +1884,13 @@
   function loadState() {
     // 찜
     try { var arr = JSON.parse(localStorage.getItem(K.fav) || "[]"); if (Array.isArray(arr)) arr.forEach(function (id) { if (typeof id === "string") S.favs[id] = 1; }); } catch (e) {}
+    // 내 수첩 — 기존 찜(aw_favs_v1)은 관심 단계로 이관(원본 키 보존), 양방향 동기화
+    var nm = readJSON(K.notebook, null);
+    if (!nm || typeof nm !== "object" || Array.isArray(nm)) nm = {};
+    Object.keys(S.favs).forEach(function (id) { if (!nm[id]) nm[id] = { stage: "interest", addedAt: Date.now() }; });
+    Object.keys(nm).forEach(function (id) { if (!S.favs[id] && nm[id]) { S.favs[id] = 1; } });
+    writeJSON(K.notebook, nm);
+    writeJSON(K.fav, Object.keys(S.favs));
     // 프로필
     var pj = readJSON(K.prof, null);
     if (pj && pj.items) {
@@ -1905,6 +1959,7 @@
     S.programs.forEach(function (p) {
       if (S.find.onlyNew && S.newIds.indexOf(p.id) === -1) return;
       if (S.find.onlyMatched && !matchEvaluate(p, prof)) return;
+      if (f.incident) { var inc = incidentOf(f.incident); if (inc && !incidentMatches(p, inc)) return; }
       var r = findEval(p, f, q);
       if (r) res.push(r);
     });
@@ -1970,6 +2025,9 @@
     isWatched: isWatched, watchCount: watchCount, toggleWatch: toggleWatch, notifWaitList: notifWaitList,
     notifMatch: notifMatch, notifVoucherFits: notifVoucherFits, notifMineOn: notifMineOn, notifNewSummary: notifNewSummary,
     DRAFT_STYLES: DRAFT_STYLES, DRAFT_LENGTHS: DRAFT_LENGTHS, buildDraft: buildDraft, buildAutoDoc: buildAutoDoc, draftUsePlan: draftUsePlan, draftFileName: draftFileName,
-    QUICK_SEARCH_TAGS: D.quickSearchTags, CHECK_BENEFITS: D.checkBenefits, CHANNELS: D.channels
+    QUICK_SEARCH_TAGS: D.quickSearchTags, CHECK_BENEFITS: D.checkBenefits, CHANNELS: D.channels,
+    INCIDENTS: INCIDENTS, incidentOf: incidentOf, incidentMatches: incidentMatches,
+    NOTE_STAGES: NOTE_STAGES, noteStageIdx: noteStageIdx, noteMap: noteMap, noteStageOf: noteStageOf, noteHas: noteHas,
+    noteAdd: noteAdd, noteSetStage: noteSetStage, noteRemove: noteRemove, noteCounts: noteCounts
   };
 })();

@@ -4,6 +4,7 @@
  * v2.2: 마감 지난 2026 회차(→2027 새 공고 대기·🔔 알림받기) · 민간·기업·사단법인 최상단 · 내 조건만 필터.
  * v2.3: 🍚 만원의 행복 배너 · 복지 AI 붙여쓰기 질문·상황별 TOP 3 추천 · 원격 3탭 새 소식 팝업(popup_notice.json).
  * v2.5 (2027-01-02): v1.6.0 최신 소식·안내 동기화 — 상단 업데이트 배너 · 복지 도구 4칸 초심플 · v1.6.0 팝업 탭 · iOS 홈 화면 추가 안내 보강.
+ * v2.6 (2027-01-02): 하단 4탭(홈·찾기·달력·내 수첩) · 만원의 행복/잠든 돈 2열 반반 · 생긴 일로 찾기 6칸 · 달력·내 수첩(관심→수령완료) · 초록 톤 0(따뜻한 아이보리·오렌지·골드) · 기존 찜(aw_favs_v1) 보존.
  */
 (function () {
   "use strict";
@@ -19,14 +20,17 @@
     draft: ["AI 사유서 · 신청서 초안", "장학금·긴급지원 신청에 필요한 사유서를 10초면 · 무료"],
     schedule: ["2027 복지 접수 일정", "달력 대신 월별 칩으로 한눈에 · 내 조건에 맞는 것만"],
     faq: ["복아힘 FAQ · 탈락 대응", "소득인정액·사적이전소득·이의신청·환수 예방"],
-    hidden: ["12대 숨은 내 돈 3분 찾기", "딱 3번이면 끝 · 수수료 0원 · 공식 조회만"]
+    hidden: ["12대 숨은 내 돈 3분 찾기", "딱 3번이면 끝 · 수수료 0원 · 공식 조회만"],
+    fav: ["웹앱 안내", "이 기기에만 저장돼요"]
   };
   var TAB_META = {
     find: ["지원금 찾기", "{N}건 검색 · 필터 · 맞춤 매칭"],
+    calendar: ["달력", "2027 마감·시작 일정"],
+    notebook: ["내 수첩", "관심 → 준비중 → 신청완료 → 수령완료"],
     wallet: ["내 복지 지갑", "바우처 잔액 · 사용 내역 · 소멸 D-day"],
-    tools: ["체커 · 도구", "중복 · 환급금 · 사용처 · 사유서 · 일정 · FAQ"],
-    fav: ["내 찜 · 안내", "이 기기에만 저장돼요"]
+    tools: ["체커 · 도구", "중복 · 환급금 · 사용처 · 사유서 · 일정 · FAQ"]
   };
+  var noteFilter = "";
 
   var sheetKind = null, sheetArg = null;
   var S_schedAlerts = AW.readStr("aw_sched_alert_v1", "") === "1";
@@ -123,20 +127,20 @@
     var favN = Object.keys(S.favs).length;
     var newN = S.newIds.length;
     var mwD = AW.daysBetween(AW.todayD(), new Date(2027, 0, 1));
-    var mwLabel = mwD > 0 ? "오픈까지 D-" + mwD : (mwD === 0 ? "오늘 오픈" : "나눔 진행 중");
+    var mwLabel = mwD > 0 ? "D-" + mwD : (mwD === 0 ? "오늘 오픈" : "나눔 진행 중");
     var h = "";
     h += '<div class="home v130">';
-    /* ① 1줄 히어로 — 몰라서 못 받는 돈 0원 + 3초 내 지원금 찾기 */
+    /* ① 사진 배너 (한 줄) — 3초 내 지원금 찾기 */
     h += '<button type="button" class="hero1" data-act="push" data-arg="match" aria-label="3초 내 지원금 찾기">' +
       '<img src="img/hero_welfare.jpg" alt="따뜻한 아침 햇살 아래 골목을 걷는 가족의 뒷모습 일러스트" />' +
       '<div class="shade"></div>' +
       '<span class="htag">대한민국 유일 · 정부+민간+사단법인 통합</span>' +
       '<div class="hbot"><h1>몰라서 못 받는 돈 0원</h1><span class="hcta">3초 내 지원금 찾기 <i>→</i></span></div>' +
     "</button>";
-    /* 🆕 v1.6.0 최신 업데이트 안내 (v2.5 · v1.6.0 동기화) */
+    /* 🆕 v1.6.0 최신 업데이트 안내 (따뜻한 오렌지·골드 톤) */
     h += '<a class="v160-upd" href="../#next" aria-label="v1.6.0 최신 업데이트 안내 보기">' +
       '<span class="u-ic" aria-hidden="true">🆕</span>' +
-      '<span class="u-tx"><b>v1.6.0 최신 업데이트!</b><small>보조금24 10,857건 매칭 · 4탭 · 2027 갤러리</small></span>' +
+      '<span class="u-tx"><b>v1.6.0 최신 업데이트!</b><small>보조금24 10,857건 매칭 · 4탭 · 달력 · 내 수첩</small></span>' +
       '<span class="u-go">안내 →</span></a>';
     /* ② 2×4 아이콘 퀵메뉴 — 숨은 돈 노랑/골드 강조 */
     h += '<div class="qgrid">' +
@@ -144,34 +148,27 @@
       '<button type="button" class="qtile q-gold" data-act="push" data-arg="hidden"><span class="qi">₩</span><span class="ql">숨은 돈</span></button>' +
       '<button type="button" class="qtile" data-act="open-manwon"><span class="qi" style="background:#FFE8E5;color:#FF6B4A">' + svgIcon("heart") + '</span><span class="ql">만원의 행복</span></button>' +
       '<button type="button" class="qtile" data-act="scroll-ai"><span class="qi" style="background:var(--peach-soft)"><img src="img/mascot_bok1.png" alt="" /></span><span class="ql">복지 AI</span></button>' +
-      '<button type="button" class="qtile" data-act="push" data-arg="draft"><span class="qi" style="background:var(--slate-pale);color:var(--slate)">' + svgIcon("edit") + '</span><span class="ql">사유서 PDF</span></button>' +
+      '<button type="button" class="qtile" data-act="push" data-arg="draft"><span class="qi" style="background:#EEF0F4;color:#5B6472">' + svgIcon("edit") + '</span><span class="ql">사유서 PDF</span></button>' +
       '<button type="button" class="qtile" data-act="push" data-arg="checker"><span class="qi" style="background:var(--green-pale);color:var(--green)">' + svgIcon("check") + '</span><span class="ql">자격 체커</span></button>' +
       '<button type="button" class="qtile" data-act="notif-sheet"><span class="qi" style="background:var(--rose-pale);color:var(--rose)">' + svgIcon("bell") + '</span><span class="ql">수시 공고</span></button>' +
       '<button type="button" class="qtile" data-act="tab" data-arg="wallet"><span class="qi" style="background:var(--amber-pale);color:var(--amber)">' + svgIcon("cart") + '</span><span class="ql">내 지갑</span></button>' +
     "</div>";
-    /* ③ 가로 스와이프 사진 스토리 카드 4장 */
-    h += '<div class="story-row" aria-label="복지 스토리 카드">';
-    h += '<div class="story-card sc-manwon" role="button" tabindex="0" data-act="open-manwon">' +
-      '<img class="sc-bg" src="img/manwon_story.jpg" alt="만원의 행복 — 따뜻한 밥 한 끼 상차림" />' +
-      '<div class="sc-shade sc-shade-manwon"></div>' +
-      '<span class="sc-dday">' + esc(mwLabel) + '</span>' +
-      '<div class="sc-body"><b class="sc-title">만원의 행복</b><span class="sc-sub">따뜻한 밥 한 끼</span>' +
-      '<span class="sc-note">운영자 개인 사비 나눔 · 정부 지원 아님 · 외부 모금 0</span>' +
-      '<a class="sc-btn sc-btn-white" href="../board.html?tab=suggest" data-act="story-suggest">사연 남기기 →</a></div></div>';
-    h += '<button type="button" class="story-card sc-hidden" data-act="push" data-arg="hidden">' +
-      '<img class="sc-bg" src="img/hidden_money_story.jpg" alt="12대 숨은 내 돈 — 금빛 저금통과 동전" />' +
-      '<div class="sc-shade sc-shade-gold"></div>' +
-      '<span class="sc-badge sc-badge-bright">12대 숨은 돈</span>' +
-      '<div class="sc-body"><b class="sc-title">잠든 내 돈 3분 조회</b><span class="sc-btn sc-btn-gold">3분 조회 →</span></div></button>';
-    h += '<button type="button" class="story-card sc-ai" data-act="scroll-ai">' +
-      '<img class="sc-mascot" src="img/mascot_bok1.png" alt="복지 AI 복1 캐릭터" />' +
-      '<div class="sc-body"><span class="sc-badge">복지 AI · 복1</span><b class="sc-title">궁금한 지원금<br><em>1초 질문</em></b><span class="sc-btn sc-btn-honey">복1에게 묻기 →</span></div></button>';
-    h += '<button type="button" class="story-card sc-2027" data-act="ai-chip" data-arg="2027 기준 중위소득">' +
-      '<img class="sc-bg" src="img/story_2027.jpg" alt="2027 달라지는 복지 — 새싹을 든 두 손" />' +
-      '<div class="sc-shade sc-shade-2027"></div>' +
-      '<span class="sc-badge sc-badge-white">2027 달라지는 복지</span>' +
-      '<div class="sc-body"><b class="sc-title">기준중위소득 6.70%↑</b><span class="sc-sub">생계·의료·주거·교육 기준이 올라가요</span></div></button>';
-    h += "</div>";
+    /* ③ v2.6: 가로 스와이프 제거 → 만원의 행복 / 잠든 돈 2열 반반 (만원 아이콘 유지) */
+    h += '<div class="half2" aria-label="만원의 행복 · 잠든 돈">' +
+      '<div class="half-card hc-manwon" role="button" tabindex="0" data-act="open-manwon">' +
+        '<img class="hc-bg" src="img/manwon_story.jpg" alt="만원의 행복 — 따뜻한 밥 한 끼 상차림" />' +
+        '<div class="hc-shade"></div>' +
+        '<span class="hc-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S4 15.6 4 9.9A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 8 2.3c0 5.7-8 10.6-8 10.6Z"/></svg>만원의 행복</span>' +
+        '<span class="hc-dday">' + esc(mwLabel) + '</span>' +
+        '<div class="hc-body"><b class="hc-title">따뜻한 밥 한 끼</b><span class="hc-note">개인 사비 나눔 · 모금 0</span>' +
+        '<a class="hc-btn hc-btn-white" href="../board.html?tab=suggest" data-act="story-suggest">사연 남기기 →</a></div>' +
+      "</div>" +
+      '<button type="button" class="half-card hc-hidden" data-act="push" data-arg="hidden">' +
+        '<span class="hc-badge gold">12대 숨은 돈</span>' +
+        '<span class="hc-won" aria-hidden="true">₩</span>' +
+        '<div class="hc-body"><b class="hc-title">잠든 돈</b><span class="hc-sub">숨은 내 돈 3분 조회</span><span class="hc-btn hc-btn-gold">조회 →</span></div>' +
+      "</button>" +
+    "</div>";
     /* ④ 복지 AI (복1) 질문 카드 */
     h += '<div class="panel ai-v130" id="aiCard">' +
       '<div class="ai-top"><div class="ai-tx">' +
@@ -184,7 +181,7 @@
       '<div class="chips">' + AW.SUGGESTED_QUESTIONS.map(function (q) { return '<button type="button" class="chip sm" data-act="ai-chip" data-arg="' + esc(q) + '">' + esc(q) + "</button>"; }).join("") + "</div>" +
       '<div class="note">무료 AI 키를 직접 넣은 경우에만 질문이 해당 AI로 전송되며, 주민번호·연락처·계좌는 가려서 보냅니다. 질문 내용은 저장하지 않아요.</div>' +
     "</div>";
-    /* ⑤ 내 복지 현황 3타일 — 받을 수 있는 지원금 · 이번 주 새 지원금 · 찜한 지원금 */
+    /* ⑤ 내 복지 현황 3타일 — 받을 수 있는 지원금 · 이번 주 새 지원금 · 내 수첩(찜) */
     h += '<div class="stat-row">' +
       '<button type="button" class="stat-main" data-act="open-count">' +
         '<div><div class="sm-lbl">받을 수 있는 지원금</div><div class="sm-big"><b>' + count + '</b><span>건</span></div></div>' +
@@ -193,9 +190,15 @@
       "</button>" +
       '<div class="stat-side">' +
         '<button type="button" class="stat-mini' + (newN > 0 ? " peach" : "") + '" data-act="open-new"><span>이번 주 새 지원금</span><b>' + newN + "<small>건</small></b></button>" +
-        '<button type="button" class="stat-mini' + (favN > 0 ? " honey" : "") + '" data-act="tab" data-arg="fav"><span>찜한 지원금</span><b>' + favN + "<small>건</small></b></button>" +
+        '<button type="button" class="stat-mini' + (favN > 0 ? " honey" : "") + '" data-act="tab" data-arg="notebook"><span>내 수첩</span><b>' + favN + "<small>건</small></b></button>" +
       "</div></div>";
-    /* ⑥ 복지 도구 4칸 초심플 (v2.5 · v1.6.0 리뉴얼) */
+    /* ⑥ v2.6: 생긴 일로 찾기 6칸 — 클릭 시 해당 주제로 찾기 화면 연결 */
+    h += '<div class="sect" style="margin-top:18px"><div class="t">생긴 일로 찾기</div><div class="r">6가지 상황</div></div>' +
+      '<div class="inc6">' + AW.INCIDENTS.map(function (inc) {
+        return '<button type="button" class="inctile" data-act="incident" data-arg="' + esc(inc.key) + '">' +
+          '<span class="in-ic" style="background:' + esc(inc.tint) + '">' + inc.emoji + "</span><b>" + esc(inc.title) + "</b></button>";
+      }).join("") + "</div>";
+    /* ⑦ 복지 도구 4칸 초심플 */
     h += '<div class="sect"><div class="t">복지 도구</div></div>' +
       '<div class="tool-grid simple">' +
       '<button type="button" class="ttile" data-act="push" data-arg="schedule"><span class="tic emoji" style="background:var(--honey-pale)">📅</span><h4>2027 접수 일정</h4></button>' +
@@ -203,17 +206,17 @@
       '<button type="button" class="ttile" data-act="push" data-arg="refund"><span class="tic emoji" style="background:var(--peach)">💰</span><h4>숨은 환급금</h4></button>' +
       '<button type="button" class="ttile" data-act="push" data-arg="faq"><span class="tic emoji" style="background:var(--rose-pale)">❓</span><h4>FAQ·탈락 대응</h4></button>' +
       "</div>";
-    /* ⑦ 수시 공고 알림 (슬림) */
+    /* ⑧ 수시 공고 알림 (슬림) */
     var nUnread = AW.notifUnreadCount ? AW.notifUnreadCount() : 0;
     h += '<button type="button" class="alert-strip" data-act="notif-sheet">' +
       '<span class="aic" aria-hidden="true">🔔</span>' +
       '<span class="atx"><b>🔔 수시 공고 알림</b><small>새 공고가 뜨면 알림함 맨 위로 알려드려요</small></span>' +
       '<span class="ago">' + (nUnread > 0 ? "안 읽음 " + nUnread + " · " : "") + "알림함 보기 →</span></button>";
-    /* ⑧ 빠른 검색 */
+    /* ⑨ 빠른 검색 */
     h += '<div class="sect"><div class="t">빠른 검색</div><div class="r">눌러서 바로 찾기</div></div>' +
       '<div class="chips" style="margin-top:8px">' + AW.QUICK_SEARCH_TAGS.map(function (t) { return '<button type="button" class="chip" data-act="quick-tag" data-arg="' + esc(t) + '">#' + esc(t) + "</button>"; }).join("") + "</div>" +
       '<div class="note" style="margin-top:4px;font-size:10.5px;color:var(--muted);font-weight:600;line-height:1.5">띄어쓰기 무시 · 초성 검색 (예: ㅎㄱㄷ → 홍길동은행)</div>';
-    /* ⑨ 개인정보 안심 안내 (첫 실행 1회) */
+    /* ⑩ 개인정보 안심 안내 (첫 실행 1회) */
     if (!S.privacySeen) {
       h += '<div class="panel" style="margin-top:16px">' +
         '<div class="ph"><span style="width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center">🔒</span><div style="flex:1"><b style="font-size:14px;color:var(--orange-dark)">처음 오셨나요? 개인정보 안심 안내</b><div style="font-size:11px;color:var(--sub);font-weight:600">회원가입도, 서버 저장도 없어요</div></div>' + pill("1회 안내", "pill-white") + "</div>" +
@@ -234,11 +237,7 @@
           '<span class="pi">👤</span><b>' + esc(p.label) + "</b><small>" + (AW.profileEmpty(p) ? "미설정" : "설정됨") + "</small></button>";
       }).join("") + "</div>" +
       '<div class="prof-sum">' + esc(prof.label) + " 조건 : " + esc(AW.profileSummary(prof)) + "</div>";
-    /* ⑬ 개인정보 무저장 안심 카드 */
-    h += '<div class="privacycard"><h4>🔒 내 정보는 내 기기 안에서만 PDF가 돼요</h4>' +
-      "<p>" + esc(AW.CONS.PRIVACY_NOTICE.replace(/휴대폰/g, "기기").replace(/본인 메일·팩스 앱으로 바로 보냅니다/g, "브라우저 인쇄·저장으로 바로 만들 수 있어요")) + "</p>" +
-      '<div class="pk">' + pill("서버 저장 0", "pill-white") + pill("로그인 0", "pill-white") + pill("추가 비용 0원", "pill-white") + "</div></div>";
-    /* ⑭ 공식 채널 2×2 (오픈채팅 포함) */
+    /* ⑬ 공식 채널 2×2 (오픈채팅 포함) */
     var CH = AW.CHANNELS || {};
     h += '<div class="sect"><div class="t">공식 채널에서 더 보기</div><div class="r">매주 새 복지 소식</div></div>' +
       '<div class="chans2">' +
@@ -247,9 +246,9 @@
       '<a class="chan2" href="' + esc(CH.google || "#") + '" target="_blank" rel="noopener noreferrer"><i style="background:#FF8A2B">B</i><span class="ct"><b>생활혜택 노트</b><small>생활혜택 노트</small></span></a>' +
       '<a class="chan2" href="' + esc(CH.openchat || "https://open.kakao.com/o/gw6xoe3i") + '" target="_blank" rel="noopener noreferrer"><i style="background:#FEE500;color:#3C1E1E">T</i><span class="ct"><b>오픈채팅</b><small>만원의 행복</small></span></a>' +
       "</div>";
-    /* ⑮ 푸터 — 확인일 2026-12-31 · © 2026 세상의 모든 복지 팀 (실명 0건) */
-    h += '<p class="foot-note">민간·공익 정보 큐레이션 앱 · 웹앱 v' + esc(D.version) + ' (v1.6.0 최신 소식 반영) · 확인일 ' + esc(AW.CONS.checkedDate || D.checkedDate || "2026-12-31") + "<br>" + esc(AW.CONS.FINAL_DISCLAIMER) + "<br>" + esc(AW.CONS.COPYRIGHT) + "</p>";
-    h += '<div class="foot-links"><a href="../">공식 홈페이지</a><a href="../privacy.html">개인정보처리방침</a><a href="../terms.html">이용약관</a><button type="button" data-act="tab" data-arg="fav">웹앱 안내</button></div>';
+    /* ⑭ 푸터 — 확인일 · © 2026 세상의 모든 복지 팀 (실명 0건) */
+    h += '<p class="foot-note">민간·공익 정보 큐레이션 앱 · 웹앱 v2.6.0 (v1.6.0 최신 소식 반영) · 확인일 ' + esc(AW.CONS.checkedDate || "2026-12-31") + "<br>" + esc(AW.CONS.FINAL_DISCLAIMER) + "<br>" + esc(AW.CONS.COPYRIGHT) + "</p>";
+    h += '<div class="foot-links"><a href="../">공식 홈페이지</a><a href="../privacy.html">개인정보처리방침</a><a href="../terms.html">이용약관</a><button type="button" data-act="push" data-arg="fav">웹앱 안내</button></div>';
     h += "</div>";
     return h;
   }
@@ -279,8 +278,10 @@
         '<button type="button" class="chip sm chip-check' + (S.find.onlyNew ? " on" : "") + '" id="tglNew" data-act="find-toggle-new">이번 주 새 지원금 ' + S.newIds.length + "</button>" +
         '<button type="button" class="chip sm chip-check' + (S.find.onlyMatched ? " on" : "") + '" id="tglMatched" data-act="find-toggle-matched">내 조건 맞춤 ' + (profileOrEmpty(AW.activeProfile()) ? 0 : matchedCount()) + "</button>" +
       "</div>" +
-      '<div class="msub">조건을 고르면 바로 아래 목록이 바뀌어요 · 상세에서 ♡ 찜, 사유서 초안까지</div>' +
+      '<div class="msub">조건을 고르면 바로 아래 목록이 바뀌어요 · 상세에서 ♥ 수첩 담기, 사유서 초안까지</div>' +
     "</div>";
+    var incOn = S.find.filters.incident ? AW.incidentOf(S.find.filters.incident) : null;
+    if (incOn) h += '<div class="inc-on"><span>생긴 일 · <b>' + esc(incOn.emoji + " " + incOn.title) + '</b> 지원금</span><button type="button" data-act="find-incident-clear">✕ 해제</button></div>';
     h += '<div class="result-bar"><div class="rc" id="resultCount">지원금을 불러오는 중…</div><div class="rs" id="resultSub"></div></div>' +
       '<div class="source-seg" id="orgSeg" role="tablist" aria-label="출처 필터">' +
         [["", "전체"], ["GOV", "정부"], ["LOCAL", "지자체"], ["PRIVATE", "민간·사단법인"]].map(function (o) {
@@ -297,9 +298,10 @@
     if (!$("#resultCount")) return;
     var list = S.dataLoaded ? AW.computeFind() : [];
     var q = S.find.query.trim(), f = S.find.filters;
-    var active = !!(q || f.sido || f.age || f.household || f.income || f.cat || f.org || S.find.onlyNew || S.find.onlyMatched);
+    var active = !!(q || f.sido || f.age || f.household || f.income || f.cat || f.org || f.incident || S.find.onlyNew || S.find.onlyMatched);
+    var incF = f.incident ? AW.incidentOf(f.incident) : null;
     var label = !S.dataLoaded ? "지원금을 불러오는 중…" :
-      (S.find.onlyNew ? "이번 주 새 지원금 " : (S.find.onlyMatched ? "내 조건 맞춤 지원금 " : (active ? "조건에 맞는 지원금 " : "전체 지원금 ")));
+      (incF ? incF.title + " 지원금 " : (S.find.onlyNew ? "이번 주 새 지원금 " : (S.find.onlyMatched ? "내 조건 맞춤 지원금 " : (active ? "조건에 맞는 지원금 " : "전체 지원금 "))));
     $("#resultCount").innerHTML = S.dataLoaded ? (label + "<b>" + list.length + "</b>건") : label;
     $("#resultSub").textContent = S.dataDate ? "기준일 " + S.dataDate : "";
     var rb = $("#resetBtn"); if (rb) rb.hidden = !active;
@@ -939,8 +941,149 @@
     return h;
   }
 
+  /* ═══════════════════════ 달력 (v2.6 · 2027 월간 뷰 · 마감/시작 일정) ═══════════════════════ */
+  function calEvents(year, month) {
+    var ends = {}, starts = {};
+    (AW.SCHED || []).forEach(function (it) {
+      var ed = it.endDate ? AW.parseISO(it.endDate) : null;
+      var sd = it.startDate ? AW.parseISO(it.startDate) : null;
+      if (ed && ed.getFullYear() === year && ed.getMonth() + 1 === month) { (ends[ed.getDate()] = ends[ed.getDate()] || []).push(it); }
+      if (sd && sd.getFullYear() === year && sd.getMonth() + 1 === month && it.startDate !== it.endDate) { (starts[sd.getDate()] = starts[sd.getDate()] || []).push(it); }
+    });
+    return { ends: ends, starts: starts };
+  }
+  function calDdayText(iso) {
+    var d = AW.parseISO(iso); if (!d) return "";
+    var n = AW.daysBetween(AW.todayD(), d);
+    return n < 0 ? "지남" : (n === 0 ? "오늘" : "D-" + n);
+  }
+  function calEventRow(it, isEnd) {
+    var dday = isEnd ? calDdayText(it.endDate) : "";
+    var ed = AW.parseISO(it.endDate);
+    var n = ed ? AW.daysBetween(AW.todayD(), ed) : 999;
+    var dcls = (n < 0) ? " past" : (n <= 7 ? " soon" : "");
+    var openAttr = (it.programId && S.byId[it.programId]) ? 'data-open="' + esc(it.programId) + '"' : 'data-act="push" data-arg="schedule"';
+    var st = AW.SCHED_STATUS[it.status] || it.status;
+    return '<button type="button" class="cev" ' + openAttr + '>' +
+      '<span class="cev-tag ' + (isEnd ? "end" : "start") + '">' + (isEnd ? "마감" : "시작") + '</span>' +
+      '<span class="cev-tx"><b>' + esc(it.title) + '</b><small>' + esc(it.org) + " · " + esc(st) + '</small></span>' +
+      (dday ? '<span class="cev-dd' + dcls + '">' + esc(dday) + '</span>' : "") +
+    '</button>';
+  }
+  function calendarHTML() {
+    var today = AW.todayD();
+    var year = 2027;
+    var month = Math.max(1, Math.min(12, S.cal.month || 1));
+    var daysIn = new Date(year, month, 0).getDate();
+    var firstCol = new Date(year, month - 1, 1).getDay();
+    var sel = Math.max(1, Math.min(daysIn, S.cal.day || 1));
+    var ev = calEvents(year, month);
+    var cells = []; for (var i = 0; i < firstCol; i++) cells.push(null);
+    for (var d = 1; d <= daysIn; d++) cells.push(d);
+    while (cells.length % 7 !== 0) cells.push(null);
+    var totalSched = (AW.SCHED || []).length;
+    var alertsOn = S_schedAlerts;
+
+    var h = '<div class="calend">';
+    /* 월간 캘린더 카드 */
+    h += '<div class="cal-card">' +
+      '<div class="cal-head">' +
+        '<button type="button" class="cal-nav" data-act="cal-month" data-arg="-1" aria-label="이전 달">‹</button>' +
+        '<b class="cal-title">' + year + '년 ' + month + '월</b>' +
+        '<button type="button" class="cal-nav" data-act="cal-month" data-arg="1" aria-label="다음 달">›</button>' +
+      '</div>' +
+      '<div class="cal-wk">' + ["일", "월", "화", "수", "목", "금", "토"].map(function (w, i) { return '<span class="' + (i === 0 ? "sun" : (i === 6 ? "sat" : "")) + '">' + w + '</span>'; }).join("") + '</div>' +
+      '<div class="cal-grid">' + cells.map(function (d) {
+        if (d == null) return "<span></span>";
+        var isToday = today.getFullYear() === year && today.getMonth() + 1 === month && today.getDate() === d;
+        var isSel = d === sel;
+        var hasEnd = !!(ev.ends[d] && ev.ends[d].length), hasStart = !!(ev.starts[d] && ev.starts[d].length);
+        return '<button type="button" class="cal-day' + (isToday ? " today" : "") + (isSel && !isToday ? " sel" : "") + '" data-act="cal-day" data-arg="' + d + '" aria-label="' + month + '월 ' + d + '일">' +
+          '<span class="cd-n">' + d + '</span>' +
+          '<span class="cd-dots">' + (hasEnd ? '<i class="dot end"></i>' : "") + (hasStart ? '<i class="dot start"></i>' : "") + '</span>' +
+        '</button>';
+      }).join("") + '</div>' +
+      '<div class="cal-legend"><span><i class="dot end"></i> 마감일</span><span><i class="dot start"></i> 시작일</span></div>' +
+    '</div>';
+    /* 선택한 날 일정 */
+    var dows = ["일", "월", "화", "수", "목", "금", "토"];
+    var selDate = new Date(year, month - 1, sel);
+    var isTodaySel = today.getFullYear() === year && today.getMonth() + 1 === month && today.getDate() === sel;
+    var ends = ev.ends[sel] || [], starts = ev.starts[sel] || [];
+    h += '<div class="cal-daycard">' +
+      '<div class="cdh"><b>' + month + '월 ' + sel + '일 (' + dows[selDate.getDay()] + ')' + (isTodaySel ? " · 오늘" : "") + '</b><span>' + ((ends.length + starts.length) ? (ends.length + starts.length) + "건" : "") + '</span></div>' +
+      ((ends.length + starts.length)
+        ? ends.map(function (it) { return calEventRow(it, true); }).join("") + starts.map(function (it) { return calEventRow(it, false); }).join("")
+        : '<p class="cal-none">이 날은 예정된 일정이 없어요.</p>') +
+    '</div>';
+    /* 마감 알림 기준 */
+    h += '<div class="cal-alert">' +
+      '<div class="ca-h"><b>🔔 마감 알림 기준</b><button type="button" class="switch' + (alertsOn ? " on" : "") + '" data-act="sched-alert" role="switch" aria-checked="' + alertsOn + '" aria-label="마감 알림"></button></div>' +
+      '<div class="ca-chips"><i>🔔 7일 전</i><i>🔔 3일 전</i><i>🔔 1일 전</i><i>🔔 당일</i></div>' +
+      '<p>수첩에 담은 혜택과 2027 일정을 마감 7일·3일·1일 전과 당일에 알려드려요. (기기 알림 · 서버 저장 0)</p>' +
+      '<div class="ca-foot"><button type="button" data-act="push" data-arg="schedule">2027 일정 전체 보기 →</button><span>일정 ' + totalSched + '건</span></div>' +
+    '</div>';
+    h += '<p class="disc">2027 복지 접수 일정 ' + totalSched + '건 기준 · 확정/예상 구분 표시 · 최종 일정은 공식 공고를 확인하세요.<br>' + esc(AW.CONS.COPYRIGHT) + '</p>';
+    h += '</div>';
+    return h;
+  }
+
+  /* ═══════════════════════ 내 수첩 (v2.6 · 관심 → 준비중 → 신청완료 → 수령완료 · localStorage) ═══════════════════════ */
+  function notebookHTML() {
+    var prof = AW.activeProfile();
+    var all = S.programs.filter(function (p) { return AW.noteHas(p.id); });
+    var counts = AW.noteCounts();
+    var list = noteFilter ? all.filter(function (p) { return (AW.noteStageOf(p.id) || "interest") === noteFilter; }) : all;
+    list.sort(function (a, b) {
+      return (AW.noteStageIdx(AW.noteStageOf(b.id) || "interest") - AW.noteStageIdx(AW.noteStageOf(a.id) || "interest")) || ((b.hot ? 1 : 0) - (a.hot ? 1 : 0)) || a.title.localeCompare(b.title, "ko");
+    });
+    var h = '<div class="notebook">';
+    /* 가족(내 조건) 칩 */
+    h += '<div class="nb-family">' + ["me", "mom", "child"].map(function (id) {
+        var p = S.profiles.items[id], on = S.profiles.active === id;
+        return '<button type="button" class="nb-person' + (on ? " on" : "") + '" data-act="switch-profile" data-arg="' + id + '"><span class="np-ic">👤</span><b>' + esc(p.label) + '</b></button>';
+      }).join("") +
+      '<button type="button" class="nb-person nb-add" data-act="mem-add"><span class="np-ic">＋</span><b>가족</b></button></div>';
+    /* 내 조건 카드 */
+    h += '<div class="nb-cond"><div class="nb-cond-h"><b>' + esc(prof.label) + ' 조건</b><button type="button" data-act="push" data-arg="match">조건 수정</button></div>' +
+      '<p>' + esc(AW.profileEmpty(prof) ? "아직 조건을 넣지 않았어요 — 조건을 넣으면 맞는 지원금만 보여드려요." : AW.profileSummary(prof)) + '</p></div>';
+    /* 진행 단계 요약 = 필터 */
+    h += '<div class="nb-stages">' + AW.NOTE_STAGES.map(function (st) {
+        var on = noteFilter === st.key;
+        return '<button type="button" class="nb-st' + (on ? " on" : "") + '" data-act="note-filter" data-arg="' + st.key + '"><span>' + st.emoji + ' ' + esc(st.label) + '</span><b>' + (counts[st.key] || 0) + '</b></button>';
+      }).join("") + '</div>';
+    if (!all.length) {
+      h += '<div class="nb-empty"><div class="nb-empty-ic" aria-hidden="true">📖</div><b>아직 담은 혜택이 없어요</b><p>관심 있는 혜택을 담으면 마감 전에 알려드려요.</p>' +
+        '<button type="button" class="nb-go" data-act="push" data-arg="match">맞춤 혜택 보러 가기</button>' +
+        '<button type="button" class="nb-go2" data-act="tab" data-arg="find">혜택 찾아보기</button></div>';
+    } else {
+      h += '<div class="nb-list">' + list.map(function (p) {
+        var stage = AW.noteStageOf(p.id) || "interest";
+        var cur = AW.noteStageIdx(stage);
+        var dl = p.deadlineLabel ? '<span class="nb-dl">' + esc(p.deadlineLabel) + '</span>' : "";
+        return '<div class="nb-item">' +
+          '<button type="button" class="nb-main" data-open="' + esc(p.id) + '">' +
+            '<span class="nb-badges">' + badgeList(p) + dl + '</span>' +
+            '<b class="nb-t">' + esc(p.title) + '</b>' +
+            '<small>' + esc(p.org) + ' · ' + esc(regionShort(p)) + '</small>' +
+          '</button>' +
+          '<div class="nb-prog" role="group" aria-label="진행 단계">' + AW.NOTE_STAGES.map(function (st, i) {
+            return '<button type="button" class="nb-step' + (i === cur ? " on" : "") + (i < cur ? " done" : "") + '" data-act="note-stage" data-arg="' + esc(p.id + "|" + st.key) + '" aria-pressed="' + (i === cur) + '">' + esc(st.label) + '</button>';
+          }).join("") +
+          '<button type="button" class="nb-x" data-act="note-del" data-arg="' + esc(p.id) + '" aria-label="수첩에서 빼기">✕</button></div>' +
+        '</div>';
+      }).join("") + '</div>';
+      if (!list.length) h += '<div class="empty" style="margin:10px 0 0"><b>이 단계에 담긴 혜택이 없어요</b>다른 단계를 눌러 보세요.</div>';
+    }
+    h += '<div class="nb-foot"><button type="button" class="btn-outline" data-act="push" data-arg="fav">웹앱 안내 · 저장 방식</button></div>';
+    h += '<p class="disc">내 수첩·내 조건·가족 명부는 이 기기(localStorage)에만 저장돼요 · 로그인 0 · 서버 저장 0<br>' + esc(AW.CONS.COPYRIGHT) + '</p>';
+    h += '</div>';
+    return h;
+  }
+
   var screens = { home: homeHTML, find: findHTML, match: matchHTML, wallet: walletHTML, tools: toolsHTML,
-    merchant: merchantHTML, refund: refundHTML, checker: checkerHTML, draft: draftHTML, schedule: scheduleHTML, faq: faqHTML, fav: favHTML, hidden: hiddenHTML };
+    merchant: merchantHTML, refund: refundHTML, checker: checkerHTML, draft: draftHTML, schedule: scheduleHTML, faq: faqHTML, fav: favHTML, hidden: hiddenHTML,
+    calendar: calendarHTML, notebook: notebookHTML };
 
   /* ═══════════════════════ 상세 시트 ═══════════════════════ */
   function sheetHTML(p) {
@@ -1298,7 +1441,7 @@
   function topbarHTML() {
     var favN = Object.keys(S.favs).length;
     var right = '<div class="right">' + bellHTML() +
-      '<button type="button" class="fav-chip" data-act="tab" data-arg="fav" aria-label="내 찜 목록 열기">♥ <span>' + favN + "</span></button></div>";
+      '<button type="button" class="fav-chip" data-act="tab" data-arg="notebook" aria-label="내 수첩 열기">♥ <span>' + favN + "</span></button></div>";
     if (S.sub) {
       var meta = SUB_META[S.sub] || ["", ""];
       return '<div class="left"><button type="button" class="back" data-act="back" aria-label="뒤로 가기">←</button>' +
@@ -1314,7 +1457,7 @@
   }
   function refreshFavBadge() {
     var n = Object.keys(S.favs).length;
-    var badge = $("#tabFavN"); if (badge) { badge.textContent = n; badge.hidden = n === 0; }
+    var badge = $("#tabNoteN"); if (badge) { badge.textContent = n; badge.hidden = n === 0; }
   }
   function render(keepScroll) {
     var y = keepScroll ? window.scrollY : 0;
@@ -1333,10 +1476,20 @@
     if (key === "merchant") refreshMerchant();
     if (keepScroll) window.scrollTo(0, y); else window.scrollTo(0, 0);
   }
+  function tabFromHash() {
+    var hsh = String(location.hash || "").replace(/^#\/?/, "").toLowerCase();
+    if (!hsh) return null;
+    if (hsh.indexOf("incident-") === 0) { var k = hsh.slice(9); if (AW.incidentOf(k)) return ["find", k]; }
+    if (hsh === "calendar") return ["calendar", null];
+    if (hsh === "notebook") return ["notebook", null];
+    if (hsh === "find") return ["find", null];
+    if (hsh === "home") return ["home", null];
+    return null;
+  }
   function goTab(tab) {
     if (sheetKind) hideSheetDom();
     S.tab = tab || "home"; S.sub = null;
-    try { history.replaceState({ key: "tab:" + S.tab }, ""); } catch (e) {}
+    try { history.replaceState({ key: "tab:" + S.tab }, "", "#" + S.tab); } catch (e) {}
     render(false);
   }
   function push(sub) {
@@ -1364,7 +1517,8 @@
     var on;
     if (S.favs[id]) { delete S.favs[id]; on = false; } else { S.favs[id] = 1; on = true; }
     AW.writeJSON(K.fav, Object.keys(S.favs));
-    toast(on ? "♥ 찜했어요 · 이 기기에만 저장돼요" : "찜을 해제했어요");
+    if (on) { AW.noteAdd(id); } else { AW.noteRemove(id); }
+    toast(on ? "♥ 내 수첩에 담았어요 · 이 기기에만 저장돼요" : "찜을 해제했어요");
     render(true);
     updateSheetActions();
   }
@@ -1664,6 +1818,31 @@
     "sched-mine": function () { S.sched.onlyMine = !S.sched.onlyMine; AW.writeStr(K.sched, S.sched.onlyMine ? "1" : "0"); render(true); },
     "sched-alert": function () { S_schedAlerts = !S_schedAlerts; AW.writeStr("aw_sched_alert_v1", S_schedAlerts ? "1" : "0"); render(true); toast(S_schedAlerts ? "알림을 켰어요 · 화면을 열면 다가오는 일정을 보여드려요" : "알림을 껐어요"); },
 
+    /* 생긴 일로 찾기 · 달력 · 내 수첩 (v2.6) */
+    "incident": function (a) {
+      S.tab = "find"; S.sub = null; S.find.query = ""; S.find.filters = AW.freshFindFilters(); S.find.filters.incident = a;
+      S.find.onlyNew = false; S.find.onlyMatched = false; S.find.shown = AW.PAGE;
+      try { history.replaceState({ key: "tab:find" }, "", "#find"); } catch (e) {}
+      render(false);
+    },
+    "find-incident-clear": function () { S.find.filters.incident = ""; S.find.shown = AW.PAGE; render(true); },
+    "cal-month": function (a) {
+      var m = (S.cal.month || 1) + (parseInt(a, 10) || 0);
+      if (m < 1) m = 12; if (m > 12) m = 1;
+      S.cal.month = m;
+      var days = new Date(2027, m, 0).getDate(); if (S.cal.day > days) S.cal.day = 1;
+      render(true);
+    },
+    "cal-day": function (a) { S.cal.day = parseInt(a, 10) || 1; render(true); },
+    "note-filter": function (a) { noteFilter = (noteFilter === a) ? "" : a; render(true); },
+    "note-stage": function (a) {
+      var i = a.indexOf("|"); var id = a.slice(0, i), st = a.slice(i + 1);
+      AW.noteSetStage(id, st); render(true);
+      var lb = ""; AW.NOTE_STAGES.forEach(function (x) { if (x.key === st) lb = x.label; });
+      toast("진행 단계를 '" + lb + "'로 바꿨어요");
+    },
+    "note-del": function (a) { AW.noteRemove(a); render(true); toast("수첩에서 뺐어요"); },
+
     /* FAQ */
     "faq-cat": function (c) { S.faq.cat = c || ""; render(true); },
     "faq-q": function (id) { S.faq.open[id] = !S.faq.open[id]; render(true); }
@@ -1764,8 +1943,22 @@
     bindEvents();
     var tipX = $("#iosTipClose");
     if (tipX) tipX.addEventListener("click", function () { $("#iosTip").hidden = true; AW.writeStr(K.tip, "1"); });
-    try { history.replaceState({ key: "tab:home" }, ""); } catch (e) {}
+    var hr = tabFromHash();
+    if (hr) {
+      S.tab = hr[0];
+      if (hr[1]) { S.find.filters = AW.freshFindFilters(); S.find.filters.incident = hr[1]; }
+    }
+    var td0 = AW.todayD();
+    if (td0.getFullYear() === 2027) { S.cal.month = td0.getMonth() + 1; S.cal.day = td0.getDate(); }
+    try { history.replaceState({ key: "tab:" + S.tab }, "", location.hash || ("#" + S.tab)); } catch (e) {}
     render(false);
+    window.addEventListener("hashchange", function () {
+      var h2 = tabFromHash(); if (!h2) return;
+      if (h2[0] === S.tab && S.sub == null && !h2[1]) return;
+      S.tab = h2[0]; S.sub = null;
+      if (h2[1]) { S.find.filters = AW.freshFindFilters(); S.find.filters.incident = h2[1]; }
+      render(false);
+    });
     maybeShowIosTip();
     AW.onData = function () { render(true); };
     AW.onDataError = function () { if (S.tab === "find" || S.tab === "home") render(true); };
