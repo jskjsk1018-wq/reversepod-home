@@ -153,20 +153,21 @@
       '<button type="button" class="qtile" data-act="notif-sheet"><span class="qi" style="background:var(--rose-pale);color:var(--rose)">' + svgIcon("bell") + '</span><span class="ql">수시 공고</span></button>' +
       '<button type="button" class="qtile" data-act="tab" data-arg="wallet"><span class="qi" style="background:var(--amber-pale);color:var(--amber)">' + svgIcon("cart") + '</span><span class="ql">내 지갑</span></button>' +
     "</div>";
-    /* ③ v2.6: 가로 스와이프 제거 → 만원의 행복 / 잠든 돈 2열 반반 (만원 아이콘 유지) */
+    /* ③ v2.6.1: 만원의 행복 / 잠든 돈 2열 반반 — 둘 다 실사 배경 · 배지 겹침 0 (진행 중 칩은 우상단) */
+    var mwChip = mwD > 0 ? "D-" + mwD : (mwD === 0 ? "오늘 오픈" : "진행 중");
     h += '<div class="half2" aria-label="만원의 행복 · 잠든 돈">' +
       '<div class="half-card hc-manwon" role="button" tabindex="0" data-act="open-manwon">' +
         '<img class="hc-bg" src="img/manwon_story.jpg" alt="만원의 행복 — 따뜻한 밥 한 끼 상차림" />' +
         '<div class="hc-shade"></div>' +
-        '<span class="hc-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S4 15.6 4 9.9A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 8 2.3c0 5.7-8 10.6-8 10.6Z"/></svg>만원의 행복</span>' +
-        '<span class="hc-dday">' + esc(mwLabel) + '</span>' +
+        '<div class="hc-top"><span class="hc-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S4 15.6 4 9.9A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 8 2.3c0 5.7-8 10.6-8 10.6Z"/></svg>만원의 행복</span><span class="hc-dday">' + esc(mwChip) + '</span></div>' +
         '<div class="hc-body"><b class="hc-title">따뜻한 밥 한 끼</b><span class="hc-note">개인 사비 나눔 · 모금 0</span>' +
         '<a class="hc-btn hc-btn-white" href="../board.html?tab=suggest" data-act="story-suggest">사연 남기기 →</a></div>' +
       "</div>" +
       '<button type="button" class="half-card hc-hidden" data-act="push" data-arg="hidden">' +
-        '<span class="hc-badge gold">12대 숨은 돈</span>' +
-        '<span class="hc-won" aria-hidden="true">₩</span>' +
-        '<div class="hc-body"><b class="hc-title">잠든 돈</b><span class="hc-sub">숨은 내 돈 3분 조회</span><span class="hc-btn hc-btn-gold">조회 →</span></div>' +
+        '<img class="hc-bg" src="img/hidden_money_real.jpg" alt="잠든 돈 — 따뜻한 햇살 아래 대한민국 동전들" />' +
+        '<div class="hc-shade"></div>' +
+        '<div class="hc-top"><span class="hc-badge gold">12대 숨은 돈</span><span class="hc-won" aria-hidden="true">₩</span></div>' +
+        '<div class="hc-body"><b class="hc-title">잠든 돈</b><span class="hc-note">숨은 내 돈 3분 조회</span><span class="hc-btn hc-btn-gold">조회 →</span></div>' +
       "</button>" +
     "</div>";
     /* ④ 복지 AI (복1) 질문 카드 */
