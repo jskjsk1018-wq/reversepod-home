@@ -2,6 +2,7 @@
  * Android 앱(all-welfare v1.1.0)의 매칭·검색·지갑·사용처 판정·환급금·중복 체커·일정·FAQ·사유서 로직을
  * 브라우저(0원 · 서버 저장 0 · localStorage만)로 그대로 옮겼습니다.
  * v2.3: 복지 AI 붙여쓰기 질문(의도 접미사 제거·복합어 분해) + 막다른 답 대신 상황별 TOP 3 추천 · 원격 3탭 새 소식 팝업(popup_notice.json).
+ * v2.5 (2027-01-02): v1.6.0 동기화 — 원격 팝업에 v1.6.0 업데이트 탭을 최신으로 끼워 넣는다(공용 popup_notice.json 무손상).
  * v2.2: 알림함 정리(마감 지난 2026 회차 제외 · 민간·기업·사단법인 최상단 · 내 조건만 필터 · 2027 새 공고 대기/알림받기).
  */
 (function () {
@@ -978,6 +979,19 @@
    * 오프라인·실패 시 캐시 → 없으면 로컬 기본값(POPUP_DEFAULT, JSON 과 같은 내용). */
   var POPUP_KEY_SEEN = "aw_popup_seen_id_v120", POPUP_KEY_SNOOZE = "aw_popup_snooze_v120", POPUP_KEY_CACHE = "aw_popup_cache_v122";
   var POPUP_DEFAULT = {"schemaVersion": 1, "popupId": "2026-12-31-2027-7news", "updatedAt": "2026-12-31", "title": "🚨 2027 새해 달라지는 핵심 혜택 7가지 속보!", "subtitle": "세상의 모든 복지 · 원스토어 공식 승인!", "footer": "광고 0 · 회원가입 0 · 100% 무료", "tabs": [{"key": "new", "emoji": "⚡", "label": "오늘 꼭", "headline": "🚨 2027 핵심 혜택 7가지 속보 + 오늘(12/31) 꼭 챙길 8가지", "items": [{"emoji": "🚨", "title": "[확정] 🚨 2027 새해 달라지는 핵심 혜택 7가지 속보!", "desc": "혼인지원금 100만·청년문화패스 19~34세·월세 세액공제 1,400만·국립대 무상·육아수당 150만·유아 무상 3~5세·반일 연차", "due": "2027.1.1 시행"}, {"emoji": "", "title": "[확정] 🎫 문화누리카드 오늘 23:59 마감", "desc": "남은 잔액 국고 반납 · 5만 원 이상 써야 내년 자동재충전", "due": "12/31(목) 23:59"}, {"emoji": "", "title": "[확정] 🎓 2027-1학기 국가장학금 1차 1/7 마감", "desc": "재학생 1차 신청 원칙 · 지방 국립대 전액장학금도 신청 필수", "due": "1/7(목) 18:00 · D-7"}, {"emoji": "", "title": "[확정] 🎓 인슐레이션코리아 드림재단 14회", "desc": "국내 고·대·석사 대상 · 120만 원×60명 · 중복수혜 가능", "due": "1/4(월) 15:00 · D-4"}, {"emoji": "", "title": "[확정] 🎓 삼성꿈장학재단 2027 대학희망장학생", "desc": "기존 꿈·SOS장학생 중 2027년 3월 대학진학(예정)자", "due": "1/11(월) 17:00 · D-11"}, {"emoji": "", "title": "[확정] 🎓 우양재단 2027 신규 장학생(마루·나래·다솜)", "desc": "한 학기 150만 원 생활비성 학업장려금", "due": "1/15(금) · D-15"}, {"emoji": "🦷", "title": "어르신 임플란트 2개 건강보험", "desc": "치아 없는 65세 이상 · 시술 전 사전등록 필수", "due": "1/1(금) 시행"}, {"emoji": "⚡", "title": "에너지바우처 오늘 마감", "desc": "복지로 온라인 중단 · 오늘은 행정복지센터 방문 신청", "due": "12/31(목) 오늘"}, {"emoji": "🏪", "title": "소상공인 바우처 25만 원", "desc": "소상공인24 신청", "due": "12/31(목) 18시"}], "lines": [], "ctaLabel": "수시 공고 보기 →", "ctaUrl": "app://urgent"}, {"key": "manwon", "emoji": "🍚", "label": "만원의 행복", "headline": "「만원의 행복」 1월 1일 시작!", "badge": "2027.01.01 시작", "items": [], "lines": ["사연 접수: 공식 홈페이지 「🍚 사연」 게시판", "선정 안내·1만 원 식사 쿠폰 지급: 카카오 오픈채팅 입장 후", "2027년 1월 1일 시작 · 월 10명 따뜻한 식사 쿠폰 · 운영자 사비 나눔(정부 지원 아님)"], "ctaLabel": "사연 게시판에 사연 남기기 →", "ctaUrl": "https://jskjsk1018-wq.github.io/reversepod-home/all-welfare/board.html?tab=suggest", "cta2Label": "만원의 행복 보기 →", "cta2Url": "app://manwon", "image": "manwon_banner_v2", "cta3Label": "카카오 오픈채팅 (선정 안내·쿠폰 지급) →", "cta3Url": "https://open.kakao.com/o/gw6xoe3i"}, {"key": "update", "emoji": "🎉", "label": "v1.4.0", "headline": "🎉 세상의 모든 복지 v1.4.0 업데이트 완료!", "items": [{"emoji": "🔔", "title": "내 알림 · 1탭 키워드 알림", "desc": "관심 키워드만 콕 집어 알림 받아요", "due": "v1.4.0"}, {"emoji": "🔎", "title": "슬림 찾기 · 어카운트인포 앱 직행", "desc": "카드 2.6장 한눈에 · 버튼 한 번에 공식 앱", "due": "v1.4.0"}, {"emoji": "📋", "title": "통합 복지 306건", "desc": "전국 17개 시·도 긴급복지 + 직장인 복지까지 한곳에", "due": "306건"}], "lines": ["🍚 사연 게시판 카운터·10개씩 페이지 · 좁은 화면 한 줄 정렬", "원스토어에서 최신 버전으로 업데이트하시면 더 편하게 쓰실 수 있어요!"], "ctaLabel": "원스토어 업데이트 →", "ctaUrl": "https://m.onestore.co.kr/v2/ko-kr/app/0001015736"}]};
+  /* ═══════════════════════ v2.5 · v1.6.0 동기화: 팝업 v1.6.0 업데이트 탭 (공용 JSON 은 Android 앱용으로 그대로 두고, 웹앱 표시만 최신) ═══════════════════════ */
+  var PWA_UPDATE_TAB = { key: "update", emoji: "🎉", label: "v1.6.0", headline: "🎉 세상의 모든 복지 v1.6.0 최신 업데이트!", items: [
+    { emoji: "🏛️", title: "보조금24 10,857건 · 3중 엄격 매칭", desc: "행정안전부 공공서비스 10,857건을 바로 맞음 / 확인 필요 / 자동 제외로 · 이유 칩 · 상세 5칸 요약", due: "v1.6.0" },
+    { emoji: "📑", title: "하단 4탭 개편 · 홈 · 찾기 · 달력 · 내 수첩", desc: "달력 2027 월간 뷰 + 마감 알림(7일·3일·1일 전·당일) · 내 수첩 4단계 + + 가족(최대 8명)", due: "v1.6.0" },
+    { emoji: "🧰", title: "복지 도구 4칸 초심플 · 수시 공고 알림", desc: "📅 2027 접수 일정 · 👛 내 복지 지갑 · 💰 숨은 환급금 · ❓ FAQ·탈락 대응", due: "v1.6.0" },
+    { emoji: "🔔", title: "FCM 실시간 상단 푸시 연결 완료", desc: "매일 08:00 · 18:00 마감 임박·신규 공고를 상단 푸시로 보내 드려요", due: "v1.6.0" }
+  ], lines: ["아이폰은 이 웹앱으로 계속 무료로 쓰고, Android는 v1.6.0 APK로 바로 설치할 수 있어요!"], ctaLabel: "⬇ v1.6.0 APK 다운로드 →", ctaUrl: "https://jskjsk1018-wq.github.io/reversepod-home/all-welfare/apk/AllWelfare-v1.6.0-release.apk", cta2Label: "v1.6.0 자세히 보기 →", cta2Url: "https://jskjsk1018-wq.github.io/reversepod-home/all-welfare/#next" };
+  function popupWithV160(p) {
+    if (!popupValid(p)) return p;
+    var tabs = (p.tabs || []).filter(function (t) { return t && t.key !== "update"; });
+    tabs.unshift(PWA_UPDATE_TAB);
+    return { popupId: p.popupId, updatedAt: p.updatedAt, title: p.title, subtitle: "보조금24 10,857건 · 3중 엄격 매칭 · 4탭 개편 · v1.6.0 최신", footer: p.footer, tabs: tabs };
+  }
   function popupValid(p) { return !!(p && p.popupId && Array.isArray(p.tabs) && p.tabs.length); }
   function popupShouldShow(p) {
     if (!popupValid(p)) return false;
@@ -1040,7 +1054,7 @@
     if (!popupShouldShow(p)) return;
     if (popupShownId === p.popupId) return;
     popupShownId = p.popupId;
-    popupRender(p);
+    popupRender(popupWithV160(p));
   }
   function startPopupNotice() {
     var cached = null; try { cached = JSON.parse(readStr(POPUP_KEY_CACHE, "null")); } catch (e) {}
