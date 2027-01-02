@@ -11,11 +11,13 @@
 <meta property="og:description" content="무료 법정 이송요금 계산기 · 행사 의무·권고 판정 · 맞춤 견적 요청서">
 <meta property="og:image" content="assets/hero-2000.jpg">
 <meta property="og:locale" content="ko_KR">
-<meta name="robots" content="noindex, nofollow"><!-- v1.2.0 공개 페이지: 검색 색인은 정식 오픈(사업자 정보 게시) 후 허용 -->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C8203A'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-size='24' font-weight='800' fill='%23fff' text-anchor='middle'%3EOF%3C/text%3E%3C/svg%3E">
+<meta name="robots" content="noindex, nofollow"><!-- v1.3.0 공개 페이지: 검색 색인은 정식 오픈(사업자 정보 게시) 후 허용 -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310233A'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-size='24' font-weight='800' fill='%23fff' text-anchor='middle'%3EOF%3C/text%3E%3C/svg%3E">
 <style>
 /* ═══════════════════════════════════════════════════════════
-   온필드케어 홈페이지 v1.2.0 — 초심플 · 상단 탭 전환 · 사진 강조
+   온필드케어 홈페이지 v1.3.0 — 초심플 · 상단 탭 전환 · 사진 강조
+   v1.3.0: 대상별 3카테고리 + 카테고리별 법적 근거 · 계산기 하단 지원 대상·이송처치료 영수증 체크
+           · OF 로고 색상 앱(v1.1.0 네이비 #10233A)과 통일 · 계산 카드 사진 중립 이송 차량으로 교체
    응급 레드 · 신뢰 네이비 · 민트 · 한국 실사 사진 중심
    ═══════════════════════════════════════════════════════════ */
 :root{
@@ -66,7 +68,7 @@ img,svg{display:block}
 .site-header{position:sticky; top:0; z-index:80; background:rgba(255,255,255,.96); -webkit-backdrop-filter:saturate(1.3) blur(12px); backdrop-filter:saturate(1.3) blur(12px); border-bottom:1px solid rgba(226,232,240,.95); box-shadow:0 4px 20px rgba(9,25,48,.06)}
 .header-inner{display:flex; flex-direction:column; gap:7px; padding:8px 12px 9px; max-width:1160px; margin:0 auto}
 .brand{display:inline-flex; align-items:center; gap:8px; align-self:flex-start; text-decoration:none}
-.brand-mark{width:28px; height:28px; border-radius:9px; background:linear-gradient(160deg,#DD2C47 0%, #BF1E37 100%); color:#fff; font-size:11px; font-weight:800; letter-spacing:.02em; display:inline-flex; align-items:center; justify-content:center; flex:none; box-shadow:0 5px 12px rgba(200,32,58,.26)}
+.brand-mark{width:28px; height:28px; border-radius:9px; background:linear-gradient(160deg,#1E3F66 0%, #10233A 100%); color:#fff; font-size:11px; font-weight:800; letter-spacing:.02em; display:inline-flex; align-items:center; justify-content:center; flex:none; box-shadow:0 5px 12px rgba(16,35,58,.24)}
 .brand-name{font-size:17px; font-weight:800; letter-spacing:-.045em; color:var(--navy); line-height:1}
 .tabs{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:2px; padding:3px; border-radius:13px; background:#EDF1F6}
 .tab{appearance:none; -webkit-appearance:none; display:flex; align-items:center; justify-content:center; height:38px; padding:0 1px; border:0; border-radius:10px; background:transparent; font-size:clamp(11px, 3.15vw, 15px); font-weight:800; letter-spacing:-.04em; color:#4E5D70; white-space:nowrap; cursor:pointer; transition:background .16s ease, color .16s ease, box-shadow .16s ease}
@@ -379,11 +381,75 @@ img,svg{display:block}
   .apply-form, .apply-success{padding:26px 26px 22px}
 }
 
+/* ───────── 홈 · 대상별 3카테고리 + 카테고리별 법적 근거 ───────── */
+.audience{margin-top:26px}
+.aud-head{display:flex; flex-direction:column; align-items:flex-start; gap:6px; margin-bottom:14px}
+.aud-kicker{display:inline-flex; align-items:center; padding:5px 12px; border-radius:999px; background:var(--mint-pale); color:var(--mint-dark); font-size:12px; font-weight:800; letter-spacing:-.01em}
+.aud-title{font-size:clamp(21px, 4.8vw, 28px); line-height:1.2; font-weight:800; letter-spacing:-.045em; color:var(--navy)}
+.aud-grid{display:grid; grid-template-columns:1fr; gap:12px}
+.aud-card{display:flex; flex-direction:column; background:#fff; border:1px solid var(--line); border-radius:22px; padding:18px 17px 16px; box-shadow:var(--shadow-sm); border-top:5px solid var(--navy)}
+.aud-card.aud-host{border-top-color:var(--red)}
+.aud-card.aud-patient{border-top-color:var(--mint)}
+.aud-card.aud-crew{border-top-color:var(--navy)}
+.aud-who{font-size:12px; font-weight:800; letter-spacing:-.01em; color:var(--muted)}
+.aud-name{margin-top:3px; font-size:19px; line-height:1.28; font-weight:800; letter-spacing:-.04em; color:var(--navy)}
+.aud-line{margin-top:7px; font-size:14px; line-height:1.55; color:#33445A; letter-spacing:-.015em}
+.aud-go{margin-top:12px; align-self:flex-start; display:inline-flex; align-items:center; gap:5px; height:38px; padding:0 14px; border-radius:11px; border:1.5px solid var(--line); background:#fff; color:var(--navy); font-size:13px; font-weight:800; letter-spacing:-.02em; cursor:pointer; transition:border-color .15s ease, transform .12s ease}
+.aud-go:hover{border-color:var(--navy); transform:translateY(-1px)}
+.aud-go .ic{width:15px; height:15px}
+.aud-lawbox{margin-top:14px; padding:12px 13px 13px; border-radius:15px; background:#F7F9FC; border:1px solid var(--line-soft)}
+.aud-lawtag{display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:999px; background:#fff; border:1px solid var(--line); color:var(--muted); font-size:10.5px; font-weight:800; letter-spacing:-.01em}
+.aud-law{margin-top:8px; display:flex; flex-direction:column; gap:8px}
+.aud-law li{position:relative; padding-left:12px; font-size:12px; line-height:1.55; color:#4A5A70; letter-spacing:-.01em}
+.aud-law li::before{content:""; position:absolute; left:0; top:6px; width:5px; height:5px; border-radius:2px; background:var(--mint)}
+.aud-law li b{display:block; color:var(--navy); font-weight:800}
+.aud-law li.is-ref{color:var(--muted-2)}
+.aud-law li.is-ref::before{background:#C3CCD8}
+.aud-note{margin-top:12px; font-size:11.5px; line-height:1.6; color:var(--muted); letter-spacing:-.01em}
+@media (min-width:880px){
+  .audience{margin-top:34px}
+  .aud-grid{grid-template-columns:repeat(3,1fr); gap:16px}
+  .aud-name{font-size:20px}
+}
+
+/* ───────── 계산기 · 지원 대상 · 이송처치료 영수증 체크 ───────── */
+.receipt-box{margin-top:16px; background:#fff; border:1px solid rgba(228,233,239,.9); border-radius:24px; padding:20px 16px 18px; box-shadow:var(--shadow)}
+.rb-head{display:flex; align-items:center; gap:10px}
+.rb-icon{width:38px; height:38px; border-radius:12px; background:var(--mint-pale); color:var(--mint-dark); display:inline-flex; align-items:center; justify-content:center; flex:none}
+.rb-icon .ic{width:20px; height:20px}
+.rb-title{font-size:19px; line-height:1.25; font-weight:800; letter-spacing:-.04em; color:var(--navy)}
+.rb-sub{margin-top:7px; font-size:12.5px; line-height:1.55; color:var(--muted); letter-spacing:-.01em}
+.rb-list{margin-top:13px; display:flex; flex-direction:column; gap:9px}
+.rb-item{display:flex; gap:9px; align-items:flex-start; padding:11px 12px; border-radius:14px; background:#F7F9FC; border:1px solid var(--line-soft)}
+.rb-check{flex:none; width:22px; height:22px; border-radius:7px; background:var(--mint); color:#fff; display:inline-flex; align-items:center; justify-content:center; margin-top:1px}
+.rb-check .ic{width:13px; height:13px}
+.rb-body{min-width:0}
+.rb-name{display:block; font-size:14px; font-weight:800; line-height:1.4; color:var(--navy); letter-spacing:-.02em}
+.rb-desc{display:block; margin-top:3px; font-size:12.5px; line-height:1.58; color:#4A5A70; letter-spacing:-.01em}
+.rb-src{display:block; margin-top:4px; font-size:11px; line-height:1.5; color:var(--muted-2); letter-spacing:-.01em}
+.rb-local{margin-top:14px; padding-top:13px; border-top:1px dashed var(--line)}
+.rb-local-title{display:flex; flex-wrap:wrap; align-items:baseline; gap:6px; font-size:15px; font-weight:800; letter-spacing:-.03em; color:var(--navy)}
+.rb-local-title small{font-size:11.5px; font-weight:600; color:var(--muted)}
+.rb-areas{margin-top:9px; display:grid; grid-template-columns:1fr; gap:9px}
+.rb-area{padding:12px 13px; border-radius:14px; border:1px solid var(--line); background:#fff}
+.rb-area-name{display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:13.5px; font-weight:800; color:var(--navy); letter-spacing:-.02em}
+.rb-area-chip{display:inline-flex; padding:2px 8px; border-radius:999px; background:var(--navy-pale); color:var(--navy); font-size:10.5px; font-weight:800}
+.rb-area-p{display:block; margin-top:5px; font-size:12.5px; line-height:1.58; color:#4A5A70; letter-spacing:-.01em}
+.rb-area-p b{color:var(--navy); font-weight:800}
+.rb-foot{margin-top:12px; padding:11px 13px; border-radius:14px; background:var(--amber-pale); border:1px solid #F1DDB5; font-size:12px; line-height:1.58; color:#6B4A00; letter-spacing:-.01em}
+.rb-foot b{font-weight:800}
+@media (min-width:760px){
+  .receipt-box{padding:24px 24px 22px}
+  .rb-list{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .rb-areas{grid-template-columns:1fr 1fr}
+}
+
 /* ───────── 푸터 ───────── */
 .site-footer{background:#0A1727; color:#8FA3BA; padding:24px 0 26px; font-size:12px; line-height:1.6}
 .foot-row{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 18px}
 .foot-brand{display:flex; align-items:center; gap:9px}
 .foot-name{font-size:14px; font-weight:800; color:#E3ECF7; letter-spacing:-.03em}
+.site-footer .brand-mark{background:linear-gradient(160deg,#27496F 0%, #16314F 100%); box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
 .foot-links{display:flex; flex-wrap:wrap; gap:6px 16px}
 .foot-links a, .foot-links button{background:none; border:0; padding:0; color:#C7D5E6; font-family:inherit; font-weight:700; font-size:12.5px; text-decoration:none; cursor:pointer}
 .foot-links a:hover, .foot-links button:hover{color:#fff; text-decoration:underline; text-underline-offset:3px}
@@ -447,7 +513,7 @@ img,svg{display:block}
     <div class="photo-grid">
 
       <button class="photo-card" type="button" data-tab-jump="calculator">
-        <img src="assets/card-fare.jpg" alt="해 질 무렵 서울 도심 도로를 달리는 이송 차량" width="900" height="600" decoding="async">
+        <img src="assets/card-fare.jpg" alt="경기도 안산 도로를 달리는 흰색 이송 차량(녹색 경광등·녹색 띠)" width="900" height="600" decoding="async">
         <span class="pc-tag mint">무료</span>
         <span class="pc-body">
           <span class="pc-text">
@@ -491,6 +557,67 @@ img,svg{display:block}
         <p class="dday-s">응급의료법 시행규칙 제39조</p>
       </div>
       <p class="dday-num"><b data-dday>—</b><span>시행까지</span></p>
+    </div>
+
+    <!-- 대상별 3카테고리 + 카테고리별 법적 근거 (v1.3.0) -->
+    <div class="audience" aria-labelledby="aud-title">
+      <div class="aud-head">
+        <span class="aud-kicker">대상별 안내</span>
+        <h2 class="aud-title" id="aud-title">세 가지 자리, 필요한 것만</h2>
+      </div>
+
+      <div class="aud-grid">
+        <article class="aud-card aud-host">
+          <p class="aud-who">① 행사·대회 주최</p>
+          <h3 class="aud-name">지자체·협회·학교·주최사</h3>
+          <p class="aud-line">순간 최대 1,000명 이상 행사는 응급의료 인력 1명과 이송 수단 1대가 의무입니다.</p>
+          <button class="aud-go" type="button" data-tab-jump="judge">의무 판정 보기 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <div class="aud-lawbox">
+            <span class="aud-lawtag">법적 근거</span>
+            <ul class="aud-law">
+              <li><b>응급의료법 제54조의3 · 시행령 제27조의3 · 시행규칙 제44조의2</b>순간 최대 관람객 1,000명 이상 행사 → 응급의료 인력 1명 + 이송 수단 1대</li>
+              <li><b>국민체육진흥법 제13조의2 · 시행령 제11조의9</b>1,000명 이상 체육 행사 → 안전관리계획에 의료요원 확보·배치 방안 포함</li>
+              <li><b>응급의료법 시행규칙 제37조 제3호</b>다수인이 모이는 행사 대기 → 이송 수단의 허용 용도</li>
+              <li class="is-ref">참고: KFA 규정 제39조·스포츠안전재단 매뉴얼은 법정 의무가 아닌 협회 규정·권고입니다.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="aud-card aud-patient">
+          <p class="aud-who">② 환자·보호자</p>
+          <h3 class="aud-name">개인·보호자</h3>
+          <p class="aud-line">법정 이송요금을 먼저 계산하고, 영수증과 지자체 지원을 확인하세요.</p>
+          <button class="aud-go" type="button" data-tab-jump="calculator">요금 계산기 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <div class="aud-lawbox">
+            <span class="aud-lawtag">법적 근거</span>
+            <ul class="aud-law">
+              <li><b>응급의료법 제24조 · 시행규칙 제11조 · 별표 3 (2026-08-14 시행)</b>법정 이송처치료는 이 금액이 전부이며, 이송처치료 외 별도 비용은 받을 수 없습니다.</li>
+              <li><b>응급의료법 시행규칙 제11조 제2항</b>이송처치료를 받으면 별지 제5호서식의 이송처치료 영수증을 발급해야 합니다.</li>
+              <li><b>국민건강보험법 시행규칙 별표 6</b>요양기관 이송 차량의 이송처치료는 본인부담 100%, 민간 이송업의 이송처치료도 건강보험 급여 대상이 아닙니다.</li>
+              <li><b>119구조·구급에 관한 법률 시행령 제20조 제2항 제7호</b>병원 간·자택 이송은 119 구급출동 요청이 거절될 수 있습니다(의사 동승 응급환자의 병원 간 이송은 제외).</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="aud-card aud-crew">
+          <p class="aud-who">③ 이송 업체·현장 의료진</p>
+          <h3 class="aud-name">민간 이송 업체·간호사·응급구조사</h3>
+          <p class="aud-line">2인 탑승 의무 시행(<b data-dday>—</b>)에 맞춰 자격·기록·견적을 한곳에서 준비합니다.</p>
+          <button class="aud-go" type="button" data-tab-jump="features">기능·요금제 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <div class="aud-lawbox">
+            <span class="aud-lawtag">법적 근거</span>
+            <ul class="aud-law">
+              <li><b>응급의료법 시행규칙 제39조 (2027-05-26 시행)</b>출동 시 응급구조사 1명 이상이 포함된 2명 이상이 항상 탑승해야 합니다. 의사·간호사가 탑승하면 응급구조사는 없어도 됩니다.</li>
+              <li><b>응급의료법 제44조 · 제51조</b>이송 업체는 시·도지사의 허가를 받아야 하고, 허가 없이 영업하면 처벌 대상입니다.</li>
+              <li><b>응급의료법 제49조 · 시행규칙 제40조</b>출동 및 처치 기록지 3부 작성(1부는 환자·보호자에게), 운행기록대장 3년 보존, 매월 10일까지 응급의료지원센터 제출.</li>
+              <li><b>부가가치세법 시행령 제35조 제9호</b>응급환자이송업자가 제공하는 응급환자이송용역은 면세입니다.</li>
+              <li class="is-ref">참고: Pre-KTAS는 시행규칙 제18조의4의 교육 관리와 관련되지만 법정 의무 이수는 아닙니다.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <p class="aud-note">2027-01-02 국가법령정보센터 법령 원문 재확인 기준 · 참고 정보이며 최종 확인·신고 책임은 이용자에게 있습니다.</p>
     </div>
   </div>
 </section>
@@ -542,7 +669,7 @@ img,svg{display:block}
       </article>
     </div>
 
-    <p class="judge-note">2027-01-01 확인 법령 원문 기준 참고 정보 · 최종 확인·신고 책임은 행사 주최자에게 있습니다. 기준은 총인원이 아닌 순간 최대 관람객 1,000명 이상입니다.</p>
+    <p class="judge-note">2027-01-02 확인 법령 원문 기준 참고 정보 · 최종 확인·신고 책임은 행사 주최자에게 있습니다. 기준은 총인원이 아닌 순간 최대 관람객 1,000명 이상입니다.</p>
     <div class="judge-cta">
       <button class="btn btn-navy btn-lg" type="button" data-tab-jump="faq" data-goto="apply" data-apply-type="앱 출시 알림">앱에서 내 행사로 판정하기</button>
       <small>앱 v1.1.0 준비 중 · 2인 탑승 의무 시행 <b data-dday>—</b> · 결과 저장은 회원가입 후</small>
@@ -646,6 +773,71 @@ img,svg{display:block}
         </div>
       </div>
     </div>
+
+    <!-- 계산기 하단 · 지원 대상·이송처치료 영수증 체크 (v1.3.0) -->
+    <div class="receipt-box" id="receiptCheck" aria-labelledby="rb-title">
+      <div class="rb-head">
+        <span class="rb-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span>
+        <h3 class="rb-title" id="rb-title">지원 대상 · 이송처치료 영수증 체크</h3>
+      </div>
+      <p class="rb-sub">이송이 끝나면 영수증에서 아래 네 가지를 확인하세요. 지자체 지원금을 받을 때도 이 영수증이 기준입니다.</p>
+
+      <div class="rb-list">
+        <div class="rb-item">
+          <span class="rb-check" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span>
+          <div class="rb-body">
+            <span class="rb-name">영수증 이름이 ‘이송처치료 영수증’인가요?</span>
+            <span class="rb-desc">기본요금·거리 추가요금·할증·대기요금이 항목별로 적혀 있어야 합니다. 카드 매출전표는 이 네 가지가 모두 표시된 경우에만 영수증을 대신합니다. 일반 카드 영수증·간이 영수증은 지자체 지원 증빙으로 인정되지 않습니다.</span>
+            <span class="rb-src">근거: 응급의료법 시행규칙 제11조 제2항 · 별지 제5호서식 이송처치료 영수증</span>
+          </div>
+        </div>
+
+        <div class="rb-item">
+          <span class="rb-check" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span>
+          <div class="rb-body">
+            <span class="rb-name">거리·출발 시각·대기 시간이 실제와 같나요?</span>
+            <span class="rb-desc">이송거리는 환자가 차에 실제로 탄 거리입니다. 평일 18:00~다음 날 09:00·토요일·공휴일은 기본·추가요금에 각각 20%, 병원 도착 30분이 지나면 10분마다 6,000원이 붙습니다.</span>
+            <span class="rb-src">근거: 응급의료법 시행규칙 별표 3 (개정 2026-07-13 · 2026-08-14 시행) 비고 1·2·3</span>
+          </div>
+        </div>
+
+        <div class="rb-item">
+          <span class="rb-check" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span>
+          <div class="rb-body">
+            <span class="rb-name">이송처치료 말고 다른 이름의 돈을 더 받지 않았나요?</span>
+            <span class="rb-desc">동승료·장비사용료·소모품비처럼 이송처치료 외의 별도 비용을 받는 것은 금지입니다.</span>
+            <span class="rb-src">근거: 응급의료법 제24조 제2항 · 대법원 2015. 9. 10. 선고 2013두25856 판결</span>
+          </div>
+        </div>
+
+        <div class="rb-item">
+          <span class="rb-check" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span>
+          <div class="rb-body">
+            <span class="rb-name">건강보험으로 줄어드나요?</span>
+            <span class="rb-desc">요양기관 이송 차량의 이송처치료는 본인부담 100%입니다. 민간 이송업의 이송처치료도 건강보험 급여 대상이 아니어서 전액 본인 부담이 원칙입니다. 정부가 응급실 간 전원의 급여화를 검토 중이지만 확정된 내용은 없습니다.</span>
+            <span class="rb-src">근거: 국민건강보험법 시행규칙 별표 6 (개정 2024-09-12) 제1호 사목 1)·제2호 · 제도 검토 보도(2026-09)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rb-local">
+        <p class="rb-local-title">지원 대상이면 기본요금을 돌려받을 수 있습니다 <small>지자체마다 다름 · 아래는 2026-08-14 기준</small></p>
+        <div class="rb-areas">
+          <div class="rb-area">
+            <p class="rb-area-name">경기도 <span class="rb-area-chip">2026년 사업</span></p>
+            <span class="rb-area-p"><b>경기도 거주 와상장애인</b>이 도내 병원 진료 목적으로 이용하면 이송처치료 <b>기본요금의 90%</b>, 월 4회(편도). 응급환자이송업 <b>특수 85,950원 · 일반 36,000원</b>(비영리 특수 57,240원 · 일반 23,940원). 기본요금 10%와 추가·할증·대기요금은 본인 부담.</span>
+            <span class="rb-src">경기도 광역이동지원센터 공지(2026-08-14 요금 변경) · 2026년 사업기간 2026-02-02~12-31 → 2027년 운영 여부는 센터(031-859-5000) 확인</span>
+          </div>
+          <div class="rb-area">
+            <p class="rb-area-name">서울 <span class="rb-area-chip">와상장애인</span></p>
+            <span class="rb-area-p">서울시설공단 <b>와상장애인 장애인콜택시</b> 회원이 병원 진료 목적으로 이용하면 편도 월 10회까지 <b>이송처치료 − 4,000원</b>을 지원받습니다(2026-08-14 기준 민간 특수 91,500원 · 일반 36,000원).</span>
+            <span class="rb-src">서울시설공단 와상장애인용 장애인콜택시 이용안내 · 문의 1588-4388</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="rb-foot"><b>영수증은 이송처치료 영수증으로 꼭 받아 두세요.</b> 두 지자체 모두 일반 카드 영수증·간이 영수증을 인정하지 않습니다. 지원금 수치와 대상은 지자체마다 다르고 바뀔 수 있으니 신청 전 각 지자체 공식 안내를 확인하세요. 위급 상황이면 119에 먼저 신고하세요.</p>
+    </div>
   </div>
 </section>
 
@@ -655,7 +847,7 @@ img,svg{display:block}
     <div class="panel-head">
       <span class="panel-eyebrow">기능</span>
       <h2>현장에서 쓰는 다섯 가지</h2>
-      <p class="panel-sub">2027-01-01 법령 원문 확인 기준 · 앱 v1.1.0 출시와 함께 열립니다.</p>
+      <p class="panel-sub">2027-01-02 법령 원문 확인 기준 · 앱 v1.1.0 출시와 함께 열립니다.</p>
     </div>
 
     <div class="feat-grid">
@@ -935,13 +1127,13 @@ img,svg{display:block}
       </nav>
     </div>
     <p class="foot-legal">위급 상황이면 119에 먼저 신고하세요. · <span data-app>온필드케어</span>는 일반 행사·이송 행정/지원 정보 플랫폼이며 응급 신고·배차·중개와 의료 행위를 하지 않습니다.</p>
-    <p class="foot-credit">사진: Wikimedia Commons — Trainholic, Kevin.B (CC BY-SA 4.0), hojusaram (CC BY-SA 2.0) · 출처 assets/CREDITS.md · © 2026 <span data-app>온필드케어</span> 팀</p>
+    <p class="foot-credit">사진: Wikimedia Commons — Trainholic, Kevin.B (CC BY-SA 4.0), hojusaram (CC BY-SA 2.0), Piotrus (CC BY-SA 3.0) · 출처 assets/CREDITS.md · © 2026 <span data-app>온필드케어</span> 팀</p>
   </div>
 </footer>
 
 <script>
 /* ══════════════════════════════════════════════════════════════
-   온필드케어 홈페이지 v1.2.0 — © 2026 온필드케어 팀
+   온필드케어 홈페이지 v1.3.0 — © 2026 온필드케어 팀
    · 상단 탭 5개 전환(홈·의무 판정·요금 계산기·기능·요금제·FAQ·전자책)
    · 앱(kr.onfieldcare.app)과 100% 같은 법정 이송요금 계산 규칙
      (응급의료법 시행규칙 별표 3, 개정 2026-07-13 · 2026-08-14 시행)
